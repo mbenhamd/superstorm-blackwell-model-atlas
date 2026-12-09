@@ -1,0 +1,91 @@
+{
+  "diagram": {
+    "file": "figures/modeles/qwen3.8-27b.svg",
+    "title": "À quelle longueur l’historique KV dépasse-t-il les matrices récurrentes ?",
+    "alt": "Un token traverse trois couches Gated DeltaNet puis une couche d’attention globale. Les matrices gardent leurs dimensions tandis que les clés et valeurs gagnent une position.",
+    "caption": "Les indices de couches commencent à 0. Les cases jaunes représentent les données conservées pour une séquence. Les tailles comparent deux composantes logiques sous les hypothèses du calcul.",
+    "regions": [
+      {
+        "label": "Un motif répété seize fois",
+        "explanation": "Le token traverse les couches 0, 1 et 2 de type Gated DeltaNet (GDN), puis la couche 3 d’attention globale à requêtes groupées (GQA). Les flèches suivent sa représentation d’une couche à la suivante. Chacune comporte aussi un réseau dense, omis du dessin.",
+        "box": [
+          2,
+          13,
+          94,
+          20
+        ]
+      },
+      {
+        "label": "Réécrire une matrice",
+        "explanation": "Chaque couche GDN conserve un état S qui résume les tokens déjà traités. Le token courant modifie les entrées de cet état. La pile jaune représente schématiquement les matrices des 48 têtes de valeur dans une seule couche. Une matrice a toujours 128 × 128 entrées.",
+        "box": [
+          2,
+          35,
+          47,
+          44
+        ]
+      },
+      {
+        "label": "Ajouter une colonne",
+        "explanation": "Dans une couche GQA, les clés K servent à calculer les scores d’attention et les valeurs V apportent le contenu à combiner. Le token ajoute une colonne à chacune des deux lignes du dessin. Les 24 têtes de requête se partagent quatre têtes de clés et de valeurs.",
+        "box": [
+          50,
+          35,
+          48,
+          44
+        ]
+      },
+      {
+        "label": "Trouver le point d’égalité",
+        "explanation": "À 2 304 positions, les deux composantes occupent chacune 144 Mio. Le token suivant change le contenu des matrices et ajoute 64 Kio à l’historique global.",
+        "box": [
+          2,
+          79,
+          96,
+          18
+        ]
+      }
+    ],
+    "source": {
+      "id": "qwen3.8-27b-CFG",
+      "at": "text_config.layer_types, linear_num_value_heads, linear_key_head_dim, linear_value_head_dim, mamba_ssm_dtype, num_key_value_heads et head_dim."
+    }
+  },
+  "worked": {
+    "title": "Comparer les deux mémoires avant et après le token 2 305",
+    "assumptions": "Une séquence texte, une seule copie de l’état courant, sans partage ni découpage entre GPU. On compte les matrices en FP32 (4 octets par nombre) et les clés et valeurs séparées en BF16 (2 octets). Un Kio vaut 1 024 octets et un Mio vaut 1 024 Kio.",
+    "steps": [
+      {
+        "label": "Compter les matrices",
+        "detail": "Dans une couche GDN, 48 têtes × 128 × 128 entrées × 4 octets donnent 3 Mio. Les 48 couches de ce type occupent ensemble 144 Mio. Le premier 48 compte les têtes d’une couche, le second les couches du modèle."
+      },
+      {
+        "label": "Compter une position de plus",
+        "detail": "Chaque couche globale ajoute 4 têtes × 256 coordonnées × 2 tenseurs (K et V) × 2 octets, soit 4 096 octets. Les 16 couches globales ajoutent donc 64 Kio pour ce token."
+      },
+      {
+        "label": "Comparer à longueur égale",
+        "detail": "144 Mio divisés par 64 Kio par position donnent 2 304 positions. À la position 2 305, les matrices occupent encore 144 Mio. L’historique global atteint 144 Mio plus 64 Kio."
+      }
+    ],
+    "conclusion": "Ce point d’égalité dépend des deux précisions choisies. Un budget de mémoire GPU devrait aussi compter l’état de convolution, les éventuelles copies de l’état pour réutiliser un préfixe et les réservations du moteur."
+  },
+  "check": {
+    "question": "Si l’on stockait K et V sur un octet par nombre en gardant les matrices en FP32, à quelle longueur atteindrait-on de nouveau l’égalité ?",
+    "answer": "À 4 608 positions dans ce même calcul, en écartant aussi les métadonnées de quantification. Chaque position ajouterait 32 Kio au lieu de 64 Kio et la partie matricielle resterait à 144 Mio."
+  },
+  "sources": [
+    {
+      "id": "qwen3.8-27b-CFG",
+      "at": "text_config.layer_types, linear_num_value_heads, linear_key_head_dim, linear_value_head_dim, mamba_ssm_dtype, num_key_value_heads et head_dim."
+    },
+    {
+      "id": "qwen3.8-27b-CARD",
+      "at": "Model Overview, Hidden Layout, Gated DeltaNet et Gated Attention, nombres de têtes et dimensions."
+    },
+    {
+      "id": "V033-QWEN-GDN",
+      "at": "QwenGatedDeltaNetAttention.get_state_shape et initialisation des nombres de têtes et dimensions, vLLM v0.33.0."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="357" viewBox="0 0 600 357" role="img" aria-labelledby="titre description">
+<title id="titre">Quatre ordres dans quatre blocs</title><desc id="description">Chaque grille donne une permutation des neuf mêmes patches. La trace scalaire illustre les trois rétentions entre A et D.</desc>
+<rect x="0" y="0" width="600" height="357" rx="0" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="17" y="30" text-anchor="start" font-size="22" fill="#27324a" font-weight="680">Rang de visite sur la même grille</text>
+<text x="17" y="65" text-anchor="start" font-size="20" fill="#27324a" font-weight="680">Bloc 1</text>
+<text x="17" y="89" text-anchor="start" font-size="17" fill="#505b70" font-weight="500">Lignes →</text>
+<rect x="17" y="101" width="39" height="39" rx="0" fill="#176a64" stroke="#cdd3dc" stroke-width="1"/>
+<text x="26" y="125" text-anchor="middle" font-size="14" fill="white" font-weight="500">A</text>
+<text x="44" y="127" text-anchor="middle" font-size="21" fill="white" font-weight="680">1</text>
+<rect x="56" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="65" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">B</text>
+<text x="83" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">2</text>
+<rect x="95" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="104" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">C</text>
+<text x="122" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">3</text>
+<rect x="17" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="26" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">D</text>
+<text x="44" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">4</text>
+<rect x="56" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="65" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">E</text>
+<text x="83" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">5</text>
+<rect x="95" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="104" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">F</text>
+<text x="122" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">6</text>
+<rect x="17" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="26" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">G</text>
+<text x="44" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">7</text>
+<rect x="56" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="65" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">H</text>
+<text x="83" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">8</text>
+<rect x="95" y="179" width="39" height="39" rx="0" fill="#e4f0ed" stroke="#cdd3dc" stroke-width="1"/>
+<text x="104" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">I</text>
+<text x="122" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">9</text>
+<text x="165" y="65" text-anchor="start" font-size="20" fill="#27324a" font-weight="680">Bloc 2</text>
+<text x="165" y="89" text-anchor="start" font-size="17" fill="#505b70" font-weight="500">Lignes ←</text>
+<rect x="165" y="101" width="39" height="39" rx="0" fill="#e4f0ed" stroke="#cdd3dc" stroke-width="1"/>
+<text x="174" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">A</text>
+<text x="192" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">9</text>
+<rect x="204" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="213" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">B</text>
+<text x="231" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">8</text>
+<rect x="243" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="252" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">C</text>
+<text x="270" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">7</text>
+<rect x="165" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="174" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">D</text>
+<text x="192" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">6</text>
+<rect x="204" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="213" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">E</text>
+<text x="231" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">5</text>
+<rect x="243" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="252" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">F</text>
+<text x="270" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">4</text>
+<rect x="165" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="174" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">G</text>
+<text x="192" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">3</text>
+<rect x="204" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="213" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">H</text>
+<text x="231" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">2</text>
+<rect x="243" y="179" width="39" height="39" rx="0" fill="#176a64" stroke="#cdd3dc" stroke-width="1"/>
+<text x="252" y="203" text-anchor="middle" font-size="14" fill="white" font-weight="500">I</text>
+<text x="270" y="205" text-anchor="middle" font-size="21" fill="white" font-weight="680">1</text>
+<text x="313" y="65" text-anchor="start" font-size="20" fill="#27324a" font-weight="680">Bloc 3</text>
+<text x="313" y="89" text-anchor="start" font-size="17" fill="#505b70" font-weight="500">Colonnes ↓</text>
+<rect x="313" y="101" width="39" height="39" rx="0" fill="#176a64" stroke="#cdd3dc" stroke-width="1"/>
+<text x="322" y="125" text-anchor="middle" font-size="14" fill="white" font-weight="500">A</text>
+<text x="340" y="127" text-anchor="middle" font-size="21" fill="white" font-weight="680">1</text>
+<rect x="352" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="361" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">B</text>
+<text x="379" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">4</text>
+<rect x="391" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="400" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">C</text>
+<text x="418" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">7</text>
+<rect x="313" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="322" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">D</text>
+<text x="340" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">2</text>
+<rect x="352" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="361" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">E</text>
+<text x="379" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">5</text>
+<rect x="391" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="400" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">F</text>
+<text x="418" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">8</text>
+<rect x="313" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="322" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">G</text>
+<text x="340" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">3</text>
+<rect x="352" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="361" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">H</text>
+<text x="379" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">6</text>
+<rect x="391" y="179" width="39" height="39" rx="0" fill="#e4f0ed" stroke="#cdd3dc" stroke-width="1"/>
+<text x="400" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">I</text>
+<text x="418" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">9</text>
+<text x="461" y="65" text-anchor="start" font-size="20" fill="#27324a" font-weight="680">Bloc 4</text>
+<text x="461" y="89" text-anchor="start" font-size="17" fill="#505b70" font-weight="500">Colonnes ↑</text>
+<rect x="461" y="101" width="39" height="39" rx="0" fill="#e4f0ed" stroke="#cdd3dc" stroke-width="1"/>
+<text x="470" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">A</text>
+<text x="488" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">9</text>
+<rect x="500" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="509" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">B</text>
+<text x="527" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">6</text>
+<rect x="539" y="101" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="548" y="125" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">C</text>
+<text x="566" y="127" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">3</text>
+<rect x="461" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="470" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">D</text>
+<text x="488" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">8</text>
+<rect x="500" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="509" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">E</text>
+<text x="527" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">5</text>
+<rect x="539" y="140" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="548" y="164" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">F</text>
+<text x="566" y="166" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">2</text>
+<rect x="461" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="470" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">G</text>
+<text x="488" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">7</text>
+<rect x="500" y="179" width="39" height="39" rx="0" fill="#f7f8fa" stroke="#cdd3dc" stroke-width="1"/>
+<text x="509" y="203" text-anchor="middle" font-size="14" fill="#505b70" font-weight="500">H</text>
+<text x="527" y="205" text-anchor="middle" font-size="21" fill="#27324a" font-weight="680">4</text>
+<rect x="539" y="179" width="39" height="39" rx="0" fill="#176a64" stroke="#cdd3dc" stroke-width="1"/>
+<text x="548" y="203" text-anchor="middle" font-size="14" fill="white" font-weight="500">I</text>
+<text x="566" y="205" text-anchor="middle" font-size="21" fill="white" font-weight="680">1</text>
+<line x1="17" y1="234" x2="582" y2="234" stroke="#cdd3dc" stroke-width="1"/>
+<text x="17" y="266" text-anchor="start" font-size="21" fill="#27324a" font-weight="680">État du bloc 1</text>
+<text x="584" y="266" text-anchor="end" font-size="17" fill="#505b70" font-weight="500">écriture 8 en A, puis 0 · rétention ½</text>
+<rect x="17" y="287" width="107" height="48" rx="4" fill="#176a64" stroke="none" stroke-width="1"/>
+<text x="35" y="318" text-anchor="start" font-size="18" fill="white" font-weight="600">A</text>
+<text x="102" y="319" text-anchor="end" font-size="24" fill="white" font-weight="700">8</text>
+<path d="M132 311 h23 m-6 -5 6 5 -6 5" fill="none" stroke="#505b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="165" y="287" width="107" height="48" rx="4" fill="#88bdaf" stroke="none" stroke-width="1"/>
+<text x="183" y="318" text-anchor="start" font-size="18" fill="#27324a" font-weight="600">B</text>
+<text x="250" y="319" text-anchor="end" font-size="24" fill="#27324a" font-weight="700">4</text>
+<path d="M280 311 h23 m-6 -5 6 5 -6 5" fill="none" stroke="#505b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="313" y="287" width="107" height="48" rx="4" fill="#c5dfd5" stroke="none" stroke-width="1"/>
+<text x="331" y="318" text-anchor="start" font-size="18" fill="#27324a" font-weight="600">C</text>
+<text x="398" y="319" text-anchor="end" font-size="24" fill="#27324a" font-weight="700">2</text>
+<path d="M428 311 h23 m-6 -5 6 5 -6 5" fill="none" stroke="#505b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="461" y="287" width="107" height="48" rx="4" fill="#e3eee8" stroke="none" stroke-width="1"/>
+<text x="479" y="318" text-anchor="start" font-size="18" fill="#27324a" font-weight="600">D</text>
+<text x="546" y="319" text-anchor="end" font-size="24" fill="#27324a" font-weight="700">1</text>
+</g>
+</svg>

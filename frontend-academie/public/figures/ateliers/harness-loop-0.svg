@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310" role="img" aria-labelledby="t d">
+  <title id="t">Préfixe stable en ajout seul : réutilisation maximale du cache KV</title>
+  <desc id="d">Entre le tour 1 et le tour 2, le préfixe système, les schémas d’outils et l’historique du tour 1 restent octet pour octet identiques. Seul le nouveau résultat d’outil est recalculé en prefill.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 18px; font-weight: 700; }
+      .lbl { font-size: 13.5px; font-weight: 650; }
+      .sub { font-size: 12.5px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 650; }
+      .hit { fill: #d7efea; stroke: #126760; stroke-width: 1.6; }
+      .new { fill: #eceafc; stroke: #514996; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="680" height="310" fill="#fbfbf9"/>
+  <text x="24" y="32" class="h">Préfixe stable (ajout seul) → le cache KV réutilise les tours passés</text>
+  <line x1="24" y1="45" x2="656" y2="45" stroke="#d5dce3" stroke-width="1"/>
+
+  <!-- Turn 1 -->
+  <text x="24" y="82" class="lbl">Tour 1</text>
+  <rect x="92" y="62" width="150" height="38" rx="6" class="new"/>
+  <text x="167" y="86" text-anchor="middle" class="mono" fill="#3f377d">Système + Outils</text>
+  <rect x="246" y="62" width="104" height="38" rx="6" class="new"/>
+  <text x="298" y="86" text-anchor="middle" class="mono" fill="#3f377d">Tâche (4k)</text>
+  <rect x="354" y="62" width="88" height="38" rx="6" class="new"/>
+  <text x="398" y="86" text-anchor="middle" class="mono" fill="#3f377d">Appel 1</text>
+
+  <!-- Turn 2 -->
+  <text x="24" y="148" class="lbl">Tour 2</text>
+  <rect x="92" y="128" width="150" height="38" rx="6" class="hit"/>
+  <text x="167" y="152" text-anchor="middle" class="mono" fill="#0f5a54">Système + Outils</text>
+  <rect x="246" y="128" width="104" height="38" rx="6" class="hit"/>
+  <text x="298" y="152" text-anchor="middle" class="mono" fill="#0f5a54">Tâche (4k)</text>
+  <rect x="354" y="128" width="88" height="38" rx="6" class="hit"/>
+  <text x="398" y="152" text-anchor="middle" class="mono" fill="#0f5a54">Appel 1</text>
+  <rect x="446" y="128" width="110" height="38" rx="6" class="new"/>
+  <text x="501" y="152" text-anchor="middle" class="mono" fill="#3f377d">+ Résultat 1</text>
+
+  <!-- Turn 3 -->
+  <text x="24" y="214" class="lbl">Tour 3</text>
+  <rect x="92" y="194" width="464" height="38" rx="6" class="hit"/>
+  <text x="324" y="218" text-anchor="middle" class="mono" fill="#0f5a54">Préfixe identique réutilisé en HBM (cache KV hit : 90 %+)</text>
+  <rect x="560" y="194" width="96" height="38" rx="6" class="new"/>
+  <text x="608" y="218" text-anchor="middle" class="mono" fill="#3f377d">+ Résultat 2</text>
+
+  <!-- Legend -->
+  <rect x="24" y="256" width="14" height="14" rx="3" class="hit"/>
+  <text x="44" y="268" class="sub">KV relu du cache (pas de prefill)</text>
+  <rect x="284" y="256" width="14" height="14" rx="3" class="new"/>
+  <text x="304" y="268" class="sub">Nouveaux tokens calculés en prefill</text>
+
+  <text x="24" y="294" class="sub">Coût d’attention par tour quasi linéaire si le harnais conserve strictement l’ordre et le contenu du préfixe.</text>
+</svg>

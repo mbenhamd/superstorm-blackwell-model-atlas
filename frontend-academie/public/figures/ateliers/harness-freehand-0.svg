@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310" role="img" aria-labelledby="t d">
+  <title id="t">Architecture minimaliste Freehand : shell, mémoire éditable et compteur</title>
+  <desc id="d">Freehand fournit un prompt descriptif d’environ 200 mots (~0,35K tokens), un unique outil bash où le modèle fixe ses propres timeouts, le fichier transcript.json éditable directement par le modèle et un compteur par tour (contexte, tokens, coût, temps).</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 18px; font-weight: 700; }
+      .lbl { font-size: 14px; font-weight: 650; }
+      .sub { font-size: 12px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 650; }
+      .mod { fill: #eceafc; stroke: #514996; stroke-width: 1.8; }
+      .card { fill: #e3f3ef; stroke: #126760; stroke-width: 1.6; }
+      .meter { fill: #fff4e0; stroke: #986119; stroke-width: 1.6; }
+      .wire { fill: none; stroke: #5a6c7d; stroke-width: 1.9; }
+    </style>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#5a6c7d"/>
+    </marker>
+  </defs>
+  <rect width="680" height="310" fill="#fbfbf9"/>
+  <text x="24" y="32" class="h">Freehand : un shell, sa propre mémoire et un compteur</text>
+  <line x1="24" y1="45" x2="656" y2="45" stroke="#d5dce3" stroke-width="1"/>
+
+  <!-- Model box -->
+  <rect x="24" y="92" width="166" height="122" rx="10" class="mod"/>
+  <text x="107" y="122" text-anchor="middle" class="lbl" fill="#3f377d">Modèle frontière</text>
+  <text x="107" y="146" text-anchor="middle" class="sub">Prompt descriptif</text>
+  <text x="107" y="164" text-anchor="middle" class="mono" fill="#3f377d">~200 mots (~0,35K)</text>
+  <text x="107" y="186" text-anchor="middle" class="sub">0 règle de workflow</text>
+
+  <!-- Arrows to 3 primitives -->
+  <path d="M190 116 H252" class="wire" marker-end="url(#arr)"/>
+  <path d="M190 153 H252" class="wire" marker-end="url(#arr)"/>
+  <path d="M256 226 H107 V218" class="wire" marker-end="url(#arr)"/>
+
+  <!-- 1. Bash tool -->
+  <rect x="258" y="64" width="398" height="62" rx="8" class="card"/>
+  <text x="274" y="88" class="lbl" fill="#0f5a54">1 · Unique outil : bash (timeout choisi par le modèle)</text>
+  <text x="274" y="110" class="sub">Scripts, recherche, édition, captures recadrées ; sans sandbox intégrée (isoler en conteneur/VM).</text>
+
+  <!-- 2. Memory file -->
+  <rect x="258" y="138" width="398" height="62" rx="8" class="card"/>
+  <text x="274" y="162" class="lbl" fill="#0f5a54">2 · Mémoire en fichier : transcript.json (format natif API)</text>
+  <text x="274" y="184" class="sub">Élagage sélectif ou insertion d’images via bash ; repli sur transcript.last_good.json si invalide.</text>
+
+  <!-- 3. Meter -->
+  <rect x="258" y="212" width="398" height="54" rx="8" class="meter"/>
+  <text x="274" y="235" class="lbl" fill="#7a4c10">3 · Compteur en fin de tour (status line)</text>
+  <text x="274" y="255" class="mono" fill="#7a4c10">tour · taille contexte · tokens (part cachée) · coût $ · temps</text>
+
+  <text x="24" y="294" class="sub">Zeng et al. (arXiv:2612.02442v1, § 3 pp. 5–6) et microsoft/FreeHand (runtime/agent.py, docs/security.md).</text>
+</svg>

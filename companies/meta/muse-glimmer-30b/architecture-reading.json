@@ -1,0 +1,81 @@
+{
+  "diagram": {
+    "file": "figures/modeles/muse-glimmer-30b.svg",
+    "title": "Que devient la position 0 au passage de la fenêtre ?",
+    "alt": "À la position 2 048, la ligne locale exclut la position 0, tandis que la ligne globale la conserve. Trois couches locales puis une globale forment un motif répété treize fois.",
+    "caption": "t désigne la position du jeton et L l’indice de la couche, tous deux à partir de zéro. Chaque case à deux traits représente la clé et la valeur d’une position. Les points de suspension omettent les positions intermédiaires.",
+    "regions": [
+      {
+        "label": "Le motif de quatre couches",
+        "explanation": "Les couches L0, L1 et L2 limitent leur attention aux 2 048 positions les plus récentes. L3 peut lire toute la séquence écoulée. Le jeton traverse successivement ces quatre couches, puis les douze répétitions du motif.",
+        "box": [
+          1,
+          2,
+          86,
+          34
+        ]
+      },
+      {
+        "label": "La sortie de la première position",
+        "explanation": "À t = 2 048, la requête locale peut utiliser les positions 1 à 2 048 incluses. La case 0 barrée est hors de sa portée directe. La requête globale peut encore utiliser cette position.",
+        "box": [
+          1,
+          42,
+          60,
+          55
+        ]
+      },
+      {
+        "label": "Le solde dans le cache",
+        "explanation": "Une couche locale ajoute une paire clé-valeur et peut en libérer une. Une couche globale ajoute une paire et conserve les précédentes. Avec une fenêtre strictement bornée et un cache BF16, le solde vaut 13 Kio sur les 52 couches.",
+        "box": [
+          63,
+          42,
+          36,
+          55
+        ]
+      }
+    ],
+    "source": {
+      "id": "muse-glimmer-30b-CFG",
+      "at": "text_config.layer_types, layer_rope_theta, sliding_window, num_key_value_heads, num_attention_heads et head_dim."
+    }
+  },
+  "worked": {
+    "title": "Passer de 2 048 à 2 049 jetons",
+    "assumptions": "Une séquence de texte, sans assistant de génération. On compte les clés et les valeurs nécessaires à l’attention, à deux octets par nombre en BF16, sans duplication. On suppose que le moteur peut libérer chaque position sortie de la fenêtre locale.",
+    "steps": [
+      {
+        "label": "Déplacer la fenêtre d’une position",
+        "detail": "Le premier jeton porte l’indice 0. À l’indice 2 047, les couches locales lisent 0 à 2 047. À l’indice 2 048, elles lisent 1 à 2 048. La couche globale garde accès à 0 dans les deux cas."
+      },
+      {
+        "label": "Compter une paire clé-valeur",
+        "detail": "La clé K sert à évaluer la pertinence d’une position et la valeur V porte l’information à combiner. Les 32 têtes de requête se partagent deux têtes KV. Une position occupe donc 2 vecteurs × 2 têtes KV × 128 nombres × 2 octets = 1 024 octets par couche."
+      },
+      {
+        "label": "Distinguer écritures et croissance",
+        "detail": "Les 52 couches produisent de nouveaux KV. Dans 39 couches locales, 39 anciennes paires peuvent sortir. Les 13 couches globales conservent chacune une paire supplémentaire, soit 13 × 1 024 = 13 312 octets, ou 13 Kio."
+      }
+    ],
+    "conclusion": "La présence du jeton dans le cache dépend donc de la couche. Un moteur qui conserve des pages entières ou des préfixes partagés peut réserver davantage de mémoire que ce calcul."
+  },
+  "check": {
+    "question": "La position 0 est-elle devenue inaccessible dans les 52 couches lorsque le jeton 2 048 arrive ?",
+    "answer": "Les 39 couches locales cessent d’y accéder directement. Les 13 couches globales conservent ses clés et valeurs et peuvent encore y prêter attention."
+  },
+  "sources": [
+    {
+      "id": "muse-glimmer-30b-CFG",
+      "at": "text_config.layer_types, layer_rope_theta, sliding_window, num_key_value_heads, num_attention_heads et head_dim."
+    },
+    {
+      "id": "muse-glimmer-30b-CARD",
+      "at": "Model Overview, tableau des caractéristiques du réseau de texte, lignes Attention pattern et Position encoding."
+    },
+    {
+      "id": "muse-glimmer-30b-S-MODEL",
+      "at": "get_attention_sliding_window_size et initialisation de sliding_window_size dans MuseGlimmerAttention."
+    }
+  ]
+}

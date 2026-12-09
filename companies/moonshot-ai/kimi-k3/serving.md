@@ -1,5 +1,13 @@
 # Kimi K3: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains KimiK3ForConditionalGeneration, KimiLinearForCausalLM, and KimiK3MTPModel in registry.py on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1, and enables copy-engine NVLink PP transport and flashinfer_nvlink_one_sided all2all by default on Blackwell. B300 runtime qualification remains unexecuted.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains KimiK3ForConditionalGeneration in kimi_k3.py while introducing strict rejection of unsupported/deprecated 0.5.x flags, --admin-api-key for admin endpoints, sgl-router 0.1.0, and opt-in flash-attn-4. Verify image tag provenance (lmsysorg/sglang:v1.0.0 vs v1.0.0-runtime) before B300 qualification.
+
+**KServe summary.** Use native MXFP4 TP8 target-only as the KServe control. Compare the vLLM RedHat compressed-tensors NVFP4 recipe and the SGLang NVIDIA ModelOpt NVFP4 recipe with the same inputs, caches and request limits. The concrete RedHat FP8-BLOCK weights exceed this node’s advertised HBM. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 engine and benchmark review
 
 **vLLM v0.34.0.** The v0.34 recipe selects RedHatAI/Kimi-K3-NVFP4 for NVFP4 and RedHatAI/Kimi-K3-speculator.dspark for the default optional draft (eight proposals, probabilistic drafting, block rejection). The opt-in KIMI_K3_KV_BALANCED_MLA backend splits each request’s MLA history by length. Its gates include BF16 input, FP8 KV and SM10.x. The PR’s decode attention comparison used GB300, with end-to-end AgentX results on different parallel layouts. [release recipe](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/recipes/models/moonshotai/Kimi-K3.yaml) [KV-balanced MLA PR](https://github.com/vllm-project/vllm/pull/63638)

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="296" viewBox="0 0 660 296" role="img" aria-labelledby="t d">
+  <title id="t">Partage KV et sélection d’indices au bloc 23</title>
+  <desc id="d">Le bloc 23 lit les contenus KV du bloc 20 et les adresses de Liste du bloc 20.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 19px; font-weight: 700; }
+      .lbl { font-size: 15px; font-weight: 650; }
+      .sub { font-size: 13px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14.5px; font-weight: 650; }
+      .teal { fill: #e3f3ef; stroke: #126760; stroke-width: 1.8; }
+      .indigo { fill: #eceafc; stroke: #514996; stroke-width: 1.8; }
+      .slate { fill: #eef2f6; stroke: #5a6c7d; stroke-width: 1.7; }
+      .amber { fill: #fff4e0; stroke: #986119; stroke-width: 1.8; }
+      .white { fill: #ffffff; stroke: #8a9aad; stroke-width: 1.6; }
+    </style>
+    <marker id="at" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#0f5a54"/>
+    </marker>
+    <marker id="ai" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#3f377d"/>
+    </marker>
+  </defs>
+  <rect width="660" height="296" fill="#fbfbf9"/>
+  <text x="24" y="34" class="h">Lecture au bloc 23 : contenus KV et liste d’adresses</text>
+  <line x1="24" y1="46" x2="636" y2="46" stroke="#d5dce3" stroke-width="1"/>
+
+  <rect x="48" y="72" width="232" height="58" rx="9" class="teal"/>
+  <text x="164" y="96" text-anchor="middle" class="lbl" fill="#0f5a54">KV du bloc 20</text>
+  <text x="164" y="116" text-anchor="middle" class="sub" fill="#0f5a54">états compressés partagés</text>
+
+  <rect x="380" y="72" width="232" height="58" rx="9" class="indigo"/>
+  <text x="496" y="96" text-anchor="middle" class="lbl" fill="#3f377d">Liste du bloc 20</text>
+  <text x="496" y="116" text-anchor="middle" class="sub" fill="#3f377d">réutilisée depuis 20</text>
+
+  <path d="M164 130 L276 196" fill="none" stroke="#0f5a54" stroke-width="2.5" marker-end="url(#at)"/>
+  <rect x="116" y="150" width="94" height="24" rx="12" fill="#e3f3ef" stroke="#126760"/>
+  <text x="163" y="166" text-anchor="middle" font-size="12.5" font-weight="650" fill="#0f5a54">contenus</text>
+
+  <path d="M496 130 L384 196" fill="none" stroke="#3f377d" stroke-width="2.5" marker-end="url(#ai)"/>
+  <rect x="448" y="150" width="96" height="24" rx="12" fill="#eceafc" stroke="#514996"/>
+  <text x="496" y="166" text-anchor="middle" font-size="12.5" font-weight="650" fill="#3f377d">adresses</text>
+
+  <rect x="196" y="200" width="268" height="56" rx="9" class="slate"/>
+  <text x="330" y="226" text-anchor="middle" class="lbl">Lecture au bloc 23</text>
+  <text x="330" y="245" text-anchor="middle" class="sub">attention sur les positions sélectionnées</text>
+
+  <text x="24" y="282" class="sub">Deux objets transmis depuis 20 : ni nouveau cache KV, ni nouvelle sélection d’indexeur.</text>
+</svg>

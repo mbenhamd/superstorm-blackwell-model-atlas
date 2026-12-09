@@ -1,5 +1,13 @@
 # Mistral Large 4: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains MistralLarge4ForCausalLM and MistralLarge4DSparkModel (vllm.models.mistral.mistral_large4) on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1. FP8 and NVFP4 B300 execution remains unmeasured locally.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** Absent from stable SGLang v1.0.0 (srt/models/ contains only mistral.py and mistral_large_3.py), but merged on SGLang main via PR #47271 (commit 1a44597600, 2026-12-07, adding mistral_large_4.py / MistralLarge4ForCausalLM, verified present in main f0707d2d2e). Production stable KServe runs require vLLM v0.35.0 or a pinned SGLang main build >= 1a44597600.
+
+**KServe summary.** KServe vLLM v0.35.0 official NVFP4 TP8 target-only, official FP8 TP8 control, and NVFP4 TP4 x2 probe. SGLang v1.0.0 omits MistralLarge4ForCausalLM; SGLang support is merged on main via PR #47271 (1a44597600, mistral_large_4.py). Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 release and benchmark controls
 
 The official FP8 revision af26e786 and NVFP4 revision bb6d00fe are unchanged. The NVFP4 release recipe continues to attribute its GB300 comparison tables to 4359ec6, which still returned HTTP 404 from the public revision API on November 20. [FP8 parameters](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/params.json) [NVFP4 parameters](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4/raw/bb6d00fe249b0e876f0cffc6b85014be02de3e68/params.json)

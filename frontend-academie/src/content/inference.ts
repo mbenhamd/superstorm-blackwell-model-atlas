@@ -1,0 +1,290 @@
+import type { Lesson, Paper } from "../types"
+
+const source = (id: string, at: string) => ({ id, at })
+const step = (label: string, detail: string, lesson?: string) => ({ label, detail, lesson })
+const paged = "ATTF-PAGEDATTENTION"
+const sarathi = "AC-SARATHI-SERVE"
+const dist = "AC-DISTSERVE"
+const spec = "AC-SPEC-DECODE"
+const eagle = "AC-EAGLE"
+const dflash = "AC-DFLASH"
+const apc = "AC-VLLM-APC-031"
+const radix = "AC-SGL-PAPER"
+
+export const lessons: Lesson[] = [
+  {
+    id: "prefill", chapter: "inference", title: "Prefill", question: "D’où vient le premier token de la réponse ?",
+    definition: "Le prefill traite les positions connues du prompt et prépare l’état dont aura besoin la génération. Dans un décodeur causal, les scores de la dernière position d’entrée permettent déjà de choisir le premier token de sortie.",
+    steps: [
+      step("Recevoir le prompt", "Le moteur reçoit une suite ordonnée d’identifiants. Il détermine quelles positions possèdent déjà un état réutilisable.", "cache-prefixe"),
+      step("Calculer les positions manquantes", "À chaque couche, le moteur peut traiter plusieurs positions connues ensemble. Le masque causal interdit à une position de consulter sa droite."),
+      step("Conserver l’état", "Dans les couches d’attention classiques, les nouvelles clés et valeurs rejoignent le cache de la requête.", "cache-kv"),
+      step("Émettre le premier token", "La tête de sortie transforme le dernier état caché en scores sur le vocabulaire. Le sampler choisit le token qui alimentera la première itération de decode.", "decode"),
+    ],
+    example: "Pour 512 identifiants sans cache et une sortie demandée de 3 tokens, un prefill complet fournit les scores du token 1. Deux itérations ordinaires de decode suffisent ensuite pour produire les tokens 2 et 3.",
+    caveat: "Le temps entre l’envoi de la requête et la réception du premier token comprend aussi l’attente, la préparation des entrées et le transport. Plusieurs segments de prefill peuvent précéder cette première émission.",
+    demo: "tokens", aliases: ["prompt processing", "préremplissage", "premier token", "TTFT"], related: ["decode", "prefill-par-morceaux", "cache-prefixe"],
+    sources: [source(sarathi, "§2.2, phases prefill et decode, et §2.4, mesures de latence"), source(dist, "§2.1, LLM Inference"), source(apc, "Automatic Prefix Caching, allocation des blocs réutilisables")],
+  },
+  {
+    id: "decode", chapter: "inference", title: "Decode autorégressif", question: "Qu’entre-t-il dans le modèle après le premier token ?",
+    definition: "En génération autorégressive ordinaire, une itération de decode consomme le dernier token émis, consulte l’historique conservé et produit les scores du prochain token. La séquence avance d’une position par requête active.",
+    steps: [
+      step("Entrée", "Le dernier token émis reçoit sa position. Son embedding traverse les couches du décodeur."),
+      step("Lecture de l’historique", "Dans une couche d’attention globale, le vecteur requête Q de la position courante donne un score par produit scalaire avec chaque clé visible. Le softmax normalise ces scores et les poids obtenus servent à combiner les valeurs.", "cache-kv"),
+      step("Écriture puis émission", "Les couches conservent l’état de la position traitée. Le sampler sélectionne le prochain token, puis le moteur teste les règles d’arrêt."),
+    ],
+    example: "Après le prompt A B, le prefill émet C. Le premier decode traite C pour émettre D. Si le moteur termine alors la requête, il a pu émettre D sans jamais calculer de KV pour D.",
+    caveat: "Au sein d’une séquence, la valeur du prochain token dépend du précédent. Le moteur peut néanmoins regrouper les positions actives de plusieurs requêtes, et une vérification spéculative peut accepter plusieurs positions d’un coup.",
+    demo: "tokens", aliases: ["décodage", "autoregressive generation", "ITL"], related: ["prefill", "ordonnancement-continu", "decodage-speculatif"],
+    sources: [source(dist, "§2.1, phases de génération"), source(paged, "§2.2–2.3 et §4.3, cycle du décodeur et lots")],
+  },
+  {
+    id: "cache-kv", chapter: "inference", title: "Cache de clés et valeurs", question: "Quels calculs le cache KV évite-t-il au token suivant ?",
+    definition: "Une couche d’attention causale conserve les clés K et les valeurs V des positions précédentes. Lors du decode, elle peut appliquer la nouvelle requête Q à cet historique sans recalculer la projection de toutes les anciennes positions.",
+    steps: [
+      step("Écrire", "À la position t, chaque couche concernée calcule Kₜ et Vₜ, puis les range dans l’espace associé à la séquence."),
+      step("Lire", "Pour une attention globale, le vecteur Qₜ est comparé aux clés de toutes les positions visibles, y compris celle de t. La combinaison pondérée utilise les valeurs correspondantes."),
+      step("Dimensionner", "Pour L couches identiques, T positions, Hkv têtes KV, D composantes par tête et b octets par composante, le stockage brut vaut 2 × L × T × Hkv × D × b."),
+    ],
+    example: "Exemple calculé pour 32 couches, 4 096 positions, 8 têtes KV de dimension 128 en BF16. Le cache d’une séquence occupe 536 870 912 octets, soit 512 Mio, avant allocation par blocs et métadonnées.",
+    caveat: "La formule suppose des clés et valeurs de même dimension, une précision uniforme et un historique complet. Fenêtre glissante, couches récurrentes, cache latent, quantification et réplication par rang ont chacun leur propre comptabilité.",
+    aliases: ["key value cache", "KV cache", "mémoire du contexte"], related: ["prefill", "decode", "cache-pagine", "cache-prefixe"],
+    sources: [source(paged, "§2.1, équation de l’attention, et §3, occupation du cache"), source(radix, "annexe A.1, Background on the KV Cache")],
+  },
+  {
+    id: "cache-prefixe", chapter: "inference", title: "Cache de préfixe", question: "Jusqu’où deux prompts peuvent-ils réutiliser le même calcul ?",
+    definition: "Le cache de préfixe réutilise des états déjà calculés pour une suite initiale d’identifiants identique dans un contexte compatible. La partie commune peut ainsi éviter une fraction du prefill de la nouvelle requête.",
+    steps: [
+      step("Identifier", "Le moteur recherche une suite depuis le début du prompt. Dans le schéma par hachage de vLLM documenté en v0.31.0, l’identité d’un bloc dépend du parent, des identifiants locaux et des informations auxiliaires."),
+      step("Vérifier la granularité", "Un index de blocs complets peut retrouver moins de positions que la longueur exacte du préfixe commun. Les blocs doivent encore être disponibles sur le moteur choisi."),
+      step("Compléter", "Les positions nouvelles s’appuient sur les KV réutilisés. Deux mots identiques après une divergence sont conditionnés par des historiques différents."),
+    ],
+    example: "Dans l’exemple, les prompts ont cinq identifiants communs. Avec des blocs de deux tokens, les deux premiers blocs couvrent quatre positions. Le cinquième identifiant, bien qu’identique, appartient à un bloc différent.",
+    caveat: "Un gabarit de conversation modifié, un adaptateur différent ou une image différente peuvent modifier l’identité du calcul. Sur un hit complet, produire les logits du premier token peut exiger de retraiter la dernière position.",
+    demo: "prefix", aliases: ["prefix caching", "APC", "cache hit"], related: ["cache-kv", "arbre-radix", "cache-pagine"],
+    sources: [source(apc, "Description et exemples Extra hashes, multimodal inputs, cache_salt et allocation"), source(radix, "§3, recherche et réutilisation de préfixes")],
+  },
+  {
+    id: "arbre-radix", chapter: "inference", title: "Arbre radix", question: "Comment indexer plusieurs historiques ayant le même début ?",
+    definition: "Un arbre radix compresse des suites d’identifiants dans ses arêtes. Un chemin depuis la racine désigne un préfixe. Dans RadixAttention, il permet de retrouver les emplacements du cache KV correspondant à ce chemin.",
+    steps: [
+      step("Chercher", "Partir de la racine et suivre les identifiants jusqu’à la première divergence. Le chemin parcouru détermine la longueur du préfixe retrouvé."),
+      step("Scinder", "Si une requête diverge au milieu d’une arête, l’index sépare la partie commune puis crée une branche par suffixe."),
+      step("Évincer", "Le prototype de l’article évince en priorité les feuilles libérables les moins récemment utilisées. Les ancêtres partagés peuvent rester disponibles."),
+    ],
+    example: "Après A B C D et A B E, le tronc A B a deux branches, C D et E. Une requête A B C F retrouve A B C. La scission de l’arête C D permet ensuite de conserver D et F sur deux branches.",
+    caveat: "L’arbre décrit l’identité logique des préfixes. Les tenseurs peuvent résider dans des pages physiques disjointes. Un préfixe indexé sur une réplique ne garantit pas sa disponibilité sur une autre.",
+    aliases: ["RadixAttention", "trie compressé", "radix cache"], related: ["cache-prefixe", "cache-pagine", "ordonnancement-continu"],
+    figures: [{ file: "figures/inference-radix.svg", alt: "Arbre d’identifiants. Le tronc A B mène vers E ou C, puis C mène vers D ou F.", caption: "Insertion de A B C F dans l’index. L’ancienne arête C D se scinde après C, ce qui conserve C pour les deux continuations.", credit: "Schéma original · exemple construit d’après Zheng et al., §3." }],
+    sources: [source(radix, "§3, exemple d’évolution de l’arbre et éviction LRU des feuilles, et annexe A.4, réplicas")],
+  },
+  {
+    id: "cache-pagine", chapter: "inference", title: "Pagination du cache KV", question: "Pourquoi les positions voisines peuvent-elles être éloignées en mémoire ?",
+    definition: "PagedAttention découpe l’historique logique d’une séquence en blocs de taille fixe. Une table associe chacun de ces blocs à un emplacement physique. Le noyau d’attention suit cette table pour lire les positions dans le bon ordre.",
+    steps: [
+      step("Découper", "L’indice du token détermine son numéro de bloc et son décalage. Un nouveau bloc physique est alloué lorsque le précédent est rempli."),
+      step("Traduire", "La table donne l’emplacement physique d’un bloc logique. Étendre une séquence ne nécessite donc pas de déplacer toute la zone KV."),
+      step("Partager", "Plusieurs séquences peuvent référencer les mêmes blocs. Si une branche doit modifier un bloc partagé, une copie privée protège les autres lecteurs."),
+    ],
+    example: "Avec quatre positions par bloc, dix tokens occupent trois blocs physiques, par exemple [7, 2, 9]. La position 8 en numérotation depuis zéro est au début du bloc logique 2, donc au décalage 0 du bloc physique 9. Deux emplacements du dernier bloc restent libres.",
+    caveat: "La pagination traite la fragmentation et le partage. Pour une attention globale exacte, le noyau doit toujours prendre en compte toutes les positions visibles. La taille des blocs influe sur le gaspillage terminal et le coût de l’indexation.",
+    demo: "pagination", aliases: ["PagedAttention", "paged KV", "block table", "pagination"], related: ["cache-kv", "cache-prefixe", "arbre-radix"],
+    figures: [{ file: "figures/inference-pages.svg", alt: "Table des blocs logiques 0, 1, 2 associés aux blocs physiques 7, 2, 9.", caption: "La dernière page contient les positions 8 et 9. Les numéros de blocs physiques n’imposent aucun ordre à la séquence.", credit: "Schéma original · exemple construit d’après Kwon et al., §4.1–4.2." }],
+    sources: [source(paged, "§4.1–4.4, table de blocs, gestion du cache et copy-on-write, puis §7, choix de la taille de bloc")],
+  },
+  {
+    id: "ordonnancement-continu", chapter: "inference", title: "Ordonnancement par itération", question: "Quand une nouvelle requête peut-elle entrer dans un lot ?",
+    definition: "Avec le continuous batching, le moteur recompose son lot entre les itérations du modèle. Une requête terminée libère sa place alors que les autres continuent à produire leurs tokens.",
+    steps: [
+      step("Observer", "L’ordonnanceur suit les requêtes en attente, les séquences actives et les emplacements disponibles pour leur état."),
+      step("Composer le lot", "Il choisit quelles séquences faire avancer selon la capacité mémoire et le travail admis. La politique de mélange entre prefill et decode dépend du moteur."),
+      step("Renouveler le lot", "Après l’itération, les séquences terminées quittent le lot. Une autre peut entrer à la prochaine itération si son état et son travail tiennent dans les budgets."),
+    ],
+    example: "Dans un exemple à deux places, A et B sont actives. B émet son token final au tour 4. Au tour 5, l’ordonnanceur peut faire avancer A et admettre C sans attendre la fin de A.",
+    caveat: "Un grand lot amortit la lecture des poids mais peut allonger une itération. Un budget de tokens exprime la quantité de travail admise dans un tour et diffère de la longueur maximale du contexte par requête.",
+    aliases: ["continuous batching", "iteration-level scheduling", "scheduler", "batch continu"], related: ["decode", "prefill-par-morceaux", "cache-pagine"],
+    figures: [{ file: "figures/inference-lot-continu.svg", alt: "Lot de deux places sur trois tours. A reste, B termine au tour 4 et C entre au tour 5.", caption: "La fin d’une requête crée un point d’admission pour la suivante. A conserve sa place et son historique.", credit: "Schéma original · exemple construit d’après Yu et al., §3–4." }],
+    sources: [source("AC-ORCA", "§3–4, iteration-level scheduling et selective batching"), source(sarathi, "§2.5 et §4.2–4.3, politiques et budgets"), source(paged, "§4.5, politique d’ordonnancement")],
+  },
+  {
+    id: "prefill-par-morceaux", chapter: "inference", title: "Prefill par morceaux", question: "Comment intercaler un long prompt entre des itérations de decode ?",
+    definition: "Le chunked prefill répartit les positions d’un prompt sur plusieurs itérations. Chaque morceau peut consulter l’historique des morceaux antérieurs. Cette segmentation permet à un ordonnanceur de réserver du travail aux sorties déjà en cours.",
+    steps: [
+      step("Réserver le budget", "Au début d’une itération, réserver des places aux tokens de decode actifs, puis examiner le budget restant."),
+      step("Admettre un segment", "Le moteur traite une partie des positions d’entrée et conserve ses KV. La prochaine partie reprend aux bonnes positions."),
+      step("Achever le prompt", "Le premier token de sortie peut être choisi après le dernier segment, lorsque les scores conditionnés sur tout le prompt sont disponibles."),
+    ],
+    example: "Avec un budget fictif de 128 positions et 8 requêtes en decode ordinaire, 120 positions restent pour un segment de prompt si aucune autre contrainte ne s’applique. Un prompt de 360 positions peut alors nécessiter trois tours.",
+    caveat: "Des segments courts limitent la durée d’un tour mais multiplient les lectures des KV antérieurs et les lancements de noyaux. Les dimensions du modèle et la charge déterminent le compromis entre TTFT, ITL et débit.",
+    aliases: ["chunked prefill", "budget de tokens", "Sarathi-Serve"], related: ["prefill", "ordonnancement-continu", "desagregation-pd"],
+    figures: [{ file: "figures/inference-prefill-segmente.svg", alt: "Trois itérations traitant chacune huit positions de decode et cent vingt positions de prefill.", caption: "Le prompt de 360 positions est complet au troisième tour. Les chiffres indiquent des positions traitées, avec un coût par position dépendant de la phase.", credit: "Schéma original · exemple construit d’après Agrawal et al., §4.1–4.3." }],
+    sources: [source(sarathi, "§4.1–4.3 et fig. 14, taille des segments et surcoût mesuré")],
+  },
+  {
+    id: "desagregation-pd", chapter: "inference", title: "Désagrégation prefill/decode", question: "Que faut-il déplacer quand deux groupes de GPU se partagent la génération ?",
+    definition: "La désagrégation P/D affecte le traitement du prompt et le decode à des ressources distinctes. Le groupe de decode doit récupérer l’état calculé par le groupe de prefill et connaître la position ainsi que le premier token retenu pour poursuivre la séquence.",
+    steps: [
+      step("P · Initialiser", "L’instance de prefill traite le prompt et produit son cache. Plusieurs instances peuvent être dimensionnées pour absorber les arrivées."),
+      step("Transférer", "Le système associe la requête à une instance de decode et lui remet l’état. Le volume à déplacer dépend de la longueur, de l’architecture, du format KV et du partitionnement."),
+      step("D · Poursuivre", "Le decode reprend sur son propre groupe de GPU. Le dimensionnement des phases peut alors suivre des objectifs de TTFT et de temps par token différents."),
+    ],
+    example: "À 64 Kio de KV par position pour un prompt de 8 192 positions, le transfert représente 512 Mio. Avec un débit utile supposé de 32 Gio/s, le temps de copie idéal est 15,625 ms. Files, synchronisation et conversions s’ajoutent si elles ne sont pas recouvertes.",
+    caveat: "DistServe réserve à chaque instance P ou D une copie complète des poids, éventuellement répartie entre plusieurs GPU. Si chaque copie requiert huit GPU, deux groupes disjoints en exigent seize, au-delà d’un seul nœud de huit B300. Les gains dépendent aussi du lien, des files et de l’intégration du routage et du transfert sous KServe.",
+    aliases: ["prefill decode disaggregation", "P/D", "DistServe", "disaggregated serving"], related: ["prefill", "decode", "prefill-par-morceaux"],
+    figures: [{ file: "figures/inference-pd.svg", alt: "Deux groupes de GPU reliés par un transfert de 512 Mio de cache KV.", caption: "Le coût de transfert se calcule en divisant le volume d’état par la bande passante utile. Les positions et le premier token complètent les informations de reprise.", credit: "Schéma original · exemple construit d’après Zhong et al., §3–4." }],
+    sources: [source(dist, "§2.3, Opportunities, copie complète des poids par instance, §3.3–4.3, transfert et placement, §6.2–6.3, résultats")],
+  },
+  {
+    id: "decodage-speculatif", chapter: "inference", title: "Décodage spéculatif", question: "Comment produire plusieurs tokens avec une seule vérification de la cible ?",
+    definition: "Un brouillon propose une continuation provisoire. Le modèle cible peut en évaluer plusieurs positions ensemble car les entrées candidates sont déjà connues. Une règle de vérification décide quel préfixe intégrer à la séquence.",
+    steps: [
+      step("Proposer", "À partir du préfixe déjà validé, le brouillon prédit plusieurs identifiants. Il peut s’agir d’un petit modèle, d’un module MTP ou d’une tête spécialisée.", "mtp-inference"),
+      step("Vérifier", "Pour un brouillon linéaire, la cible évalue la chaîne sous un masque causal triangulaire. Pour un arbre comme celui d’EAGLE, le masque suit chaque branche et cache les branches sœurs.", "verification-speculative"),
+      step("Publier", "Dans l’algorithme linéaire, le moteur conserve le préfixe accepté et émet un token de correction ou un token supplémentaire si tout est accepté. Les règles de longueur et d’arrêt restent applicables."),
+      step("Reprendre", "Le tour suivant part de l’historique effectivement publié. La gestion des KV ou de l’état récurrent doit permettre d’abandonner les positions invalides."),
+    ],
+    example: "Trace construite en mode glouton. Le brouillon propose « un ciel gris demain ». Les deux premiers tokens conviennent. À la troisième position, la cible choisit « bleu ». Une passe publie « un ciel bleu » et écarte « demain ».",
+    caveat: "Le coût du brouillon, de la passe cible élargie et de la remise en état doit être comparé au coût des itérations évitées. Une forte concurrence peut réduire le gain lorsque le GPU travaille déjà sur de nombreuses requêtes.",
+    demo: "speculation", aliases: ["speculative decoding", "draft", "verifier", "spéculation"], related: ["verification-speculative", "acceptation-speculative", "eagle", "dspark", "dflash"],
+    sources: [source(spec, "§2.1–2.3, algorithme 1, et §3.3–3.5, coût par token"), source(eagle, "§3.3, passe de vérification par attention en arbre, annexe A.2, décision par nœud, et §4.4, taille de lot")],
+  },
+  {
+    id: "verification-speculative", chapter: "inference", title: "Vérification et correction", question: "Comment rejeter un brouillon tout en préservant la distribution de la cible ?",
+    definition: "Dans l’algorithme de Leviathan et al., la proposition x tirée de q est acceptée avec la probabilité min(1, p(x)/q(x)), où p est la distribution cible au même préfixe. Si elle est rejetée, le correctif est tiré dans la partie positive de p − q, renormalisée.",
+    steps: [
+      step("Aligner les distributions", "À la position i, q et p sont les distributions normalisées après les transformations de décodage applicables (température, top-k ou top-p), conditionnées par le même historique. La vérification avance dans l’ordre du préfixe candidat."),
+      step("Accepter ou corriger", "Une proposition surreprésentée sous q peut être rejetée. Le résidu max(p − q, 0) attribue la masse manquante aux candidats sous-représentés."),
+      step("Finaliser le tour", "Au premier rejet, ignorer le reste du bloc et émettre le correctif. Si tout le bloc est accepté, tirer un token supplémentaire dans la distribution cible suivante."),
+    ],
+    example: "Vocabulaire {A, B}. Supposons q = (0,8 ; 0,2) et p = (0,5 ; 0,5). A est accepté avec probabilité 0,625 et B avec probabilité 1. En cas de rejet de A, la correction donne B. La masse finale de A est 0,8 × 0,625 = 0,5.",
+    caveat: "L’égalité porte sur la loi des sorties dans les hypothèses de l’algorithme. Avec la règle gloutonne, la vérification exige simplement l’accord avec l’argmax de la cible, selon la même convention de départage.",
+    demo: "probabilite-spec", aliases: ["rejection sampling", "residual sampling", "rejet", "correction"], related: ["decodage-speculatif", "acceptation-speculative"],
+    sources: [source(spec, "§2.2–2.3, algorithme 1, et annexe A.1, preuve de correction")],
+  },
+  {
+    id: "acceptation-speculative", chapter: "inference", title: "Taux et longueur d’acceptation", question: "Pourquoi 50 % d’acceptation ne signifie-t-il pas deux fois plus de débit ?",
+    definition: "Le taux d’acceptation des propositions divise le nombre de candidats acceptés par le nombre de candidats proposés. La longueur produite par vérification divise, elle, le nombre de tokens émis par le nombre de tours de vérification. Il faut nommer les deux dénominateurs.",
+    steps: [
+      step("Compter les candidats", "Enregistrer les propositions et les acceptations par position. Une acceptation à la position j implique que les positions précédentes du bloc ont été acceptées."),
+      step("Compter les sorties", "Le token correctif ou supplémentaire contribue aux tokens émis. Il n’entre pas dans le numérateur des propositions acceptées."),
+      step("Relier au temps", "Comparer la durée complète du tour, proposition et vérification incluses, aux tokens effectivement produits. L’acceptation varie avec le domaine, la température et le couple cible/brouillon."),
+    ],
+    example: "Deux tours construits proposent chacun quatre tokens et en acceptent respectivement trois et un. Le taux agrégé vaut 4/8 = 50 %. Avec un token de la cible par tour, 6 tokens sont émis, soit 3 par vérification. Ces comptes seuls ne donnent aucune durée.",
+    caveat: "Une moyenne à poids égal par requête peut différer du ratio global. Pour le taux global, chaque requête pèse selon son nombre de propositions. Pour la longueur globale, elle pèse selon son nombre de vérifications. Les arrêts précoces peuvent tronquer les sorties. Une valeur d’acceptation simulée ne décrit pas l’acceptation naturelle de la charge.",
+    aliases: ["acceptance rate", "accept length", "acceptance length", "tokens par vérification"], related: ["decodage-speculatif", "verification-speculative", "dspark", "dflash"],
+    sources: [source("BI-V-SPEC-METRICS", "SpecDecodingStats.observe_draft et SpecDecodingLogging.log"), source(spec, "§3.1–3.3, longueur attendue et coût"), source("RR-KD-DFLASH-CARD", "Benchmark Results, Setup, convention accept length")],
+  },
+  {
+    id: "mtp-inference", chapter: "inference", title: "Module MTP en inférence", question: "Comment réutiliser un module de prédiction multi-token comme brouillon ?",
+    definition: "Dans DeepSeek-V3, le module MTP appris pour anticiper un token supplémentaire peut servir de proposeur. Le décodeur principal fournit un état intermédiaire et continue à définir la distribution de référence pour la vérification.",
+    steps: [
+      step("Prédire à un pas", "Depuis la position i, la cible principale produit un token en i+1 et une représentation de la position i."),
+      step("Décaler d’une position", "Le module MTP normalise séparément la représentation en i et l’embedding du token i+1. Il les concatène, projette le vecteur obtenu à la largeur du modèle, puis lui applique un bloc Transformer. La tête de sortie partagée fournit des scores pour i+2."),
+      step("Vérifier la proposition", "La cible traite le token i+1 pour calculer sa propre distribution en i+2. Ces scores permettent d’accepter ou de corriger la proposition. Le gain dépend de l’acceptation et du coût de ce chemin auxiliaire.", "verification-speculative"),
+    ],
+    example: "Après « le ciel », la cible choisit « est ». Le module consomme la représentation du contexte et l’embedding de « est » pour proposer « bleu ». La vérification gloutonne compare « bleu » au meilleur score de la cible après « le ciel est ». La proposer et l’accepter sont deux étapes distinctes.",
+    caveat: "Le rapport DeepSeek-V3 permet aussi d’écarter les modules MTP à l’inférence. La présence d’un objectif MTP à l’entraînement ne suffit pas à identifier les poids auxiliaires exportés, leur architecture exacte ou leur prise en charge par un moteur.",
+    aliases: ["multi-token prediction", "NextN", "MTP draft"], related: ["mtp", "decodage-speculatif", "verification-speculative"],
+    sources: [source("AC-DEEPSEEK-V3-MTP", "§2.2, fig. 3, équations 21–23 et paragraphe MTP in Inference")],
+  },
+  {
+    id: "eagle", chapter: "inference", title: "EAGLE", question: "Pourquoi le brouillon EAGLE a-t-il besoin du token déjà choisi ?",
+    definition: "L’EAGLE original extrapole une représentation de la cible, juste avant sa tête de sortie. Plusieurs tokens peuvent suivre un même préfixe. Fournir au brouillon le token effectivement choisi l’informe de la branche dont il doit prédire la représentation suivante.",
+    steps: [
+      step("Observer la cible", "Récupérer ses représentations et la séquence de tokens décalée d’un pas. Ce décalage explicite la décision de génération déjà prise."),
+      step("Extrapoler", "La tête auxiliaire prédit la prochaine représentation, puis la tête de sortie la projette sur le vocabulaire. L’article étend ces propositions en arbre."),
+      step("Vérifier les branches", "La cible évalue l’arbre en une passe. L’état d’un nœud utilise le préfixe commun, ses ancêtres et son propre token. Les branches sœurs lui sont masquées. Les scores du nœud servent à vérifier ses enfants."),
+    ],
+    example: "Artefact distinct dans l’atlas, mistralai/Mistral-Medium-3.5-128B-EAGLE, révision d31694b0. Son params.json déclare 2 couches, 96 têtes Q et 8 têtes KV. La carte l’associe à Mistral-Medium-3.5-128B.",
+    caveat: "Le papier ici décrit la méthode originale. Les variantes EAGLE et les adaptations de chaque éditeur diffèrent par leurs états d’entrée, leurs têtes et leur arbre. Les gains publiés sur Vicuna ou LLaMA2 ne se transposent pas à cet artefact Mistral.",
+    demo: "arbre-draft", aliases: ["feature-level drafting", "tree attention", "EAGLE drafter"], related: ["decodage-speculatif", "dspark", "mtp-inference"],
+    sources: [source(eagle, "v3, §3.1, fig. 5–6, décalage des entrées, §3.3, attention en arbre, et annexe A.2, vérification des enfants"), source("mistral-medium-3.5-EAGLE-CARD", "en-tête base_model et note de l’éditeur"), source("mistral-medium-3.5-EAGLE-PARAMS", "n_layers, n_heads, n_kv_heads, révision d31694b0f55b51d4d962b5c3dbf0e03d1f019275")],
+  },
+  {
+    id: "dspark", chapter: "inference", title: "DSpark", question: "Comment un brouillon parallèle tient-il compte du token qu’il vient de proposer ?",
+    definition: "DSpark partage le calcul du brouillon en deux. Le réseau principal calcule en parallèle les scores de base de tout le bloc. Une petite tête séquentielle les ajuste de gauche à droite selon les tokens proposés. La cible vérifie ensuite les candidats retenus.",
+    steps: [
+      step("Préparer le bloc", "Dans le papier, le réseau de type DFlash calcule les états cachés et les logits de toutes les positions en un passage. La première position d’entrée porte le token d’ancrage."),
+      step("Ajuster les logits", "Dans la variante Markov, le token précédent sélectionne un vecteur appris. Sa projection fournit un biais, ajouté aux logits de la position courante avant le tirage. Ainsi, chaque décision peut influencer la suivante sans relancer le réseau principal."),
+      step("Estimer la survie", "La confiance en position k estime sa probabilité d’acceptation si toutes les précédentes ont été acceptées. Le produit des confiances jusqu’à k estime la probabilité de conserver ce préfixe entier.", "acceptation-speculative"),
+      step("Choisir la longueur à vérifier", "L’algorithme 1 combine ces probabilités avec les pas par seconde mesurés pour chaque taille de lot. Il étend les préfixes tant que le débit estimé en tokens par seconde augmente. Dans le service décrit au §5.2, les confiances observées deux pas plus tôt fixent la capacité. Les scores du pas courant décident quels préfixes y entrent. L’admission du candidat k doit être décidée avant d’utiliser un score de continuation qui dépend du token tiré à cette position. L’annexe A montre qu’une décision rétrospective peut biaiser l’échantillonnage.", "verification-speculative"),
+    ],
+    example: "Pour RadixArk/Kimi-K3-DSpark à la révision 3c5bac30, les cinq couches de brouillon utilisent 64 têtes Q et 16 têtes KV. Les états viennent des couches cible [7, 23, 51, 67, 83]. Son block_size de 7 compte sept candidats. Le vérificateur ajoute l’ancre, soit huit positions au total.",
+    caveat: "La carte Kimi publie une longueur d’acceptation moyennée dans chaque question, puis à poids égal entre questions. Elle décrit un checkpoint avec têtes Markov et de confiance. Pour établir l’usage de l’ordonnanceur adaptatif sur ce checkpoint, il faut aussi identifier le code et la configuration du moteur exécuté.",
+    demo: "blocs-brouillon", aliases: ["Kimi DSpark", "Markov head", "confidence head"], related: ["dflash", "eagle", "acceptation-speculative"],
+    sources: [source("AC-DSPARK", "§3.1, fig. 1 et équations 4–5, module Markov, §3.2.1, confiance conditionnelle, §3.2.2, algorithme 1 ; §5.2, p. 16–17, réservation de capacité ; annexe A, contre-exemple de sélection rétrospective"), source("S0522-K-DSPARK-CARD", "Model Specifications, lignes Draft et Verification width (1 token courant + 7 candidats), Overview et Evaluation Results, rév. 3c5bac301d9cf392706189d82ed947feca6c2f0f"), source("kimi-k3-DRAFT-SG-CFG", "block_size, dflash_config.target_layer_ids, markov_head_type, enable_confidence_head et num_hidden_layers")],
+  },
+  {
+    id: "dflash", chapter: "inference", title: "DFlash", question: "Comment proposer tout un bloc en un passage du brouillon ?",
+    definition: "DFlash entraîne un petit modèle de diffusion par blocs à remplir en parallèle des positions masquées. Les états cachés de plusieurs couches de la cible conditionnent la proposition. La cible autorégressive vérifie ensuite la suite candidate.",
+    steps: [
+      step("Conditionner", "Le brouillon fusionne des représentations de plusieurs couches de la cible et projette le résultat dans les clés et valeurs de ses propres couches."),
+      step("Remplir le bloc", "Dans la convention de l’article, la première position reçoit un token déjà choisi par la cible. Un bloc de 16 contient donc une ancre et 15 masques. Un passage du brouillon fournit 15 propositions."),
+      step("Valider", "La cible évalue le préfixe de propositions utilisable. Les positions acceptées déterminent où le prochain bloc commencera."),
+    ],
+    example: "L’artefact modal-labs/Kimi-K3-DFlash à la révision c192d15a spécifie 6 couches de brouillon, des identifiants cible [19, 37, 54, 66, 78, 90], un bloc de 16 et le token de masque 163592. La carte recommande 8 comme taille de bloc par défaut à l’exécution et présente aussi des essais à 16.",
+    caveat: "La longueur acceptée dépend de la vérification des propositions. Pour comparer avec RadixArk/Kimi-K3-DSpark à la révision 3c5bac30, lire la convention de sa carte. Son block_size de 7 compte les sept candidats auxquels s’ajoute l’ancre, soit huit positions à vérifier.",
+    demo: "blocs-brouillon", aliases: ["block diffusion", "parallel drafting", "diffusion par blocs"], related: ["dspark", "decodage-speculatif", "acceptation-speculative"],
+    sources: [source(dflash, "§4.1 et annexe A.3, injection KV, et §4.2, Random sampling of masked blocks, ancre en première position et block_size − 1 prédictions"), source("RR-KD-DFLASH-CFG", "dflash_config.block_size, mask_token_id, target_layer_ids et num_hidden_layers, révision c192d15a43407bf758b5ae0880d5c72052fef1de"), source("RR-KD-DFLASH-CARD", "Quick Start, recommandation par défaut à 8 et exemple à 16, puis Benchmark Results"), source("S0522-K-DSPARK-CARD", "Model Specifications, lignes Draft et Verification width, rév. 3c5bac30")],
+  },
+]
+
+export const papers: Paper[] = [
+  {
+    id: "article-pagedattention", title: "Efficient Memory Management for Large Language Model Serving with PagedAttention", year: "2023",
+    question: "Peut-on admettre davantage de requêtes en limitant la mémoire KV inutilisée ?",
+    method: "Kwon et al. comparent le gestionnaire de blocs paginés de vLLM à plusieurs politiques d’allocation d’Orca. Ils séparent l’influence de la taille du bloc, du partage et du coût propre du noyau.",
+    result: "Résultat publié pour OPT-13B sur A100, avec une trace construite à partir de ShareGPT et deux arrivées par seconde. La figure 13a rapporte 2,2 fois plus de requêtes traitées simultanément que la politique Orca Oracle. Cette mesure décrit la taille effective du lot.",
+    limit: "Les auteurs réimplémentent Orca et donnent à la variante Oracle la longueur de sortie à l’avance. L’espace économisé et le débit dépendent des longueurs et de la mémoire disponible. Une taille de lot ne mesure pas une latence.",
+    source: source(paged, "v1 du 12 septembre 2023, §4, §6.1–6.2, figures 12–13 et §7.1–7.2"), related: ["cache-pagine", "cache-kv", "ordonnancement-continu"],
+  },
+  {
+    id: "article-distserve", title: "DistServe", year: "2024",
+    question: "À quel taux d’arrivée chaque GPU peut-il servir les requêtes en respectant à la fois TTFT et TPOT ?",
+    method: "Zhong et al. allouent des groupes distincts au prefill et au decode, explorent leurs plans de parallélisme et tiennent compte de la bande passante du transfert. Leur critère fixe une proportion de requêtes devant respecter les deux objectifs.",
+    result: "Sur ShareGPT et les trois modèles OPT en FP16 étudiés sur A100 de 80 Go, les auteurs rapportent un taux de requêtes soutenable par GPU de 2,0 à 4,6 fois celui du vLLM comparé, au seuil de satisfaction de plus de 90 % et sous les objectifs de l’article.",
+    limit: "Le résultat dépend des modèles OPT, des traces, du matériel, des SLO et du placement retenus. Chaque instance P et D requiert sa propre copie des poids. Leur capacité et le coût de transfert des états doivent être recalculés pour une autre topologie.",
+    source: source(dist, "v3 du 6 juin 2024, §2.3, Opportunities, §4, §6.1–6.2 et figure 8"), related: ["desagregation-pd", "prefill", "decode"],
+  },
+  {
+    id: "article-sarathi-serve", title: "Sarathi-Serve", year: "2024",
+    question: "Comment faire entrer un nouveau prompt sans suspendre longtemps les sorties déjà en cours ?",
+    method: "Agrawal et al. découpent les prefills et composent des lots mixtes sous un budget de tokens. Ils évaluent séparément le découpage et la composition des lots.",
+    result: "Dans leur ablation sur Yi-34B, deux A100, 128 requêtes openchat_sharegpt4 et un budget de 1 024, le tableau 4 rapporte un intervalle entre tokens au P99 de 0,14 s pour la combinaison, contre 0,68 s avec le seul batching hybride.",
+    limit: "Les valeurs comparent des variantes internes sur ce scénario. La figure 14 montre également le surcoût des petits morceaux pour le calcul du prefill.",
+    source: source(sarathi, "v3 du 17 juin 2024, §4, §5.4.1–5.4.2, fig. 14 et tableau 4"), related: ["prefill-par-morceaux", "ordonnancement-continu", "desagregation-pd"],
+  },
+  {
+    id: "article-speculative-decoding", title: "Fast Inference from Transformers via Speculative Decoding", year: "2023",
+    question: "Comment gagner des appels séquentiels à une grande cible tout en conservant sa loi de sortie ?",
+    method: "Leviathan, Kalman et Matias proposent un test de rejet et une distribution résiduelle. L’algorithme 1 vérifie simultanément les préfixes candidats puis valide un préfixe de propositions.",
+    result: "Le tableau 2 rapporte, en traduction anglais–allemand, sur un TPU v4 et avec un lot de 1, un facteur 3,4 à température 0 avec T5-small comme brouillon de T5-XXL. Dans la même condition, T5-large accepte davantage mais n’atteint que 1,7.",
+    limit: "L’égalité des distributions est un résultat théorique de l’algorithme. Les facteurs temporels dépendent du modèle auxiliaire, du matériel, de la charge et du mode d’échantillonnage.",
+    source: source(spec, "v2 du 18 mai 2023, algorithme 1, §3.3, §4.1 tableau 2 et annexe A.1"), related: ["decodage-speculatif", "verification-speculative", "acceptation-speculative"],
+  },
+  {
+    id: "article-eagle", title: "EAGLE", year: "2024",
+    question: "Qu’apporte une prédiction des représentations cachées qui tient compte de la décision déjà prise ?",
+    method: "Li et al. entraînent un brouillon à extrapoler les représentations de la cible, avec la suite de tokens décalée d’un cran. Ils évaluent séparément le choix des entrées du brouillon et le passage d’une chaîne de propositions à un arbre.",
+    result: "Pour Vicuna-7B sur MT-Bench à température nulle, le tableau 5 rapporte une longueur moyenne d’acceptation de 3,20 en chaîne et de 3,94 en arbre. La figure 8 compare les variantes avec et sans décalage des tokens.",
+    limit: "L’arbre traite plus de positions à chaque passage. La différence de longueur acceptée et le gain de temps sont deux résultats distincts. L’étude concerne la première méthode EAGLE.",
+    source: source(eagle, "Première soumission en 2024, v3 du 4 mars 2025, §3 et §4.3.1–4.3.2, tableau 5 et figure 8"), related: ["eagle", "acceptation-speculative", "verification-speculative"],
+  },
+  {
+    id: "article-dflash", title: "DFlash", year: "2026",
+    question: "Jusqu’où un brouillon parallèle peut-il anticiper les sorties d’une cible autorégressive ?",
+    method: "Chen, Liang et Liu entraînent un modèle à remplir un bloc masqué conditionné par les états de la cible. Ils comparent le temps de decode et la longueur moyenne d’acceptation entre tâches avec le même brouillon.",
+    result: "Sur H200 avec Qwen3-8B, température 0, raisonnement désactivé et blocs de 16, le tableau 1 donne une longueur moyenne de 7,87 sur MATH-500 et de 4,24 sur MT-Bench. Le modèle et le nombre de positions proposées sont identiques.",
+    limit: "Le tableau limite la génération à 2 048 tokens. Une variation d’acceptation entre tâches change le rapport entre le coût du bloc et le nombre de tokens produits. L’artefact Kimi K3 décrit dans l’atlas est un autre brouillon.",
+    source: source(dflash, "v2 du 28 mai 2026, §4.1, §5.1, tableau 1, lignes Q3-8B à température 0"), related: ["dflash", "dspark", "acceptation-speculative"],
+  },
+  {
+    id: "article-dspark", title: "DSpark", year: "2026",
+    question: "Une correction séquentielle des logits améliore-t-elle les propositions d’un brouillon parallèle ?",
+    method: "Cheng et al. comparent trois brouillons réentraînés sur les mêmes données et évalués en chaîne à longueur fixe. Cet essai hors ligne désactive leur ordonnanceur de vérification adaptatif.",
+    result: "Pour Qwen3-8B sur MT-Bench, raisonnement désactivé et température 1, le tableau 1 rapporte 3,72 tokens par tour avec DSpark, 3,11 avec DFlash et 2,66 avec EAGLE3. La longueur inclut le token supplémentaire de la cible.",
+    limit: "Ces nombres caractérisent les brouillons de l’expérience. Ils ne mesurent ni un temps de réponse ni le bénéfice de l’ordonnanceur adaptatif. Le résultat sous trafic réel du §5 porte sur un autre système.",
+    source: source("AC-DSPARK", "v1 du 6 juillet 2026, fig. 1, §3.1–3.2, §4.1 note 4 et §4.2 tableau 1, Qwen3-8B, colonne MT-Bench"), related: ["dspark", "dflash", "eagle", "acceptation-speculative"],
+  },
+]

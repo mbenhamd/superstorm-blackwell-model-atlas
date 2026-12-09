@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310" role="img" aria-labelledby="t d">
+  <title id="t">Annulation dans le noyau de A pour x = [1, −1]</title>
+  <desc id="d">Pour l’entrée x = [1, -1], la matrice gelée W₀ renvoie [1, -1] mais le facteur A calcule s = 1 - 1 = 0. Le détour B(Ax) devient [0, 0] et la sortie reste identique à la base.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 18px; font-weight: 700; }
+      .lbl { font-size: 14px; font-weight: 650; }
+      .sub { font-size: 12.5px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 15px; font-weight: 650; }
+      .box { fill: #ffffff; stroke: #c5cfd8; stroke-width: 1.5; }
+      .frozen { fill: #eef2f6; stroke: #7d8da0; stroke-width: 1.6; }
+      .zero { fill: #fff4e0; stroke: #986119; stroke-width: 1.8; }
+      .out { fill: #eceafc; stroke: #514996; stroke-width: 1.8; }
+      .wire { fill: none; stroke: #5a6c7d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-z { fill: none; stroke: #986119; stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#5a6c7d"/>
+    </marker>
+    <marker id="arr-z" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#986119"/>
+    </marker>
+  </defs>
+  <rect width="680" height="310" fill="#fbfbf9"/>
+  <text x="24" y="32" class="h">Noyau de A : le goulot de rang 1 annule x = [1, −1]</text>
+  <line x1="24" y1="45" x2="656" y2="45" stroke="#d5dce3" stroke-width="1"/>
+
+  <rect x="24" y="122" width="94" height="66" rx="8" class="box"/>
+  <text x="71" y="145" text-anchor="middle" class="lbl">Entrée x</text>
+  <text x="71" y="170" text-anchor="middle" class="mono">[1, −1]</text>
+
+  <path d="M118 142 H152 V98 H186" class="wire" marker-end="url(#arr)"/>
+  <path d="M118 168 H152 V222 H186" class="wire-z" marker-end="url(#arr-z)"/>
+
+  <rect x="190" y="64" width="236" height="68" rx="8" class="frozen"/>
+  <text x="308" y="88" text-anchor="middle" class="lbl" fill="#3a4c5e">Poids gelés W₀ (intacts)</text>
+  <text x="308" y="112" text-anchor="middle" class="mono" fill="#3a4c5e">W₀x = [1, −1]</text>
+  <path d="M426 98 H482 V136" class="wire" marker-end="url(#arr)"/>
+
+  <rect x="190" y="188" width="96" height="68" rx="8" class="zero"/>
+  <text x="238" y="211" text-anchor="middle" class="lbl" fill="#7a4c10">Facteur A</text>
+  <text x="238" y="230" text-anchor="middle" class="sub">1 + (−1)</text>
+  <text x="238" y="247" text-anchor="middle" class="mono" fill="#7a4c10">= 0</text>
+
+  <path d="M286 222 H316" class="wire-z" marker-end="url(#arr-z)"/>
+  <circle cx="344" cy="222" r="24" fill="#986119"/>
+  <text x="344" y="218" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffedc8">goulot</text>
+  <text x="344" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">s = 0</text>
+
+  <path d="M368 222 H396" class="wire-z" marker-end="url(#arr-z)"/>
+  <rect x="400" y="188" width="118" height="68" rx="8" class="zero"/>
+  <text x="459" y="211" text-anchor="middle" class="lbl" fill="#7a4c10">Facteur B</text>
+  <text x="459" y="230" text-anchor="middle" class="sub">[2×0, −0]</text>
+  <text x="459" y="247" text-anchor="middle" class="mono" fill="#7a4c10">[0, 0]</text>
+
+  <path d="M482 188 V174" class="wire-z" marker-end="url(#arr-z)"/>
+
+  <circle cx="482" cy="155" r="16" fill="#eceafc" stroke="#514996" stroke-width="1.8"/>
+  <text x="482" y="161" text-anchor="middle" font-size="20" font-weight="700" fill="#514996">+</text>
+  <path d="M498 155 H540" class="wire" marker-end="url(#arr)"/>
+
+  <rect x="544" y="122" width="112" height="66" rx="8" class="out"/>
+  <text x="600" y="145" text-anchor="middle" class="lbl" fill="#3f377d">Sortie h</text>
+  <text x="600" y="170" text-anchor="middle" class="mono" fill="#3f377d">[1, −1]</text>
+
+  <text x="24" y="290" class="sub">Toute direction dans ker(A) traverse le détour sans correction : W₀ continue d’assurer le rang complet.</text>
+</svg>

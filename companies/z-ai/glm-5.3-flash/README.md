@@ -1,6 +1,8 @@
 # GLM 5.3 Flash
 
-**November 20, 2026.** The RedHat NVFP4 head differs from the retained pin in README and LICENSE. The external incoai DFlash2 head changes its README license declaration from CC BY-NC-ND 4.0 to Apache-2.0. Material published with the retained snapshot still carries its original terms. Current engine references are vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)
+**December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`, defaulting to `latency_specialized` on GB300 and requiring Rust preprocessing for multimodal inputs under `#67237`) and **SGLang v1.0.0** (`168f85b3a1`, changing defaults to `--hybrid-cache-checkpoints-level 2` `#49886` and `--mamba-full-memory-ratio 0.25` / `extra_buffer_lazy` `#50018`) under mandatory KServe. Under live **Artificial Analysis Intelligence Index v5.0.2**, `GLM-5.3-Flash (Max)` scores **27.743** (v5.0.1 `27.804`). B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
+**November 20, 2026 (prior baseline).** The RedHat NVFP4 head differs from the retained pin in README and LICENSE. The external incoai DFlash2 head changes its README license declaration from CC BY-NC-ND 4.0 to Apache-2.0. Material published with the retained snapshot still carries its original terms. Prior engine references were vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)
 
 **As of 2026-10-16.** Publisher headline: 320B total / 18B active. Pinned checkpoint metadata: 321.32B parameters. KDA + NoPE sparse MLA + mHC; multimodal.
 
@@ -24,7 +26,7 @@ KDA layers maintain recurrent state, NoPE sparse-MLA layers retrieve selected hi
 | Base revision pin | `46a050bec13002ad29ee795c16e61cf4fa3c4a9c` |
 | License scope | MIT in the pinned publisher LICENSE; inspect derivative terms separately |
 | Verification level | Current main resolves to the retained pin; publisher card, config, template, license and checkpoint metadata rechecked on 2026-10-16; no GPU load or benchmark |
-| AA Intelligence Index v5.0.1 (third-party) | max: 27.804 (v5.0 27.754). Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [AA-MODEL-GLM-5-3-FLASH](https://artificialanalysis.ai/models/glm-5-3-flash) |
+| AA Intelligence Index v5.0.2 (third-party) | max (`GLM-5.3-Flash (Max)`): **27.743** (v5.0.1 `27.804`, v5.0 `27.754`). Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [D09-AA-MODEL-GLM-5-3-FLASH](https://artificialanalysis.ai/models/glm-5-3-flash) |
 
 
 The positional limit is not a promise of that many usable tokens under arbitrary batching, image load or cache precision. [glm-5.3-flash-CARD](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/README.md) [glm-5.3-flash-CFG](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json)

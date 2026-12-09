@@ -14,4 +14,4 @@ Post-trained Kimi K3 with the same 2.8T / 104B publisher headline and K3 dimensi
 
 Canonical repository: `moonshotai/Kimi-K3.1-Pro`, pinned at `d9e99b0792a5e93b78ea9bea62a68167e36ddd9e` on 2026-11-06.
 
-vLLM v0.34.0 and SGLang v0.5.23 lack a complete K3.1 serving path. Both main branches include later model work. NVIDIA now publishes a separate mixed NVFP4 export and names development images for both engines. See the [November 20 review](kimi-k3.1-pro/serving.md#november-20-engine-and-benchmark-review).
+**December 9, 2026:** Kimi K3.1 Pro graduated into **both stable engine releases** — vLLM **`v0.35.0`** (`4cc0dd4cb9`, `#66037` / `#66532` / `#65685` / `#66027` / `#68701`) and SGLang **`v1.0.0`** (`168f85b3a1`, `kimi_k3.py` DSA indexer). NVIDIA also publishes a separate mixed NVFP4 export. See the [December 9 serving review](kimi-k3.1-pro/serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) (prior November 20 vLLM v0.34.0 / SGLang v0.5.23 notes are retained below it as historical).

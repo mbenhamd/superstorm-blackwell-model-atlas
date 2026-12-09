@@ -6,6 +6,18 @@ Configuration review: **2026-11-06 (UTC)** at publisher revision `d9e99b0792a5e9
 
 Text / image features → KDA **or** gated sparse MLA (indexer selects ≤2,048 history tokens) → attention-residual mixing → dense or latent MoE → repeat → output head. With an optional external draft: propose → target verify → commit accepted KDA state.
 
+## How 32 query heads use one index key per position
+
+![At layer four, the current query latent becomes 32 heads of width 128. Each visible position contributes one shared key of width 128. At most 2,048 of 8,192 positions pass from index scoring to sparse MLA.](architecture-flow.svg)
+
+Follow one new text token into **layer 4**, numbered from one, the first layer with gated DeepSeek Sparse Attention (DSA). Its indexer ranks positions for the main multi-head latent attention (MLA) operation. Suppose 8,191 earlier positions and the current position are causally eligible, with the full history retained. The blocks in the bottom bars stand for **counts** of 1,024 positions. The ranking can select positions anywhere in the eligible history.
+
+1. **Form the query for this token.** The indexer projects its 1,536-component query latent to 4,096 components, arranged as **32 heads × 128 components**. A head supplies one learned view for scoring keys. These are query components for the current token.
+2. **Append one shared index key.** The layer projects the new token’s 7,168-component hidden representation to **one 128-component key**, which all 32 index-query heads can compare with their queries. The example now has 8,192 × 128 = **1,048,576 logical key components** in this layer, an increase of 128. The MLA content retained for each position is a separate representation.
+3. **Read the selected content.** The indexer combines head contributions to rank positions. Its configured budget admits at most 2,048 addresses, so the main sparse MLA read can cover at most 2,048 / 8,192 = **25% of these positions** for this query. The index-key history still contains all 8,192 entries. The fraction describes eligibility for the main read, with no implied reduction in total memory traffic or latency.
+
+The publisher tensor header gives the query, key and head-weight projection shapes. The pinned vLLM source identifies the shared-key projection and the separate index cache. Key precision, scale metadata and physical cache allocation depend on the implementation. [Pinned DSA configuration](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/config.json) · [Publisher shard 4, tensor header](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/model-00004-of-000096.safetensors) · [vLLM indexer source at 0aa2bb1](https://raw.githubusercontent.com/vllm-project/vllm/0aa2bb19496d9252c0dd7f8d1c0d073fc634d471/vllm/models/kimi_k3/nvidia/dsa.py) · [Moonshot model summary](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/README.md)
+
 ## What is new: DSA on the gated MLA layers
 
 `text_config.dsa_config.dsa_layers` lists the same 24 one-based indices as `linear_attn_config.full_attn_layers`: 4, 8, …, 92, 93. Each of those layers keeps its K3 MLA projections (`q_lora_rank` 1536, `kv_lora_rank` 512, `qk_nope`/`qk_rope`/`v` head dims 128/64/128, output gate). It also gains a lightning indexer:

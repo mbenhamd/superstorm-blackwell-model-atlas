@@ -1,0 +1,81 @@
+{
+  "diagram": {
+    "file": "figures/modeles/kimi-k3.svg",
+    "title": "Où va le cinquième token ?",
+    "alt": "Une séquence A contient quatre positions. Un token de plus peut prolonger A ou ouvrir B. Les deux chemins donnent 120 entrées MLA au total, avec respectivement 69 et 138 états KDA.",
+    "caption": "Les cases numérotées représentent les positions visibles dans une couche MLA. La nouvelle position est en indigo. S₄ désigne l’état résumé d’une couche KDA après quatre tokens. A et B désignent des séquences indépendantes.",
+    "regions": [
+      {
+        "label": "Les quatre positions de A",
+        "explanation": "Une couche MLA conserve les quatre représentations à des adresses distinctes. Une couche KDA incorpore ces mêmes positions dans un seul état courant S₄. Chaque couche possède ses propres données.",
+        "box": [
+          17,
+          15,
+          66,
+          28
+        ]
+      },
+      {
+        "label": "Prolonger A",
+        "explanation": "Le cinquième token reçoit la position 5 dans A. Chaque couche MLA ajoute une entrée. Chaque couche KDA met à jour son état courant, dont la valeur passe de S₄ à S₅.",
+        "box": [
+          2,
+          50,
+          48,
+          47
+        ]
+      },
+      {
+        "label": "Ouvrir une séquence B",
+        "explanation": "A reste active. Le nouveau token occupe la position 1 de B. B commence avec son propre état dans chaque couche KDA. Ses positions et celles de A restent séparées.",
+        "box": [
+          50,
+          50,
+          48,
+          47
+        ]
+      }
+    ],
+    "source": {
+      "id": "kimi-k3-CFG",
+      "at": "text_config.linear_attn_config.kda_layers et full_attn_layers, listes de couches numérotées à partir de 1."
+    }
+  },
+  "worked": {
+    "title": "Même nombre de tokens, deux besoins en mémoire",
+    "assumptions": "La cible traite quatre tokens dans A, puis un token supplémentaire. A reste active dans les deux scénarios. On compte les entrées logiques, sans préfixe partagé, brouillon ni copie de reprise.",
+    "steps": [
+      {
+        "label": "Compter A après quatre tokens",
+        "detail": "La configuration compte 69 couches KDA à état récurrent et 24 couches MLA à historique adressable. Les quatre tokens donnent 4 × 24 = 96 entrées MLA. Chaque couche KDA conserve son propre résumé de A, soit 69 états de couche."
+      },
+      {
+        "label": "Ajouter le token à A",
+        "detail": "Chaque couche MLA ajoute la cinquième position, soit 96 + 24 = 120 entrées. Les 69 couches KDA actualisent chacune leur résumé existant. Il y a toujours 69 états courants."
+      },
+      {
+        "label": "Placer le même token dans B",
+        "detail": "B commence à la position 1. Ses 24 entrées MLA portent le total à 120. Ses 69 nouveaux états KDA s’ajoutent aux 69 que A conserve, soit 138 états. Le token de B ne peut consulter aucune position de A."
+      }
+    ],
+    "conclusion": "Le nombre de positions conservées détermine ici le nombre d’entrées MLA. Le nombre de séquences vivantes détermine celui des états KDA. Le format, les pages et les copies du moteur sont nécessaires pour convertir ces décomptes en octets."
+  },
+  "check": {
+    "question": "Si A compte quatre tokens et B un seul, que change un deuxième token dans B ?",
+    "answer": "Les 24 couches MLA ajoutent chacune une position. Le total passe de 120 à 144 entrées. Les états de B changent de valeur, et le nombre total d’états KDA reste 2 × 69 = 138."
+  },
+  "sources": [
+    {
+      "id": "kimi-k3-CFG",
+      "at": "text_config.linear_attn_config.kda_layers et full_attn_layers, listes de couches numérotées à partir de 1."
+    },
+    {
+      "id": "kimi-k3-CARD",
+      "at": "§ 2, Model Summary, ligne Attention-Layer Composition."
+    },
+    {
+      "id": "kimi-k3-GR",
+      "at": "Section Mamba ratio calculator, formule de mamba-full-memory-ratio, état KDA par requête et cache MLA par token."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-20",
-  "date_basis": "UTC. The November 20 captures cover AA’s live v5.0.1 methodology, homepage, leaderboard, changelog and model pages. Historical v5.0 values use dated Internet Archive captures of AA pages. Each source ID resolves to retrieval metadata in evidence/sources.json.",
+  "as_of": "2026-12-09",
+  "date_basis": "UTC. The December 9 captures cover AA's live v5.0.2 methodology, leaderboard, changelog and all 26 tracked model release pages (14 catalog families and 12 frontier reference releases, 76 effort variants). Historical November 20 v5.0.1 and archived v5.0 values are preserved separately without mixing denominators. Each source ID resolves to retrieval metadata in evidence/sources.json.",
   "evidence_label": "Third-party task-suite results published by Artificial Analysis. The atlas records AA endpoint scores and does not reproduce the evaluation on a B300 deployment.",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -72,7 +72,7 @@
         ]
       },
       "v5.0.1": {
-        "effective": "AA changelog dates the v5.0.1 methodology update 2026-11-03; the latest v5.0-labelled capture (2026-11-03T19:33:41Z) shows rollout after that time. The November 6 and November 20 captures both show v5.0.1.",
+        "effective": "2026-11-03 to 2026-11-24 per AA changelog. The November 6 and November 20 captures show v5.0.1; superseded by v5.0.2 on 2026-11-24.",
         "changes_from_v5_0": [
           "CritPt v2 regraded for all models with grading-robustness improvements from the CritPt authors; weights and components unchanged"
         ],
@@ -80,6 +80,18 @@
           "AA-II-METHOD",
           "AA-HOME",
           "AA-II-LEADERBOARD"
+        ]
+      },
+      "v5.0.2": {
+        "effective": "2026-11-24 per AA changelog through current December 9 live capture.",
+        "changes_from_v5_0_1": [
+          "Terminal-Bench 4.1 replaces Terminal-Bench 4.0 (same 66 tasks with updated verifiers; 10% weight unchanged)",
+          "FrontierCode-AA 2.0 regraded with Cognition's updated trajectory scanner and LLM judge review (15% weight unchanged)"
+        ],
+        "source_ids": [
+          "D09-AA-METHOD",
+          "D09-AA-CHANGELOG",
+          "D09-AA-LEADERBOARD"
         ]
       }
     },
@@ -110,14 +122,14 @@
         "evaluation": "FrontierCode-AA 2.0",
         "weight": 0.15,
         "aa_data_field": "frontierCode20",
-        "scoring": "AA runs Cognition's 132 tasks three times with Stirrup and a GPT-6 Luna (medium) judge. A failed blocking check or a flagged solution lookup scores zero."
+        "scoring": "AA runs Cognition's 132 tasks three times with Stirrup and a GPT-6 Luna (medium) judge; regraded in v5.0.2 with Cognition's updated trajectory scanner and LLM judge review. A failed blocking check or a flagged solution lookup scores zero."
       },
       {
         "category": "Coding",
-        "evaluation": "Terminal-Bench 4.0",
+        "evaluation": "Terminal-Bench 4.1",
         "weight": 0.1,
-        "aa_data_field": "terminalBench40",
-        "scoring": "Test-suite pass@1, 66 tasks x 3"
+        "aa_data_field": "terminalBench41",
+        "scoring": "Test-suite pass@1, 66 tasks x 3; updated verifiers replacing Terminal-Bench 4.0 in v5.0.2"
       },
       {
         "category": "Science",
@@ -155,15 +167,18 @@
         "scoring": "Equality-checker LLM, pass@1, 1,000 questions"
       }
     ],
-    "composite_rule": "Index = 100 x sum(weight x normalized component). In the November 20 selection, every published composite has all ten components and every incomplete record has a null composite.",
+    "composite_rule": "Index = 100 x sum(weight x normalized component). In the December 9 v5.0.2 selection across 26 releases (76 variants), 73 published composites have all ten components and the 3 incomplete variants (Kimi K3 Max, DeepSeek V4 Flash 0731 Max, Gemma 4 31B non-reasoning) have a null composite.",
     "testing_parameters": "AA defaults to temperature 0 for non-reasoning and 0.6 for reasoning models, with lab-specific exceptions. The non-reasoning output limit is 16,384 tokens or the model's lower cap. Reasoning models use the creator's output cap. Where pass@1 applies, AA averages the attempts. Each effort has its own entry.",
     "source_ids": [
-      "AA-II-METHOD"
+      "AA-II-METHOD",
+      "D09-AA-METHOD",
+      "D09-AA-CHANGELOG",
+      "D09-AA-LEADERBOARD"
     ]
   },
   "verification": {
     "v5_0_to_v5_0_1_delta": "Across 44 variants scored in both versions, the published index delta equals ten times the CritPt v2 Hard delta to the recorded precision.",
-    "reconstruction": "Across 71 published v5.0.1 variants the largest absolute difference between the published composite and a reconstruction using unrounded page components and current Briefcase Elo is 0.202 points. AA uses the Elo frozen at model addition.",
+    "reconstruction": "Across 73 published v5.0.2 variants (December 9, 2026 live capture), the largest absolute difference between the published composite and a reconstruction using unrounded page components and current Briefcase Elo is 0.241 points (+0.2406 on qwen3-8-flash-next: published 28.474 vs reconstructed 28.233); inkling-2-mini reconstructs to -0.002 (20.132 vs 20.133) and qwen4-35b-a3b to +0.005 (24.715 vs 24.709). AA uses the Briefcase Elo frozen at model addition.",
     "archived_consistency": "On November 6 the prior review checked the following historical scope. Across 19 archived model-page captures (2026-10-29T02:51:14Z to 2026-11-03T19:33:41Z) and 4 leaderboard captures (2026-10-29T01:01:15Z to 2026-11-01T01:04:03Z) labelled v5.0, no target variant record shows two different non-null values under the same AA record name. The only slug carrying two record names is mistral-large-4 (Mistral Large 4 Preview, then Mistral Large 4 (High)); see that release's aa_slug_history. glm-5-3-flash, kimi-k3-low, qwen3-8-27b-low and qwen3-8-27b-medium were null at 2026-10-29T14:59:06Z and had scores by 2026-10-29T22:52:11Z in the newly retrieved capture; qwen3-8-27b-non-reasoning first appears with a value at 2026-11-01T18:03:13Z. On November 20, ten additional v5.0-labelled pages were inspected. Two captures each contain Gemini 4 Carbon Medium (57.709), Gemini 4 Carbon Low (53.721) and DeepSeek V4.1 Flash 1017 Max (32.490). Neither DeepSeek release-page capture contains the High score. Four other model pages captured November 2–3 embed the full High record at 28.544. The latest of these embeds 723 variant records and agrees with all historical scores and composite nulls from the 50 variants present in the November 6 catalog, including the three previously missing values now recovered. A separate replay check matched the registered response hashes for 32 of the 34 earlier v4.3.2/v5.0 URLs. The October 29 02:51:14Z request now redirects to 07:59:48Z on that day, and the October 30 00:20:19Z request now redirects to October 29 22:52:11Z. The exact replay timestamps identify the evidence available on November 20.",
     "archived_consistency_source_ids": [
       "AA-WB-II-20261029",
@@ -224,18 +239,28 @@
       "qwen3-8-27b"
     ],
     "coverage": {
-      "catalog_releases": 12,
+      "catalog_releases": 14,
       "frontier_reference_releases": 12,
-      "current_variants": 74,
-      "current_scored": 71,
+      "total_releases": 26,
+      "current_variants": 76,
+      "current_scored": 73,
       "current_unscored": 3,
-      "matched_across_versions": 44
-    }
+      "index_version": "v5.0.2",
+      "prior_nov20_v5_0_1_coverage": {
+        "catalog_releases": 12,
+        "frontier_reference_releases": 12,
+        "variants": 74,
+        "scored": 71,
+        "unscored": 3
+      }
+    },
+    "reconstruction_v5_0_1_historical": "Across 71 published v5.0.1 variants the largest absolute difference between the published composite and a reconstruction using unrounded page components and current Briefcase Elo is 0.202 points. AA uses the Elo frozen at model addition.",
+    "december_9_leaderboard_crosscheck": "Live December 9 captures of methodology (D09-AA-METHOD), changelog (D09-AA-CHANGELOG), leaderboard (D09-AA-LEADERBOARD), and all 26 release pages confirm v5.0.2 rollout on 2026-11-24 and single-variant coverage for inkling-2-mini and qwen4-35b-a3b (probed effort suffixes returned HTTP 404)."
   },
   "applicability": [
     "Scores describe AA runs of each lab or provider endpoint at the stated effort setting. They do not identify the catalog revision, the NVFP4/MXFP4/FP8 export, the engine, KServe path or B300 node.",
     "A quantized export or different chat-template, reasoning-budget or tool-call configuration requires its own quality evaluation; the AA composite does not transfer to it.",
-    "Effort variants differ substantially (for example Claude Opus 5.5 Low 34.75 versus Max 59.11 in v5.0.1). Compare like-for-like effort settings and report token use and cost per task alongside the index.",
+    "Effort variants differ substantially (for example Claude Opus 5.5 Low 34.75 versus Max 59.12 in v5.0.2). Compare like-for-like effort settings and report token use and cost per task alongside the index.",
     "Null composites mean incomplete AA coverage, not a zero score. Do not substitute a neighbouring variant, successor release or older index version."
   ],
   "releases": [
@@ -281,6 +306,10 @@
         "v5_0_1": {
           "aa_slug": "kimi-k3-low",
           "index": 17.419
+        },
+        "v5_0_2": {
+          "aa_slug": "kimi-k3-low",
+          "index": 17.419
         }
       },
       "variants": [
@@ -316,6 +345,27 @@
             "reconstructed_index": 17.434,
             "reconstruction_residual": -0.015,
             "source_id": "AA-MODEL-KIMI-K3-LOW"
+          },
+          "v5_0_2": {
+            "index": 17.419,
+            "index_exact": 17.4191985300887,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 984.85,
+              "AutomationBench-AA": 0.4926,
+              "GDP.pdf": 0.186,
+              "FrontierCode-AA 2.0": 0.109,
+              "Terminal-Bench 4.1": 0.1263,
+              "Terminal-Bench-Science 0.1": 0.0095,
+              "CritPt v2 (Hard Subset)": 0.055,
+              "AA-Omniscience v1.1 accuracy": 0.424,
+              "AA-Omniscience v1.1 non-hallucination": 0.2344,
+              "HLE-Diamond": 0.14
+            },
+            "reconstructed_index": 17.432,
+            "reconstruction_residual": -0.012,
+            "source_id": "D09-AA-MODEL-KIMI-K3-LOW"
           }
         },
         {
@@ -358,6 +408,30 @@
             "reconstructed_index": null,
             "reconstruction_residual": null,
             "source_id": "AA-MODEL-KIMI-K3"
+          },
+          "v5_0_2": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "FrontierCode-AA 2.0",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": 1496.2,
+              "AutomationBench-AA": 0.5827,
+              "GDP.pdf": 0.22,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.1": 0.1263,
+              "Terminal-Bench-Science 0.1": 0.081,
+              "CritPt v2 (Hard Subset)": 0.405,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": 0.269
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "D09-AA-MODEL-KIMI-K3-LOW"
           }
         }
       ],
@@ -411,6 +485,10 @@
         "v5_0_1": {
           "aa_slug": "kimi-k3-1-pro",
           "index": 46.453
+        },
+        "v5_0_2": {
+          "aa_slug": "kimi-k3-1-pro",
+          "index": 46.554
         }
       },
       "variants": [
@@ -446,6 +524,27 @@
             "reconstructed_index": 46.421,
             "reconstruction_residual": 0.032,
             "source_id": "AA-MODEL-KIMI-K3-1-PRO"
+          },
+          "v5_0_2": {
+            "index": 46.554,
+            "index_exact": 46.553633775429,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1670.7,
+              "AutomationBench-AA": 0.733,
+              "GDP.pdf": 0.314,
+              "FrontierCode-AA 2.0": 0.2545,
+              "Terminal-Bench 4.1": 0.6818,
+              "Terminal-Bench-Science 0.1": 0.3429,
+              "CritPt v2 (Hard Subset)": 0.495,
+              "AA-Omniscience v1.1 accuracy": 0.4893,
+              "AA-Omniscience v1.1 non-hallucination": 0.6266,
+              "HLE-Diamond": 0.373
+            },
+            "reconstructed_index": 46.5,
+            "reconstruction_residual": 0.053,
+            "source_id": "D09-AA-MODEL-KIMI-K3-1-PRO"
           }
         }
       ],
@@ -471,8 +570,8 @@
       "aa_release_date": "2026-08-18",
       "open_weights": true,
       "aa_weights_url": "https://huggingface.co/zai-org/GLM-5.3",
-      "aa_deprecated": false,
-      "aa_deprecated_to": null,
+      "aa_deprecated": true,
+      "aa_deprecated_to": "glm-5-4",
       "aa_performance_data_source": {
         "type": "firstParty",
         "providerName": "Z AI"
@@ -498,6 +597,10 @@
         "v5_0_1": {
           "aa_slug": "glm-5-3",
           "index": 31.653
+        },
+        "v5_0_2": {
+          "aa_slug": "glm-5-3",
+          "index": 31.552
         }
       },
       "variants": [
@@ -533,6 +636,27 @@
             "reconstructed_index": 31.466,
             "reconstruction_residual": 0.188,
             "source_id": "AA-MODEL-GLM-5-3"
+          },
+          "v5_0_2": {
+            "index": 31.552,
+            "index_exact": 31.5523717428719,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1497.01,
+              "AutomationBench-AA": 0.622,
+              "GDP.pdf": 0.112,
+              "FrontierCode-AA 2.0": 0.2159,
+              "Terminal-Bench 4.1": 0.4091,
+              "Terminal-Bench-Science 0.1": 0.0952,
+              "CritPt v2 (Hard Subset)": 0.335,
+              "AA-Omniscience v1.1 accuracy": 0.3233,
+              "AA-Omniscience v1.1 non-hallucination": 0.6113,
+              "HLE-Diamond": 0.179
+            },
+            "reconstructed_index": 31.335,
+            "reconstruction_residual": 0.217,
+            "source_id": "D09-AA-MODEL-GLM-5-3"
           }
         },
         {
@@ -567,6 +691,27 @@
             "reconstructed_index": 23.074,
             "reconstruction_residual": 0.034,
             "source_id": "AA-MODEL-GLM-5-3-LOW"
+          },
+          "v5_0_2": {
+            "index": 23.108,
+            "index_exact": 23.1079373025379,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1187.02,
+              "AutomationBench-AA": 0.5198,
+              "GDP.pdf": 0.088,
+              "FrontierCode-AA 2.0": 0.1274,
+              "Terminal-Bench 4.1": 0.3485,
+              "Terminal-Bench-Science 0.1": 0.0381,
+              "CritPt v2 (Hard Subset)": 0.215,
+              "AA-Omniscience v1.1 accuracy": 0.319,
+              "AA-Omniscience v1.1 non-hallucination": 0.3676,
+              "HLE-Diamond": 0.175
+            },
+            "reconstructed_index": 23.087,
+            "reconstruction_residual": 0.021,
+            "source_id": "D09-AA-MODEL-GLM-5-3"
           }
         }
       ],
@@ -620,12 +765,16 @@
         "v5_0_1": {
           "aa_slug": "glm-5-3-flash",
           "index": 27.804
+        },
+        "v5_0_2": {
+          "aa_slug": "glm-5-3-flash",
+          "index": 27.743
         }
       },
       "variants": [
         {
           "aa_slug": "glm-5-3-flash",
-          "aa_name": "GLM-5.3-Flash",
+          "aa_name": "GLM-5.3-Flash (Max)",
           "effort": "max",
           "is_reasoning": true,
           "v5_0": {
@@ -655,6 +804,27 @@
             "reconstructed_index": 27.723,
             "reconstruction_residual": 0.081,
             "source_id": "AA-MODEL-GLM-5-3-FLASH"
+          },
+          "v5_0_2": {
+            "index": 27.743,
+            "index_exact": 27.742995221489,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1447.13,
+              "AutomationBench-AA": 0.6037,
+              "GDP.pdf": 0.154,
+              "FrontierCode-AA 2.0": 0.172,
+              "Terminal-Bench 4.1": 0.3283,
+              "Terminal-Bench-Science 0.1": 0.0476,
+              "CritPt v2 (Hard Subset)": 0.245,
+              "AA-Omniscience v1.1 accuracy": 0.282,
+              "AA-Omniscience v1.1 non-hallucination": 0.6165,
+              "HLE-Diamond": 0.182
+            },
+            "reconstructed_index": 27.642,
+            "reconstruction_residual": 0.101,
+            "source_id": "D09-AA-MODEL-GLM-5-3-FLASH"
           }
         }
       ],
@@ -700,7 +870,8 @@
       },
       "highest_published_variant": {
         "v5_0": null,
-        "v5_0_1": null
+        "v5_0_1": null,
+        "v5_0_2": null
       },
       "variants": [
         {
@@ -749,6 +920,33 @@
             "reconstructed_index": null,
             "reconstruction_residual": null,
             "source_id": "AA-MODEL-DEEPSEEK-V4-FLASH"
+          },
+          "v5_0_2": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": 1252.99,
+              "AutomationBench-AA": 0.5397,
+              "GDP.pdf": 0.11,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.1": 0.1212,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": null
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "D09-AA-MODEL-DEEPSEEK-V4-FLASH"
           }
         }
       ],
@@ -802,6 +1000,10 @@
         "v5_0_1": {
           "aa_slug": "deepseek-v4-1-flash-1017",
           "index": 32.59
+        },
+        "v5_0_2": {
+          "aa_slug": "deepseek-v4-1-flash-1017",
+          "index": 32.404
         }
       },
       "variants": [
@@ -837,6 +1039,27 @@
             "reconstructed_index": 32.59,
             "reconstruction_residual": -0.0,
             "source_id": "AA-MODEL-DEEPSEEK-V4-1-FLASH-1017"
+          },
+          "v5_0_2": {
+            "index": 32.404,
+            "index_exact": 32.4041772319906,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1570.42,
+              "AutomationBench-AA": 0.6664,
+              "GDP.pdf": 0.172,
+              "FrontierCode-AA 2.0": 0.2824,
+              "Terminal-Bench 4.1": 0.3232,
+              "Terminal-Bench-Science 0.1": 0.1286,
+              "CritPt v2 (Hard Subset)": 0.25,
+              "AA-Omniscience v1.1 accuracy": 0.396,
+              "AA-Omniscience v1.1 non-hallucination": 0.3593,
+              "HLE-Diamond": 0.253
+            },
+            "reconstructed_index": 32.404,
+            "reconstruction_residual": -0.0,
+            "source_id": "D09-AA-MODEL-DEEPSEEK-V4-1-FLASH-1017"
           }
         },
         {
@@ -871,6 +1094,27 @@
             "reconstructed_index": 28.642,
             "reconstruction_residual": 0.001,
             "source_id": "AA-MODEL-DEEPSEEK-V4-1-FLASH-1017-HIGH"
+          },
+          "v5_0_2": {
+            "index": 28.745,
+            "index_exact": 28.7447492550503,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1412.24,
+              "AutomationBench-AA": 0.6849,
+              "GDP.pdf": 0.142,
+              "FrontierCode-AA 2.0": 0.1684,
+              "Terminal-Bench 4.1": 0.298,
+              "Terminal-Bench-Science 0.1": 0.1048,
+              "CritPt v2 (Hard Subset)": 0.275,
+              "AA-Omniscience v1.1 accuracy": 0.3893,
+              "AA-Omniscience v1.1 non-hallucination": 0.3876,
+              "HLE-Diamond": 0.208
+            },
+            "reconstructed_index": 28.715,
+            "reconstruction_residual": 0.029,
+            "source_id": "D09-AA-MODEL-DEEPSEEK-V4-1-FLASH-1017"
           }
         },
         {
@@ -905,6 +1149,27 @@
             "reconstructed_index": 18.516,
             "reconstruction_residual": -0.003,
             "source_id": "AA-MODEL-DEEPSEEK-V4-1-FLASH-1017-NON-REASONING"
+          },
+          "v5_0_2": {
+            "index": 18.513,
+            "index_exact": 18.5131594039446,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1428.92,
+              "AutomationBench-AA": 0.4878,
+              "GDP.pdf": 0.044,
+              "FrontierCode-AA 2.0": 0.061,
+              "Terminal-Bench 4.1": 0.0909,
+              "Terminal-Bench-Science 0.1": 0.0238,
+              "CritPt v2 (Hard Subset)": 0.01,
+              "AA-Omniscience v1.1 accuracy": 0.2187,
+              "AA-Omniscience v1.1 non-hallucination": 0.747,
+              "HLE-Diamond": 0.071
+            },
+            "reconstructed_index": 18.539,
+            "reconstruction_residual": -0.025,
+            "source_id": "D09-AA-MODEL-DEEPSEEK-V4-1-FLASH-1017"
           }
         }
       ],
@@ -930,8 +1195,8 @@
       "aa_release_date": "2026-08-14",
       "open_weights": true,
       "aa_weights_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "aa_deprecated": false,
-      "aa_deprecated_to": null,
+      "aa_deprecated": true,
+      "aa_deprecated_to": "qwen4-35b-a3b",
       "aa_performance_data_source": {
         "type": "firstParty",
         "providerName": "Alibaba"
@@ -957,6 +1222,10 @@
           "index": 20.107
         },
         "v5_0_1": {
+          "aa_slug": "qwen3-8-27b",
+          "index": 20.107
+        },
+        "v5_0_2": {
           "aa_slug": "qwen3-8-27b",
           "index": 20.107
         }
@@ -994,6 +1263,27 @@
             "reconstructed_index": 20.011,
             "reconstruction_residual": 0.096,
             "source_id": "AA-MODEL-QWEN3-8-27B"
+          },
+          "v5_0_2": {
+            "index": 20.107,
+            "index_exact": 20.1068756031705,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1391.36,
+              "AutomationBench-AA": 0.4824,
+              "GDP.pdf": 0.164,
+              "FrontierCode-AA 2.0": 0.1491,
+              "Terminal-Bench 4.1": 0.0556,
+              "Terminal-Bench-Science 0.1": 0.0048,
+              "CritPt v2 (Hard Subset)": 0.04,
+              "AA-Omniscience v1.1 accuracy": 0.173,
+              "AA-Omniscience v1.1 non-hallucination": 0.7138,
+              "HLE-Diamond": 0.153
+            },
+            "reconstructed_index": 20.011,
+            "reconstruction_residual": 0.096,
+            "source_id": "D09-AA-MODEL-QWEN3-8-27B"
           }
         },
         {
@@ -1028,6 +1318,27 @@
             "reconstructed_index": 17.392,
             "reconstruction_residual": 0.092,
             "source_id": "AA-MODEL-QWEN3-8-27B-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 17.502,
+            "index_exact": 17.5023479440148,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1368.22,
+              "AutomationBench-AA": 0.4025,
+              "GDP.pdf": 0.128,
+              "FrontierCode-AA 2.0": 0.1129,
+              "Terminal-Bench 4.1": 0.0556,
+              "Terminal-Bench-Science 0.1": 0.0095,
+              "CritPt v2 (Hard Subset)": 0.165,
+              "AA-Omniscience v1.1 accuracy": 0.1787,
+              "AA-Omniscience v1.1 non-hallucination": 0.3458,
+              "HLE-Diamond": 0.067
+            },
+            "reconstructed_index": 17.392,
+            "reconstruction_residual": 0.11,
+            "source_id": "D09-AA-MODEL-QWEN3-8-27B"
           }
         },
         {
@@ -1062,6 +1373,27 @@
             "reconstructed_index": 15.593,
             "reconstruction_residual": 0.092,
             "source_id": "AA-MODEL-QWEN3-8-27B-LOW"
+          },
+          "v5_0_2": {
+            "index": 15.685,
+            "index_exact": 15.6850612405479,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1266.2,
+              "AutomationBench-AA": 0.301,
+              "GDP.pdf": 0.104,
+              "FrontierCode-AA 2.0": 0.1237,
+              "Terminal-Bench 4.1": 0.0253,
+              "Terminal-Bench-Science 0.1": 0.0048,
+              "CritPt v2 (Hard Subset)": 0.055,
+              "AA-Omniscience v1.1 accuracy": 0.183,
+              "AA-Omniscience v1.1 non-hallucination": 0.5133,
+              "HLE-Diamond": 0.068
+            },
+            "reconstructed_index": 15.577,
+            "reconstruction_residual": 0.108,
+            "source_id": "D09-AA-MODEL-QWEN3-8-27B"
           }
         },
         {
@@ -1096,6 +1428,27 @@
             "reconstructed_index": 10.071,
             "reconstruction_residual": -0.039,
             "source_id": "AA-MODEL-QWEN3-8-27B-NON-REASONING"
+          },
+          "v5_0_2": {
+            "index": 10.032,
+            "index_exact": 10.0316676028892,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 900.22,
+              "AutomationBench-AA": 0.1243,
+              "GDP.pdf": 0.052,
+              "FrontierCode-AA 2.0": 0.0372,
+              "Terminal-Bench 4.1": 0,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.02,
+              "AA-Omniscience v1.1 accuracy": 0.091,
+              "AA-Omniscience v1.1 non-hallucination": 0.8199,
+              "HLE-Diamond": 0.042
+            },
+            "reconstructed_index": 10.071,
+            "reconstruction_residual": -0.039,
+            "source_id": "D09-AA-MODEL-QWEN3-8-27B"
           }
         }
       ],
@@ -1147,6 +1500,10 @@
         "v5_0_1": {
           "aa_slug": "qwen3-8-flash-next",
           "index": 28.575
+        },
+        "v5_0_2": {
+          "aa_slug": "qwen3-8-flash-next",
+          "index": 28.474
         }
       },
       "variants": [
@@ -1186,6 +1543,27 @@
             "reconstructed_index": 28.373,
             "reconstruction_residual": 0.202,
             "source_id": "AA-MODEL-QWEN3-8-FLASH-NEXT"
+          },
+          "v5_0_2": {
+            "index": 28.474,
+            "index_exact": 28.4739925645252,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1566.3,
+              "AutomationBench-AA": 0.5591,
+              "GDP.pdf": 0.156,
+              "FrontierCode-AA 2.0": 0.2714,
+              "Terminal-Bench 4.1": 0.2424,
+              "Terminal-Bench-Science 0.1": 0.0714,
+              "CritPt v2 (Hard Subset)": 0.245,
+              "AA-Omniscience v1.1 accuracy": 0.2353,
+              "AA-Omniscience v1.1 non-hallucination": 0.5323,
+              "HLE-Diamond": 0.163
+            },
+            "reconstructed_index": 28.233,
+            "reconstruction_residual": 0.241,
+            "source_id": "D09-AA-MODEL-QWEN3-8-FLASH-NEXT"
           }
         }
       ],
@@ -1237,6 +1615,10 @@
         "v5_0_1": {
           "aa_slug": "gemma-4-31b",
           "index": 4.384
+        },
+        "v5_0_2": {
+          "aa_slug": "gemma-4-31b",
+          "index": 4.384
         }
       },
       "variants": [
@@ -1276,6 +1658,27 @@
             "reconstructed_index": 4.384,
             "reconstruction_residual": 0.0,
             "source_id": "AA-MODEL-GEMMA-4-31B"
+          },
+          "v5_0_2": {
+            "index": 4.384,
+            "index_exact": 4.38438284215374,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 378.21,
+              "AutomationBench-AA": 0.0493,
+              "GDP.pdf": 0.06,
+              "FrontierCode-AA 2.0": 0,
+              "Terminal-Bench 4.1": 0,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.04,
+              "AA-Omniscience v1.1 accuracy": 0.1993,
+              "AA-Omniscience v1.1 non-hallucination": 0.1449,
+              "HLE-Diamond": 0.072
+            },
+            "reconstructed_index": 4.384,
+            "reconstruction_residual": 0.0,
+            "source_id": "D09-AA-MODEL-GEMMA-4-31B"
           }
         },
         {
@@ -1332,6 +1735,37 @@
             "reconstructed_index": null,
             "reconstruction_residual": null,
             "source_id": "AA-MODEL-GEMMA-4-31B-NON-REASONING"
+          },
+          "v5_0_2": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "AA-Briefcase v1.1",
+              "AutomationBench-AA",
+              "GDP.pdf",
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench 4.1",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.1": null,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": null
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "D09-AA-MODEL-GEMMA-4-31B"
           }
         }
       ],
@@ -1382,6 +1816,10 @@
         "v5_0_1": {
           "aa_slug": "mistral-medium-3-5",
           "index": 4.645
+        },
+        "v5_0_2": {
+          "aa_slug": "mistral-medium-3-5",
+          "index": 4.645
         }
       },
       "variants": [
@@ -1420,6 +1858,27 @@
             "reconstructed_index": 4.708,
             "reconstruction_residual": -0.063,
             "source_id": "AA-MODEL-MISTRAL-MEDIUM-3-5"
+          },
+          "v5_0_2": {
+            "index": 4.645,
+            "index_exact": 4.64508756526957,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 531.39,
+              "AutomationBench-AA": 0.063,
+              "GDP.pdf": 0.028,
+              "FrontierCode-AA 2.0": 0.0177,
+              "Terminal-Bench 4.1": 0,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.005,
+              "AA-Omniscience v1.1 accuracy": 0.2303,
+              "AA-Omniscience v1.1 non-hallucination": 0.1979,
+              "HLE-Diamond": 0.047
+            },
+            "reconstructed_index": 4.769,
+            "reconstruction_residual": -0.124,
+            "source_id": "D09-AA-MODEL-MISTRAL-MEDIUM-3-5"
           }
         }
       ],
@@ -1478,6 +1937,10 @@
         "v5_0_1": {
           "aa_slug": "mistral-large-4",
           "index": 26.125
+        },
+        "v5_0_2": {
+          "aa_slug": "mistral-large-4",
+          "index": 26.125
         }
       },
       "variants": [
@@ -1513,6 +1976,27 @@
             "reconstructed_index": 26.109,
             "reconstruction_residual": 0.016,
             "source_id": "AA-MODEL-MISTRAL-LARGE-4"
+          },
+          "v5_0_2": {
+            "index": 26.125,
+            "index_exact": 26.1249946754784,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1345.55,
+              "AutomationBench-AA": 0.5783,
+              "GDP.pdf": 0.176,
+              "FrontierCode-AA 2.0": 0.1496,
+              "Terminal-Bench 4.1": 0.2475,
+              "Terminal-Bench-Science 0.1": 0.0429,
+              "CritPt v2 (Hard Subset)": 0.27,
+              "AA-Omniscience v1.1 accuracy": 0.26,
+              "AA-Omniscience v1.1 non-hallucination": 0.718,
+              "HLE-Diamond": 0.173
+            },
+            "reconstructed_index": 26.095,
+            "reconstruction_residual": 0.03,
+            "source_id": "D09-AA-MODEL-MISTRAL-LARGE-4"
           }
         },
         {
@@ -1547,6 +2031,27 @@
             "reconstructed_index": 23.106,
             "reconstruction_residual": 0.022,
             "source_id": "AA-MODEL-MISTRAL-LARGE-4-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 23.077,
+            "index_exact": 23.0772271237215,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1185.5,
+              "AutomationBench-AA": 0.528,
+              "GDP.pdf": 0.168,
+              "FrontierCode-AA 2.0": 0.1332,
+              "Terminal-Bench 4.1": 0.2273,
+              "Terminal-Bench-Science 0.1": 0.0333,
+              "CritPt v2 (Hard Subset)": 0.225,
+              "AA-Omniscience v1.1 accuracy": 0.225,
+              "AA-Omniscience v1.1 non-hallucination": 0.7518,
+              "HLE-Diamond": 0.139
+            },
+            "reconstructed_index": 23.041,
+            "reconstruction_residual": 0.036,
+            "source_id": "D09-AA-MODEL-MISTRAL-LARGE-4"
           }
         }
       ],
@@ -1599,6 +2104,10 @@
         "v5_0_1": {
           "aa_slug": "muse-glimmer",
           "index": 6.341
+        },
+        "v5_0_2": {
+          "aa_slug": "muse-glimmer",
+          "index": 6.31
         }
       },
       "variants": [
@@ -1634,6 +2143,27 @@
             "reconstructed_index": 6.341,
             "reconstruction_residual": 0.0,
             "source_id": "AA-MODEL-MUSE-GLIMMER"
+          },
+          "v5_0_2": {
+            "index": 6.31,
+            "index_exact": 6.31022664307401,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 486.95,
+              "AutomationBench-AA": 0.0683,
+              "GDP.pdf": 0.1,
+              "FrontierCode-AA 2.0": 0.0127,
+              "Terminal-Bench 4.1": 0.0051,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.07,
+              "AA-Omniscience v1.1 accuracy": 0.2797,
+              "AA-Omniscience v1.1 non-hallucination": 0.1643,
+              "HLE-Diamond": 0.091
+            },
+            "reconstructed_index": 6.31,
+            "reconstruction_residual": 0.0,
+            "source_id": "D09-AA-MODEL-MUSE-GLIMMER"
           }
         }
       ],
@@ -1643,6 +2173,169 @@
         "repository_match": true,
         "catalog_revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
         "scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint. The catalog revision and the NVFP4/MXFP4/FP8 export variants are not established as the artifacts AA evaluated."
+      }
+    },
+    {
+      "key": "inkling-2-mini",
+      "role": "catalog",
+      "catalog_key": "inkling-2-mini",
+      "successor_of_catalog_key": null,
+      "successor_basis": null,
+      "aa_slug_history": null,
+      "aa_slug_history_source_ids": null,
+      "aa_release_slug": "inkling-2-mini",
+      "aa_release_name": "Inkling 2 Mini",
+      "creator": "Thinking Machines",
+      "aa_release_date": "2026-11-20",
+      "open_weights": true,
+      "aa_weights_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "aa_deprecated": false,
+      "aa_deprecated_to": null,
+      "aa_performance_data_source": {
+        "type": "firstParty",
+        "providerName": "Thinking Machines"
+      },
+      "aa_category_classification": {
+        "open_weights_category": "Open Weights",
+        "aa_license_name": "Apache 2.0",
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "creator_country": "US",
+        "scope": "AA classifications from the live December 9 model page.",
+        "source_ids": [
+          "inkling-2-mini-AA-V502",
+          "D09-AA-LEADERBOARD"
+        ]
+      },
+      "highest_published_variant": {
+        "v5_0": null,
+        "v5_0_1": null,
+        "v5_0_2": {
+          "aa_slug": "inkling-2-mini",
+          "index": 20.132
+        }
+      },
+      "variants": [
+        {
+          "aa_slug": "inkling-2-mini",
+          "aa_name": "Inkling 2 Mini",
+          "effort": "reasoning, no effort setting",
+          "is_reasoning": true,
+          "v5_0": null,
+          "v5_0_1": null,
+          "v5_0_2": {
+            "index": 20.132,
+            "index_exact": 20.1315214698783,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1263.39,
+              "AutomationBench-AA": 0.418,
+              "GDP.pdf": 0.168,
+              "FrontierCode-AA 2.0": 0.151,
+              "Terminal-Bench 4.1": 0.0556,
+              "Terminal-Bench-Science 0.1": 0.0143,
+              "CritPt v2 (Hard Subset)": 0.17,
+              "AA-Omniscience v1.1 accuracy": 0.2053,
+              "AA-Omniscience v1.1 non-hallucination": 0.6338,
+              "HLE-Diamond": 0.152
+            },
+            "reconstructed_index": 20.133,
+            "reconstruction_residual": -0.002,
+            "source_id": "inkling-2-mini-AA-V502"
+          }
+        }
+      ],
+      "identity_check": {
+        "catalog_hf_id": "thinkingmachines/Inkling-2-Mini",
+        "aa_weights_repository": "thinkingmachines/Inkling-2-Mini",
+        "repository_match": true,
+        "catalog_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint. The catalog revision and any quantized export variants are not established as the artifacts AA evaluated."
+      }
+    },
+    {
+      "key": "qwen4-35b-a3b",
+      "role": "catalog",
+      "catalog_key": "qwen4-35b-a3b",
+      "successor_of_catalog_key": "qwen3.8-27b",
+      "successor_basis": "AA live model page for qwen3-8-27b sets deprecated: true and release.deprecatedTo: 'qwen4-35b-a3b' (D09-AA-MODEL-QWEN3-8-27B).",
+      "aa_slug_history": null,
+      "aa_slug_history_source_ids": null,
+      "aa_release_slug": "qwen4-35b-a3b",
+      "aa_release_name": "Qwen4 35B A3B",
+      "creator": "Alibaba",
+      "aa_release_date": "2026-12-04",
+      "open_weights": true,
+      "aa_weights_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "aa_deprecated": false,
+      "aa_deprecated_to": null,
+      "aa_performance_data_source": {
+        "type": "firstParty",
+        "providerName": "Alibaba"
+      },
+      "aa_category_classification": {
+        "open_weights_category": "Open Weights",
+        "aa_license_name": "Apache 2.0",
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "creator_country": "CN",
+        "scope": "AA classifications from the live December 9 model page.",
+        "source_ids": [
+          "qwen4-35b-a3b-AA-V502",
+          "D09-AA-LEADERBOARD"
+        ]
+      },
+      "highest_published_variant": {
+        "v5_0": null,
+        "v5_0_1": null,
+        "v5_0_2": {
+          "aa_slug": "qwen4-35b-a3b",
+          "index": 24.715
+        }
+      },
+      "variants": [
+        {
+          "aa_slug": "qwen4-35b-a3b",
+          "aa_name": "Qwen4 35B A3B (Xhigh)",
+          "effort": "xhigh",
+          "is_reasoning": true,
+          "v5_0": null,
+          "v5_0_1": null,
+          "v5_0_2": {
+            "index": 24.715,
+            "index_exact": 24.714610711491,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1485.08,
+              "AutomationBench-AA": 0.5789,
+              "GDP.pdf": 0.156,
+              "FrontierCode-AA 2.0": 0.1606,
+              "Terminal-Bench 4.1": 0.2121,
+              "Terminal-Bench-Science 0.1": 0.0524,
+              "CritPt v2 (Hard Subset)": 0.135,
+              "AA-Omniscience v1.1 accuracy": 0.1893,
+              "AA-Omniscience v1.1 non-hallucination": 0.7956,
+              "HLE-Diamond": 0.111
+            },
+            "reconstructed_index": 24.709,
+            "reconstruction_residual": 0.005,
+            "source_id": "qwen4-35b-a3b-AA-V502"
+          }
+        }
+      ],
+      "identity_check": {
+        "catalog_hf_id": "Qwen/Qwen4-35B-A3B",
+        "aa_weights_repository": "Qwen/Qwen4-35B-A3B",
+        "repository_match": true,
+        "catalog_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint. The catalog revision and any quantized export variants are not established as the artifacts AA evaluated."
       }
     },
     {
@@ -1687,6 +2380,10 @@
         "v5_0_1": {
           "aa_slug": "claude-opus-5-5",
           "index": 59.106
+        },
+        "v5_0_2": {
+          "aa_slug": "claude-opus-5-5",
+          "index": 59.125
         }
       },
       "variants": [
@@ -1722,6 +2419,27 @@
             "reconstructed_index": 58.941,
             "reconstruction_residual": 0.165,
             "source_id": "AA-MODEL-CLAUDE-OPUS-5-5"
+          },
+          "v5_0_2": {
+            "index": 59.125,
+            "index_exact": 59.1249717392035,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1794.38,
+              "AutomationBench-AA": 0.6954,
+              "GDP.pdf": 0.262,
+              "FrontierCode-AA 2.0": 0.469,
+              "Terminal-Bench 4.1": 0.5909,
+              "Terminal-Bench-Science 0.1": 0.5905,
+              "CritPt v2 (Hard Subset)": 0.68,
+              "AA-Omniscience v1.1 accuracy": 0.655,
+              "AA-Omniscience v1.1 non-hallucination": 0.4966,
+              "HLE-Diamond": 0.679
+            },
+            "reconstructed_index": 58.919,
+            "reconstruction_residual": 0.206,
+            "source_id": "D09-AA-MODEL-CLAUDE-OPUS-5-5"
           }
         },
         {
@@ -1756,6 +2474,27 @@
             "reconstructed_index": 57.292,
             "reconstruction_residual": 0.152,
             "source_id": "AA-MODEL-CLAUDE-OPUS-5-5-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 57.515,
+            "index_exact": 57.5154105625052,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1755.46,
+              "AutomationBench-AA": 0.6495,
+              "GDP.pdf": 0.266,
+              "FrontierCode-AA 2.0": 0.4423,
+              "Terminal-Bench 4.1": 0.596,
+              "Terminal-Bench-Science 0.1": 0.619,
+              "CritPt v2 (Hard Subset)": 0.675,
+              "AA-Omniscience v1.1 accuracy": 0.6553,
+              "AA-Omniscience v1.1 non-hallucination": 0.3501,
+              "HLE-Diamond": 0.64
+            },
+            "reconstructed_index": 57.327,
+            "reconstruction_residual": 0.189,
+            "source_id": "D09-AA-MODEL-CLAUDE-OPUS-5-5"
           }
         },
         {
@@ -1790,6 +2529,27 @@
             "reconstructed_index": 51.669,
             "reconstruction_residual": 0.167,
             "source_id": "AA-MODEL-CLAUDE-OPUS-5-5-HIGH"
+          },
+          "v5_0_2": {
+            "index": 51.785,
+            "index_exact": 51.7854907722244,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1679.66,
+              "AutomationBench-AA": 0.6321,
+              "GDP.pdf": 0.288,
+              "FrontierCode-AA 2.0": 0.3593,
+              "Terminal-Bench 4.1": 0.5606,
+              "Terminal-Bench-Science 0.1": 0.4905,
+              "CritPt v2 (Hard Subset)": 0.595,
+              "AA-Omniscience v1.1 accuracy": 0.6483,
+              "AA-Omniscience v1.1 non-hallucination": 0.3611,
+              "HLE-Diamond": 0.556
+            },
+            "reconstructed_index": 51.599,
+            "reconstruction_residual": 0.186,
+            "source_id": "D09-AA-MODEL-CLAUDE-OPUS-5-5"
           }
         },
         {
@@ -1824,6 +2584,27 @@
             "reconstructed_index": 48.018,
             "reconstruction_residual": 0.191,
             "source_id": "AA-MODEL-CLAUDE-OPUS-5-5-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 48.259,
+            "index_exact": 48.2586075465741,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1614.05,
+              "AutomationBench-AA": 0.6122,
+              "GDP.pdf": 0.256,
+              "FrontierCode-AA 2.0": 0.3308,
+              "Terminal-Bench 4.1": 0.5303,
+              "Terminal-Bench-Science 0.1": 0.4333,
+              "CritPt v2 (Hard Subset)": 0.54,
+              "AA-Omniscience v1.1 accuracy": 0.639,
+              "AA-Omniscience v1.1 non-hallucination": 0.3315,
+              "HLE-Diamond": 0.514
+            },
+            "reconstructed_index": 48.049,
+            "reconstruction_residual": 0.21,
+            "source_id": "D09-AA-MODEL-CLAUDE-OPUS-5-5"
           }
         },
         {
@@ -1858,6 +2639,27 @@
             "reconstructed_index": 34.699,
             "reconstruction_residual": 0.054,
             "source_id": "AA-MODEL-CLAUDE-OPUS-5-5-LOW"
+          },
+          "v5_0_2": {
+            "index": 34.753,
+            "index_exact": 34.752785007759,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1276.6,
+              "AutomationBench-AA": 0.5293,
+              "GDP.pdf": 0.256,
+              "FrontierCode-AA 2.0": 0.1584,
+              "Terminal-Bench 4.1": 0.3131,
+              "Terminal-Bench-Science 0.1": 0.2429,
+              "CritPt v2 (Hard Subset)": 0.36,
+              "AA-Omniscience v1.1 accuracy": 0.6333,
+              "AA-Omniscience v1.1 non-hallucination": 0.3373,
+              "HLE-Diamond": 0.417
+            },
+            "reconstructed_index": 34.69,
+            "reconstruction_residual": 0.062,
+            "source_id": "D09-AA-MODEL-CLAUDE-OPUS-5-5"
           }
         }
       ]
@@ -1904,6 +2706,10 @@
         "v5_0_1": {
           "aa_slug": "claude-fable-5-1-xhigh",
           "index": 50.022
+        },
+        "v5_0_2": {
+          "aa_slug": "claude-fable-5-1-xhigh",
+          "index": 50.041
         }
       },
       "variants": [
@@ -1939,6 +2745,27 @@
             "reconstructed_index": 49.872,
             "reconstruction_residual": 0.149,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-1-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 50.041,
+            "index_exact": 50.0408215056713,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1647,
+              "AutomationBench-AA": 0.5777,
+              "GDP.pdf": 0.262,
+              "FrontierCode-AA 2.0": 0.3552,
+              "Terminal-Bench 4.1": 0.5556,
+              "Terminal-Bench-Science 0.1": 0.4048,
+              "CritPt v2 (Hard Subset)": 0.6,
+              "AA-Omniscience v1.1 accuracy": 0.6717,
+              "AA-Omniscience v1.1 non-hallucination": 0.3046,
+              "HLE-Diamond": 0.588
+            },
+            "reconstructed_index": 49.876,
+            "reconstruction_residual": 0.165,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-1-XHIGH"
           }
         },
         {
@@ -1973,6 +2800,27 @@
             "reconstructed_index": 49.102,
             "reconstruction_residual": 0.059,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-1"
+          },
+          "v5_0_2": {
+            "index": 49.278,
+            "index_exact": 49.2782199915657,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1668.3,
+              "AutomationBench-AA": 0.5938,
+              "GDP.pdf": 0.262,
+              "FrontierCode-AA 2.0": 0.314,
+              "Terminal-Bench 4.1": 0.5354,
+              "Terminal-Bench-Science 0.1": 0.4333,
+              "CritPt v2 (Hard Subset)": 0.525,
+              "AA-Omniscience v1.1 accuracy": 0.684,
+              "AA-Omniscience v1.1 non-hallucination": 0.2996,
+              "HLE-Diamond": 0.601
+            },
+            "reconstructed_index": 49.203,
+            "reconstruction_residual": 0.076,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-1-XHIGH"
           }
         },
         {
@@ -2007,6 +2855,27 @@
             "reconstructed_index": 47.059,
             "reconstruction_residual": 0.116,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-1-HIGH"
+          },
+          "v5_0_2": {
+            "index": 47.175,
+            "index_exact": 47.174988245604,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1575.84,
+              "AutomationBench-AA": 0.5532,
+              "GDP.pdf": 0.268,
+              "FrontierCode-AA 2.0": 0.303,
+              "Terminal-Bench 4.1": 0.5202,
+              "Terminal-Bench-Science 0.1": 0.3952,
+              "CritPt v2 (Hard Subset)": 0.62,
+              "AA-Omniscience v1.1 accuracy": 0.647,
+              "AA-Omniscience v1.1 non-hallucination": 0.2984,
+              "HLE-Diamond": 0.504
+            },
+            "reconstructed_index": 47.052,
+            "reconstruction_residual": 0.123,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-1-XHIGH"
           }
         },
         {
@@ -2041,6 +2910,27 @@
             "reconstructed_index": 43.034,
             "reconstruction_residual": 0.138,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-1-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 43.222,
+            "index_exact": 43.222102878789,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1521.97,
+              "AutomationBench-AA": 0.5466,
+              "GDP.pdf": 0.268,
+              "FrontierCode-AA 2.0": 0.2877,
+              "Terminal-Bench 4.1": 0.4545,
+              "Terminal-Bench-Science 0.1": 0.2905,
+              "CritPt v2 (Hard Subset)": 0.585,
+              "AA-Omniscience v1.1 accuracy": 0.6257,
+              "AA-Omniscience v1.1 non-hallucination": 0.3019,
+              "HLE-Diamond": 0.45
+            },
+            "reconstructed_index": 43.072,
+            "reconstruction_residual": 0.15,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-1-XHIGH"
           }
         },
         {
@@ -2075,6 +2965,27 @@
             "reconstructed_index": 38.584,
             "reconstruction_residual": 0.099,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-1-LOW"
+          },
+          "v5_0_2": {
+            "index": 38.684,
+            "index_exact": 38.683648810734,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1476.31,
+              "AutomationBench-AA": 0.5224,
+              "GDP.pdf": 0.28,
+              "FrontierCode-AA 2.0": 0.2284,
+              "Terminal-Bench 4.1": 0.404,
+              "Terminal-Bench-Science 0.1": 0.2143,
+              "CritPt v2 (Hard Subset)": 0.495,
+              "AA-Omniscience v1.1 accuracy": 0.5867,
+              "AA-Omniscience v1.1 non-hallucination": 0.4016,
+              "HLE-Diamond": 0.374
+            },
+            "reconstructed_index": 38.58,
+            "reconstruction_residual": 0.104,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-1-XHIGH"
           }
         }
       ]
@@ -2121,6 +3032,10 @@
         "v5_0_1": {
           "aa_slug": "claude-sonnet-5-5",
           "index": 54.541
+        },
+        "v5_0_2": {
+          "aa_slug": "claude-sonnet-5-5",
+          "index": 54.728
         }
       },
       "variants": [
@@ -2156,6 +3071,27 @@
             "reconstructed_index": 54.574,
             "reconstruction_residual": -0.032,
             "source_id": "AA-MODEL-CLAUDE-SONNET-5-5"
+          },
+          "v5_0_2": {
+            "index": 54.728,
+            "index_exact": 54.7282014953324,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1809.81,
+              "AutomationBench-AA": 0.7177,
+              "GDP.pdf": 0.258,
+              "FrontierCode-AA 2.0": 0.4194,
+              "Terminal-Bench 4.1": 0.6515,
+              "Terminal-Bench-Science 0.1": 0.5333,
+              "CritPt v2 (Hard Subset)": 0.59,
+              "AA-Omniscience v1.1 accuracy": 0.5147,
+              "AA-Omniscience v1.1 non-hallucination": 0.5673,
+              "HLE-Diamond": 0.533
+            },
+            "reconstructed_index": 54.721,
+            "reconstruction_residual": 0.008,
+            "source_id": "D09-AA-MODEL-CLAUDE-SONNET-5-5"
           }
         },
         {
@@ -2190,6 +3126,27 @@
             "reconstructed_index": 49.876,
             "reconstruction_residual": 0.048,
             "source_id": "AA-MODEL-CLAUDE-SONNET-5-5-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 49.874,
+            "index_exact": 49.8735277282191,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1733.6,
+              "AutomationBench-AA": 0.6552,
+              "GDP.pdf": 0.246,
+              "FrontierCode-AA 2.0": 0.3565,
+              "Terminal-Bench 4.1": 0.5657,
+              "Terminal-Bench-Science 0.1": 0.5238,
+              "CritPt v2 (Hard Subset)": 0.575,
+              "AA-Omniscience v1.1 accuracy": 0.509,
+              "AA-Omniscience v1.1 non-hallucination": 0.3829,
+              "HLE-Diamond": 0.441
+            },
+            "reconstructed_index": 49.784,
+            "reconstruction_residual": 0.09,
+            "source_id": "D09-AA-MODEL-CLAUDE-SONNET-5-5"
           }
         },
         {
@@ -2224,6 +3181,27 @@
             "reconstructed_index": 41.514,
             "reconstruction_residual": 0.001,
             "source_id": "AA-MODEL-CLAUDE-SONNET-5-5-HIGH"
+          },
+          "v5_0_2": {
+            "index": 41.484,
+            "index_exact": 41.4835446931087,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1631.89,
+              "AutomationBench-AA": 0.5943,
+              "GDP.pdf": 0.252,
+              "FrontierCode-AA 2.0": 0.2553,
+              "Terminal-Bench 4.1": 0.4394,
+              "Terminal-Bench-Science 0.1": 0.3429,
+              "CritPt v2 (Hard Subset)": 0.515,
+              "AA-Omniscience v1.1 accuracy": 0.5033,
+              "AA-Omniscience v1.1 non-hallucination": 0.3638,
+              "HLE-Diamond": 0.338
+            },
+            "reconstructed_index": 41.469,
+            "reconstruction_residual": 0.015,
+            "source_id": "D09-AA-MODEL-CLAUDE-SONNET-5-5"
           }
         },
         {
@@ -2258,6 +3236,27 @@
             "reconstructed_index": 30.647,
             "reconstruction_residual": 0.173,
             "source_id": "AA-MODEL-CLAUDE-SONNET-5-5-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 30.87,
+            "index_exact": 30.8700572653482,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1436.29,
+              "AutomationBench-AA": 0.5491,
+              "GDP.pdf": 0.202,
+              "FrontierCode-AA 2.0": 0.1097,
+              "Terminal-Bench 4.1": 0.303,
+              "Terminal-Bench-Science 0.1": 0.1619,
+              "CritPt v2 (Hard Subset)": 0.335,
+              "AA-Omniscience v1.1 accuracy": 0.4577,
+              "AA-Omniscience v1.1 non-hallucination": 0.4997,
+              "HLE-Diamond": 0.238
+            },
+            "reconstructed_index": 30.687,
+            "reconstruction_residual": 0.183,
+            "source_id": "D09-AA-MODEL-CLAUDE-SONNET-5-5"
           }
         },
         {
@@ -2292,6 +3291,27 @@
             "reconstructed_index": 25.618,
             "reconstruction_residual": 0.032,
             "source_id": "AA-MODEL-CLAUDE-SONNET-5-5-LOW"
+          },
+          "v5_0_2": {
+            "index": 25.599,
+            "index_exact": 25.599199499284,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1266.82,
+              "AutomationBench-AA": 0.4942,
+              "GDP.pdf": 0.16,
+              "FrontierCode-AA 2.0": 0.0713,
+              "Terminal-Bench 4.1": 0.202,
+              "Terminal-Bench-Science 0.1": 0.1048,
+              "CritPt v2 (Hard Subset)": 0.26,
+              "AA-Omniscience v1.1 accuracy": 0.46,
+              "AA-Omniscience v1.1 non-hallucination": 0.5235,
+              "HLE-Diamond": 0.206
+            },
+            "reconstructed_index": 25.56,
+            "reconstruction_residual": 0.039,
+            "source_id": "D09-AA-MODEL-CLAUDE-SONNET-5-5"
           }
         }
       ]
@@ -2338,6 +3358,10 @@
         "v5_0_1": {
           "aa_slug": "gpt-6-astra",
           "index": 56.854
+        },
+        "v5_0_2": {
+          "aa_slug": "gpt-6-astra",
+          "index": 56.854
         }
       },
       "variants": [
@@ -2373,6 +3397,27 @@
             "reconstructed_index": 56.854,
             "reconstruction_residual": 0.0,
             "source_id": "AA-MODEL-GPT-6-ASTRA"
+          },
+          "v5_0_2": {
+            "index": 56.854,
+            "index_exact": 56.8538559596797,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1569.91,
+              "AutomationBench-AA": 0.6849,
+              "GDP.pdf": 0.31,
+              "FrontierCode-AA 2.0": 0.4237,
+              "Terminal-Bench 4.1": 0.5909,
+              "Terminal-Bench-Science 0.1": 0.6333,
+              "CritPt v2 (Hard Subset)": 0.705,
+              "AA-Omniscience v1.1 accuracy": 0.6157,
+              "AA-Omniscience v1.1 non-hallucination": 0.5022,
+              "HLE-Diamond": 0.638
+            },
+            "reconstructed_index": 56.862,
+            "reconstruction_residual": -0.008,
+            "source_id": "D09-AA-MODEL-GPT-6-ASTRA"
           }
         },
         {
@@ -2407,6 +3452,27 @@
             "reconstructed_index": 55.306,
             "reconstruction_residual": 0.0,
             "source_id": "AA-MODEL-GPT-6-ASTRA-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 55.356,
+            "index_exact": 55.3562519074731,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1545.12,
+              "AutomationBench-AA": 0.6718,
+              "GDP.pdf": 0.322,
+              "FrontierCode-AA 2.0": 0.414,
+              "Terminal-Bench 4.1": 0.601,
+              "Terminal-Bench-Science 0.1": 0.5476,
+              "CritPt v2 (Hard Subset)": 0.71,
+              "AA-Omniscience v1.1 accuracy": 0.6103,
+              "AA-Omniscience v1.1 non-hallucination": 0.5543,
+              "HLE-Diamond": 0.615
+            },
+            "reconstructed_index": 55.367,
+            "reconstruction_residual": -0.011,
+            "source_id": "D09-AA-MODEL-GPT-6-ASTRA"
           }
         },
         {
@@ -2441,6 +3507,27 @@
             "reconstructed_index": 54.821,
             "reconstruction_residual": 0.029,
             "source_id": "AA-MODEL-GPT-6-ASTRA-HIGH"
+          },
+          "v5_0_2": {
+            "index": 54.9,
+            "index_exact": 54.900343373011,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1503.73,
+              "AutomationBench-AA": 0.6661,
+              "GDP.pdf": 0.31,
+              "FrontierCode-AA 2.0": 0.4014,
+              "Terminal-Bench 4.1": 0.5455,
+              "Terminal-Bench-Science 0.1": 0.5952,
+              "CritPt v2 (Hard Subset)": 0.715,
+              "AA-Omniscience v1.1 accuracy": 0.611,
+              "AA-Omniscience v1.1 non-hallucination": 0.575,
+              "HLE-Diamond": 0.593
+            },
+            "reconstructed_index": 54.877,
+            "reconstruction_residual": 0.023,
+            "source_id": "D09-AA-MODEL-GPT-6-ASTRA"
           }
         },
         {
@@ -2475,6 +3562,27 @@
             "reconstructed_index": 51.578,
             "reconstruction_residual": -0.023,
             "source_id": "AA-MODEL-GPT-6-ASTRA-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 51.706,
+            "index_exact": 51.7063545379264,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1461.18,
+              "AutomationBench-AA": 0.6459,
+              "GDP.pdf": 0.304,
+              "FrontierCode-AA 2.0": 0.3658,
+              "Terminal-Bench 4.1": 0.5101,
+              "Terminal-Bench-Science 0.1": 0.5333,
+              "CritPt v2 (Hard Subset)": 0.72,
+              "AA-Omniscience v1.1 accuracy": 0.5963,
+              "AA-Omniscience v1.1 non-hallucination": 0.5483,
+              "HLE-Diamond": 0.527
+            },
+            "reconstructed_index": 51.721,
+            "reconstruction_residual": -0.015,
+            "source_id": "D09-AA-MODEL-GPT-6-ASTRA"
           }
         },
         {
@@ -2509,6 +3617,27 @@
             "reconstructed_index": 43.304,
             "reconstruction_residual": 0.031,
             "source_id": "AA-MODEL-GPT-6-ASTRA-LOW"
+          },
+          "v5_0_2": {
+            "index": 43.486,
+            "index_exact": 43.4864974743676,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1255.45,
+              "AutomationBench-AA": 0.591,
+              "GDP.pdf": 0.304,
+              "FrontierCode-AA 2.0": 0.2622,
+              "Terminal-Bench 4.1": 0.4343,
+              "Terminal-Bench-Science 0.1": 0.3714,
+              "CritPt v2 (Hard Subset)": 0.63,
+              "AA-Omniscience v1.1 accuracy": 0.586,
+              "AA-Omniscience v1.1 non-hallucination": 0.558,
+              "HLE-Diamond": 0.451
+            },
+            "reconstructed_index": 43.448,
+            "reconstruction_residual": 0.039,
+            "source_id": "D09-AA-MODEL-GPT-6-ASTRA"
           }
         }
       ]
@@ -2555,6 +3684,10 @@
         "v5_0_1": {
           "aa_slug": "gpt-6-1-sol",
           "index": 54.609
+        },
+        "v5_0_2": {
+          "aa_slug": "gpt-6-1-sol",
+          "index": 54.659
         }
       },
       "variants": [
@@ -2590,6 +3723,27 @@
             "reconstructed_index": 54.554,
             "reconstruction_residual": 0.055,
             "source_id": "AA-MODEL-GPT-6-1-SOL"
+          },
+          "v5_0_2": {
+            "index": 54.659,
+            "index_exact": 54.6592388643199,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1557.12,
+              "AutomationBench-AA": 0.6487,
+              "GDP.pdf": 0.31,
+              "FrontierCode-AA 2.0": 0.4063,
+              "Terminal-Bench 4.1": 0.5657,
+              "Terminal-Bench-Science 0.1": 0.581,
+              "CritPt v2 (Hard Subset)": 0.695,
+              "AA-Omniscience v1.1 accuracy": 0.6183,
+              "AA-Omniscience v1.1 non-hallucination": 0.4812,
+              "HLE-Diamond": 0.588
+            },
+            "reconstructed_index": 54.606,
+            "reconstruction_residual": 0.053,
+            "source_id": "D09-AA-MODEL-GPT-6-1-SOL"
           }
         },
         {
@@ -2624,6 +3778,27 @@
             "reconstructed_index": 52.439,
             "reconstruction_residual": 0.019,
             "source_id": "AA-MODEL-GPT-6-1-SOL-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 52.408,
+            "index_exact": 52.407714202786,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1506.55,
+              "AutomationBench-AA": 0.6657,
+              "GDP.pdf": 0.318,
+              "FrontierCode-AA 2.0": 0.3852,
+              "Terminal-Bench 4.1": 0.5354,
+              "Terminal-Bench-Science 0.1": 0.5048,
+              "CritPt v2 (Hard Subset)": 0.695,
+              "AA-Omniscience v1.1 accuracy": 0.6107,
+              "AA-Omniscience v1.1 non-hallucination": 0.5197,
+              "HLE-Diamond": 0.558
+            },
+            "reconstructed_index": 52.406,
+            "reconstruction_residual": 0.002,
+            "source_id": "D09-AA-MODEL-GPT-6-1-SOL"
           }
         },
         {
@@ -2658,6 +3833,27 @@
             "reconstructed_index": 50.31,
             "reconstruction_residual": 0.019,
             "source_id": "AA-MODEL-GPT-6-1-SOL-HIGH"
+          },
+          "v5_0_2": {
+            "index": 50.279,
+            "index_exact": 50.2786181431485,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1469.63,
+              "AutomationBench-AA": 0.645,
+              "GDP.pdf": 0.32,
+              "FrontierCode-AA 2.0": 0.3674,
+              "Terminal-Bench 4.1": 0.5101,
+              "Terminal-Bench-Science 0.1": 0.4619,
+              "CritPt v2 (Hard Subset)": 0.685,
+              "AA-Omniscience v1.1 accuracy": 0.604,
+              "AA-Omniscience v1.1 non-hallucination": 0.5101,
+              "HLE-Diamond": 0.519
+            },
+            "reconstructed_index": 50.268,
+            "reconstruction_residual": 0.011,
+            "source_id": "D09-AA-MODEL-GPT-6-1-SOL"
           }
         },
         {
@@ -2692,6 +3888,27 @@
             "reconstructed_index": 46.316,
             "reconstruction_residual": 0.031,
             "source_id": "AA-MODEL-GPT-6-1-SOL-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 46.347,
+            "index_exact": 46.3468797067114,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1358.73,
+              "AutomationBench-AA": 0.6257,
+              "GDP.pdf": 0.3,
+              "FrontierCode-AA 2.0": 0.3339,
+              "Terminal-Bench 4.1": 0.4798,
+              "Terminal-Bench-Science 0.1": 0.3714,
+              "CritPt v2 (Hard Subset)": 0.67,
+              "AA-Omniscience v1.1 accuracy": 0.596,
+              "AA-Omniscience v1.1 non-hallucination": 0.519,
+              "HLE-Diamond": 0.46
+            },
+            "reconstructed_index": 46.302,
+            "reconstruction_residual": 0.045,
+            "source_id": "D09-AA-MODEL-GPT-6-1-SOL"
           }
         },
         {
@@ -2726,6 +3943,27 @@
             "reconstructed_index": 34.775,
             "reconstruction_residual": 0.027,
             "source_id": "AA-MODEL-GPT-6-1-SOL-LOW"
+          },
+          "v5_0_2": {
+            "index": 34.803,
+            "index_exact": 34.8029244314559,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1115.57,
+              "AutomationBench-AA": 0.5257,
+              "GDP.pdf": 0.27,
+              "FrontierCode-AA 2.0": 0.2016,
+              "Terminal-Bench 4.1": 0.3081,
+              "Terminal-Bench-Science 0.1": 0.1095,
+              "CritPt v2 (Hard Subset)": 0.625,
+              "AA-Omniscience v1.1 accuracy": 0.5863,
+              "AA-Omniscience v1.1 non-hallucination": 0.5012,
+              "HLE-Diamond": 0.382
+            },
+            "reconstructed_index": 34.782,
+            "reconstruction_residual": 0.021,
+            "source_id": "D09-AA-MODEL-GPT-6-1-SOL"
           }
         }
       ]
@@ -2774,6 +4012,10 @@
         "v5_0_1": {
           "aa_slug": "gemini-4-carbon",
           "index": 60.026
+        },
+        "v5_0_2": {
+          "aa_slug": "gemini-4-carbon",
+          "index": 60.127
         }
       },
       "variants": [
@@ -2809,6 +4051,27 @@
             "reconstructed_index": 60.02,
             "reconstruction_residual": 0.006,
             "source_id": "AA-MODEL-GEMINI-4-CARBON"
+          },
+          "v5_0_2": {
+            "index": 60.127,
+            "index_exact": 60.1267489305361,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1610.63,
+              "AutomationBench-AA": 0.7782,
+              "GDP.pdf": 0.284,
+              "FrontierCode-AA 2.0": 0.4056,
+              "Terminal-Bench 4.1": 0.6616,
+              "Terminal-Bench-Science 0.1": 0.6476,
+              "CritPt v2 (Hard Subset)": 0.69,
+              "AA-Omniscience v1.1 accuracy": 0.5827,
+              "AA-Omniscience v1.1 non-hallucination": 0.8858,
+              "HLE-Diamond": 0.691
+            },
+            "reconstructed_index": 60.121,
+            "reconstruction_residual": 0.006,
+            "source_id": "D09-AA-MODEL-GEMINI-4-CARBON"
           }
         },
         {
@@ -2843,6 +4106,27 @@
             "reconstructed_index": 58.28,
             "reconstruction_residual": -0.021,
             "source_id": "AA-MODEL-GEMINI-4-CARBON-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 58.36,
+            "index_exact": 58.3597925032889,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1601.74,
+              "AutomationBench-AA": 0.776,
+              "GDP.pdf": 0.296,
+              "FrontierCode-AA 2.0": 0.3945,
+              "Terminal-Bench 4.1": 0.6162,
+              "Terminal-Bench-Science 0.1": 0.6238,
+              "CritPt v2 (Hard Subset)": 0.69,
+              "AA-Omniscience v1.1 accuracy": 0.4893,
+              "AA-Omniscience v1.1 non-hallucination": 0.9576,
+              "HLE-Diamond": 0.674
+            },
+            "reconstructed_index": 58.381,
+            "reconstruction_residual": -0.021,
+            "source_id": "D09-AA-MODEL-GEMINI-4-CARBON"
           }
         },
         {
@@ -2877,6 +4161,27 @@
             "reconstructed_index": 54.223,
             "reconstruction_residual": -0.002,
             "source_id": "AA-MODEL-GEMINI-4-CARBON-LOW"
+          },
+          "v5_0_2": {
+            "index": 54.17,
+            "index_exact": 54.1701063997873,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1567.14,
+              "AutomationBench-AA": 0.6346,
+              "GDP.pdf": 0.286,
+              "FrontierCode-AA 2.0": 0.2962,
+              "Terminal-Bench 4.1": 0.6212,
+              "Terminal-Bench-Science 0.1": 0.619,
+              "CritPt v2 (Hard Subset)": 0.65,
+              "AA-Omniscience v1.1 accuracy": 0.4923,
+              "AA-Omniscience v1.1 non-hallucination": 0.8024,
+              "HLE-Diamond": 0.619
+            },
+            "reconstructed_index": 54.172,
+            "reconstruction_residual": -0.002,
+            "source_id": "D09-AA-MODEL-GEMINI-4-CARBON"
           }
         }
       ]
@@ -2923,6 +4228,10 @@
         "v5_0_1": {
           "aa_slug": "gemini-4-argon",
           "index": 50.412
+        },
+        "v5_0_2": {
+          "aa_slug": "gemini-4-argon",
+          "index": 50.513
         }
       },
       "variants": [
@@ -2958,6 +4267,27 @@
             "reconstructed_index": 50.383,
             "reconstruction_residual": 0.029,
             "source_id": "AA-MODEL-GEMINI-4-ARGON"
+          },
+          "v5_0_2": {
+            "index": 50.513,
+            "index_exact": 50.513203691549,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1483.02,
+              "AutomationBench-AA": 0.7751,
+              "GDP.pdf": 0.218,
+              "FrontierCode-AA 2.0": 0.2571,
+              "Terminal-Bench 4.1": 0.5808,
+              "Terminal-Bench-Science 0.1": 0.5286,
+              "CritPt v2 (Hard Subset)": 0.525,
+              "AA-Omniscience v1.1 accuracy": 0.483,
+              "AA-Omniscience v1.1 non-hallucination": 0.9574,
+              "HLE-Diamond": 0.567
+            },
+            "reconstructed_index": 50.468,
+            "reconstruction_residual": 0.045,
+            "source_id": "D09-AA-MODEL-GEMINI-4-ARGON"
           }
         },
         {
@@ -2990,6 +4320,27 @@
             "reconstructed_index": 47.59,
             "reconstruction_residual": 0.014,
             "source_id": "AA-MODEL-GEMINI-4-ARGON-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 47.705,
+            "index_exact": 47.7050699299147,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1465.21,
+              "AutomationBench-AA": 0.7582,
+              "GDP.pdf": 0.256,
+              "FrontierCode-AA 2.0": 0.2502,
+              "Terminal-Bench 4.1": 0.5606,
+              "Terminal-Bench-Science 0.1": 0.4857,
+              "CritPt v2 (Hard Subset)": 0.535,
+              "AA-Omniscience v1.1 accuracy": 0.4897,
+              "AA-Omniscience v1.1 non-hallucination": 0.8459,
+              "HLE-Diamond": 0.425
+            },
+            "reconstructed_index": 47.68,
+            "reconstruction_residual": 0.025,
+            "source_id": "D09-AA-MODEL-GEMINI-4-ARGON"
           }
         }
       ]
@@ -3033,6 +4384,10 @@
         "v5_0_1": {
           "aa_slug": "claude-fable-5-2",
           "index": 64.564
+        },
+        "v5_0_2": {
+          "aa_slug": "claude-fable-5-2",
+          "index": 64.766
         }
       },
       "variants": [
@@ -3066,6 +4421,27 @@
             "reconstructed_index": 64.56,
             "reconstruction_residual": 0.004,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-2"
+          },
+          "v5_0_2": {
+            "index": 64.766,
+            "index_exact": 64.7656159586463,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1779.14,
+              "AutomationBench-AA": 0.7642,
+              "GDP.pdf": 0.242,
+              "FrontierCode-AA 2.0": 0.4876,
+              "Terminal-Bench 4.1": 0.6162,
+              "Terminal-Bench-Science 0.1": 0.7333,
+              "CritPt v2 (Hard Subset)": 0.765,
+              "AA-Omniscience v1.1 accuracy": 0.7913,
+              "AA-Omniscience v1.1 non-hallucination": 0.4073,
+              "HLE-Diamond": 0.802
+            },
+            "reconstructed_index": 64.72,
+            "reconstruction_residual": 0.045,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-2"
           }
         },
         {
@@ -3098,6 +4474,27 @@
             "reconstructed_index": 62.213,
             "reconstruction_residual": 0.004,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-2-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 62.217,
+            "index_exact": 62.2167392403357,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1734.2,
+              "AutomationBench-AA": 0.7416,
+              "GDP.pdf": 0.214,
+              "FrontierCode-AA 2.0": 0.4758,
+              "Terminal-Bench 4.1": 0.6162,
+              "Terminal-Bench-Science 0.1": 0.6762,
+              "CritPt v2 (Hard Subset)": 0.735,
+              "AA-Omniscience v1.1 accuracy": 0.7803,
+              "AA-Omniscience v1.1 non-hallucination": 0.3961,
+              "HLE-Diamond": 0.758
+            },
+            "reconstructed_index": 62.19,
+            "reconstruction_residual": 0.027,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-2"
           }
         },
         {
@@ -3130,6 +4527,27 @@
             "reconstructed_index": 61.819,
             "reconstruction_residual": 0.003,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-2-HIGH"
+          },
+          "v5_0_2": {
+            "index": 61.872,
+            "index_exact": 61.8723835945334,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1674.36,
+              "AutomationBench-AA": 0.7136,
+              "GDP.pdf": 0.218,
+              "FrontierCode-AA 2.0": 0.4913,
+              "Terminal-Bench 4.1": 0.601,
+              "Terminal-Bench-Science 0.1": 0.7,
+              "CritPt v2 (Hard Subset)": 0.73,
+              "AA-Omniscience v1.1 accuracy": 0.7723,
+              "AA-Omniscience v1.1 non-hallucination": 0.4202,
+              "HLE-Diamond": 0.738
+            },
+            "reconstructed_index": 61.849,
+            "reconstruction_residual": 0.023,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-2"
           }
         },
         {
@@ -3162,6 +4580,27 @@
             "reconstructed_index": 56.369,
             "reconstruction_residual": 0.039,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-2-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 56.322,
+            "index_exact": 56.3220356596468,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1621.41,
+              "AutomationBench-AA": 0.6882,
+              "GDP.pdf": 0.238,
+              "FrontierCode-AA 2.0": 0.413,
+              "Terminal-Bench 4.1": 0.5455,
+              "Terminal-Bench-Science 0.1": 0.6048,
+              "CritPt v2 (Hard Subset)": 0.615,
+              "AA-Omniscience v1.1 accuracy": 0.7697,
+              "AA-Omniscience v1.1 non-hallucination": 0.4153,
+              "HLE-Diamond": 0.663
+            },
+            "reconstructed_index": 56.316,
+            "reconstruction_residual": 0.006,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-2"
           }
         },
         {
@@ -3194,6 +4633,27 @@
             "reconstructed_index": 53.892,
             "reconstruction_residual": 0.033,
             "source_id": "AA-MODEL-CLAUDE-FABLE-5-2-LOW"
+          },
+          "v5_0_2": {
+            "index": 53.892,
+            "index_exact": 53.8923138799182,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1564.34,
+              "AutomationBench-AA": 0.68,
+              "GDP.pdf": 0.268,
+              "FrontierCode-AA 2.0": 0.3844,
+              "Terminal-Bench 4.1": 0.5455,
+              "Terminal-Bench-Science 0.1": 0.5381,
+              "CritPt v2 (Hard Subset)": 0.6,
+              "AA-Omniscience v1.1 accuracy": 0.763,
+              "AA-Omniscience v1.1 non-hallucination": 0.436,
+              "HLE-Diamond": 0.608
+            },
+            "reconstructed_index": 53.904,
+            "reconstruction_residual": -0.012,
+            "source_id": "D09-AA-MODEL-CLAUDE-FABLE-5-2"
           }
         }
       ]
@@ -3237,6 +4697,10 @@
         "v5_0_1": {
           "aa_slug": "gpt-6-2-astra",
           "index": 62.139
+        },
+        "v5_0_2": {
+          "aa_slug": "gpt-6-2-astra",
+          "index": 62.189
         }
       },
       "variants": [
@@ -3270,6 +4734,27 @@
             "reconstructed_index": 62.138,
             "reconstruction_residual": 0.001,
             "source_id": "AA-MODEL-GPT-6-2-ASTRA"
+          },
+          "v5_0_2": {
+            "index": 62.189,
+            "index_exact": 62.189304109902,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1641.18,
+              "AutomationBench-AA": 0.7725,
+              "GDP.pdf": 0.298,
+              "FrontierCode-AA 2.0": 0.4538,
+              "Terminal-Bench 4.1": 0.6465,
+              "Terminal-Bench-Science 0.1": 0.781,
+              "CritPt v2 (Hard Subset)": 0.715,
+              "AA-Omniscience v1.1 accuracy": 0.6857,
+              "AA-Omniscience v1.1 non-hallucination": 0.4093,
+              "HLE-Diamond": 0.722
+            },
+            "reconstructed_index": 62.171,
+            "reconstruction_residual": 0.019,
+            "source_id": "D09-AA-MODEL-GPT-6-2-ASTRA"
           }
         },
         {
@@ -3302,6 +4787,27 @@
             "reconstructed_index": 61.567,
             "reconstruction_residual": -0.007,
             "source_id": "AA-MODEL-GPT-6-2-ASTRA-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 61.762,
+            "index_exact": 61.762252739159,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1592.62,
+              "AutomationBench-AA": 0.7606,
+              "GDP.pdf": 0.28,
+              "FrontierCode-AA 2.0": 0.4895,
+              "Terminal-Bench 4.1": 0.6616,
+              "Terminal-Bench-Science 0.1": 0.7857,
+              "CritPt v2 (Hard Subset)": 0.705,
+              "AA-Omniscience v1.1 accuracy": 0.672,
+              "AA-Omniscience v1.1 non-hallucination": 0.4228,
+              "HLE-Diamond": 0.673
+            },
+            "reconstructed_index": 61.756,
+            "reconstruction_residual": 0.006,
+            "source_id": "D09-AA-MODEL-GPT-6-2-ASTRA"
           }
         },
         {
@@ -3334,6 +4840,27 @@
             "reconstructed_index": 60.092,
             "reconstruction_residual": -0.004,
             "source_id": "AA-MODEL-GPT-6-2-ASTRA-HIGH"
+          },
+          "v5_0_2": {
+            "index": 60.29,
+            "index_exact": 60.2902482358449,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1568.47,
+              "AutomationBench-AA": 0.7602,
+              "GDP.pdf": 0.286,
+              "FrontierCode-AA 2.0": 0.4713,
+              "Terminal-Bench 4.1": 0.6212,
+              "Terminal-Bench-Science 0.1": 0.7524,
+              "CritPt v2 (Hard Subset)": 0.715,
+              "AA-Omniscience v1.1 accuracy": 0.6633,
+              "AA-Omniscience v1.1 non-hallucination": 0.4188,
+              "HLE-Diamond": 0.659
+            },
+            "reconstructed_index": 60.279,
+            "reconstruction_residual": 0.011,
+            "source_id": "D09-AA-MODEL-GPT-6-2-ASTRA"
           }
         },
         {
@@ -3366,6 +4893,27 @@
             "reconstructed_index": 56.989,
             "reconstruction_residual": 0.01,
             "source_id": "AA-MODEL-GPT-6-2-ASTRA-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 57.049,
+            "index_exact": 57.0491302643707,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1403.91,
+              "AutomationBench-AA": 0.7283,
+              "GDP.pdf": 0.284,
+              "FrontierCode-AA 2.0": 0.4656,
+              "Terminal-Bench 4.1": 0.5909,
+              "Terminal-Bench-Science 0.1": 0.7476,
+              "CritPt v2 (Hard Subset)": 0.675,
+              "AA-Omniscience v1.1 accuracy": 0.6417,
+              "AA-Omniscience v1.1 non-hallucination": 0.4586,
+              "HLE-Diamond": 0.56
+            },
+            "reconstructed_index": 57.008,
+            "reconstruction_residual": 0.041,
+            "source_id": "D09-AA-MODEL-GPT-6-2-ASTRA"
           }
         },
         {
@@ -3398,6 +4946,27 @@
             "reconstructed_index": 45.655,
             "reconstruction_residual": -0.005,
             "source_id": "AA-MODEL-GPT-6-2-ASTRA-LOW"
+          },
+          "v5_0_2": {
+            "index": 45.65,
+            "index_exact": 45.6504174923967,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1039.42,
+              "AutomationBench-AA": 0.6857,
+              "GDP.pdf": 0.28,
+              "FrontierCode-AA 2.0": 0.3266,
+              "Terminal-Bench 4.1": 0.5101,
+              "Terminal-Bench-Science 0.1": 0.5095,
+              "CritPt v2 (Hard Subset)": 0.61,
+              "AA-Omniscience v1.1 accuracy": 0.6063,
+              "AA-Omniscience v1.1 non-hallucination": 0.442,
+              "HLE-Diamond": 0.477
+            },
+            "reconstructed_index": 45.661,
+            "reconstruction_residual": -0.011,
+            "source_id": "D09-AA-MODEL-GPT-6-2-ASTRA"
           }
         }
       ]
@@ -3441,6 +5010,10 @@
         "v5_0_1": {
           "aa_slug": "gpt-6-2-sol",
           "index": 57.258
+        },
+        "v5_0_2": {
+          "aa_slug": "gpt-6-2-sol",
+          "index": 57.258
         }
       },
       "variants": [
@@ -3474,6 +5047,27 @@
             "reconstructed_index": 57.256,
             "reconstruction_residual": 0.001,
             "source_id": "AA-MODEL-GPT-6-2-SOL"
+          },
+          "v5_0_2": {
+            "index": 57.258,
+            "index_exact": 57.2576209885477,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1610.56,
+              "AutomationBench-AA": 0.7128,
+              "GDP.pdf": 0.3,
+              "FrontierCode-AA 2.0": 0.4438,
+              "Terminal-Bench 4.1": 0.601,
+              "Terminal-Bench-Science 0.1": 0.6762,
+              "CritPt v2 (Hard Subset)": 0.625,
+              "AA-Omniscience v1.1 accuracy": 0.6163,
+              "AA-Omniscience v1.1 non-hallucination": 0.4457,
+              "HLE-Diamond": 0.64
+            },
+            "reconstructed_index": 57.245,
+            "reconstruction_residual": 0.013,
+            "source_id": "D09-AA-MODEL-GPT-6-2-SOL"
           }
         },
         {
@@ -3506,6 +5100,27 @@
             "reconstructed_index": 55.755,
             "reconstruction_residual": -0.02,
             "source_id": "AA-MODEL-GPT-6-2-SOL-XHIGH"
+          },
+          "v5_0_2": {
+            "index": 55.634,
+            "index_exact": 55.6340966236337,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1576.02,
+              "AutomationBench-AA": 0.7055,
+              "GDP.pdf": 0.284,
+              "FrontierCode-AA 2.0": 0.4275,
+              "Terminal-Bench 4.1": 0.5505,
+              "Terminal-Bench-Science 0.1": 0.6667,
+              "CritPt v2 (Hard Subset)": 0.625,
+              "AA-Omniscience v1.1 accuracy": 0.607,
+              "AA-Omniscience v1.1 non-hallucination": 0.4377,
+              "HLE-Diamond": 0.618
+            },
+            "reconstructed_index": 55.624,
+            "reconstruction_residual": 0.01,
+            "source_id": "D09-AA-MODEL-GPT-6-2-SOL"
           }
         },
         {
@@ -3538,6 +5153,27 @@
             "reconstructed_index": 54.898,
             "reconstruction_residual": -0.008,
             "source_id": "AA-MODEL-GPT-6-2-SOL-HIGH"
+          },
+          "v5_0_2": {
+            "index": 54.839,
+            "index_exact": 54.8393607736891,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1539.69,
+              "AutomationBench-AA": 0.6985,
+              "GDP.pdf": 0.288,
+              "FrontierCode-AA 2.0": 0.4022,
+              "Terminal-Bench 4.1": 0.5808,
+              "Terminal-Bench-Science 0.1": 0.6762,
+              "CritPt v2 (Hard Subset)": 0.615,
+              "AA-Omniscience v1.1 accuracy": 0.6143,
+              "AA-Omniscience v1.1 non-hallucination": 0.4002,
+              "HLE-Diamond": 0.583
+            },
+            "reconstructed_index": 54.839,
+            "reconstruction_residual": 0.0,
+            "source_id": "D09-AA-MODEL-GPT-6-2-SOL"
           }
         },
         {
@@ -3570,6 +5206,27 @@
             "reconstructed_index": 52.652,
             "reconstruction_residual": 0.025,
             "source_id": "AA-MODEL-GPT-6-2-SOL-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 52.425,
+            "index_exact": 52.4252053351351,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1493.58,
+              "AutomationBench-AA": 0.7028,
+              "GDP.pdf": 0.292,
+              "FrontierCode-AA 2.0": 0.414,
+              "Terminal-Bench 4.1": 0.5354,
+              "Terminal-Bench-Science 0.1": 0.6048,
+              "CritPt v2 (Hard Subset)": 0.64,
+              "AA-Omniscience v1.1 accuracy": 0.5917,
+              "AA-Omniscience v1.1 non-hallucination": 0.3886,
+              "HLE-Diamond": 0.507
+            },
+            "reconstructed_index": 52.39,
+            "reconstruction_residual": 0.035,
+            "source_id": "D09-AA-MODEL-GPT-6-2-SOL"
           }
         },
         {
@@ -3602,6 +5259,27 @@
             "reconstructed_index": 40.549,
             "reconstruction_residual": 0.004,
             "source_id": "AA-MODEL-GPT-6-2-SOL-LOW"
+          },
+          "v5_0_2": {
+            "index": 40.553,
+            "index_exact": 40.552508943285,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1227.18,
+              "AutomationBench-AA": 0.6323,
+              "GDP.pdf": 0.286,
+              "FrontierCode-AA 2.0": 0.3137,
+              "Terminal-Bench 4.1": 0.3788,
+              "Terminal-Bench-Science 0.1": 0.3714,
+              "CritPt v2 (Hard Subset)": 0.58,
+              "AA-Omniscience v1.1 accuracy": 0.5463,
+              "AA-Omniscience v1.1 non-hallucination": 0.3417,
+              "HLE-Diamond": 0.345
+            },
+            "reconstructed_index": 40.532,
+            "reconstruction_residual": 0.021,
+            "source_id": "D09-AA-MODEL-GPT-6-2-SOL"
           }
         }
       ]
@@ -3647,6 +5325,10 @@
         "v5_0_1": {
           "aa_slug": "gemini-4-hydrogen",
           "index": 53.919
+        },
+        "v5_0_2": {
+          "aa_slug": "gemini-4-hydrogen",
+          "index": 54.071
         }
       },
       "variants": [
@@ -3680,6 +5362,27 @@
             "reconstructed_index": 53.932,
             "reconstruction_residual": -0.013,
             "source_id": "AA-MODEL-GEMINI-4-HYDROGEN"
+          },
+          "v5_0_2": {
+            "index": 54.071,
+            "index_exact": 54.0707438832693,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1566.07,
+              "AutomationBench-AA": 0.7614,
+              "GDP.pdf": 0.276,
+              "FrontierCode-AA 2.0": 0.3896,
+              "Terminal-Bench 4.1": 0.5505,
+              "Terminal-Bench-Science 0.1": 0.4952,
+              "CritPt v2 (Hard Subset)": 0.66,
+              "AA-Omniscience v1.1 accuracy": 0.5047,
+              "AA-Omniscience v1.1 non-hallucination": 0.9152,
+              "HLE-Diamond": 0.588
+            },
+            "reconstructed_index": 54.063,
+            "reconstruction_residual": 0.008,
+            "source_id": "D09-AA-MODEL-GEMINI-4-HYDROGEN"
           }
         },
         {
@@ -3712,6 +5415,27 @@
             "reconstructed_index": 50.786,
             "reconstruction_residual": 0.001,
             "source_id": "AA-MODEL-GEMINI-4-HYDROGEN-HIGH"
+          },
+          "v5_0_2": {
+            "index": 50.989,
+            "index_exact": 50.9891028971506,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1494.03,
+              "AutomationBench-AA": 0.7444,
+              "GDP.pdf": 0.3,
+              "FrontierCode-AA 2.0": 0.3633,
+              "Terminal-Bench 4.1": 0.5606,
+              "Terminal-Bench-Science 0.1": 0.4143,
+              "CritPt v2 (Hard Subset)": 0.615,
+              "AA-Omniscience v1.1 accuracy": 0.4817,
+              "AA-Omniscience v1.1 non-hallucination": 0.9132,
+              "HLE-Diamond": 0.549
+            },
+            "reconstructed_index": 50.969,
+            "reconstruction_residual": 0.02,
+            "source_id": "D09-AA-MODEL-GEMINI-4-HYDROGEN"
           }
         },
         {
@@ -3744,6 +5468,27 @@
             "reconstructed_index": 41.241,
             "reconstruction_residual": -0.008,
             "source_id": "AA-MODEL-GEMINI-4-HYDROGEN-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 41.132,
+            "index_exact": 41.1319465982478,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1295.56,
+              "AutomationBench-AA": 0.7201,
+              "GDP.pdf": 0.328,
+              "FrontierCode-AA 2.0": 0.3152,
+              "Terminal-Bench 4.1": 0.2828,
+              "Terminal-Bench-Science 0.1": 0.1524,
+              "CritPt v2 (Hard Subset)": 0.61,
+              "AA-Omniscience v1.1 accuracy": 0.4833,
+              "AA-Omniscience v1.1 non-hallucination": 0.8755,
+              "HLE-Diamond": 0.477
+            },
+            "reconstructed_index": 41.13,
+            "reconstruction_residual": 0.001,
+            "source_id": "D09-AA-MODEL-GEMINI-4-HYDROGEN"
           }
         },
         {
@@ -3776,6 +5521,27 @@
             "reconstructed_index": 26.9,
             "reconstruction_residual": -0.007,
             "source_id": "AA-MODEL-GEMINI-4-HYDROGEN-LOW"
+          },
+          "v5_0_2": {
+            "index": 26.894,
+            "index_exact": 26.8936694361562,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 948.26,
+              "AutomationBench-AA": 0.6051,
+              "GDP.pdf": 0.282,
+              "FrontierCode-AA 2.0": 0.0929,
+              "Terminal-Bench 4.1": 0.0657,
+              "Terminal-Bench-Science 0.1": 0.0238,
+              "CritPt v2 (Hard Subset)": 0.48,
+              "AA-Omniscience v1.1 accuracy": 0.4623,
+              "AA-Omniscience v1.1 non-hallucination": 0.8115,
+              "HLE-Diamond": 0.322
+            },
+            "reconstructed_index": 26.905,
+            "reconstruction_residual": -0.012,
+            "source_id": "D09-AA-MODEL-GEMINI-4-HYDROGEN"
           }
         }
       ]
@@ -3821,6 +5587,10 @@
         "v5_0_1": {
           "aa_slug": "gemini-4-neon",
           "index": 61.398
+        },
+        "v5_0_2": {
+          "aa_slug": "gemini-4-neon",
+          "index": 61.55
         }
       },
       "variants": [
@@ -3854,6 +5624,27 @@
             "reconstructed_index": 61.392,
             "reconstruction_residual": 0.007,
             "source_id": "AA-MODEL-GEMINI-4-NEON"
+          },
+          "v5_0_2": {
+            "index": 61.55,
+            "index_exact": 61.5497642907825,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1696.64,
+              "AutomationBench-AA": 0.7934,
+              "GDP.pdf": 0.28,
+              "FrontierCode-AA 2.0": 0.4441,
+              "Terminal-Bench 4.1": 0.6515,
+              "Terminal-Bench-Science 0.1": 0.7,
+              "CritPt v2 (Hard Subset)": 0.605,
+              "AA-Omniscience v1.1 accuracy": 0.6047,
+              "AA-Omniscience v1.1 non-hallucination": 0.8558,
+              "HLE-Diamond": 0.713
+            },
+            "reconstructed_index": 61.524,
+            "reconstruction_residual": 0.026,
+            "source_id": "D09-AA-MODEL-GEMINI-4-NEON"
           }
         },
         {
@@ -3886,6 +5677,27 @@
             "reconstructed_index": 59.619,
             "reconstruction_residual": 0.0,
             "source_id": "AA-MODEL-GEMINI-4-NEON-HIGH"
+          },
+          "v5_0_2": {
+            "index": 59.821,
+            "index_exact": 59.8209643895434,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1631.44,
+              "AutomationBench-AA": 0.7924,
+              "GDP.pdf": 0.334,
+              "FrontierCode-AA 2.0": 0.4328,
+              "Terminal-Bench 4.1": 0.6364,
+              "Terminal-Bench-Science 0.1": 0.6571,
+              "CritPt v2 (Hard Subset)": 0.59,
+              "AA-Omniscience v1.1 accuracy": 0.594,
+              "AA-Omniscience v1.1 non-hallucination": 0.8612,
+              "HLE-Diamond": 0.684
+            },
+            "reconstructed_index": 59.817,
+            "reconstruction_residual": 0.004,
+            "source_id": "D09-AA-MODEL-GEMINI-4-NEON"
           }
         },
         {
@@ -3918,6 +5730,27 @@
             "reconstructed_index": 54.864,
             "reconstruction_residual": -0.001,
             "source_id": "AA-MODEL-GEMINI-4-NEON-MEDIUM"
+          },
+          "v5_0_2": {
+            "index": 54.913,
+            "index_exact": 54.91279955124,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1516.38,
+              "AutomationBench-AA": 0.7781,
+              "GDP.pdf": 0.328,
+              "FrontierCode-AA 2.0": 0.3693,
+              "Terminal-Bench 4.1": 0.5505,
+              "Terminal-Bench-Science 0.1": 0.5476,
+              "CritPt v2 (Hard Subset)": 0.615,
+              "AA-Omniscience v1.1 accuracy": 0.5793,
+              "AA-Omniscience v1.1 non-hallucination": 0.8376,
+              "HLE-Diamond": 0.636
+            },
+            "reconstructed_index": 54.903,
+            "reconstruction_residual": 0.01,
+            "source_id": "D09-AA-MODEL-GEMINI-4-NEON"
           }
         },
         {
@@ -3950,6 +5783,27 @@
             "reconstructed_index": 44.087,
             "reconstruction_residual": -0.004,
             "source_id": "AA-MODEL-GEMINI-4-NEON-LOW"
+          },
+          "v5_0_2": {
+            "index": 44.083,
+            "index_exact": 44.0831506204565,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1294.54,
+              "AutomationBench-AA": 0.7599,
+              "GDP.pdf": 0.314,
+              "FrontierCode-AA 2.0": 0.2695,
+              "Terminal-Bench 4.1": 0.3283,
+              "Terminal-Bench-Science 0.1": 0.2714,
+              "CritPt v2 (Hard Subset)": 0.62,
+              "AA-Omniscience v1.1 accuracy": 0.5663,
+              "AA-Omniscience v1.1 non-hallucination": 0.8125,
+              "HLE-Diamond": 0.542
+            },
+            "reconstructed_index": 44.071,
+            "reconstruction_residual": 0.012,
+            "source_id": "D09-AA-MODEL-GEMINI-4-NEON"
           }
         }
       ]

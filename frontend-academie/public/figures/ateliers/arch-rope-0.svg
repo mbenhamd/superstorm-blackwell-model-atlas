@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="320" viewBox="0 0 660 320" role="img" aria-labelledby="t d">
+  <title id="t">Rotation RoPE aux positions 0 et 2 (produit scalaire Q·K = −1)</title>
+  <desc id="d">Sur le cercle unité, Q à la position 0 vaut (1, 0) et K à la position 2 vaut (−1, 0). L’angle relatif reste π, donc Q·K = −1.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 19px; font-weight: 700; }
+      .lbl { font-size: 15px; font-weight: 650; }
+      .sub { font-size: 13px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14.5px; font-weight: 650; }
+      .teal { fill: #e3f3ef; stroke: #126760; stroke-width: 1.8; }
+      .indigo { fill: #eceafc; stroke: #514996; stroke-width: 1.8; }
+      .slate { fill: #eef2f6; stroke: #5a6c7d; stroke-width: 1.7; }
+      .amber { fill: #fff4e0; stroke: #986119; stroke-width: 1.8; }
+      .white { fill: #ffffff; stroke: #8a9aad; stroke-width: 1.6; }
+    </style>
+    <marker id="aq" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#126760"/>
+    </marker>
+    <marker id="ak" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#986119"/>
+    </marker>
+  </defs>
+  <rect width="660" height="320" fill="#fbfbf9"/>
+  <text x="24" y="34" class="h">RoPE · écart de 2 positions (Δθ = π conservé)</text>
+  <line x1="24" y1="46" x2="636" y2="46" stroke="#d5dce3" stroke-width="1"/>
+
+  <!-- Unit circle & axes -->
+  <circle cx="190" cy="168" r="102" fill="none" stroke="#c3cdd6" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <line x1="62" y1="168" x2="318" y2="168" stroke="#6c7d8e" stroke-width="1.4"/>
+  <line x1="190" y1="294" x2="190" y2="42" stroke="#6c7d8e" stroke-width="1.4"/>
+  <text x="322" y="173" class="sub">x</text>
+  <text x="176" y="48" class="sub">y</text>
+
+  <!-- Relative angle arc -->
+  <path d="M 232 168 A 42 42 0 0 0 148 168" fill="none" stroke="#514996" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="230" y="126" font-size="13" font-weight="700" fill="#514996">Δθ = π</text>
+
+  <!-- Q and K vectors -->
+  <line x1="190" y1="168" x2="286" y2="168" stroke="#126760" stroke-width="4" stroke-linecap="round" marker-end="url(#aq)"/>
+  <line x1="190" y1="168" x2="94" y2="168" stroke="#986119" stroke-width="4" stroke-linecap="round" marker-end="url(#ak)"/>
+  <circle cx="190" cy="168" r="5" fill="#1f2d3a"/>
+
+  <!-- Right info cards -->
+  <rect x="372" y="72" width="262" height="62" rx="8" class="teal"/>
+  <text x="390" y="96" class="lbl" fill="#0f5a54">Q · position 0</text>
+  <text x="390" y="120" class="mono" fill="#0f5a54">(1, 0)</text>
+
+  <rect x="372" y="148" width="262" height="62" rx="8" class="amber"/>
+  <text x="390" y="172" class="lbl" fill="#7a4c10">K · position 2</text>
+  <text x="390" y="196" class="mono" fill="#7a4c10">(−1, 0)</text>
+
+  <rect x="372" y="226" width="262" height="58" rx="8" class="indigo"/>
+  <text x="390" y="250" class="sub" fill="#3f377d">Produit scalaire invariant</text>
+  <text x="390" y="272" class="mono" fill="#3f377d">Q · K = −1</text>
+</svg>

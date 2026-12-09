@@ -1,0 +1,77 @@
+{
+  "diagram": {
+    "file": "figures/modeles/mistral-medium-3.5.svg",
+    "title": "Douze requêtes lisent les mêmes clés et valeurs",
+    "alt": "À gauche, douze têtes de requête se partagent une tête KV. À droite, ses lignes contiennent chaque fois 128 éléments de clé et 128 de valeur. La ligne ajoutée à la position 4 096 existe dans chacune des 88 couches.",
+    "caption": "Le dessin de droite développe une seule tête KV dans une seule couche. Les colonnes K et V sont des axes logiques. La cellule soulignée correspond au nouveau jeton. L désigne une couche.",
+    "regions": [
+      {
+        "label": "Un groupe de douze requêtes",
+        "explanation": "Chaque point représente une tête de requête Q. Les douze têtes d’un groupe évaluent les mêmes clés K avec leurs propres requêtes, puis combinent les mêmes valeurs V avec leurs propres poids d’attention. Il existe huit groupes.",
+        "box": [
+          1,
+          1,
+          36,
+          66
+        ]
+      },
+      {
+        "label": "Une ligne par position",
+        "explanation": "Pour une tête KV, chaque position apporte une clé de 128 nombres et une valeur de 128 nombres. À l’indice 4 096, la requête peut encore consulter la ligne 0. La configuration ne fixe aucune fenêtre glissante.",
+        "box": [
+          40,
+          3,
+          58,
+          65
+        ]
+      },
+      {
+        "label": "Une ligne dans chaque couche",
+        "explanation": "Les huit têtes KV ajoutent ensemble 4 Kio à une couche dans cet exemple en BF16. Comme chacune des 88 couches conserve ses propres clés et valeurs, l’augmentation totale atteint 352 Kio.",
+        "box": [
+          1,
+          73,
+          91,
+          24
+        ]
+      }
+    ],
+    "source": {
+      "id": "mistral-medium-3.5-CFG",
+      "at": "text_config.num_attention_heads, num_key_value_heads, head_dim, num_hidden_layers, sliding_window et rope_parameters.original_max_position_embeddings."
+    }
+  },
+  "worked": {
+    "title": "Ajouter le jeton d’indice 4 096",
+    "assumptions": "Une séquence de texte contient déjà 4 096 jetons, numérotés de 0 à 4 095. On ajoute un jeton et on compte les nombres conservés par le modèle, en BF16 à deux octets, sans duplication, remplissage ni arrondi de pages.",
+    "steps": [
+      {
+        "label": "Trouver les positions accessibles",
+        "detail": "Après l’ajout, il y a 4 097 positions causales, de 0 à 4 096 incluses. Les 4 096 positions d’origine de YaRN servent de référence au calcul de position. Cette valeur ne fixe aucune limite de rétention des KV."
+      },
+      {
+        "label": "Séparer requêtes et mémoire",
+        "detail": "Les 96 têtes de requête se répartissent en 8 groupes de 12. Chaque requête d’un groupe calcule ses propres poids sur les positions disponibles. Les requêtes du jeton suivant utiliseront les clés et valeurs conservées pour les 8 groupes."
+      },
+      {
+        "label": "Calculer le coût marginal",
+        "detail": "Pour un jeton, une couche ajoute 8 têtes KV × (128 éléments de clé + 128 de valeur) × 2 octets = 4 096 octets. Les 88 couches ajoutent 360 448 octets, soit 352 Kio au total."
+      }
+    ],
+    "conclusion": "La longueur détermine combien de positions chaque requête peut consulter. Le nombre de têtes KV et la largeur de leurs vecteurs déterminent combien de données chaque nouvelle position ajoute au cache. Le calcul porte sur la charge utile logique du modèle entier."
+  },
+  "check": {
+    "question": "Les douze requêtes d’un groupe doivent-elles produire le même résultat puisqu’elles utilisent la même tête KV ?",
+    "answer": "Chaque requête a son propre vecteur. Deux requêtes peuvent attribuer des poids différents aux mêmes clés et obtenir des combinaisons différentes des mêmes valeurs."
+  },
+  "sources": [
+    {
+      "id": "mistral-medium-3.5-CFG",
+      "at": "text_config.num_attention_heads, num_key_value_heads, head_dim, num_hidden_layers, sliding_window et rope_parameters.original_max_position_embeddings."
+    },
+    {
+      "id": "mistral-medium-3.5-CARD",
+      "at": "Présentation « Mistral Medium 3.5 128B » et rubrique « Key Features », modèle dense et longueur de contexte annoncée de 256k."
+    }
+  ]
+}

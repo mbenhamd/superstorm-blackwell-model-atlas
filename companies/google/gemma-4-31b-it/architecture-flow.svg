@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Gemma 4 31B IT | Which target layers supply the assistant?</title>
+<desc id="figure-desc">At position 2,049, target layer 58 reads positions 1,026 through 2,049 and layer 59 can read all 2,049. Global keys and values share a projection. In the optional vLLM 0.31.0 assistant path, draft layers 0, 1 and 2 query target layer 58. Layer 3 queries layer 59. All four run in order for one proposal.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #192e39; }
+  .title { font-size: 32px; font-weight: 720; letter-spacing: -.8px; }
+  .label { font-size: 23px; font-weight: 650; }
+  .big { font-size: 32px; font-weight: 720; }
+  .note { font-size: 18px; font-weight: 500; fill: #415665; }
+  .cap { font-size: 16px; font-weight: 680; letter-spacing: .8px; fill: #455568; }
+  .op { fill: #d7eee9; stroke: #286b63; stroke-width: 1.8px; }
+  .full { fill: #e6e8f8; stroke: #555b95; stroke-width: 1.8px; }
+  .state { fill: #ffedc8; stroke: #956911; stroke-width: 1.8px; }
+  .tile { fill: #fff; stroke: #70828b; stroke-width: 1.5px; }
+  .line, .read, .rule, .grid { fill: none; stroke-linejoin: round; }
+  .line { stroke: #29454e; stroke-width: 2.5px; }
+  .read { stroke: #94620c; stroke-width: 2.5px; stroke-dasharray: 6 4; }
+  .rule { stroke: #bdc9cb; stroke-width: 1.3px; }
+  .grid { stroke: #be964c; stroke-width: 1.2px; }
+</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#29454e"/></marker></defs>
+<rect width="840" height="520" fill="#f8faf8"/>
+<text x="28" y="49" text-anchor="start" class="title">Gemma 4 31B IT</text>
+<text x="810" y="46" text-anchor="end" class="cap" data-fr="BROUILLON FACULTATIF  /  vLLM 0.31.0">OPTIONAL DRAFT  /  vLLM 0.31.0</text>
+<path d="M28 66H812" class="rule"/>
+<g id="region-1">
+<title>Last local and global target layers</title><desc>Five local target layers precede each global layer. T54–T58 form the final local group and T59 is global. Layer indices start at zero and the illustrated sequence positions start at one.</desc>
+<text x="30" y="102" text-anchor="start" class="cap" data-fr="CIBLE   /   xₜ   ·   t = 2 049">TARGET   /   xₜ   ·   t = 2 049</text>
+<rect x="30" y="117" width="190" height="46" rx="5" class="op"/>
+<text x="125.0" y="147" text-anchor="middle" class="label">T54 … T57</text>
+<rect x="258" y="117" width="167" height="46" rx="5" class="op"/>
+<text x="341.5" y="147" text-anchor="middle" class="label">T58  ·  local</text>
+<rect x="464" y="117" width="184" height="46" rx="5" class="full"/>
+<text x="556.0" y="147" text-anchor="middle" class="label">T59  ·  global</text>
+<path d="M221 140h30" class="line" marker-end="url(#arrow)"/>
+<path d="M427 140h30" class="line" marker-end="url(#arrow)"/>
+<text x="675" y="148" text-anchor="start" class="note" data-fr="60 couches">60 layers</text>
+</g>
+<path d="M28 182H812" class="rule"/>
+<g id="region-2">
+<title>Two target cache owners</title><desc>At position 2,049, T58 can read positions 1,026–2,049. T59 can read positions 1–2,049 and uses the same projection to supply K and V before their separate transforms.</desc>
+<text x="30" y="210" text-anchor="start" class="cap" data-fr="KV  /  CIBLE">KV  /  TARGET</text>
+<rect x="30" y="225" width="279" height="90" rx="5" class="state"/>
+<text x="49" y="253" text-anchor="start" class="label">T58  ·  local</text>
+<text x="49" y="281" text-anchor="start" class="label">1 026 … 2 049</text>
+<text x="49" y="304" text-anchor="start" class="note">16 × 256</text>
+<rect x="30" y="327" width="279" height="111" rx="5" class="state"/>
+<text x="49" y="355" text-anchor="start" class="label">T59  ·  global</text>
+<text x="49" y="384" text-anchor="start" class="label">1 … 2 049</text>
+<text x="49" y="416" text-anchor="start" class="note">4 × 512  ·  K = V¹</text>
+</g>
+<g id="region-3">
+<title>Four serial assistant layers read by attention type</title><desc>In the illustrated vLLM assistant path, D0–D2 use their own queries against T58’s local KV. D3 uses its own query against T59’s global KV.</desc>
+<text x="389" y="210" text-anchor="start" class="cap" data-fr="OPTION  /  Q DU BROUILLON">OPTION  /  Q ASSISTANT</text>
+<rect x="424" y="225" width="192" height="42" rx="5" class="op"/>
+<text x="520" y="253" text-anchor="middle" class="label">D0  ·  local</text>
+<path d="M520 267v9" class="line" marker-end="url(#arrow)"/>
+<rect x="424" y="279" width="192" height="42" rx="5" class="op"/>
+<text x="520" y="307" text-anchor="middle" class="label">D1  ·  local</text>
+<path d="M520 321v9" class="line" marker-end="url(#arrow)"/>
+<rect x="424" y="333" width="192" height="42" rx="5" class="op"/>
+<text x="520" y="361" text-anchor="middle" class="label">D2  ·  local</text>
+<path d="M520 375v9" class="line" marker-end="url(#arrow)"/>
+<rect x="424" y="387" width="192" height="42" rx="5" class="full"/>
+<text x="520" y="415" text-anchor="middle" class="label">D3  ·  global</text>
+<path d="M309 269H344V246H423 M344 269V354H423 M344 300H423 M309 405H365V408H423" class="read"/>
+</g>
+<g id="region-4">
+<title>One token proposal</title><desc>The token passes through D0, D1, D2 and D3 in order. A full assistant pass proposes one token for the target to verify.</desc>
+<path d="M617 408H650" class="line" marker-end="url(#arrow)"/>
+<rect x="659" y="377" width="151" height="63" rx="5" class="tile"/>
+<text x="735" y="416" text-anchor="middle" class="label">1 token</text>
+<path d="M28 456H812" class="rule"/>
+<text x="30" y="483" text-anchor="start" class="note" data-fr="¹ K = V en projection">¹ K = V at projection</text>
+<path d="M330 478h47" class="read"/>
+<text x="389" y="483" text-anchor="start" class="note" data-fr="lecture KV">KV read</text>
+<path d="M542 478h44" class="line" marker-end="url(#arrow)"/>
+<text x="603" y="483" text-anchor="start" class="note" data-fr="trajet du token">token flow</text>
+</g>
+</svg>

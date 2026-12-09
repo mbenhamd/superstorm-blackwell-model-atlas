@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Qwen4 35B A3B | 3:1 GDN + QSA, host-offloaded PLE and native NVFP4 KV</title>
+<desc id="figure-desc">Qwen4 35B A3B repeats three Gated DeltaNet layers and one Qwen Sparse Attention layer ten times across 40 layers. Its 20B PLE N-gram table offloads to host RAM (~20.5 GB FP8) while ~39.7 GB of FP8 backbone and MTP weights reside on one GPU. Thirty GDN layers hold fixed-size recurrent states (60 MiB FP32 / 30 MiB BF16) while ten QSA layers support QAT-trained NVFP4 KV cache (~5.625 KiB/token) and an FP8 compressed indexer.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #192e39; }
+  .title { font-size: 31px; font-weight: 720; letter-spacing: -.7px; }
+  .label { font-size: 18.5px; font-weight: 660; }
+  .mid { font-size: 15.5px; font-weight: 640; }
+  .note { font-size: 13px; font-weight: 500; fill: #415665; }
+  .cap { font-size: 14px; font-weight: 700; letter-spacing: .8px; fill: #455568; }
+  .op { fill: #d7eee9; stroke: #286b63; stroke-width: 1.8px; }
+  .full { fill: #e6e8f8; stroke: #555b95; stroke-width: 1.9px; }
+  .state { fill: #ffedc8; stroke: #956911; stroke-width: 1.8px; }
+  .tile { fill: #fff; stroke: #70828b; stroke-width: 1.5px; }
+  .line, .read, .rule { fill: none; stroke-linejoin: round; }
+  .line { stroke: #29454e; stroke-width: 2.3px; }
+  .read { stroke: #94620c; stroke-width: 2.2px; stroke-dasharray: 6 4; }
+  .rule { stroke: #bdc9cb; stroke-width: 1.3px; }
+</style>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#29454e"/></marker>
+  <marker id="arrow-gold" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#94620c"/></marker>
+</defs>
+
+<rect width="840" height="520" fill="#f8faf8"/>
+<text x="28" y="47" text-anchor="start" class="title">Qwen4 35B A3B</text>
+<text x="812" y="45" text-anchor="end" class="cap" data-fr="GDN + QSA  /  KV NVFP4">GDN + QSA  /  NVFP4 KV</text>
+<path d="M28 63H812" class="rule"/>
+
+<g id="region-1">
+  <title>Repeat three GDN layers and one QSA layer ten times (40 layers)</title>
+  <desc>Every 4-layer group runs three Gated DeltaNet layers followed by one Qwen Sparse Attention layer (microblock ratio 4, top-512 blocks = 2,048 tokens). PLE injects 2,048 lexical features at layer 1, and every layer routes top-8 of 256 MoE experts plus 1 shared expert across 4 gated residual streams.</desc>
+  <text x="30" y="91" text-anchor="start" class="cap" data-fr="RYTHME 3:1 RÉPÉTÉ 10× (30 GDN + 10 QSA · 4 FLUX RÉSIDUELS)">3:1 HYBRID RHYTHM × 10 GROUPS (30 GDN + 10 QSA · 4 STREAMS)</text>
+
+  <rect x="30" y="106" width="136" height="62" rx="6" class="op"/>
+  <text x="98" y="133" text-anchor="middle" class="mid">0 · GDN</text>
+  <text x="98" y="155" text-anchor="middle" class="note">16K/32V · MoE</text>
+
+  <path d="M168 137H190" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="197" y="106" width="166" height="62" rx="6" class="op"/>
+  <text x="280" y="133" text-anchor="middle" class="mid">1 · PLE + GDN</text>
+  <text x="280" y="155" text-anchor="middle" class="note" data-fr="16 hachages → 2 048">16 hashes → 2,048</text>
+
+  <path d="M365 137H387" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="394" y="106" width="136" height="62" rx="6" class="op"/>
+  <text x="462" y="133" text-anchor="middle" class="mid">2 · GDN</text>
+  <text x="462" y="155" text-anchor="middle" class="note">16K/32V · MoE</text>
+
+  <path d="M532 137H554" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="561" y="106" width="176" height="62" rx="6" class="full"/>
+  <text x="649" y="133" text-anchor="middle" class="mid">3 · QSA (×10)</text>
+  <text x="649" y="155" text-anchor="middle" class="note" data-fr="16Q/2KV · budget 2 048">16Q/2KV · budget 2,048</text>
+
+  <text x="752" y="143" text-anchor="start" class="label">… 39</text>
+</g>
+
+<path d="M28 188H812" class="rule"/>
+
+<g id="region-2">
+  <title>Split the 56.8B weights between host RAM (PLE) and single-GPU HBM (TP1)</title>
+  <desc>In official FP8 (60.17 GB / 56.03 GiB), the 20B PLE N-gram table offloads to host RAM (~20.5 GB / 19.1 GiB) while the 35B backbone and 0.86B unique MTP weights (~39.7 GB / 37.0 GiB) fit on a single B300 GPU at TP1.</desc>
+  <text x="30" y="214" text-anchor="start" class="cap" data-fr="PLACEMENT DES POIDS EN FP8 (60,2 Go / 56,03 Gio · TP1 SUR 1 B300)">WEIGHT PLACEMENT IN FP8 (60.2 GB / 56.03 GiB · TP1 ON 1 B300)</text>
+
+  <rect x="30" y="228" width="328" height="82" rx="6" class="state"/>
+  <text x="194" y="254" text-anchor="middle" class="label" data-fr="RAM hôte · Table PLE (20 G)">Host RAM · PLE Table (20B)</text>
+  <text x="194" y="277" text-anchor="middle" class="note" data-fr="~20,5 Go (19,1 Gio) FP8 · ~41 Go BF16">~20.5 GB (19.1 GiB) FP8 · ~41 GB BF16</text>
+  <text x="194" y="298" text-anchor="middle" class="note" data-fr="lecture éparse par token → couche 1 (index 0)">sparse per-token lookup → layer 1 (0-based)</text>
+
+  <path d="M362 269H450" class="read" marker-end="url(#arrow-gold)"/>
+  <text x="406" y="257" text-anchor="middle" class="note" data-fr="offload CPU">CPU offload</text>
+
+  <rect x="458" y="228" width="352" height="82" rx="6" class="tile"/>
+  <text x="634" y="254" text-anchor="middle" class="label" data-fr="HBM GPU · Tronc 35 G + MTP 0,86 G">GPU HBM · 35B Core + 0.86B MTP</text>
+  <text x="634" y="277" text-anchor="middle" class="note" data-fr="~39,7 Go (37,0 Gio) FP8 · ~72,7 Go BF16">~39.7 GB (37.0 GiB) FP8 · ~72.7 GB BF16</text>
+  <text x="634" y="298" text-anchor="middle" class="note" data-fr="256 experts (top-8) + 1 partagé + ViT 27 couches">256 experts (top-8) + 1 shared + 27-layer ViT</text>
+</g>
+
+<path d="M28 328H812" class="rule"/>
+
+<g id="region-3">
+  <title>Combine fixed GDN recurrent state with QAT-trained NVFP4 QSA KV cache</title>
+  <desc>Thirty GDN layers keep a constant 60 MiB FP32 (30 MiB BF16) state per slot. Ten QSA layers drop from 20 KiB/token in BF16 to ~5.625 KiB/token ideal in QAT-trained NVFP4 (~5.63 GiB at 1M context) plus an FP8 compressed indexer.</desc>
+  <text x="30" y="354" text-anchor="start" class="cap" data-fr="ÉTAT PAR REQUÊTE SUR 1 048 576 TOKENS NATIFS">PER-REQUEST STATE AT 1,048,576 NATIVE TOKENS</text>
+
+  <rect x="30" y="368" width="356" height="68" rx="6" class="op"/>
+  <text x="208" y="394" text-anchor="middle" class="mid" data-fr="30 couches GDN : état récurrent fixe">30 GDN layers: fixed recurrent state</text>
+  <text x="208" y="418" text-anchor="middle" class="note" data-fr="60 Mio FP32 / 30 Mio BF16 par slot (+ conv 4)">60 MiB FP32 / 30 MiB BF16 per slot (+ conv 4)</text>
+
+  <rect x="406" y="368" width="404" height="68" rx="6" class="full"/>
+  <text x="608" y="394" text-anchor="middle" class="mid" data-fr="10 couches QSA : KV NVFP4 (QAT) + indexeur FP8">10 QSA layers: NVFP4 KV (QAT) + FP8 indexer</text>
+  <text x="608" y="418" text-anchor="middle" class="note" data-fr="BF16 20 Kio/tok → NVFP4 5,625 Kio/tok (≈ 5,63 Gio / 1M)">BF16 20 KiB/tok → NVFP4 5.625 KiB/tok (≈ 5.63 GiB / 1M)</text>
+</g>
+
+<g id="region-4">
+  <title>Pair built-in hybrid MTP or external DFlash2 with the reference Qwen4 tokenizer</title>
+  <desc>Speculative decoding uses either the bundled 1-layer hybrid MTP head (3 tokens + IndexShare) or RadixArk/Qwen4-35B-A3B-Dflash2 (block size 8). Serving requires --trust-remote-code for the reference tiktoken tokenizer and qwen4 parsers.</desc>
+  <path d="M28 456H812" class="rule"/>
+  <text x="30" y="489" text-anchor="start" class="mid" data-fr="Brouillon : MTP hybride (IndexShare) ou DFlash2">Draft: built-in hybrid MTP (IndexShare) or DFlash2</text>
+  <text x="442" y="489" text-anchor="start" class="note" data-fr="· tokeniseur tiktoken (--trust-remote-code)">· tiktoken tokenizer (--trust-remote-code)</text>
+</g>
+</svg>

@@ -1,0 +1,107 @@
+{
+  "diagram": {
+    "file": "figures/modeles/gemma-4-31b-it.svg",
+    "title": "À la position 2 049, qui peut encore relire le début du texte ?",
+    "alt": "La couche cible locale T58 voit les positions 1 026 à 2 049, puis la couche globale T59 peut relire tout le préfixe. L’assistant facultatif lit les caches de T58 et T59 pour proposer un token.",
+    "caption": "T désigne une couche de la cible, D une couche de l’assistant. Les traits pleins suivent la représentation du token. Les pointillés relient les requêtes de l’assistant au cache qu’elles lisent dans vLLM v0.31.0.",
+    "regions": [
+      {
+        "label": "Situer les deux dernières couches",
+        "explanation": "La cible répète dix fois cinq couches locales suivies d’une globale. Dans le dernier groupe, T54 à T58 sont locales et T59 est globale. Les indices des couches commencent à 0, ceux des positions à 1.",
+        "box": [
+          2,
+          14,
+          95,
+          20
+        ]
+      },
+      {
+        "label": "Lire les deux portées de la cible",
+        "explanation": "T58 dispose de 16 têtes de clés et valeurs de largeur 256 et sa fenêtre glisse avec le token. T59 dispose de 4 têtes de largeur 512 et peut relire le début du préfixe. Dans T59, la même projection fournit les clés et les valeurs avant leurs transformations respectives.",
+        "box": [
+          2,
+          36,
+          36,
+          51
+        ]
+      },
+      {
+        "label": "Raccorder l’assistant facultatif",
+        "explanation": "L’assistant forme ses propres requêtes Q. Dans le chemin vLLM illustré, chacune de ses trois couches locales lit le cache de la dernière couche locale de la cible, T58. Sa couche globale lit celui de T59. Les pointillés identifient ces deux propriétaires.",
+        "box": [
+          35,
+          36,
+          40,
+          50
+        ]
+      },
+      {
+        "label": "Produire une proposition",
+        "explanation": "Le token traverse D0, D1, D2 puis D3. Une passe complète fournit une proposition que la cible devra vérifier. Les quatre couches sont quatre étapes de calcul pour cette même proposition.",
+        "box": [
+          71,
+          68,
+          27,
+          19
+        ]
+      }
+    ],
+    "source": {
+      "id": "gemma-4-31b-it-CFG",
+      "at": "text_config.layer_types, sliding_window, num_key_value_heads, num_global_key_value_heads, head_dim, global_head_dim, attention_k_eq_v et num_kv_shared_layers."
+    }
+  },
+  "worked": {
+    "title": "Suivre un décalage d’une position, puis une proposition",
+    "assumptions": "Une séquence texte passe de 2 048 à 2 049 positions. La fenêtre directe compte la position courante parmi ses 1 024 places. On commence avec la cible seule. Pour la dernière étape, on suppose que l’assistant Google correspondant est activé dans vLLM v0.31.0.",
+    "steps": [
+      {
+        "label": "Décaler le bord gauche",
+        "detail": "Pour le token 2 048, la couche T58 peut lire directement les positions 1 025 à 2 048. Pour le suivant, 2 049 − 1 024 + 1 = 1 026 donne la nouvelle borne gauche. La position 1 025 sort donc de la lecture directe de cette couche."
+      },
+      {
+        "label": "Revenir au début dans T59",
+        "detail": "La couche suivante peut consulter les 2 049 positions, y compris 1 et 1 025. À chaque position, ses clés servent à calculer les scores et ses valeurs apportent le contenu. La projection initiale est commune à K et V, puis le code inspecté normalise les deux séparément et applique la rotation de position aux clés. Le nombre de tampons physiques dépend du moteur."
+      },
+      {
+        "label": "Faire lire ces caches à l’assistant",
+        "detail": "Pour une proposition, vLLM associe D0, D1 et D2 à T58, puis D3 à T59. Les quatre couches de l’assistant consultent donc deux caches appartenant à la cible. La réutilisation de la projection K/V au sein de T59 existe aussi en l’absence de cet assistant."
+      }
+    ],
+    "conclusion": "La fenêtre décide des positions directement accessibles à la cible. La projection commune K/V décrit la fabrication des données dans une couche. La lecture par l’assistant détermine quelles couches peuvent réutiliser les données de la cible."
+  },
+  "check": {
+    "question": "Si l’on désactive l’assistant, T59 peut-elle toujours lire la position 1 et utiliser les mêmes poids pour projeter les clés et les valeurs ?",
+    "answer": "Oui. Ces deux propriétés appartiennent à la couche globale de la cible. L’arrêt de l’assistant supprime les lectures de D0 à D3 et la proposition spéculative."
+  },
+  "sources": [
+    {
+      "id": "gemma-4-31b-it-CFG",
+      "at": "text_config.layer_types, sliding_window, num_key_value_heads, num_global_key_value_heads, head_dim, global_head_dim, attention_k_eq_v et num_kv_shared_layers."
+    },
+    {
+      "id": "gemma-4-31b-it-CARD",
+      "at": "Models Overview, Dense Models : variante 31B."
+    },
+    {
+      "id": "TOPM-GEMMA-PAPER",
+      "at": "Version 2, §2 Model Architecture, paragraphe Long-context efficiency, motif 5 pour 1 et clés réutilisées comme valeurs dans les couches globales."
+    },
+    {
+      "id": "TOPM-GEMMA-V-GEMMA",
+      "at": "Gemma4Attention.forward, branche k_eq_v : poids des projections, normalisations distinctes et rotary_emb sur les clés."
+    },
+    {
+      "id": "TOPM-GEMMA-DRAFT-CFG",
+      "at": "text_config.layer_types, num_hidden_layers et num_kv_shared_layers dans le checkpoint assistant."
+    },
+    {
+      "id": "TOPM-GEMMA-V-PROPOSER",
+      "at": "_setup_gemma4_kv_sharing, dernière couche cible du même type dans vLLM v0.31.0."
+    },
+    {
+      "id": "TOPM-GEMMA-V-SPEC",
+      "at": "Configuration gemma4_mtp, n_predict = 1 pour une passe de toutes les couches de l’assistant."
+    }
+  ]
+}

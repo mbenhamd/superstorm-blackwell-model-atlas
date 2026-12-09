@@ -1,0 +1,87 @@
+{
+  "diagram": {
+    "file": "figures/modeles/glm-5.3-flash.svg",
+    "title": "À quelles couches le token passe-t-il par des experts ?",
+    "alt": "Sur une ligne de 45 couches, les barres marquent les 34 attentions récurrentes, les losanges les 11 attentions éparses. L’accolade inférieure sépare trois transformations denses de 42 mélanges d’experts. Les couches 3 et 4 ont deux attentions différentes et toutes deux utilisent des experts.",
+    "caption": "Le numéro du haut désigne une couche. La rangée de symboles indique comment elle lit le passé. Les accolades indiquent quel réseau transforme ensuite le résultat de cette attention.",
+    "regions": [
+      {
+        "label": "Superposer deux calendriers",
+        "explanation": "Chaque barre représente une couche d’attention récurrente KDA. Chaque losange marque une couche d’attention éparse MLA qui retrouve des positions dans l’historique. Une seconde ligne montre où le réseau dense cède la place au mélange d’experts (MoE).",
+        "box": [
+          1.4,
+          16.0,
+          97.2,
+          24.8
+        ]
+      },
+      {
+        "label": "Retrouver des positions à la couche 3",
+        "explanation": "L’attention éparse consulte des positions choisies par un indexeur. Les losanges illustrent le principe du choix. Cette couche fait ensuite intervenir huit experts choisis parmi 288 et un expert partagé.",
+        "box": [
+          1.4,
+          41.4,
+          47.4,
+          36.6
+        ]
+      },
+      {
+        "label": "Actualiser l’état à la couche 4",
+        "explanation": "KDA intègre les informations du token à l’état récurrent de cette couche. S désigne cet état avant et après le token. Le réseau qui suit fait de nouveau intervenir huit experts choisis et un partagé.",
+        "box": [
+          49.1,
+          41.4,
+          49.5,
+          36.6
+        ]
+      },
+      {
+        "label": "Compter les sélections",
+        "explanation": "Un token passe par 42 couches à experts. Huit sélections à chacune donnent 336 sélections réparties dans la pile. L’expert partagé de chaque couche s’ajoute à ces huit choix.",
+        "box": [
+          1.4,
+          78,
+          97.2,
+          18.3
+        ]
+      }
+    ],
+    "source": {
+      "id": "glm-5.3-flash-CFG",
+      "at": "text_config.layer_types, mlp_layer_types, linear_attn_config.kda_layers et full_attn_layers, num_experts_per_tok, n_routed_experts, n_shared_experts et num_nextn_predict_layers."
+    }
+  },
+  "worked": {
+    "title": "Compter les choix d’experts pour un token",
+    "assumptions": "Un token de texte traverse les 45 couches principales d’indices 0 à 44. On compte les interventions des experts pour ce token. La couche de prédiction supplémentaire et l’encodeur visuel sont hors du calcul.",
+    "steps": [
+      {
+        "label": "Parcourir les couches 0 à 3",
+        "detail": "Les couches 0, 1 et 2 mettent chacune à jour leur propre état récurrent KDA, puis exécutent un réseau dense. La couche 3 retrouve des positions dans l’historique par attention éparse MLA. Son routeur choisit huit experts parmi les 288 de cette couche. Un expert partagé contribue aussi au résultat."
+      },
+      {
+        "label": "Vérifier le cas de la couche 4",
+        "detail": "La couche 4 utilise de nouveau KDA. Après la mise à jour de son état, elle confie le token à huit experts choisis et à son expert partagé. Les couches 3 et 4 totalisent donc seize sélections, malgré leurs deux manières de consulter le passé."
+      },
+      {
+        "label": "Croiser les deux listes sur la pile",
+        "detail": "Les 34 couches KDA comprennent trois couches denses et 31 couches à experts. Les 11 couches MLA sont toutes à experts. On obtient (31 + 11) × 8 = 336 sélections et 42 interventions des experts partagés."
+      }
+    ],
+    "conclusion": "Le type d’attention détermine la mémoire consultée. Le second calendrier détermine la transformation appliquée après cette lecture. Les 336 sélections comptent des couples couche–expert pour ce token. Le nombre d’opérations lancées sur le GPU dépend du moteur."
+  },
+  "check": {
+    "question": "Pourquoi le calcul 11 × 8 sous-estime-t-il les sélections d’experts ?",
+    "answer": "Onze compte uniquement les couches MLA. Trente et une couches KDA exécutent elles aussi un mélange d’experts. Elles ajoutent 31 × 8 = 248 sélections aux 88 déjà comptées, pour atteindre 336."
+  },
+  "sources": [
+    {
+      "id": "glm-5.3-flash-CFG",
+      "at": "text_config.layer_types, mlp_layer_types, linear_attn_config.kda_layers et full_attn_layers, num_experts_per_tok, n_routed_experts, n_shared_experts et num_nextn_predict_layers."
+    },
+    {
+      "id": "V034-GLMF-MODEL",
+      "at": "Glm5NextDecoderLayer.__init__ sépare layer_types et mlp_layer_types. Glm5NextMoE construit les experts choisis par top_k et la voie partagée."
+    }
+  ]
+}

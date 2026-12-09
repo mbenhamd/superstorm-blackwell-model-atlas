@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+<title id="t">Un pixel du fond</title><desc id="d">Bottine, image de test 0, ligne 2. Colonnes [17] de gauche à droite. Intensités [0].</desc><metadata>Fashion-MNIST © 2017 Zalando SE, MIT. Test image 0, annotations originales. See Fashion-MNIST-LICENSE.txt.</metadata>
+<style>text{font-family:system-ui,sans-serif;fill:#1e2834}.s{font-size:14px;fill:#465564}.m{font:16px ui-monospace,monospace}</style>
+<rect width="640" height="300" fill="#f8f9fc"/><text x="30" y="26" style="font-size:17px;font-weight:650">Bottine · image test 0</text>
+<image x="30" y="39" width="224" height="224" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAABVklEQVR4nGNgGNaAmZGBgZ1BFV2YkYlBOoQbwi7HkGRgiOjPA7HEYrPQJVkYTBsrJq+fu6x91ooeNDkmBu7OpoYFG+Yv3zR1+gQk85gYGZgZGIqLsjpXzJyzdHn/3HnccKtAjmRgiOyOips5tXn6yjX981cawA1kASlI6sjLzVvUPmHq/OUT5q0EO5eJCegDIJDKKU3OL+2Y0zZr1pwFvZPnbAIbBgKipjGl+enFjW39s5aumjV9Vn/XtKXaQHFxM0ef0LKG6vzCsvra7taOBT2zF06YvWbhXjsGBpe4qPyi/KLi+vaO/rp6oJ4ptYsWTeiaueiIFYPbysaMpJS4xKS0nKzyisapc5bv23fk2LHdR/fuUGEQqFu9Z8+O1TPbK+rqJ+08fPHC/4sbv/75/fv7nXOGIMfwOGct2Xn80uVLF/ZNC+IACmy6sGf9onnTuYmJwsEDAOgDgrGMIL5NAAAAAElFTkSuQmCC" style="image-rendering:pixelated"/>
+<rect x="165" y="54" width="10" height="10" fill="none" stroke="#f4b65b" stroke-width="2.5"/><rect x="166" y="55" width="8" height="8" fill="none" stroke="#f4b65b" stroke-width="1"/>
+<path d="M176 59 H270 L291 151 H303" stroke="#9d6317" fill="none" stroke-width="2"/>
+<text x="314" y="66" style="font-size:20px;font-weight:650">Un pixel du fond</text>
+<text class="s" x="314" y="88">Ligne y = 2 · intensité sur 255</text><text class="s" x="355.0" y="119" text-anchor="middle">x = 17</text><rect x="314" y="129" width="82" height="82" rx="5" fill="rgb(0,0,0)" stroke="#516174"/><text x="355.0" y="177.0" text-anchor="middle" style="fill:white;font-size:21px;font-weight:bold">0</text>
+<text class="m" x="314" y="234">image[2][17] = 0</text>
+<text class="s" x="30" y="284">28 × 28 pixels · données Fashion-MNIST, Zalando SE</text></svg>

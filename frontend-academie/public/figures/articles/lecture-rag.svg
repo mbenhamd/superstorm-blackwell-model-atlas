@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420" role="img" aria-labelledby="heading description">
+<title id="heading">Addition et produit dans les deux modèles RAG</title><desc id="description">A et B ont les poids 0,6 et 0,4. Les produits par ligne sont mélangés dans RAG-Sequence. Les distributions par colonne sont mélangées dans RAG-Token.</desc>
+<style>text { font-family:Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }</style>
+<rect width="780" height="420" fill="#fbfbf9"/>
+<text x="24" y="35" text-anchor="start" font-size="24" font-weight="700" fill="#202532">Où additionner les probabilités des passages ?</text>
+<line x1="24" y1="52" x2="756" y2="52" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="73" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#4c5664">Passage</text>
+<text x="252" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#4c5664">Poids w</text>
+<text x="455" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#4c5664">P(lac)</text>
+<text x="650" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#4c5664">P(bleu | lac)</text>
+<rect x="25" y="101" width="730" height="43" rx="5" fill="#e9e7fa" stroke="none" stroke-width="1"/>
+<text x="73" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#514996">A</text>
+<text x="252" y="130" text-anchor="middle" font-size="22" font-weight="600" fill="#514996">0,6</text>
+<text x="455" y="130" text-anchor="middle" font-size="22" font-weight="600" fill="#514996">0,9</text>
+<text x="650" y="130" text-anchor="middle" font-size="22" font-weight="600" fill="#514996">0,2</text>
+<rect x="25" y="154" width="730" height="43" rx="5" fill="#d7efea" stroke="none" stroke-width="1"/>
+<text x="73" y="183" text-anchor="middle" font-size="22" font-weight="700" fill="#126760">B</text>
+<text x="252" y="183" text-anchor="middle" font-size="22" font-weight="600" fill="#126760">0,4</text>
+<text x="455" y="183" text-anchor="middle" font-size="22" font-weight="600" fill="#126760">0,3</text>
+<text x="650" y="183" text-anchor="middle" font-size="22" font-weight="600" fill="#126760">0,8</text>
+<line x1="25" y1="210" x2="755" y2="210" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="25" y="240" text-anchor="start" font-size="21" font-weight="700" fill="#202532">RAG-Sequence</text>
+<text x="229" y="240" text-anchor="start" font-size="17" font-weight="400" fill="#4c5664">Produit dans chaque ligne, puis somme</text>
+<rect x="25" y="254" width="214" height="44" rx="6" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<text x="132.0" y="282.3" text-anchor="middle" font-size="18" font-weight="600" fill="#514996">0,6 × 0,9 × 0,2</text>
+<text x="257" y="283" text-anchor="middle" font-size="24" font-weight="400" fill="#202532">+</text>
+<rect x="281" y="254" width="214" height="44" rx="6" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<text x="388.0" y="282.3" text-anchor="middle" font-size="18" font-weight="600" fill="#126760">0,4 × 0,3 × 0,8</text>
+<text x="521" y="283" text-anchor="start" font-size="24" font-weight="700" fill="#202532">=  0,204</text>
+<line x1="25" y1="315" x2="755" y2="315" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="25" y="346" text-anchor="start" font-size="21" font-weight="700" fill="#202532">RAG-Token</text>
+<text x="229" y="346" text-anchor="start" font-size="17" font-weight="400" fill="#4c5664">Mélange dans chaque colonne, puis produit</text>
+<rect x="25" y="360" width="264" height="40" rx="5" fill="#edeeed" stroke="none" stroke-width="1"/>
+<text x="157" y="386" text-anchor="middle" font-size="19" font-weight="600" fill="#202532">P(lac) = 0,66</text>
+<text x="314" y="386" text-anchor="middle" font-size="24" font-weight="400" fill="#202532">×</text>
+<rect x="338" y="360" width="229" height="40" rx="5" fill="#edeeed" stroke="none" stroke-width="1"/>
+<text x="452" y="386" text-anchor="middle" font-size="18" font-weight="600" fill="#202532">P(bleu | lac) = 0,44</text>
+<text x="583" y="386" text-anchor="start" font-size="23" font-weight="700" fill="#202532">=  0,2904</text>
+
+</svg>

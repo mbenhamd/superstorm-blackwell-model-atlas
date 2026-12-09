@@ -1,0 +1,147 @@
+{
+  "descripteur-attenuation": {
+    "file": "sections/perception_attenuation_methode.typ",
+    "heading": "4.4.3 · Régression d'atténuation et objets atténués",
+    "page": 69
+  },
+  "classification": {
+    "file": "sections/fondements_detection.typ",
+    "heading": "2.2 · Détection et représentation partagée",
+    "page": 15
+  },
+  "detection": {
+    "file": "sections/fondements_detection.typ",
+    "heading": "2.2 · Détection et représentation partagée",
+    "page": 15
+  },
+  "segmentation": {
+    "file": "sections/fondements_detection.typ",
+    "heading": "2.2 · Détection et représentation partagée",
+    "page": 15
+  },
+  "convolution": {
+    "file": "appendices/G_fondements_instrumentation.typ",
+    "heading": "G.2 · Réseaux convolutionnels et apprentissage",
+    "page": 198
+  },
+  "backbone": {
+    "file": "sections/perception_architecture.typ",
+    "heading": "4.2.2.1 · Représentation partagée",
+    "page": 44
+  },
+  "pyramide": {
+    "file": "sections/perception_architecture.typ",
+    "heading": "4.2.2.1 · Représentation partagée",
+    "page": 44
+  },
+  "champ-recepteur": {
+    "file": "sections/perception_architecture.typ",
+    "heading": "4.2.2.1 · Représentation partagée",
+    "page": 44
+  },
+  "iou": {
+    "file": "sections/methodologie_metriques.typ",
+    "heading": "3.3 · Mesures et conventions d’évaluation",
+    "page": 33
+  },
+  "ap-detection": {
+    "file": "sections/methodologie_metriques.typ",
+    "heading": "3.3 · Mesures et conventions d’évaluation",
+    "page": 33
+  },
+  "pertes-detection": {
+    "file": "sections/fondements_sorties.typ",
+    "heading": "2.3.1 · Pertes YOLO et pertes multi‑sorties",
+    "page": 22
+  },
+  "fedavg": {
+    "file": "sections/federe_protocole.typ",
+    "heading": "5.1.1 · Notations utilisées pour les expériences fédérées",
+    "page": 73
+  },
+  "pas-locaux": {
+    "file": "sections/federe_q3_mecanismes.typ",
+    "heading": "5.5.2 · Allongement de la phase locale à budget total fixe",
+    "page": 90
+  },
+  "derive-clients": {
+    "file": "sections/federe_q3_mecanismes.typ",
+    "heading": "5.5.5 · Matrice contrôlée des trajectoires d'optimisation",
+    "page": 101
+  },
+  "fedprox": {
+    "file": "sections/federe_methodes.typ",
+    "heading": "5.2.3 · Méthodes de référence et variantes fédérées",
+    "page": 81
+  },
+  "statistiques-batchnorm": {
+    "file": "sections/federe_q3_mecanismes.typ",
+    "heading": "5.5.3 · Coadaptation des paramètres et des statistiques BatchNorm",
+    "page": 97
+  },
+  "jeu-de-selection": {
+    "file": "sections/federe_cadre_lecture.typ",
+    "heading": "5.1.6.2 · Rôle des ensembles d'évaluation",
+    "page": 77
+  },
+  "comparaison-appariee": {
+    "file": "sections/federe_q1_q2.typ",
+    "heading": "5.4.1 · Réplication appariée de GC, PS et C5 sur trois seeds",
+    "page": 84
+  },
+  "choix-du-checkpoint": {
+    "file": "appendices/A_ictrainer_configurations.typ",
+    "heading": "A.4 · Provenance et diffusion",
+    "page": 157
+  },
+  "metrique-par-sortie": {
+    "file": "sections/methodologie_metriques.typ",
+    "heading": "3.3.1 · Métriques par sortie et regroupement en classe menace",
+    "page": 34
+  },
+  "moyenne-chiffree-ckks": {
+    "file": "sections/protection_chiffrement.typ",
+    "heading": "6.3.2 · Rappels sur CKKS",
+    "page": 128
+  },
+  "separation-des-cles": {
+    "file": "appendices/F_protection_complements.typ",
+    "heading": "F.3.2 · De la preuve actuelle au déploiement chiffré",
+    "page": 195
+  },
+  "mediane-geometrique": {
+    "file": "sections/protection_chiffrement.typ",
+    "heading": "6.4 · Extension hybride de Weiszfeld",
+    "page": 135
+  },
+  "confidentialite-differentielle": {
+    "file": "sections/protection_robustesse.typ",
+    "heading": "6.2.6 · Lien avec la confidentialité différentielle",
+    "page": 126
+  },
+  "orientation-axiale": {
+    "file": "sections/perception_formulation.typ",
+    "heading": "4.1.2 · Taxonomie axe et direction",
+    "page": 39
+  },
+  "direction-hierarchique": {
+    "file": "sections/perception_architecture.typ",
+    "heading": "4.2.3.2 · Formulation plate et formulation hiérarchique",
+    "page": 46
+  },
+  "masque-instance": {
+    "file": "sections/perception_architecture.typ",
+    "heading": "4.2.4.1 · Besoin et sortie",
+    "page": 47
+  },
+  "points-visibles-oks": {
+    "file": "sections/perception_akis_methode.typ",
+    "heading": "4.4.1.2 · Visibilité et mesure des points",
+    "page": 63
+  },
+  "assignation-multitache": {
+    "file": "sections/perception_architecture.typ",
+    "heading": "4.2.5 · Assignation commune des cibles",
+    "page": 48
+  }
+}

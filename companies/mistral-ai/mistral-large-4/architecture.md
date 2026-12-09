@@ -4,7 +4,19 @@ The head of `mistralai/Mistral-Large-4-1T-A52B` resolved to `af26e7869af601441d5
 
 ## Data flow
 
-Text / Pixtral-style vision (30 layers) → patch-merge projector → layer 0 dense FFN, layers 1–71 MoE (128 routed, top-4, plus 1 shared) → each layer: MLA + DSA-style indexer (own or shared top-2048 selection) → output head with logit soft-cap 30 → Mistral tokenizer (tekken) reasoning/tool protocol. An embedded DSpark draft (3 dense MLA layers, Markov RNN head) reads target activations from layers 1, 18, 36, 54 and 71.
+Text embeddings and, for image inputs, projected Pixtral-style features enter 72 decoder layers. Each layer applies MLA attention over its own or a reused top-2,048 position list, then a feed-forward network. Layer 0 uses a dense network. Layers 1–71 apply four of 128 routed experts plus one shared expert. The output head soft-caps logits at 30 before sampling. The Mistral tokenizer (Tekken) supplies the reasoning and tool encoding protocol. An embedded DSpark draft (3 dense MLA layers, Markov RNN head) reads target activations from layers 1, 18, 36, 54 and 71. [V034-ML4-MODEL](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/models/mistral/mistral_large4/nvidia/model.py) [mistral-large-4-PARAMS](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/params.json)
+
+## Which layer supplies the positions and which supplies the vectors?
+
+![Layers 37 and 38 use layer 36’s position list with their own cached vectors. Layer 39 uses a fresh list with layer 35’s vectors.](architecture-flow.svg)
+
+Follow a single text token at zero-based position 4,096 through target layers 35–39. **I** denotes a list of positions selected for this query. **Z** denotes a latent KV record, the compact representation stored for one position. The suffix identifies the producing layer. The arrows track reuse between layers.
+
+1. **Select among 4,097 positions.** At layer 35 the current query has 4,097 causal candidates, including itself. The indexer ranks candidates and supplies up to 2,048 positions for attention. At least 2,049 positions fall outside this read. Their records remain available for later queries. Layer 35 appends its own latent for the new position.
+2. **Reuse addresses across different caches.** Layer 36 produces a new position list, I36. Layers 37 and 38 reuse that list. Each of layers 36, 37 and 38 produces its own latent, so the same position number addresses different vectors in their respective caches.
+3. **Reuse the cache with new addresses.** Layer 39 computes its own list, I39. For every position it selects, layer 39 reads the corresponding vector from layer 35’s cache. Across these five layers, **three** compute position lists (35, 36, 39) and **four** append latent KV records (35, 36, 37, 38). This count excludes the separate keys used by the indexers.
+
+The two layer maps and the selection limit come from the pinned publisher configuration and native parameters. vLLM v0.34.0 implements distinct paths for the shared index buffer and the source of the latent cache. The actual position lists depend on the input. [mistral-large-4-CFG](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/config.json) · [mistral-large-4-PARAMS](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/params.json) · [V034-ML4-ATTENTION-CACHE](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/models/mistral/nvidia/attention.py)
 
 ## How the parts work together
 

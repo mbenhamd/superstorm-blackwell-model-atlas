@@ -1,5 +1,13 @@
 # DeepSeek V4.1 Flash 1017: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains DeepseekV41ForCausalLM and DSparkDeepseekV4ForCausalLM (vllm.models.deepseek_v41) on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1 (also expanding support to A100/H100 via #66497). B300 KServe execution remains unmeasured.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains deepseek_v4.py + deepseek_v41_vit.py + deepseek_v4_mhc.py and highlights up to +59% per-GPU throughput for DeepSeek-V4.1-Flash PD on GB300 (#46812) and 36-49% faster TTFT on 4x B300 with long shared prefixes (#48928). Strict v1.0.0 CLI/env validation and --admin-api-key apply; local B300 measurements remain unexecuted.
+
+**KServe summary.** Compare the native 1017 target on vLLM v0.35.0 TP2 (Engram host offload) and SGLang v1.0.0 TP4/EP4 through required KServe; evaluate DEP8 and bundled DSpark separately. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 engine and benchmark review
 
 **vLLM v0.34.0.** Native 1017 is a release-source candidate. The v0.34 sparse-prefill graph gate (#59986) keeps prefill and mixed batches outside FULL capture while preserving uniform decode graphs. The author ran CPU checks, leaving the B300 end-to-end reproducer open for requalification. Packed MXFP4 Engram support #61530 is on main and absent from v0.34, so NVIDIA 1017 remains a development-build probe. The B300 recipe figures use 0909 weights. [release recipe](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/recipes/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml) [graph gate and validation](https://github.com/vllm-project/vllm/pull/59986) [packed Engram merge](https://github.com/vllm-project/vllm/pull/61530) [release ancestry](https://api.github.com/repos/vllm-project/vllm/compare/3ec1b24a751612659cde537cc1636dadce4de545...62d4bc3c7e33b1b6c906e233e6af2d3506c482ca)

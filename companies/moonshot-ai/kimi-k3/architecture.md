@@ -6,6 +6,18 @@ Fresh report review: **2026-10-16 (UTC)**. The report's base revision `c5d1dd4c4
 
 Text / vision features → KDA or gated MLA → attention-residual mixing → dense or latent MoE → repeat → output head; optional DSpark proposes → target verifies → commit accepted state.
 
+## Where does the fifth token go?
+
+![Four positions in sequence A, followed by two alternatives for the fifth token. Continuing A changes its KDA summary. Starting B adds a separate summary. Both alternatives retain five MLA positions per MLA layer.](architecture-flow.svg)
+
+Suppose sequence A has four text tokens and stays live. A fifth token either extends A or starts an independent sequence B. Count one current Kimi Delta Attention (KDA) **state** per live sequence per KDA layer. This state summarizes the sequence so far. Count one multi-head latent attention (MLA) **entry** per position per MLA layer. An entry preserves a compressed representation at an address the layer can read again. Use the target alone, with no shared prefixes, replay copies or speculative snapshots. In the figure, each amber cell is a position, the indigo cell is the new token, and the subscript of S is the number of tokens incorporated into a layer’s state.
+
+1. **Start with A.** The configuration lists 69 KDA layers and 24 gated MLA layers. Four positions therefore account for 4 × 24 = **96 MLA entries** and one current layer state in each of the **69 KDA layers**.
+2. **Continue A.** Each KDA layer updates its existing state from S₄ to S₅. Each MLA layer appends the representation of position 5. The totals become **69 layer states and 120 MLA entries**.
+3. **Start B instead.** A keeps its four positions and its states. B starts at position 1 with its own 69 states. The combined totals are **138 layer states and 120 MLA entries**, since (4 + 1) × 24 = 120. B can attend only to positions in B.
+
+An extra token always adds 24 logical MLA entries under these assumptions. The KDA state count depends on which sequence receives it. An engine can reserve additional slots for prefix reuse or rollback. The diagram counts logical records and leaves their byte size and physical placement to the implementation. [Pinned layer lists](https://huggingface.co/moonshotai/Kimi-K3/raw/f831ab66814297da540d832a5235f8e904f29d06/config.json) · [Moonshot model summary](https://huggingface.co/moonshotai/Kimi-K3/blob/f831ab66814297da540d832a5235f8e904f29d06/README.md) · [SGLang memory-pool formula](https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3)
+
 ## How the parts work together
 
 The text backbone alternates frequent Kimi Delta Attention (KDA) updates with periodic gated multi-head latent attention (MLA). KDA carries a recurrent summary forward; the MLA layers retain access to token history through compressed attention representations. This combination makes the model neither ordinary full attention everywhere nor a constant-memory model everywhere. A long conversation still consumes token-cache memory in the MLA layers.

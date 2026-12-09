@@ -1,0 +1,77 @@
+{
+  "diagram": {
+    "file": "figures/modeles/glm-5.3.svg",
+    "title": "Lire deux décisions dans le même bloc",
+    "alt": "Sept colonnes numérotées de 0 à 6. Les trois premières créent chacune une liste de positions et utilisent un réseau dense. Les trois suivantes gardent la liste de la couche 2 et utilisent des experts. La couche 6 renouvelle la liste et utilise aussi des experts.",
+    "caption": "Chaque colonne suit le même token dans une couche cible. La ligne DSA donne la liste des positions que l’attention peut consulter. I₂ désigne la liste créée en couche 2. Le cadre pointillé indique sa réutilisation. La ligne FFN montre le réseau qui transforme ensuite le token.",
+    "regions": [
+      {
+        "label": "Sélectionner dans les couches 0 à 2",
+        "explanation": "Chaque indexeur construit une liste pour le token. Le réseau de transformation est dense dans les trois couches, donc tout token emprunte ce réseau commun à l’intérieur de sa couche.",
+        "box": [
+          2,
+          17,
+          50,
+          50
+        ]
+      },
+      {
+        "label": "Transmettre I₂ aux couches 3 à 5",
+        "explanation": "Les flèches partent de la liste de positions I₂. Les couches suivantes gardent ces adresses mais chacune effectue sa propre lecture et sélectionne ses experts pour transformer le résultat.",
+        "box": [
+          43,
+          17,
+          43,
+          50
+        ]
+      },
+      {
+        "label": "Renouveler la liste en couche 6",
+        "explanation": "La case pleine I₆ marque un nouveau classement des positions. La couche possède toujours une branche MoE. Son choix de huit experts routés est distinct de la sélection des positions par l’attention.",
+        "box": [
+          84.5,
+          17,
+          13,
+          50
+        ]
+      }
+    ],
+    "source": {
+      "id": "glm-5.3-CFG",
+      "at": "indexer_types[0:7], mlp_layer_types[0:7], index_topk, n_routed_experts, num_experts_per_tok, n_shared_experts."
+    }
+  },
+  "worked": {
+    "title": "Combien de sélections pour sept transformations ?",
+    "assumptions": "On suit un seul nouveau token à travers les couches cibles d’indices 0 à 6, avec 4 096 positions admissibles, position courante comprise. La couche de prédiction auxiliaire est exclue.",
+    "steps": [
+      {
+        "label": "Aligner les deux listes de la configuration",
+        "detail": "Aux indices 0, 1 et 2, les trois valeurs full décrivent des indexeurs qui construisent chacun une liste d’au plus 2 048 positions. Les trois réseaux de transformation sont denses. Cela représente trois listes et aucun choix d’experts."
+      },
+      {
+        "label": "Suivre les adresses puis les experts",
+        "detail": "Aux indices 3, 4 et 5, chaque attention reprend la liste de la couche 2. Chaque couche sélectionne néanmoins huit experts parmi ses 256 experts routés et utilise un expert partagé. Sur ces trois couches, cela donne 3 × 8 = 24 contributions routées et trois contributions partagées."
+      },
+      {
+        "label": "Ajouter la couche 6 au bilan",
+        "detail": "La couche 6 refait la sélection de positions puis applique un autre mélange d’experts. Sur les sept couches, on compte donc quatre classements de positions, sept lectures d’attention, trois transformations denses et quatre passages par des experts. Ces passages apportent 4 × 8 = 32 contributions routées et quatre partagées."
+      }
+    ],
+    "conclusion": "Deux décisions portent sur des objets différents. Une adresse indique quelle position lire dans l’historique de la couche. Un numéro d’expert indique quels poids utiliser pour transformer le token après cette lecture."
+  },
+  "check": {
+    "question": "À la couche 5, que peut changer pour le token alors que la liste I₂ est imposée ?",
+    "answer": "La couche peut attribuer des poids d’attention différents aux positions de I₂ et produit sa propre transformation. Son routeur choisit huit experts de cette couche, auxquels s’ajoute la contribution de l’expert partagé."
+  },
+  "sources": [
+    {
+      "id": "glm-5.3-CFG",
+      "at": "indexer_types[0:7], mlp_layer_types[0:7], index_topk, n_routed_experts, num_experts_per_tok, n_shared_experts."
+    },
+    {
+      "id": "S0522-F-GLM-COOKBOOK",
+      "at": "§ 1, Model Introduction et § 2, Configuration Tips, attention DSA top-2048, 78 couches et 8 experts routés parmi 256."
+    }
+  ]
+}

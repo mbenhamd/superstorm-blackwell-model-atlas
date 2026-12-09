@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="figure-title figure-desc" xml:lang="en">
+  <title id="figure-title">Kimi K3.1 Pro — query heads and shared index keys</title>
+  <desc id="figure-desc">At layer four, one query latent expands into 32 query heads of width 128. Each visible position supplies one shared index key of width 128. A ranking admits at most 2,048 of the example’s 8,192 positions to sparse MLA.</desc>
+  <defs>
+    <style>
+    text {font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill:#203e49}
+    .heading {font-size:30px;font-weight:720;letter-spacing:-.7px}
+    .metric {font-size:29px;font-weight:690}
+    .label {font-size:24px;font-weight:650}
+    .note {font-size:19px;fill:#3e5861}
+    .tiny {font-size:16px;fill:#3e5861;font-weight:580}
+    .mono {font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:23px;font-weight:600}
+    .teal {fill:#e2f1ed;stroke:#27716a;stroke-width:2}
+    .state {fill:#ffedc8;stroke:#986119;stroke-width:2}
+    .indigo {fill:#e9eafa;stroke:#56649c;stroke-width:2}
+    .panel {fill:#fffefa;stroke:#b7c8c8;stroke-width:1.5}
+    .rail {stroke:#58767d;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .guide {stroke:#b3c5c6;fill:none;stroke-width:1.5}
+    .dash {fill:#fffbf1;stroke:#986119;stroke-width:2;stroke-dasharray:6 4}
+    .inverse {fill:#fffefa}
+</style>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#58767d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#f1f5f3"/>
+  <text x="30" y="41" class="heading" text-anchor="start">Kimi K3.1 Pro</text>
+  <text x="929" y="39" class="note" text-anchor="end" data-fr="DSA · couche 4 sur 93">DSA · layer 4 of 93</text>
+  <path d="M30 62 L930 62" class="guide"/>
+  <g id="region-1">
+    <title>Project the current index query</title><desc>One 1,536-component query latent produces 32 query heads with 128 components each. Each head can score the same position differently.</desc>
+    <rect x="24" y="78" width="445" height="202" rx="6" class="panel"/>
+    <text x="46" y="111" class="label" text-anchor="start" data-fr="Requête d’index">Index query</text>
+    <rect x="46" y="132" width="110" height="45" rx="6" class="indigo"/>
+    <text x="101.0" y="162.5" class="mono" text-anchor="middle">1 536</text>
+    <path d="M166 155 L204 155" class="rail" marker-end="url(#arrow)"/>
+    <rect x="227" y="129" width="200" height="40" rx="4" class="teal"/>
+    <rect x="222" y="134" width="200" height="40" rx="4" class="teal"/>
+    <rect x="217" y="139" width="200" height="40" rx="4" class="teal"/>
+    <text x="323" y="166" class="mono" text-anchor="middle">32 × 128</text>
+    <text x="46" y="220" class="note" text-anchor="start" data-fr="1 requête latente">1 query latent</text>
+    <text x="46" y="252" class="label" text-anchor="start" data-fr="4 096 composantes de requête">4 096 query components</text>
+  </g>
+  <g id="region-2">
+    <title>Keep one shared index key per position</title><desc>The key projection maps 7,168 components to one 128-component index key per position. All 32 index query heads use that same key.</desc>
+    <rect x="491" y="78" width="445" height="202" rx="6" class="panel"/>
+    <text x="513" y="111" class="label" text-anchor="start" data-fr="Clé d’index">Index key</text>
+    <rect x="513" y="132" width="117" height="45" rx="6" class="indigo"/>
+    <text x="571.5" y="162.5" class="mono" text-anchor="middle">7 168</text>
+    <path d="M641 155 L680 155" class="rail" marker-end="url(#arrow)"/>
+    <rect x="693" y="132" width="206" height="45" rx="6" class="state"/>
+    <text x="796.0" y="162.5" class="mono" text-anchor="middle">1 × 128</text>
+    <text x="513" y="220" class="note" text-anchor="start" data-fr="1 clé / position">1 key / position</text>
+    <text x="513" y="252" class="label" text-anchor="start" data-fr="8 192 clés dans cet exemple">8 192 keys in this example</text>
+  </g>
+  <path d="M246 280 V294 H714 V280" class="rail"/>
+  <path d="M480 294 V305" class="rail" marker-end="url(#arrow)"/>
+  <g id="region-3">
+    <title>Bound the sparse MLA read</title><desc>The bars count positions. At most 2,048 of the 8,192 positions enter the main MLA read for this query. The chosen addresses can be scattered throughout the prefix.</desc>
+    <rect x="155" y="312" width="650" height="147" rx="6" class="panel"/>
+    <text x="177" y="349" class="label" text-anchor="start">Top-k</text>
+    <text x="177" y="382" class="note" text-anchor="start">8 192 positions</text>
+    <text x="177" y="424" class="note" text-anchor="start" data-fr="≤ 2 048 vers MLA">≤ 2 048 to MLA</text>
+    <rect x="352" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="406" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="460" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="514" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="568" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="622" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="676" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="730" y="362" width="48" height="22" rx="2" class="state"/>
+    <rect x="352" y="403" width="48" height="22" rx="2" class="teal"/>
+    <rect x="406" y="403" width="48" height="22" rx="2" class="teal"/>
+    <text x="480" y="423" class="mono" text-anchor="start">≤ 25%</text>
+    <text x="776" y="444" class="tiny" text-anchor="end">1 segment = 1 024 positions</text>
+  </g>
+</svg>

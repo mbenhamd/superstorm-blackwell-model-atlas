@@ -1,5 +1,13 @@
 # Mistral Medium 3.5: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Mistral3ForConditionalGeneration / MistralForCausalLM on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1. B300 runtime qualification remains unexecuted.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains Mistral3ForConditionalGeneration in mistral.py with strict 1.0 CLI/env validation, --admin-api-key, and sgl-router 0.1.0. B300 qualification remains unexecuted.
+
+**KServe summary.** KServe native FP8 target-only control on vLLM v0.35.0 or SGLang v1.0.0. Evaluate NVIDIA mixed NVFP4 at TP4/TP8 as separate precision candidates. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 release and benchmark controls
 
 Publisher FP8, NVIDIA mixed NVFP4 and the publisher EAGLE draft still match their pins. The NVIDIA repository uses a different HF serialization and chat template from the publisher’s native Mistral format. [Publisher configuration](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/config.json) [EAGLE parameters](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B-EAGLE/raw/d31694b0f55b51d4d962b5c3dbf0e03d1f019275/params.json)

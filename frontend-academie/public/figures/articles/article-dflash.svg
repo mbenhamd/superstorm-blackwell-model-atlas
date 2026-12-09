@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="titre description">
+<title id="titre">Attention du brouillon DFlash et injection KV</title>
+<desc id="description">Trois positions de contexte sont fusionnées à travers cinq couches puis ajoutées comme clés et valeurs. Les quatre positions du bloc produisent les requêtes. Les trois masques donnent les candidats du, café et noir.</desc>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="720" height="414" rx="0" fill="#fbfbfd" stroke="none" stroke-width="1"/>
+<text x="25" y="36" font-size="25" fill="#202233" font-weight="700" text-anchor="start">Du contexte cible aux requêtes du bloc</text>
+<text x="25" y="63" font-size="17" fill="#505463" font-weight="400" text-anchor="start">Exemple DFlash · 3 positions de contexte · 1 ancre et 3 masques</text>
+<line x1="24" y1="79" x2="696" y2="79" stroke="#d4d7e1" stroke-width="1"/>
+<text x="26" y="111" font-size="19" fill="#202233" font-weight="700" text-anchor="start">Cinq couches cibles</text>
+<text x="26" y="139" font-size="16" fill="#505463" font-weight="400" text-anchor="start">Un vecteur par position</text>
+<text x="309" y="111" font-size="18" fill="#202233" font-weight="700" text-anchor="start">Attention dans une couche de brouillon</text>
+<rect x="41" y="154" width="45" height="6" rx="1" fill="#b7afd9" stroke="none" stroke-width="1"/>
+<rect x="41" y="163" width="45" height="6" rx="1" fill="#a598cf" stroke="none" stroke-width="1"/>
+<rect x="41" y="172" width="45" height="6" rx="1" fill="#9789c6" stroke="none" stroke-width="1"/>
+<rect x="41" y="181" width="45" height="6" rx="1" fill="#7566b0" stroke="none" stroke-width="1"/>
+<rect x="41" y="190" width="45" height="6" rx="1" fill="#544799" stroke="none" stroke-width="1"/>
+<text x="63" y="222" font-size="17" fill="#202233" font-weight="600" text-anchor="middle">t1</text>
+<rect x="113" y="154" width="45" height="6" rx="1" fill="#b7afd9" stroke="none" stroke-width="1"/>
+<rect x="113" y="163" width="45" height="6" rx="1" fill="#a598cf" stroke="none" stroke-width="1"/>
+<rect x="113" y="172" width="45" height="6" rx="1" fill="#9789c6" stroke="none" stroke-width="1"/>
+<rect x="113" y="181" width="45" height="6" rx="1" fill="#7566b0" stroke="none" stroke-width="1"/>
+<rect x="113" y="190" width="45" height="6" rx="1" fill="#544799" stroke="none" stroke-width="1"/>
+<text x="135" y="222" font-size="17" fill="#202233" font-weight="600" text-anchor="middle">t2</text>
+<rect x="185" y="154" width="45" height="6" rx="1" fill="#b7afd9" stroke="none" stroke-width="1"/>
+<rect x="185" y="163" width="45" height="6" rx="1" fill="#a598cf" stroke="none" stroke-width="1"/>
+<rect x="185" y="172" width="45" height="6" rx="1" fill="#9789c6" stroke="none" stroke-width="1"/>
+<rect x="185" y="181" width="45" height="6" rx="1" fill="#7566b0" stroke="none" stroke-width="1"/>
+<rect x="185" y="190" width="45" height="6" rx="1" fill="#544799" stroke="none" stroke-width="1"/>
+<text x="207" y="222" font-size="17" fill="#202233" font-weight="600" text-anchor="middle">t3</text>
+<line x1="27" y1="234" x2="242" y2="234" stroke="#d4d7e1" stroke-width="1"/>
+<text x="26" y="260" font-size="17" fill="#544799" font-weight="650" text-anchor="start">Fusion puis projection KV</text>
+<text x="26" y="284" font-size="17" fill="#505463" font-weight="400" text-anchor="start">à chaque profondeur</text>
+<line x1="266" y1="97" x2="266" y2="284" stroke="#d4d7e1" stroke-width="1"/>
+<text x="434" y="140" font-size="16" fill="#544799" font-weight="650" text-anchor="middle">Contexte</text>
+<text x="581" y="140" font-size="16" fill="#126b63" font-weight="650" text-anchor="middle">Bloc</text>
+<text x="366" y="170" font-size="16" fill="#202233" font-weight="500" text-anchor="end">Q ancre</text>
+<rect x="374" y="151" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="394" cy="164" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="417" y="151" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="437" cy="164" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="460" y="151" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="480" cy="164" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="503" y="151" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="523" cy="164" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="546" y="151" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="566" cy="164" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="589" y="151" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="609" cy="164" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="632" y="151" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="652" cy="164" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<text x="366" y="199" font-size="16" fill="#202233" font-weight="500" text-anchor="end">Q M₁</text>
+<rect x="374" y="180" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="394" cy="193" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="417" y="180" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="437" cy="193" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="460" y="180" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="480" cy="193" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="503" y="180" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="523" cy="193" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="546" y="180" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="566" cy="193" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="589" y="180" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="609" cy="193" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="632" y="180" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="652" cy="193" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<text x="366" y="228" font-size="16" fill="#202233" font-weight="500" text-anchor="end">Q M₂</text>
+<rect x="374" y="209" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="394" cy="222" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="417" y="209" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="437" cy="222" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="460" y="209" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="480" cy="222" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="503" y="209" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="523" cy="222" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="546" y="209" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="566" cy="222" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="589" y="209" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="609" cy="222" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="632" y="209" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="652" cy="222" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<text x="366" y="257" font-size="16" fill="#202233" font-weight="500" text-anchor="end">Q M₃</text>
+<rect x="374" y="238" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="394" cy="251" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="417" y="238" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="437" cy="251" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="460" y="238" width="40" height="26" rx="2" fill="#e4e1f7" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="480" cy="251" r="3" fill="#544799" stroke="none" stroke-width="1"/>
+<rect x="503" y="238" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="523" cy="251" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="546" y="238" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="566" cy="251" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="589" y="238" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="609" cy="251" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<rect x="632" y="238" width="40" height="26" rx="2" fill="#d4eeea" stroke="#b5b5c3" stroke-width="1"/>
+<circle cx="652" cy="251" r="3" fill="#126b63" stroke="none" stroke-width="1"/>
+<text x="394" y="285" font-size="16" fill="#202233" font-weight="600" text-anchor="middle">t1</text>
+<text x="437" y="285" font-size="16" fill="#202233" font-weight="600" text-anchor="middle">t2</text>
+<text x="480" y="285" font-size="16" fill="#202233" font-weight="600" text-anchor="middle">t3</text>
+<text x="523" y="285" font-size="16" fill="#202233" font-weight="600" text-anchor="middle">A</text>
+<text x="566" y="285" font-size="16" fill="#202233" font-weight="600" text-anchor="middle">M₁</text>
+<text x="609" y="285" font-size="16" fill="#202233" font-weight="600" text-anchor="middle">M₂</text>
+<text x="652" y="285" font-size="16" fill="#202233" font-weight="600" text-anchor="middle">M₃</text>
+<rect x="24" y="305" width="672" height="88" rx="6" fill="#f1f1f6" stroke="none" stroke-width="1"/>
+<text x="40" y="332" font-size="17" fill="#505463" font-weight="600" text-anchor="start">Entrée</text>
+<text x="142" y="332" font-size="18" fill="#202233" font-weight="650" text-anchor="start">A = « boit »</text>
+<text x="323" y="332" font-size="18" fill="#126b63" font-weight="700" text-anchor="middle">M₁</text>
+<line x1="323" y1="338" x2="323" y2="350" stroke="#8e9c9b" stroke-width="2"/>
+<text x="323" y="376" font-size="19" fill="#202233" font-weight="650" text-anchor="middle">du</text>
+<text x="458" y="332" font-size="18" fill="#126b63" font-weight="700" text-anchor="middle">M₂</text>
+<line x1="458" y1="338" x2="458" y2="350" stroke="#8e9c9b" stroke-width="2"/>
+<text x="458" y="376" font-size="19" fill="#202233" font-weight="650" text-anchor="middle">café</text>
+<text x="593" y="332" font-size="18" fill="#126b63" font-weight="700" text-anchor="middle">M₃</text>
+<line x1="593" y1="338" x2="593" y2="350" stroke="#8e9c9b" stroke-width="2"/>
+<text x="593" y="376" font-size="19" fill="#202233" font-weight="650" text-anchor="middle">noir</text>
+<text x="40" y="376" font-size="17" fill="#505463" font-weight="600" text-anchor="start">Sorties</text>
+<text x="142" y="376" font-size="16" fill="#505463" font-weight="400" text-anchor="start">ancre connue</text>
+</g>
+</svg>

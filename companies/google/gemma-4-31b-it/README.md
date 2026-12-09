@@ -1,6 +1,8 @@
 # Gemma 4 31B IT
 
-**November 20, 2026 review.** The six target/export heads and separate Google assistant head match the retained revisions. Their immutable README snapshots and model configs were fetched again. [Current engine and benchmark analysis](serving.md#november-20-release-and-benchmark-controls).
+**December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`) and **SGLang v1.0.0** (`168f85b3a1`, strict flag validation, `--admin-api-key`, experimental `--enable-unified-memory`) under mandatory KServe. Under live **Artificial Analysis Intelligence Index v5.0.2**, Gemma 4 31B IT remains **4.384** (reasoning) and **null** (non-reasoning). B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
+**November 20, 2026 review (prior baseline).** The six target/export heads and separate Google assistant head match the retained revisions. Their immutable README snapshots and model configs were fetched again. [November 20 engine and benchmark analysis](serving.md#november-20-release-and-benchmark-controls).
 
 **As of 2026-10-16.** Dense multimodal 31B; 5 sliding layers per global-attention layer.
 
@@ -28,7 +30,7 @@ Dense feed-forward blocks accompany interleaved local and global attention layer
 | Base revision pin | `842da3794eaa0b77d5f08bae87a17459d91ff475` |
 | License scope | Apache-2.0 in the Google base and Red Hat derivative cards; Google license page reviewed |
 | Verification level | Pinned cards, configs and file metadata rechecked; no model load or B300 benchmark |
-| AA Intelligence Index v5.0.1 (third-party) | reasoning, no effort setting: 4.384 (v5.0 null); non-reasoning: null (v5.0 null). Null means incomplete AA coverage. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [AA-MODEL-GEMMA-4-31B](https://artificialanalysis.ai/models/gemma-4-31b) [AA-MODEL-GEMMA-4-31B-NON-REASONING](https://artificialanalysis.ai/models/gemma-4-31b-non-reasoning) |
+| AA Intelligence Index v5.0.2 (third-party) | reasoning, no effort setting: **4.384** (v5.0.1 `4.384`, v5.0 `null`); non-reasoning: **null** (v5.0.1 `null`, v5.0 `null`). Null means incomplete AA coverage. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [D09-AA-MODEL-GEMMA-4-31B](https://artificialanalysis.ai/models/gemma-4-31b) [AA-MODEL-GEMMA-4-31B-NON-REASONING](https://artificialanalysis.ai/models/gemma-4-31b-non-reasoning) |
 
 
 The positional limit is not a promise of that many usable tokens under arbitrary batching, image load or cache precision. [gemma-4-31b-it-CARD](https://huggingface.co/google/gemma-4-31B-it/blob/842da3794eaa0b77d5f08bae87a17459d91ff475/README.md) [gemma-4-31b-it-CFG](https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/config.json)

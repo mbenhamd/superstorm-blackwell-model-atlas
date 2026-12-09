@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="345" viewBox="0 0 336 230" role="img" aria-labelledby="titre exp">
+  <title id="titre">Une déclaration synchronisée, un nouveau runtime encore en démarrage</title>
+  <desc id="exp">Argo CD compare le digest D2 demandé par Git G2 au digest D2 de l’objet vivant dans l’API. KServe observe ce même objet et adapte le workload. Le pod lancé avec l’image D2 charge encore les poids.</desc>
+  <style>
+    svg { --bg:#f4f5f4; --ink:#192a2f; --soft:#52616a; --line:#71818a; --a:#225d77; --af:#e1edf3; --ok:#246351; --okf:#dfede6; --wait:#865020; --waitf:#f6eadb; }
+    @media(prefers-color-scheme:dark) { svg { --bg:#23292c; --ink:#edf2f2; --soft:#bdc8ca; --line:#a9b5b7; --a:#a2d4eb; --af:#253d48; --ok:#abe2c5; --okf:#263e34; --wait:#efc99a; --waitf:#463a2e; } }
+    text { font:600 16px system-ui,sans-serif; fill:var(--ink); }
+    .heading { font-size:15px; font-weight:720; } .sub { font-size:14px; fill:var(--soft); }
+    .box { fill:var(--af); stroke:var(--a); stroke-width:1.3; }
+    .arrow { stroke:var(--line); stroke-width:2; fill:none; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--line)"/></marker></defs>
+  <rect width="336" height="230" rx="8" fill="var(--bg)"/>
+  <text x="13" y="23" class="heading">Argo CD compare les déclarations</text>
+  <rect x="13" y="34" width="118" height="51" rx="6" class="box"/><rect x="204" y="34" width="119" height="51" rx="6" class="box"/>
+  <g text-anchor="middle">
+    <text x="72" y="54">Git · G2</text><text x="72" y="74" class="sub">image D2</text>
+    <text x="263" y="54">Objet KServe</text><text x="263" y="74" class="sub">spec : D2</text>
+    <text x="168" y="56" style="fill:var(--ok);font-size:23px">=</text>
+    <text x="168" y="77" class="sub" style="fill:var(--ok)">Synced</text>
+  </g>
+  <path d="M263 85V113" class="arrow" marker-end="url(#arrow)"/>
+  <text x="13" y="129" class="heading">KServe observe</text>
+  <rect x="185" y="116" width="138" height="34" rx="5" class="box"/><text x="254" y="138" text-anchor="middle">Contrôleur</text>
+  <path d="M254 151V164H87V177" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="13" y="180" width="310" height="37" rx="5" fill="var(--waitf)" stroke="var(--wait)" stroke-width="1.4"/>
+  <text x="26" y="203">Pod D2</text><path d="M102 187v23" stroke="var(--wait)"/>
+  <text x="113" y="203" class="sub" style="fill:var(--wait)">poids en chargement</text>
+</svg>

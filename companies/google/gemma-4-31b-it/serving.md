@@ -1,5 +1,13 @@
 # Gemma 4 31B IT: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Gemma4ForConditionalGeneration, Gemma4MTPModel, and Gemma4DSparkModel on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1. Keep explicit precision/backend checks on B300 because SM100 runtime execution remains unmeasured.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains gemma4_mm.py / gemma4_causal.py / gemma4_mtp.py, adds experimental --enable-unified-memory for hybrid SWA models and opt-in FP8 KV cache on H200 (verify SM100 applicability separately), drops default flash-attn-4 installation, and enforces strict 1.0 flag rejection.
+
+**KServe summary.** KServe TP1 target-only BF16 and separate FP8/NVFP4 export comparisons. Preserve local/global and image attention. Probe TP2 multimodal encoder data parallelism and the pinned Google assistant independently. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 release and benchmark controls
 
 The six target/export heads and separate Google assistant head match the retained revisions. Their immutable README snapshots and model configs were fetched again. [Publisher configuration](https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/config.json)

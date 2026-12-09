@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="titre description">
+<title id="titre">Conditionnement et troncature dans DSpark</title>
+<desc id="description">Après un, la correction des logits augmente la probabilité de chat à 75 %. À droite, la survie du préfixe vaut 0,8, puis 0,6 et 0,3. Dans cet exemple vérifier deux candidats fournit 158,4 tokens par seconde attendus, contre 140,4 pour trois.</desc>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="720" height="414" rx="0" fill="#fbfbfd" stroke="none" stroke-width="1"/>
+<text x="25" y="36" font-size="25" fill="#202233" font-weight="700" text-anchor="start">Deux décisions dans un tour de DSpark</text>
+<text x="25" y="63" font-size="17" fill="#505463" font-weight="400" text-anchor="start">Exemple calculé · proposition des mots et choix de la longueur à vérifier</text>
+<line x1="24" y1="79" x2="696" y2="79" stroke="#d4d7e1" stroke-width="1"/>
+<text x="26" y="113" font-size="20" fill="#202233" font-weight="700" text-anchor="start">Biais après « un »</text>
+<text x="375" y="113" font-size="20" fill="#202233" font-weight="700" text-anchor="start">Survie cumulée du préfixe</text>
+<line x1="349" y1="96" x2="349" y2="281" stroke="#d4d7e1" stroke-width="1"/>
+<text x="26" y="146" font-size="16" fill="#505463" font-weight="400" text-anchor="start">Logits de base</text>
+<text x="215" y="146" font-size="18" fill="#202233" font-weight="600" text-anchor="start">(0, 0)</text>
+<text x="26" y="174" font-size="16" fill="#505463" font-weight="400" text-anchor="start">Biais de transition</text>
+<text x="215" y="174" font-size="18" fill="#544799" font-weight="600" text-anchor="start">(ln 3, 0)</text>
+<text x="26" y="202" font-size="16" fill="#505463" font-weight="400" text-anchor="start">Poids après exp</text>
+<text x="215" y="202" font-size="18" fill="#202233" font-weight="600" text-anchor="start">(3, 1)</text>
+<rect x="26" y="218" width="292" height="22" rx="3" fill="#e4e1f7" stroke="none" stroke-width="1"/>
+<rect x="26" y="218" width="219" height="22" rx="3" fill="#544799" stroke="none" stroke-width="1"/>
+<text x="26" y="269" font-size="17" fill="#544799" font-weight="650" text-anchor="start">chat  75 %</text>
+<text x="318" y="269" font-size="17" fill="#202233" font-weight="650" text-anchor="end">table  25 %</text>
+<line x1="423" y1="143" x2="664" y2="143" stroke="#d4d7e1" stroke-width="1"/>
+<text x="414" y="148" font-size="15" fill="#505463" font-weight="400" text-anchor="end">1</text>
+<line x1="423" y1="200.0" x2="664" y2="200.0" stroke="#d4d7e1" stroke-width="1"/>
+<text x="414" y="205.0" font-size="15" fill="#505463" font-weight="400" text-anchor="end">0,5</text>
+<line x1="423" y1="257" x2="664" y2="257" stroke="#d4d7e1" stroke-width="1"/>
+<text x="414" y="262" font-size="15" fill="#505463" font-weight="400" text-anchor="end">0</text>
+<line x1="423.0" y1="143" x2="503.3333333333333" y2="165.8" stroke="#126b63" stroke-width="3.5"/>
+<line x1="503.3333333333333" y1="165.8" x2="583.6666666666666" y2="188.60000000000002" stroke="#126b63" stroke-width="3.5"/>
+<line x1="583.6666666666666" y1="188.60000000000002" x2="664.0" y2="222.8" stroke="#984524" stroke-width="3.5" stroke-dasharray="5 4"/>
+<circle cx="423.0" cy="143" r="5" fill="#126b63" stroke="none" stroke-width="1"/>
+<text x="423.0" y="278" font-size="16" fill="#505463" font-weight="400" text-anchor="middle">0</text>
+<circle cx="503.3333333333333" cy="165.8" r="5" fill="#126b63" stroke="none" stroke-width="1"/>
+<text x="503.3333333333333" y="278" font-size="16" fill="#505463" font-weight="400" text-anchor="middle">1</text>
+<text x="505.3333333333333" y="152.8" font-size="15" fill="#126b63" font-weight="650" text-anchor="middle">0,80</text>
+<circle cx="583.6666666666666" cy="188.60000000000002" r="5" fill="#126b63" stroke="none" stroke-width="1"/>
+<text x="583.6666666666666" y="278" font-size="16" fill="#505463" font-weight="400" text-anchor="middle">2</text>
+<text x="585.6666666666666" y="175.60000000000002" font-size="15" fill="#126b63" font-weight="650" text-anchor="middle">0,60</text>
+<circle cx="664.0" cy="222.8" r="5" fill="#984524" stroke="none" stroke-width="1"/>
+<text x="664.0" y="278" font-size="16" fill="#505463" font-weight="400" text-anchor="middle">3</text>
+<text x="666.0" y="209.8" font-size="15" fill="#984524" font-weight="650" text-anchor="middle">0,30</text>
+<text x="373" y="278" font-size="15" fill="#505463" font-weight="400" text-anchor="start">Rang</text>
+<rect x="24" y="303" width="672" height="91" rx="6" fill="#d4eeea" stroke="none" stroke-width="1"/>
+<text x="40" y="332" font-size="18" fill="#126b63" font-weight="700" text-anchor="start">Préfixe vérifié</text>
+<text x="40" y="359" font-size="21" fill="#202233" font-weight="700" text-anchor="start">2 candidats</text>
+<text x="309" y="332" font-size="17" fill="#202233" font-weight="650" text-anchor="start">Débit prévu dans cet exemple</text>
+<text x="309" y="361" font-size="17" fill="#202233" font-weight="400" text-anchor="start">Rang 2</text>
+<text x="385" y="361" font-size="19" fill="#126b63" font-weight="700" text-anchor="start">158,4</text>
+<text x="466" y="361" font-size="17" fill="#202233" font-weight="400" text-anchor="start">Rang 3</text>
+<text x="540" y="361" font-size="19" fill="#984524" font-weight="700" text-anchor="start">140,4 tok/s</text>
+</g>
+</svg>

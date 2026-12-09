@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310" role="img" aria-labelledby="t d">
+  <title id="t">Branche gelée W₀ et détour LoRA de rang 1 pour x = [1, 0]</title>
+  <desc id="d">L’entrée x = [1, 0] traverse en parallèle la matrice gelée W₀ qui renvoie [1, 0] et le détour A puis B via le scalaire s = 1 qui renvoie [+2, -1]. Leur somme vaut [3, -1].</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 18px; font-weight: 700; }
+      .lbl { font-size: 14px; font-weight: 650; }
+      .sub { font-size: 12.5px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 15px; font-weight: 650; }
+      .box { fill: #ffffff; stroke: #c5cfd8; stroke-width: 1.5; }
+      .frozen { fill: #eef2f6; stroke: #7d8da0; stroke-width: 1.6; }
+      .lora { fill: #e3f3ef; stroke: #126760; stroke-width: 1.8; }
+      .out { fill: #eceafc; stroke: #514996; stroke-width: 1.8; }
+      .wire { fill: none; stroke: #5a6c7d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-lora { fill: none; stroke: #126760; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#5a6c7d"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#126760"/>
+    </marker>
+  </defs>
+  <rect width="680" height="310" fill="#fbfbf9"/>
+  <text x="24" y="32" class="h">Branche gelée W₀ + détour actif B(Ax) · rang r = 1</text>
+  <line x1="24" y1="45" x2="656" y2="45" stroke="#d5dce3" stroke-width="1"/>
+
+  <!-- Input x -->
+  <rect x="24" y="122" width="94" height="66" rx="8" class="box"/>
+  <text x="71" y="145" text-anchor="middle" class="lbl">Entrée x</text>
+  <text x="71" y="170" text-anchor="middle" class="mono">[1, 0]</text>
+
+  <!-- Split wires -->
+  <path d="M118 142 H152 V98 H186" class="wire" marker-end="url(#arr)"/>
+  <path d="M118 168 H152 V222 H186" class="wire-lora" marker-end="url(#arr-t)"/>
+
+  <!-- Frozen W0 branch -->
+  <rect x="190" y="64" width="236" height="68" rx="8" class="frozen"/>
+  <text x="308" y="88" text-anchor="middle" class="lbl" fill="#3a4c5e">Poids gelés W₀ (copie)</text>
+  <text x="308" y="112" text-anchor="middle" class="mono" fill="#3a4c5e">W₀x = [1, 0]</text>
+  <path d="M426 98 H482 V136" class="wire" marker-end="url(#arr)"/>
+
+  <!-- LoRA A -> s -> B branch -->
+  <rect x="190" y="188" width="96" height="68" rx="8" class="lora"/>
+  <text x="238" y="211" text-anchor="middle" class="lbl" fill="#0f5a54">Facteur A</text>
+  <text x="238" y="230" text-anchor="middle" class="sub">s = x₁ + x₂</text>
+  <text x="238" y="247" text-anchor="middle" class="mono" fill="#0f5a54">1 × 2</text>
+
+  <path d="M286 222 H316" class="wire-lora" marker-end="url(#arr-t)"/>
+  <circle cx="344" cy="222" r="24" fill="#126760"/>
+  <text x="344" y="218" text-anchor="middle" font-size="11.5" font-weight="600" fill="#d7efea">goulot</text>
+  <text x="344" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">s = 1</text>
+
+  <path d="M368 222 H396" class="wire-lora" marker-end="url(#arr-t)"/>
+  <rect x="400" y="188" width="118" height="68" rx="8" class="lora"/>
+  <text x="459" y="211" text-anchor="middle" class="lbl" fill="#0f5a54">Facteur B</text>
+  <text x="459" y="230" text-anchor="middle" class="sub">[2s, −s] · α/r = 1</text>
+  <text x="459" y="247" text-anchor="middle" class="mono" fill="#0f5a54">[+2, −1]</text>
+
+  <path d="M482 188 V174" class="wire-lora" marker-end="url(#arr-t)"/>
+
+  <!-- Sum node -->
+  <circle cx="482" cy="155" r="16" fill="#eceafc" stroke="#514996" stroke-width="1.8"/>
+  <text x="482" y="161" text-anchor="middle" font-size="20" font-weight="700" fill="#514996">+</text>
+  <path d="M498 155 H540" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Output h -->
+  <rect x="544" y="122" width="112" height="66" rx="8" class="out"/>
+  <text x="600" y="145" text-anchor="middle" class="lbl" fill="#3f377d">Sortie h</text>
+  <text x="600" y="170" text-anchor="middle" class="mono" fill="#3f377d">[3, −1]</text>
+
+  <text x="24" y="290" class="sub">s = 1 active le vecteur colonne B = [2, −1] : la correction déplace la sortie le long de cette unique droite.</text>
+</svg>

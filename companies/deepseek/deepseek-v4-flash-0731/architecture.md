@@ -2,6 +2,18 @@
 
 Fresh report review: **2026-10-16 (UTC)**. The supplied revision `76e0fd0ce5001be043ce4db9c8db38fae83496ed` resolves, and its configuration is byte-identical to the retained atlas revision `7872f01b1d1fe23eabc4c98b48bffcef5a386062`. The retrieved cards differ only by a `conversational` metadata tag. Current `main` resolves to the atlas pin; the alternate revision is absent from the retrieved current-main history. This establishes two retrievable snapshots, without inferring their ancestry from modification dates or asserting equality of all checkpoint files. [Alternate config](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/76e0fd0ce5001be043ce4db9c8db38fae83496ed/config.json), [current repository metadata](https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Flash-0731), [current history](https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Flash-0731/commits/main).
 
+## Which compressed entry can this token skip?
+
+![At layer 2, position 2051 completes compressed KV entry 512. The 128-position window and 512 selected compressed entries feed the same attention operation.](architecture-flow.svg)
+
+Follow a single decode token at position **2051** in target layer **2**, counting from zero. The sequence starts at position 0. This layer has compression ratio 4 (C4), a window of 128 and a limit of 512 compressed entries per query. KV means the key/value representation that attention reads. [Pinned 0731 configuration](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/7872f01b1d1fe23eabc4c98b48bffcef5a386062/config.json)
+
+1. **Write one compressed entry.** With 2,051 tokens already processed, the compressor has produced 512 entries. The next token brings the length to 2,052, so it emits entry **512**, the 513th. The C4 compressor learns a weighted combination of projected information from two adjacent groups, positions 2044–2047 and 2048–2051 here. Four tokens separate writes. Eight positions can contribute to this write.
+2. **Choose compressed addresses.** A separate compressor supplies keys for the indexer, which scores all 513 entries for this query. It returns 512 addresses. The newly written entry is eligible, and its score determines whether this token reads it. The identity of the omitted entry requires the scores.
+3. **Read the recent window as well.** Layer 2 reads positions **1924–2051** through its local window and the 512 selected compressed entries through its history path. That gives **640 attention entries**. Some local positions also contributed to the compressed entries, so 640 counts representations. [Publisher implementation, Compressor.forward, Indexer.forward and Attention.forward](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/7872f01b1d1fe23eabc4c98b48bffcef5a386062/inference/model.py)
+
+The index limit governs each query. All 513 compressed entries are still available to the next query. This example follows the ratio-4 branch of the pinned target and counts logical entries. The neighboring ratio-128 layer has its own compressor and reads completed compressed entries directly. [Publisher implementation, Attention and get_compress_topk_idxs](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/7872f01b1d1fe23eabc4c98b48bffcef5a386062/inference/model.py)
+
 ## Data flow
 
 Tokens → recent-window + compressed selected history → mHC streams → hash/routed experts → output; bundled DSpark features → proposals → target verifies.

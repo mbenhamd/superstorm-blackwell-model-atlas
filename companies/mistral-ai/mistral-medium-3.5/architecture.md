@@ -4,7 +4,19 @@ The report's abbreviated revision `22b2b86` was resolved again on 2026-10-16: th
 
 ## Data flow
 
-Text / Pixtral vision → projector → 88 dense GQA blocks with YaRN → output head → Mistral encoding/tool/reasoning protocol.
+Text embeddings and, for image inputs, projected Pixtral features enter 88 dense decoder blocks with grouped-query attention and YaRN position scaling. The output head produces the logits used for sampling. Mistral’s encoding protocol represents tool and reasoning turns.
+
+## How much history does the 4,097th token add?
+
+![One group of twelve query heads reads the same KV history. A new position adds a 128-element key and value to each of eight KV heads in every layer.](architecture-flow.svg)
+
+Consider one text sequence with 4,096 cached positions (indices 0–4,095). Append position 4,096. Count the unsharded logical KV payload in BF16 at two bytes per element, excluding padding, duplication and allocator overhead.
+
+1. **Find the accessible rows.** Each query at the new position can use positions 0–4,096, including itself. The text configuration sets the sliding window to null. The 4,096-position YaRN reference controls positional scaling, so crossing it leaves row 0 available.
+2. **Follow one query group.** In grouped-query attention, 96 query heads share eight key/value (KV) heads. The diagram expands one group of twelve. Its twelve queries score the same keys independently and use their individual attention weights to combine the same values. Only one key and one value per position are needed for that group.
+3. **Add the rows.** Across eight KV heads, one layer appends 8 × (128 key + 128 value elements) × 2 bytes = 4,096 bytes. All 88 layers have separate KV, giving **360,448 bytes (352 KiB) per additional token**. The query’s eligible history length grows to 4,097 while the size of one appended row stays fixed.
+
+The dimensions, full-history setting and YaRN reference come from the pinned text configuration. The storage calculation assumes a KV precision independently of the checkpoint’s FP8 weights. [mistral-medium-3.5-CFG](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/config.json) · [mistral-medium-3.5-CARD](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/README.md)
 
 ## How the parts work together
 

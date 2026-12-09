@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="246" viewBox="0 0 560 246" role="img" aria-labelledby="t d">
+  <title id="t">Masse résiduelle p(x) − q(x) après rejet d’un token brouillon</title>
+  <desc id="d">Le brouillon q met 0,8 sur A et 0,2 sur B. La cible p met 0,5 sur A et 0,5 sur B. La masse manquante +0,30 se trouve entièrement sur B.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .lbl { font-size: 14px; font-weight: 650; }
+      .sub { font-size: 12px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="#126760"/>
+    </marker>
+  </defs>
+  <rect width="560" height="246" fill="#fbfbf9"/>
+  <!-- Axis scale: x0=154, width=360 => 1.0 = 360px (0.5 = 180px -> 334, 0.8 = 288px -> 442, 1.0 -> 514) -->
+  <line x1="154" y1="30" x2="154" y2="196" stroke="#c5cfd8" stroke-width="1"/>
+  <line x1="334" y1="30" x2="334" y2="196" stroke="#b6c2ce" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="442" y1="30" x2="442" y2="196" stroke="#b6c2ce" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="514" y1="30" x2="514" y2="196" stroke="#c5cfd8" stroke-width="1"/>
+
+  <text x="154" y="22" text-anchor="middle" class="sub">0</text>
+  <text x="334" y="22" text-anchor="middle" class="sub">0,5</text>
+  <text x="442" y="22" text-anchor="middle" class="sub">0,8</text>
+  <text x="514" y="22" text-anchor="middle" class="sub">1,0</text>
+
+  <!-- Brouillon q: A 0.8 (288px), B 0.2 (72px) -->
+  <text x="20" y="64" class="lbl">Brouillon q</text>
+  <rect x="154" y="42" width="286" height="34" rx="5" fill="#dce5fc" stroke="#514996" stroke-width="1.4"/>
+  <text x="297" y="64" text-anchor="middle" class="mono" fill="#3f377d">A · 0,80</text>
+  <rect x="444" y="42" width="70" height="34" rx="5" fill="#d7efea" stroke="#126760" stroke-width="1.4"/>
+  <text x="479" y="64" text-anchor="middle" class="mono" fill="#0f5a54">B · 0,20</text>
+
+  <!-- Cible p: A 0.5 (180px), B 0.5 (180px) -->
+  <text x="20" y="116" class="lbl">Cible p</text>
+  <rect x="154" y="94" width="178" height="34" rx="5" fill="#dce5fc" stroke="#514996" stroke-width="1.4"/>
+  <text x="243" y="116" text-anchor="middle" class="mono" fill="#3f377d">A · 0,50</text>
+  <rect x="336" y="94" width="178" height="34" rx="5" fill="#d7efea" stroke="#126760" stroke-width="1.4"/>
+  <text x="425" y="116" text-anchor="middle" class="mono" fill="#0f5a54">B · 0,50</text>
+
+  <!-- Arrow showing deficit transfer -->
+  <path d="M388 130 V149" stroke="#126760" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Déficit à combler: max(0, p-q) = 0.30 on B [334..442] -->
+  <text x="20" y="176" class="lbl" fill="#0f5a54">Déficit (p − q)₊</text>
+  <rect x="154" y="154" width="178" height="34" rx="5" fill="#f1f4f7" stroke="#cfd8e0" stroke-dasharray="4 3"/>
+  <text x="243" y="176" text-anchor="middle" class="sub">A · 0 (en excès)</text>
+  <rect x="336" y="154" width="106" height="34" rx="5" fill="#126760"/>
+  <text x="389" y="176" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13.5" font-weight="700" fill="#ffffff">B · +0,30</text>
+
+  <text x="20" y="224" class="sub">Largeur = masse de probabilité : normaliser (p − q)₊ place 100 % du tirage de secours sur B.</text>
+</svg>

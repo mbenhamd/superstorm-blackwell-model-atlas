@@ -4,6 +4,16 @@
 
 Vision/text → hybrid attention and MoE blocks with four residual streams → text head. KDA layers maintain recurrent state; sparse MLA layers read selected token history. MTP proposes tokens, and the serving engine must verify them with the target and commit the corresponding accepted state.
 
+## When does a token start using experts?
+
+![Two aligned schedules for the 45 target layers. Layer 3 uses sparse attention and experts. Layer 4 updates recurrent memory and also uses experts. Across the 42 expert layers a token makes 336 routed expert selections.](architecture-flow.svg)
+
+Follow one new text token through the 45 main layers (indices 0–44). The short bars are Kimi Delta Attention (KDA), which updates a recurrent state and short convolution history. Diamonds are sparse multi-head latent attention (MLA), which reads selected positions from stored history. The brackets mark a second schedule, the feed-forward transformation applied after attention. Its dense layers use the same network for every token. Its mixture-of-experts (MoE) layers select expert networks for each token. [GLM Flash configuration, text_config.layer_types and mlp_layer_types](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json)
+
+1. **Cross the first boundary at layer 3.** Layers 0–2 each update their own KDA state and apply a dense feed-forward network. At layer 3, the token retrieves selected history with sparse MLA. Its router then selects **8 of 288 experts**, and a shared expert also contributes. The diamond sequence in the detail illustrates selection, without assigning measured scores or actual token addresses.
+2. **Advance to layer 4.** KDA updates this layer’s own state from the token. The feed-forward schedule still calls for MoE, so this layer makes another eight expert selections and uses its own shared expert. Knowing the attention type alone cannot tell you whether the layer uses experts. [vLLM v0.34.0 implementation, Glm5NextDecoderLayer and Glm5NextMoE](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/models/glm5next/common/model.py)
+3. **Count the full token pass.** Of the 34 KDA layers, three use dense feed-forward networks and 31 use MoE. All 11 sparse MLA layers use MoE. Thus **(31 + 11) × 8 = 336 routed expert selections**, plus 42 shared-expert applications and three dense transformations. The unit is a layer–expert selection for one target token. The count excludes the separate prediction layer and gives no GPU kernel count or timing. [Pinned attention, MLP and expert settings](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json)
+
 ## How the parts work together
 
 Most text layers use KDA, while periodic NoPE sparse-MLA layers retrieve selected history. NoPE means that those attention projections do not use the ordinary rotary-position component; it does not mean that the whole model has no way to process sequence structure. The attention indexer includes pooled compression and a tail-selection mechanism.

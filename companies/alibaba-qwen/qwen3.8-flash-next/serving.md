@@ -1,5 +1,13 @@
 # Qwen 3.8 Flash Next: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Qwen4ExpForConditionalGeneration / Qwen4ExpMTP and highlights Blackwell FP8 QSA speedups (2.63x decode/verify, 1.37-1.42x prefill, -4.4% median TPOT; #66512, #70187, #69735) plus tcgen05/CuTe DSL hyperconnection kernels (#70160, #70329, #70750). Local B300 KServe measurement remains required.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains qwen4_exp.py / qwen4_exp_mtp.py / qwen4_exp_ple_table.py, changes hybrid checkpoint default to level 2 (#49886), and adds experimental --enable-unified-memory, but breaks legacy SGLANG_Q35MF_* environment variables (renamed to SGLANG_OPT_* in #47804 and removed in #51074; specifically SGLANG_Q35MF_EDGE_SPARSE_VERIFY_SAMPLING -> SGLANG_OPT_SPEC_COMPACT_VERIFY_SAMPLING). Reconcile before launching on v1.0.0.
+
+**KServe summary.** KServe vLLM v0.35.0 official FP8 TP4+EP baseline (Blackwell FP8 QSA + CuTe DSL hyperconnections). Compare NVIDIA, Inferact, and RadixArk NVFP4 exports separately; on SGLang v1.0.0 migrate removed SGLANG_Q35MF_EDGE_SPARSE_VERIFY_SAMPLING to SGLANG_OPT_SPEC_COMPACT_VERIFY_SAMPLING. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 release and benchmark controls
 
 The BF16 and official FP8 repositories added assistant-generation boundaries to chat_template.jinja and response_template to tokenizer_config.json. The Hub tree comparison found unchanged weight object IDs and model configurations. Retain the earlier revisions for release comparisons, and compare the new tokenizer/template revisions separately with multi-turn reasoning and tool-call fixtures. [Flash Next tokenizer at new head](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/raw/812d96e10a0dd82b69d749e68693698cf6c36daa/tokenizer_config.json) [FP8 template at new head](https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8/raw/7fb48d708ca6cd8eeed8f4db0433be18af96984f/chat_template.jinja)

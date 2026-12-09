@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="354" viewBox="0 0 800 354" role="img" aria-labelledby="titre details"><title id="titre">Top-p pour une distribution à quatre symboles</title><desc id="details">Le seuil de 0,75 est franchi pendant le segment B. Les candidats A et B sont conservés en entier, puis renormalisés. Les deux barres représentent une masse totale de 1 sur la même échelle.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#777d93"/></marker></defs><rect x="0" y="0" width="800" height="354" rx="0" fill="#ffffff" stroke="none"/>
+<text x="30" y="39" fill="#20243a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">Le noyau est sélectionné avant la renormalisation</text>
+<text x="30" y="79" fill="#515a71" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="start">Masse initiale</text>
+<rect x="35" y="121" width="401.5" height="55" rx="4" fill="#e0f3ef" stroke="none"/>
+<text x="235.75" y="154" fill="#116b62" font-family="'JetBrains Mono', Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<rect x="436.5" y="121" width="182.5" height="55" rx="4" fill="#efeaff" stroke="none"/>
+<text x="527.75" y="154" fill="#5942b9" font-family="'JetBrains Mono', Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<rect x="619.0" y="121" width="109.5" height="55" rx="4" fill="#f1f3f8" stroke="none"/>
+<text x="673.75" y="154" fill="#515a71" font-family="'JetBrains Mono', Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<rect x="728.5" y="121" width="36.5" height="55" rx="4" fill="#f1f3f8" stroke="none"/>
+<text x="746.75" y="154" fill="#515a71" font-family="'JetBrains Mono', Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">D</text>
+<text x="35" y="204" fill="#515a71" font-family="'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="500" text-anchor="middle">0</text>
+<text x="436.5" y="204" fill="#515a71" font-family="'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="500" text-anchor="middle">0,55</text>
+<text x="619" y="204" fill="#515a71" font-family="'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="500" text-anchor="middle">0,80</text>
+<text x="728.5" y="204" fill="#515a71" font-family="'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="500" text-anchor="middle">0,95</text>
+<text x="765" y="204" fill="#515a71" font-family="'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="500" text-anchor="middle">1</text>
+<path d="M582.5 99v78" fill="none" stroke="#5942b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="582.5" y="94" fill="#5942b9" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" text-anchor="middle">Seuil 0,75</text>
+<path d="M35 221v10h584v-10" fill="none" stroke="#116b62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="327" y="258" fill="#116b62" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="middle">A et B couvrent 0,80 de la masse</text>
+<text x="30" y="286" fill="#515a71" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="start">Après renormalisation · masse totale de 1</text>
+<rect x="35" y="295" width="501.875" height="45" rx="4" fill="#e0f3ef" stroke="none"/><text x="285.9375" y="324" fill="#116b62" font-family="'JetBrains Mono', Menlo, monospace" font-size="19" font-weight="650" text-anchor="middle">A  0,6875</text>
+<rect x="536.875" y="295" width="228.125" height="45" rx="4" fill="#efeaff" stroke="none"/><text x="650.9375" y="324" fill="#5942b9" font-family="'JetBrains Mono', Menlo, monospace" font-size="19" font-weight="650" text-anchor="middle">B  0,3125</text></svg>

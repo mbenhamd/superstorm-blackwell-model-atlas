@@ -1,6 +1,8 @@
 # Mistral Medium 3.5
 
-**November 20, 2026 review.** Publisher FP8, NVIDIA mixed NVFP4 and the publisher EAGLE draft still match their pins. The NVIDIA repository uses a different HF serialization and chat template from the publisher’s native Mistral format. [Current engine and benchmark analysis](serving.md#november-20-release-and-benchmark-controls).
+**December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`) and **SGLang v1.0.0** (`168f85b3a1`, strict flag validation and `--admin-api-key`) under mandatory KServe. Under live **Artificial Analysis Intelligence Index v5.0.2**, Mistral Medium 3.5 High remains **4.645**. B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
+**November 20, 2026 review (prior baseline).** Publisher FP8, NVIDIA mixed NVFP4 and the publisher EAGLE draft still match their pins. The NVIDIA repository uses a different HF serialization and chat template from the publisher’s native Mistral format. [November 20 engine and benchmark analysis](serving.md#november-20-release-and-benchmark-controls).
 
 **As of 2026-10-15.** Dense 128B; 88 language layers, GQA, Pixtral vision; static FP8 export.
 
@@ -25,7 +27,7 @@ The dense language backbone uses GQA with full token-history KV in the inspected
 | Base revision pin | `22b2b868a15677cfa6061277ed2f653d1349a9ab` |
 | License scope | Modified MIT; revenue restriction in the publisher LICENSE file. NVFP4 export: card metadata `nvidia-open-model-license` vs body "governed by Mistral's Modified MIT"; no LICENSE file in the export (unresolved) |
 | Verification level | Pinned cards, configs and index metadata rechecked; no model load or B300 benchmark |
-| AA Intelligence Index v5.0.1 (third-party) | high: 4.645 (v5.0 null). Null means incomplete AA coverage. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [AA-MODEL-MISTRAL-MEDIUM-3-5](https://artificialanalysis.ai/models/mistral-medium-3-5) |
+| AA Intelligence Index v5.0.2 (third-party) | high: **4.645** (v5.0.1 `4.645`, v5.0 `null`). Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [D09-AA-MODEL-MISTRAL-MEDIUM-3-5](https://artificialanalysis.ai/models/mistral-medium-3-5) |
 
 
 The positional limit is not a promise of that many usable tokens under arbitrary batching, image load or cache precision. [mistral-medium-3.5-CARD](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/blob/22b2b868a15677cfa6061277ed2f653d1349a9ab/README.md) [mistral-medium-3.5-CFG](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/config.json)

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="393" viewBox="0 0 336 262" role="img" aria-labelledby="titre exp">
+  <title id="titre">Les deux entrées du module MTP de DeepSeek-V3</title>
+  <desc id="exp">La représentation de « du » et l’embedding de « sel » passent chacun par sa propre normalisation. Les deux vecteurs de largeur d réunis en un vecteur de largeur 2d alimentent une projection apprise vers d.</desc>
+  <style>
+    svg { --bg:#f4f5f4; --ink:#192a2f; --soft:#53616a; --a:#285b78; --af:#e1edf3; --b:#694776; --bf:#eee7f2; --out:#296650; --outf:#deece5; }
+    @media(prefers-color-scheme:dark) { svg { --bg:#23292c; --ink:#edf2f2; --soft:#bec9cc; --a:#a2d4eb; --af:#253d48; --b:#dbc1e9; --bf:#413449; --out:#abe2c5; --outf:#263e34; } }
+    text { font:600 16px system-ui,sans-serif; fill:var(--ink); }
+    .small { font-size:14px; fill:var(--soft); } .title { font-weight:710; }
+    .a { fill:var(--af); stroke:var(--a); } .b { fill:var(--bf); stroke:var(--b); }
+    .arrow { stroke:var(--soft); stroke-width:1.9; fill:none; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--soft)"/></marker></defs>
+  <rect width="336" height="262" rx="8" fill="var(--bg)"/>
+  <text x="14" y="23" class="title">État du préfixe</text><text x="184" y="23" class="title">Token choisi</text>
+  <g text-anchor="middle">
+    <rect x="14" y="34" width="140" height="30" rx="5" class="a"/><text x="84" y="55">h(du)</text>
+    <rect x="182" y="34" width="140" height="30" rx="5" class="b"/><text x="252" y="55">embedding(sel)</text>
+    <path d="M84 64v13m168 -13v13" class="arrow"/>
+    <text x="84" y="94" class="small">RMSNorm</text><text x="252" y="94" class="small">RMSNorm</text>
+    <path d="M84 101V118" class="arrow" marker-end="url(#arrow)"/><path d="M252 101V118" class="arrow" marker-end="url(#arrow)"/>
+    <rect x="14" y="121" width="154" height="28" class="a"/><rect x="168" y="121" width="154" height="28" class="b"/>
+    <text x="91" y="141">d</text><text x="245" y="141">d</text>
+    <path d="M15 154v6H321v-6" class="arrow"/>
+    <text x="168" y="180" class="title">2d · concaténation</text>
+    <path d="M128 187l20 30m60 -30l-20 30" class="arrow"/>
+    <text x="168" y="204" class="small">M</text>
+    <rect x="91" y="219" width="154" height="30" rx="4" fill="var(--outf)" stroke="var(--out)" stroke-width="1.5"/>
+    <text x="168" y="240">d · entrée du bloc</text>
+  </g>
+</svg>

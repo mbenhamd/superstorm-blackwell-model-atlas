@@ -1,6 +1,14 @@
 # Kimi K3.1 Pro: serving and optimization on B300
 
-## November 20 engine and benchmark review
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** Graduated into stable v0.35.0: registry.py registers KimiK31ForConditionalGeneration (vllm.models.kimi_k3) and Kimi K3.1 DSpark MLA draft; release notes state Kimi K3.1 Pro is servable across NVIDIA Blackwell with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701). B300 KServe execution remains unmeasured.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** Graduated into stable v1.0.0: kimi_k3.py defines KimiK31ForConditionalGeneration with DSA indexer support (dsa_decode_absorb_under_indexer, set_dsa_shards_index_k) and release notes highlight Kimi-K3.1-Pro GB300 AgentX launches alongside strict v1.0.0 flag rejection and sgl-router 0.1.0. Verify image tag provenance and B300 KServe execution separately.
+
+**KServe summary.** Qualify native MXFP4 TP8 target-only on stable vLLM v0.35.0 or SGLang v1.0.0 under required KServe (both stable releases now include KimiK31ForConditionalGeneration). Compare the NVIDIA mixed NVFP4 export and DSpark draft paths separately once target-only B300 baselines are established. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
+## November 20 engine and benchmark review (historical; superseded by December 9 graduation into vLLM v0.35.0 and SGLang v1.0.0)
 
 **vLLM v0.34.0.** v0.34.0 cannot serve K3.1. Registration and renderer landed, but the TP8 cache/attention work in #66037 is absent from the release and present on main. Main’s native recipe names minimum 0.35.0 and the non-preview Inferact DSpark. The B300 AgentX cells were measured on a pinned development image with the preview draft and synthetic acceptance. The NVIDIA export’s card names a separate kimi-k31-cu134 image. [release recipe](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/recipes/models/moonshotai/Kimi-K3.1-Pro.yaml) [v0.34.0 release note](https://github.com/vllm-project/vllm/releases/tag/v0.34.0) [main recipe](https://raw.githubusercontent.com/vllm-project/vllm/0aa2bb19496d9252c0dd7f8d1c0d073fc634d471/recipes/models/moonshotai/Kimi-K3.1-Pro.yaml)
 
@@ -30,7 +38,7 @@ SGLang main’s K3-family automatic SiTU override selects `flashinfer_mxfp4` on 
 
 The images are mutable tags published by the engine projects (Docker Hub namespaces `vllm` and `lmsysorg`), not by Moonshot AI. Digests observed on 2026-11-06: `vllm/vllm-openai:kimi-k31` → `sha256:904520f3…0a99` (amd64 `sha256:88175ddf…599e`, updated 2026-11-04T15:49Z). `lmsysorg/sglang:dev-kimi-k31-pro` → `sha256:67fc77d1…c391` (amd64 `sha256:4a098ad7…305a`, updated 2026-11-04T15:44Z). The source commit inside each image has not been inspected. The SGLang cookbook states that its AgentX commands were measured on a different build: commit `9ab3c28176` plus one unmerged change. [kimi-k3.1-pro-VPR66030](https://api.github.com/repos/vllm-project/vllm/pulls/66030) [kimi-k3.1-pro-VPR66037](https://api.github.com/repos/vllm-project/vllm/pulls/66037) [kimi-k3.1-pro-VR-B300-TP](https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md?hardware=b300&strategy=single_node_tp) [kimi-k3.1-pro-SPR48415](https://api.github.com/repos/sgl-project/sglang/pulls/48415) [kimi-k3.1-pro-SPR48414](https://api.github.com/repos/sgl-project/sglang/pulls/48414) [kimi-k3.1-pro-SPR48721](https://api.github.com/repos/sgl-project/sglang/pulls/48721) [kimi-k3.1-pro-SPR48714](https://api.github.com/repos/sgl-project/sglang/pulls/48714) [kimi-k3.1-pro-SBR-DAY0](https://api.github.com/repos/sgl-project/sglang/branches/kimi-k3.1-day-0) [kimi-k3.1-pro-SCMP-V0523](https://api.github.com/repos/sgl-project/sglang/compare/61a3c7f2a45f6cfd5fdcec90fd5019d2334c2f0e...v0.5.23) [kimi-k3.1-pro-SCMP-188CF7DA-V0523](https://api.github.com/repos/sgl-project/sglang/compare/188cf7da66938ca2e1ea9cbf7ebbf9a2c81edc2a...v0.5.23) [kimi-k3.1-pro-SCMP-C06E39C6-V0523](https://api.github.com/repos/sgl-project/sglang/compare/c06e39c6ca27c3d78b1696bb25d23b57ce5720ff...v0.5.23) [kimi-k3.1-pro-SOV-C06E39C6](https://raw.githubusercontent.com/sgl-project/sglang/c06e39c6ca27c3d78b1696bb25d23b57ce5720ff/python/sglang/srt/arg_groups/model_overrides/kimi_k3.py) [kimi-k3.1-pro-IMG-VLLM](https://hub.docker.com/v2/repositories/vllm/vllm-openai/tags/kimi-k31) [kimi-k3.1-pro-IMG-SGLANG](https://hub.docker.com/v2/repositories/lmsysorg/sglang/tags/dev-kimi-k31-pro)
 
-**KServe consequence.** Neither engine's stable release can serve this model. A KServe deployment needs a custom ServingRuntime or InferenceService container that references a pinned development image digest. The installed KServe version, resource kind and runtime integration are unknown. Kimi K3 model groups on v0.33.0 / v0.5.23 (or the earlier v0.32.0 / v0.5.22) cannot be switched to K3.1 by changing only the model URI. TokenSpeed, which the card also lists, is outside the required vLLM/SGLang scope.
+**KServe consequence (November 6 historical; resolved December 9 by vLLM v0.35.0 and SGLang v1.0.0).** On November 6 neither engine's stable release could serve this model. A KServe deployment needs a custom ServingRuntime or InferenceService container that references a pinned development image digest. The installed KServe version, resource kind and runtime integration are unknown. Kimi K3 model groups on v0.33.0 / v0.5.23 (or the earlier v0.32.0 / v0.5.22) cannot be switched to K3.1 by changing only the model URI. TokenSpeed, which the card also lists, is outside the required vLLM/SGLang scope.
 
 ## Why K3.1 needs new engine code
 
@@ -103,7 +111,7 @@ Reject a configuration when dispatch falls back from the declared DSA/MoE backen
 
 ## Remaining uncertainty
 
-- Neither vLLM v0.34.0 nor SGLang v0.5.23 provides complete K3.1 serving. Qualification still needs an exact development image and observed dispatch.
+- K3.1 Pro graduated into stable vLLM v0.35.0 and SGLang v1.0.0 on December 9 (superseding the earlier v0.34.0 / v0.5.23 block), while exact OCI image commits, host CUDA 13.2.1 driver compatibility, and B300 dispatch remain unmeasured locally.
 - SGLang DCP on main (`188cf7da`) merged with GPU validation still owed by its author (TP8/DCP8 GSM8K and a DCP1-vs-DCP8 logprob comparison on B300).
 - DSA kernel behavior on SM103 and long-context quality under top-2048 selection are unmeasured.
 - Actual B300 KV/state capacity is unmeasured.

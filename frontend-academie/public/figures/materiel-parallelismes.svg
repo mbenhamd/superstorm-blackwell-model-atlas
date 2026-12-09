@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="756" viewBox="0 0 1040 756" role="img" aria-labelledby="titre description">
+  <title id="titre">Cinq axes de parallélisme en inférence</title>
+  <desc id="description">Sur deux GPU, le parallélisme tensoriel partage une projection, le parallélisme de données répartit deux requêtes, le parallélisme d’experts place les experts sur des rangs distincts, le pipeline répartit les couches et le parallélisme de contexte distribue les positions d’une même séquence.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #20283a }
+      .title { font-size: 30px; font-weight: 720; letter-spacing: -0.8px }
+      .sub { font-size: 17.5px; fill: #4a576b }
+      .col { font-size: 15px; font-weight: 700; fill: #465367; letter-spacing: 0.8px }
+      .abbr { font-size: 28px; font-weight: 750; fill: #514180; letter-spacing: -1px }
+      .term { font-size: 16.5px; fill: #4a576b }
+      .cell { fill: #fff; stroke: #c9d1db; stroke-width: 1.3 }
+      .a { fill: #ebe6fb; stroke: #8672bb; stroke-width: 1.5 }
+      .b { fill: #d7edeb; stroke: #538b89; stroke-width: 1.5 }
+      .neutral { fill: #eff2f5; stroke: #b6c1cd; stroke-width: 1 }
+      .label { font-size: 17px; font-weight: 650; text-anchor: middle; dominant-baseline: central }
+      .note { font-size: 17.5px; font-weight: 600; fill: #263345 }
+      .muted { font-size: 15.5px; fill: #4d5b6e }
+      .rule { stroke: #d3dae2; stroke-width: 1 }
+      .arrow { fill: none; stroke: #626c80; stroke-width: 1.8; marker-end: url(#arrow) }
+    </style>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 0.8 6 3.5 1 6.2" fill="none" stroke="#626c80" stroke-linejoin="round" stroke-width="1.25"/>
+    </marker>
+    <g id="pair">
+      <rect x="194" y="0" width="216" height="70" rx="8" class="cell"/>
+      <rect x="439" y="0" width="216" height="70" rx="8" class="cell"/>
+    </g>
+    <g id="matrix">
+      <path d="M20 0v42m20-42v42m20-42v42m20-42v42m20-42v42M0 10.5h120M0 21h120M0 31.5h120" fill="none" stroke="#fff" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <rect width="1040" height="756" rx="12" fill="#f8fafc"/>
+  <text x="34" y="50" class="title">Distribuer un modèle sur deux GPU</text>
+  <text x="35" y="78" class="sub">Pour chaque axe, suivre ce que reçoit chaque rang, puis le travail qui les relie.</text>
+  <path class="rule" d="M34 101H1006"/>
+  <text x="35" y="129" class="col">AXE PARTAGÉ</text>
+  <text x="302" y="129" class="col" text-anchor="middle">GPU A</text>
+  <text x="547" y="129" class="col" text-anchor="middle">GPU B</text>
+  <text x="696" y="129" class="col">RÉSULTAT</text>
+
+  <g transform="translate(0 153)">
+    <use href="#pair"/>
+    <text x="35" y="33" class="abbr">TP</text>
+    <text x="35" y="55" class="term">Dimension interne</text>
+    <g transform="translate(242 14)"><rect width="120" height="42" rx="2" class="neutral"/><rect width="120" height="21" rx="2" class="a"/><use href="#matrix"/></g>
+    <g transform="translate(487 14)"><rect width="120" height="42" rx="2" class="neutral"/><rect y="21" width="120" height="21" rx="2" class="b"/><use href="#matrix"/></g>
+    <path d="M666 35h18" class="arrow"/>
+    <text x="696" y="30" class="note">Addition des produits partiels</text>
+    <text x="696" y="53" class="muted">Les couleurs repèrent les lignes de W.</text>
+  </g>
+  <path d="M34 253H1006" class="rule"/>
+
+  <g transform="translate(0 272)">
+    <use href="#pair"/>
+    <text x="35" y="33" class="abbr">DP</text>
+    <text x="35" y="55" class="term">Requêtes</text>
+    <rect x="210" y="18" width="48" height="34" rx="5" class="a"/><text x="234" y="35" class="label">R₁</text>
+    <path d="M265 35h20" class="arrow"/><rect x="294" y="18" width="99" height="34" rx="5" class="neutral"/><text x="343" y="35" class="label">modèle</text>
+    <rect x="455" y="18" width="48" height="34" rx="5" class="b"/><text x="479" y="35" class="label">R₂</text>
+    <path d="M510 35h20" class="arrow"/><rect x="539" y="18" width="99" height="34" rx="5" class="neutral"/><text x="588" y="35" class="label">modèle</text>
+    <path d="M666 35h18" class="arrow"/>
+    <text x="696" y="30" class="note">Deux réponses indépendantes</text>
+    <text x="696" y="53" class="muted">Chaque copie possède tous les poids.</text>
+  </g>
+  <path d="M34 372H1006" class="rule"/>
+
+  <g transform="translate(0 391)">
+    <use href="#pair"/>
+    <text x="35" y="33" class="abbr">EP</text>
+    <text x="35" y="55" class="term">Experts routés</text>
+    <rect x="214" y="18" width="75" height="34" rx="5" class="a"/><text x="251" y="35" class="label">E₀</text>
+    <rect x="308" y="18" width="75" height="34" rx="5" class="neutral"/><text x="345" y="35" class="label">E₁</text>
+    <rect x="459" y="18" width="75" height="34" rx="5" class="neutral"/><text x="496" y="35" class="label">E₂</text>
+    <rect x="553" y="18" width="75" height="34" rx="5" class="b"/><text x="590" y="35" class="label">E₃</text>
+    <path d="M666 35h18" class="arrow"/>
+    <text x="696" y="30" class="note">α₀ E₀(x) + α₃ E₃(x)</text>
+    <text x="696" y="53" class="muted">Pour x, le routeur a retenu E₀ et E₃.</text>
+  </g>
+  <path d="M34 491H1006" class="rule"/>
+
+  <g transform="translate(0 510)">
+    <use href="#pair"/>
+    <text x="35" y="33" class="abbr">PP</text>
+    <text x="35" y="55" class="term">Profondeur</text>
+    <rect x="217" y="18" width="170" height="34" rx="5" class="a"/><text x="302" y="35" class="label">couches 1–8</text>
+    <path d="M392 35h65" class="arrow"/>
+    <rect x="462" y="18" width="170" height="34" rx="5" class="b"/><text x="547" y="35" class="label">couches 9–16</text>
+    <path d="M666 35h18" class="arrow"/>
+    <text x="696" y="30" class="note">Passage du même lot de A à B</text>
+    <text x="696" y="53" class="muted">La frontière transporte des activations.</text>
+  </g>
+  <path d="M34 610H1006" class="rule"/>
+
+  <g transform="translate(0 629)">
+    <use href="#pair"/>
+    <text x="35" y="33" class="abbr">CP</text>
+    <text x="35" y="55" class="term">Positions</text>
+    <rect x="217" y="18" width="170" height="34" rx="5" class="a"/>
+    <path d="M260 18v34m42-34v34m42-34v34" stroke="white" stroke-width="1.5"/>
+    <text x="238" y="35" class="label">0</text><text x="281" y="35" class="label">1</text><text x="323" y="35" class="label">2</text><text x="365" y="35" class="label">3</text>
+    <rect x="462" y="18" width="170" height="34" rx="5" class="b"/>
+    <path d="M505 18v34m42-34v34m42-34v34" stroke="white" stroke-width="1.5"/>
+    <text x="483" y="35" class="label">4</text><text x="526" y="35" class="label">5</text><text x="568" y="35" class="label">6</text><text x="610" y="35" class="label">7</text>
+    <path d="M666 35h18" class="arrow"/>
+    <text x="696" y="30" class="note">Attention sur les positions visibles</text>
+    <text x="696" y="53" class="muted">Les positions appartiennent au même texte.</text>
+  </g>
+  <text x="35" y="735" class="muted">Exemples de placement. Les collectives, le placement physique et la combinaison des axes dépendent du moteur.</text>
+</svg>

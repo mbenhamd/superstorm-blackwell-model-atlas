@@ -14,4 +14,4 @@ October 17 weight update of DeepSeek V4.1 Flash (`DeepseekV41ForCausalLM`): 40-l
 
 Canonical repository: `deepseek-ai/DeepSeek-V4.1-Flash-1017`, pinned at `1bae0e1088993b9b82de08f59de5be5a34e42170` on 2026-11-06.
 
-vLLM v0.34.0 and SGLang v0.5.23 contain native V4.1 paths. The vLLM B300 recipe reports 0909 measurements, and the SGLang 1017 B300 cells remain unverified upstream. The NVIDIA 1017 NVFP4 export requires packed Engram changes present on both main branches after their respective stable release commits. See the [serving review](deepseek-v4.1-flash-1017/serving.md#november-20-engine-and-benchmark-review).
+**December 9, 2026:** Both **vLLM v0.35.0** (adding cross-engine NVLink/RDMA Engram pooling `#67539` for TP2+/TP4; `#68685` is Grace EGM for GB200/GB300 only) and **SGLang v1.0.0** (highlighting GB300 PD and B300 long-prefix improvements) contain native V4.1 paths. The NVIDIA 1017 NVFP4 packed-Engram path and B300 measurements remain unverified locally (earlier vLLM B300 recipe cells measured 0909 weights). See the [December 9 serving review](deepseek-v4.1-flash-1017/serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100).

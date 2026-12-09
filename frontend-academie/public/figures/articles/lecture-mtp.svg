@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420" role="img" aria-labelledby="heading description">
+<title id="heading">Supervision multi-token et vérification gloutonne</title><desc id="description">Le même préfixe si x fournit trois distributions à des horizons successifs. Les probabilités des trois cibles définissent la perte. Au décodage un exemple montre une divergence au troisième token.</desc>
+<style>text { font-family:Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }</style>
+<rect width="780" height="420" fill="#fbfbf9"/>
+<text x="24" y="35" text-anchor="start" font-size="24" font-weight="700" fill="#202532">Que sait chaque tête au moment de prédire ?</text>
+<line x1="24" y1="52" x2="756" y2="52" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="25" y="79" text-anchor="start" font-size="18" font-weight="700" fill="#126760">Préfixe observé</text>
+<text x="336" y="79" text-anchor="start" font-size="18" font-weight="700" fill="#514996">Cibles après la position t</text>
+<rect x="25" y="91" width="99" height="36" rx="6" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<text x="74.5" y="116.35" text-anchor="middle" font-size="21" font-weight="600" fill="#126760">si</text>
+<text x="74" y="150" text-anchor="middle" font-size="16" font-weight="400" fill="#4c5664">t − 1</text>
+<rect x="137" y="91" width="99" height="36" rx="6" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<text x="186.5" y="116.35" text-anchor="middle" font-size="21" font-weight="600" fill="#126760">x</text>
+<text x="186" y="150" text-anchor="middle" font-size="16" font-weight="400" fill="#4c5664">t</text>
+<rect x="336" y="91" width="99" height="36" rx="6" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<text x="385.5" y="116.35" text-anchor="middle" font-size="21" font-weight="600" fill="#514996">&lt;</text>
+<text x="385" y="150" text-anchor="middle" font-size="16" font-weight="400" fill="#4c5664">t + 1</text>
+<rect x="473" y="91" width="99" height="36" rx="6" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<text x="522.5" y="116.35" text-anchor="middle" font-size="21" font-weight="600" fill="#514996">3</text>
+<text x="522" y="150" text-anchor="middle" font-size="16" font-weight="400" fill="#4c5664">t + 2</text>
+<rect x="610" y="91" width="99" height="36" rx="6" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<text x="659.5" y="116.35" text-anchor="middle" font-size="21" font-weight="600" fill="#514996">:</text>
+<text x="659" y="150" text-anchor="middle" font-size="16" font-weight="400" fill="#4c5664">t + 3</text>
+<line x1="282" y1="64" x2="282" y2="155" stroke="#994526" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="25" y1="168" x2="755" y2="168" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="25" y="196" text-anchor="start" font-size="20" font-weight="700" fill="#202532">Apprentissage</text>
+<text x="25" y="231" text-anchor="start" font-size="18" font-weight="600" fill="#126760">Même état</text>
+<text x="25" y="254" text-anchor="start" font-size="18" font-weight="600" fill="#126760">du préfixe</text>
+<line x1="142" y1="239" x2="191" y2="239" stroke="#126760" stroke-width="2" stroke-linecap="round"/>
+<line x1="191" y1="210" x2="191" y2="273" stroke="#126760" stroke-width="2" stroke-linecap="round"/>
+<line x1="191" y1="210" x2="219" y2="210" stroke="#126760" stroke-width="2" stroke-linecap="round"/>
+<circle cx="219" cy="210" r="3" fill="#126760"/>
+<text x="230" y="216" text-anchor="start" font-size="17" font-weight="600" fill="#514996">Tête 1</text>
+<text x="329" y="216" text-anchor="start" font-size="18" font-weight="400" fill="#4c5664">→</text>
+<text x="365" y="216" text-anchor="start" font-size="18" font-weight="400" fill="#202532">cible « &lt; »</text>
+<text x="548" y="216" text-anchor="start" font-size="18" font-weight="600" fill="#202532">p = 0,80</text>
+<line x1="191" y1="241" x2="219" y2="241" stroke="#126760" stroke-width="2" stroke-linecap="round"/>
+<circle cx="219" cy="241" r="3" fill="#126760"/>
+<text x="230" y="247" text-anchor="start" font-size="17" font-weight="600" fill="#514996">Tête 2</text>
+<text x="329" y="247" text-anchor="start" font-size="18" font-weight="400" fill="#4c5664">→</text>
+<text x="365" y="247" text-anchor="start" font-size="18" font-weight="400" fill="#202532">cible « 3 »</text>
+<text x="548" y="247" text-anchor="start" font-size="18" font-weight="600" fill="#202532">p = 0,50</text>
+<line x1="191" y1="272" x2="219" y2="272" stroke="#126760" stroke-width="2" stroke-linecap="round"/>
+<circle cx="219" cy="272" r="3" fill="#126760"/>
+<text x="230" y="278" text-anchor="start" font-size="17" font-weight="600" fill="#514996">Tête 3</text>
+<text x="329" y="278" text-anchor="start" font-size="18" font-weight="400" fill="#4c5664">→</text>
+<text x="365" y="278" text-anchor="start" font-size="18" font-weight="400" fill="#202532">cible « : »</text>
+<text x="548" y="278" text-anchor="start" font-size="18" font-weight="600" fill="#202532">p = 0,25</text>
+<line x1="25" y1="305" x2="755" y2="305" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="25" y="336" text-anchor="start" font-size="20" font-weight="700" fill="#202532">Décodage glouton avec vérification</text>
+<text x="25" y="368" text-anchor="start" font-size="17" font-weight="400" fill="#4c5664">Bloc candidat</text>
+<rect x="172" y="344" width="50" height="37" rx="6" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<text x="197.0" y="368.8" text-anchor="middle" font-size="18" font-weight="600" fill="#126760">&lt;</text>
+<rect x="231" y="344" width="50" height="37" rx="6" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<text x="256.0" y="368.8" text-anchor="middle" font-size="18" font-weight="600" fill="#126760">3</text>
+<rect x="290" y="344" width="50" height="37" rx="6" fill="#f7e6da" stroke="#994526" stroke-width="1"/>
+<text x="315.0" y="368.8" text-anchor="middle" font-size="18" font-weight="600" fill="#994526">)</text>
+<text x="371" y="368" text-anchor="start" font-size="17" font-weight="400" fill="#202532">Après « &lt; 3 », la tête 1 préfère « : ».</text>
+<text x="25" y="403" text-anchor="start" font-size="17" font-weight="600" fill="#126760">Le préfixe « &lt; 3 » est conservé.</text>
+<text x="371" y="403" text-anchor="start" font-size="17" font-weight="600" fill="#994526">Proposition « ) » rejetée.</text>
+
+</svg>

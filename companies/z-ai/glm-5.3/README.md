@@ -1,6 +1,8 @@
 # GLM 5.3
 
-**November 20, 2026.** The RedHat NVFP4 head adds README evaluation details. The weight objects and configuration match the retained pin. Current engine references are vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)
+**December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`) and **SGLang v1.0.0** (`168f85b3a1`) under mandatory KServe. The catalog SGLang recipe's `--reasoning-parser glm45` and `--tool-call-parser glm47` both remain **valid** on `v1.0.0` (only legacy `--tool-call-parser glm45` was removed under `#51074`); admin routes now require `--admin-api-key`. Under live **Artificial Analysis Intelligence Index v5.0.2**, GLM 5.3 Max scores **31.552** (v5.0.1 `31.653`) and Low **23.108**; AA marks `glm-5-3` deprecated to `glm-5-4`. B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
+**November 20, 2026 (prior baseline).** The RedHat NVFP4 head adds README evaluation details. The weight objects and configuration match the retained pin. Prior engine references were vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)
 
 **As of 2026-10-16.** Approximately 743B main / 39B active in the vLLM recipe; 753.33B including serialized MTP. NVIDIA instead headlines 753B / 40B active. The active-count scopes are not independently reconciled. MLA with DSA; native FP8 packaging. [TOPG-GLM-VLLM](https://recipes.vllm.ai/zai-org/GLM-5.3) [TOPG-GLM-NVIDIA-CARD](https://huggingface.co/nvidia/GLM-5.3-NVFP4/raw/e3b8f9f2fad29727dfa95e766c5cac18ea1414bf/README.md)
 
@@ -24,7 +26,7 @@ MLA compresses attention-history representations; DSA selects entries for attent
 | Base revision pin | `ba32f8c19c8738e2c57c71798c601d477a7bf844` |
 | License scope | GLM-5.3 custom license (not inferred from previous GLM releases) |
 | Verification level | Current main resolves to the retained pin; publisher card, config, template, license and checkpoint metadata rechecked on 2026-10-16; no GPU load or benchmark |
-| AA Intelligence Index v5.0.1 (third-party) | max: 31.653 (v5.0 31.653); low: 23.108 (v5.0 23.058). Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [AA-MODEL-GLM-5-3](https://artificialanalysis.ai/models/glm-5-3) [AA-MODEL-GLM-5-3-LOW](https://artificialanalysis.ai/models/glm-5-3-low) |
+| AA Intelligence Index v5.0.2 (third-party) | max: **31.552** (v5.0.1 `31.653`, v5.0 `31.653`); low: **23.108** (v5.0.1 `23.108`, v5.0 `23.058`). Live Dec 9 AA pages mark `glm-5-3` deprecated to `glm-5-4`. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [D09-AA-MODEL-GLM-5-3](https://artificialanalysis.ai/models/glm-5-3) [AA-MODEL-GLM-5-3-LOW](https://artificialanalysis.ai/models/glm-5-3-low) |
 
 
 The positional limit is not a promise of that many usable tokens under arbitrary batching or cache precision. [glm-5.3-CARD](https://huggingface.co/zai-org/GLM-5.3/raw/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md) [glm-5.3-CFG](https://huggingface.co/zai-org/GLM-5.3/raw/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json)

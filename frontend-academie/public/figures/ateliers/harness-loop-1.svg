@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310" role="img" aria-labelledby="t d">
+  <title id="t">Mutation en début de préfixe : invalidation en cascade du cache KV</title>
+  <desc id="d">Si le harnais modifie l’ordre d’un schéma d’outil ou un message initial au tour 3, la correspondance de préfixe casse dès le bloc modifié et tout le suffixe doit être recalculé en prefill.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 18px; font-weight: 700; }
+      .lbl { font-size: 13.5px; font-weight: 650; }
+      .sub { font-size: 12.5px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 650; }
+      .hit { fill: #d7efea; stroke: #126760; stroke-width: 1.6; }
+      .miss { fill: #fdeae8; stroke: #b84035; stroke-width: 1.8; }
+      .mut { fill: #fff4e0; stroke: #986119; stroke-width: 1.8; }
+    </style>
+  </defs>
+  <rect width="680" height="310" fill="#fbfbf9"/>
+  <text x="24" y="32" class="h">Mutation dans le préfixe → invalidation complète en aval</text>
+  <line x1="24" y1="45" x2="656" y2="45" stroke="#d5dce3" stroke-width="1"/>
+
+  <!-- Turn 2 reference -->
+  <text x="24" y="88" class="lbl">Tour 2</text>
+  <rect x="92" y="68" width="90" height="38" rx="6" class="hit"/>
+  <text x="137" y="92" text-anchor="middle" class="mono" fill="#0f5a54">Système</text>
+  <rect x="186" y="68" width="114" height="38" rx="6" class="hit"/>
+  <text x="243" y="92" text-anchor="middle" class="mono" fill="#0f5a54">Outils [A, B]</text>
+  <rect x="304" y="68" width="252" height="38" rx="6" class="hit"/>
+  <text x="430" y="92" text-anchor="middle" class="mono" fill="#0f5a54">Tâche + Tour 1 + Résultat 1</text>
+
+  <!-- Mutation callout -->
+  <line x1="243" y1="112" x2="243" y2="146" stroke="#b84035" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="255" y="135" class="lbl" fill="#9a2f26">Changement d’ordre MCP / edit précoce</text>
+
+  <!-- Turn 3 broken -->
+  <text x="24" y="176" class="lbl">Tour 3</text>
+  <rect x="92" y="156" width="90" height="38" rx="6" class="hit"/>
+  <text x="137" y="180" text-anchor="middle" class="mono" fill="#0f5a54">Système</text>
+  <rect x="186" y="156" width="114" height="38" rx="6" class="mut"/>
+  <text x="243" y="180" text-anchor="middle" class="mono" fill="#7a4c10">Outils [B, A]</text>
+  <rect x="304" y="156" width="352" height="38" rx="6" class="miss"/>
+  <text x="480" y="180" text-anchor="middle" class="mono" fill="#9a2f26">MISS : tout l’historique recalculé en prefill !</text>
+
+  <!-- Impact bar -->
+  <rect x="92" y="212" width="90" height="16" rx="4" fill="#126760"/>
+  <rect x="186" y="212" width="470" height="16" rx="4" fill="#d96b60"/>
+  <text x="92" y="246" class="sub" fill="#0f5a54">16 % réutilisé</text>
+  <text x="656" y="246" text-anchor="end" class="lbl" fill="#9a2f26">84 % de prefill redondant (latence TTFT + coût)</text>
+
+  <text x="24" y="288" class="sub">Un masque causal fait dépendre chaque état KV de tous les tokens précédents : changer le début invalide toute la suite.</text>
+</svg>

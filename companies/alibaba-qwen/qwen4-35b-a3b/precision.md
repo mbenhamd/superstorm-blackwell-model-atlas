@@ -1,0 +1,21 @@
+# Qwen4 35B A3B: precision and variants
+
+**Verified 2026-12-09 UTC** across three concrete target checkpoints plus one external draft artifact, all under Apache-2.0.
+
+## Concrete checkpoints and draft artifact
+
+| Variant | Hugging Face repo & pinned revision | Safetensors bytes | Precision & exclusion contract |
+| --- | --- | ---: | --- |
+| **BF16 (base)** | `Qwen/Qwen4-35B-A3B` · `c93e56b88723044caa5fb44d752795e41f7a0cc8` | `113,646,722,552` B (`105.84 GiB`, 33 shards) | `56,823,261,808` BF16 + `35` I64 parameters (~`72.7 GB` GPU + ~`41 GB` host PLE). Reference quality anchor. |
+| **FP8 (official)** | `Qwen/Qwen4-35B-A3B-FP8` · `96ea0a8503cae69ab63ba4710bce595e50d2998e` | `60,165,780,266` B (`56.03 GiB`, 33 shards) | `53,498,019,840` `F8_E4M3` + `3,325,241,968` `BF16` + `35` `I64` (~`39.7 GB` / `37.0 GiB` GPU + ~`20.5 GB` / `19.1 GiB` host PLE). **Quantizes ONLY routed experts** (all `40` backbone + `1` MTP layer = `33.018B` FP8, block `[128, 128]`, dynamic activations; MTP total `0.91 GB`) **and the 128-shard PLE n-gram table** (`20.480B` per-tensor FP8 via `modules_to_convert`). **All 809 excluded modules remain BF16:** all `180` GDN `linear_attn` projections, all `55` QSA `self_attn` Q/K/V/O & indexer projections (10 backbone + 1 MTP), all `250` hyper-connections, all `164` shared experts/gates, all `112` vision modules, all `41` routers, `3` PLE conv/k/v projections, `embed_tokens`, `lm_head`, `mtp.fc_embedding`, and `mtp.fc_hidden`. |
+| **NVFP4 (RadixArk)** | `RadixArk/Qwen4-35B-A3B-NVFP4` · `b5e5f103d0413640b83981af5b9cb932fd0e6d53` | `46,877,915,780` B (`43.66 GiB`, 11 shards) | ModelOpt `0.48.0` `MIXED_PRECISION`: `40` layers' routed experts in **W4A4 NVFP4** (`group_size: 16`), `layers.1.ple.ple_embedding.ngram_embedding` in **FP8**, `248` modules ignored in BF16 (attention, GDN, shared experts, vision, all 31 MTP tensors = `1.72 GB`, embed/head). Community export highlighted in SGLang's Qwen4 cookbook; qualify accuracy against official FP8 and BF16 independently. |
+| **External draft (DFlash2)** | `RadixArk/Qwen4-35B-A3B-Dflash2` · `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8` | `790,326,352` B (`753.71 MiB`, 1 file) | 5-layer sliding-window (`W=2,048`) block-diffusion drafter (`block_size: 8`, `target_layer_ids: [19, 23, 27, 31, 35]`). Separate from the bundled 1-layer hybrid MTP head. |
+
+[qwen4-35b-a3b-TREE](https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8) [qwen4-35b-a3b-FP8-CFG](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/raw/96ea0a8503cae69ab63ba4710bce595e50d2998e/config.json) [qwen4-35b-a3b-RADIXARK-NVFP4-TREE](https://huggingface.co/api/models/RadixArk/Qwen4-35B-A3B-NVFP4/tree/b5e5f103d0413640b83981af5b9cb932fd0e6d53) [qwen4-35b-a3b-RADIXARK-DFLASH2-TREE](https://huggingface.co/api/models/RadixArk/Qwen4-35B-A3B-Dflash2/tree/162f0a55c9d0649a91eaf7d4514df15f6c5c95c8) [qwen4-35b-a3b-RADIXARK-DFLASH2-CARD](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/raw/162f0a55c9d0649a91eaf7d4514df15f6c5c95c8/README.md)
+
+## Native NVFP4 KV cache vs weight precision
+
+Weight precision (`BF16`, `FP8`, `NVFP4`) and **KV cache precision** are independent choices on Qwen4 35B A3B:
+- **QSA main KV cache:** the model was trained with QAT for native NVFP4 KV (`--kv-cache-dtype nvfp4` in vLLM), cutting 10-layer QSA KV payload by `~3.56×` relative to BF16 (`5.625 KiB/token` vs `20 KiB/token`, i.e., `5.63 GiB` vs `20.0 GiB` at 1M tokens). With built-in MTP active, an 11th QSA NVFP4 KV layer adds `+0.5625 GiB` (`+32 MiB` indexer → `6.53 GiB` raw combined; vLLM's Day-0 blog budgets **`8 GiB/1M`** at runtime including `QSARawKeyCache` buffers, GDN prefix-cache checkpoints, and hybrid KV pool block alignment).
+- **QSA indexer cache:** kept in plain scale-free **FP8 E4M3** (`--attention-config.indexer_kv_dtype fp8` in vLLM, `--qsa-indexer-dtype fp8_e4m3` in SGLang; `320 B/token` = `320 MiB` at 1M for 10 backbone layers, `+32 MiB` with MTP) to preserve block-ranking precision without scale-factor overhead.
+- **GDN recurrent state:** `config.json` specifies `mamba_ssm_dtype: "float32"` (`60 MiB/slot`); SGLang's cookbook passes `--mamba-ssm-dtype bfloat16` (`30 MiB/slot`), which is a separate numerical tradeoff requiring long-context quality validation.

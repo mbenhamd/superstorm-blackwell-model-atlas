@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="381" viewBox="0 0 600 381" role="img" aria-labelledby="titre description">
+<title id="titre">Conversion des projections et réutilisation du cache</title><desc id="description">Chaque groupe construit une paire de projections. Deux requêtes du groupe A pondèrent en sens opposé les deux mêmes positions.</desc>
+<rect x="0" y="0" width="600" height="381" rx="0" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="17" y="29" text-anchor="start" font-size="22" fill="#27324a" font-weight="680">Conversion des poids par groupe</text>
+<rect x="17" y="45" width="272" height="99" rx="4" fill="#efeffb" stroke="none" stroke-width="1"/>
+<text x="28" y="69" text-anchor="start" font-size="17" fill="#565db3" font-weight="650">Groupe A · têtes 1 et 2</text>
+<text x="30" y="98" text-anchor="start" font-size="19" fill="#565db3" font-weight="680">K</text>
+<text x="61" y="98" text-anchor="start" font-size="18" fill="#27324a" font-weight="500">(0 + 2) / 2</text>
+<path d="M187 92 h34 m-6 -5 6 5 -6 5" fill="none" stroke="#565db3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="239" y="98" text-anchor="start" font-size="21" fill="#565db3" font-weight="700">1</text>
+<text x="30" y="128" text-anchor="start" font-size="19" fill="#565db3" font-weight="680">V</text>
+<text x="61" y="128" text-anchor="start" font-size="18" fill="#27324a" font-weight="500">(2 + 6) / 2</text>
+<path d="M187 122 h34 m-6 -5 6 5 -6 5" fill="none" stroke="#565db3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="239" y="128" text-anchor="start" font-size="21" fill="#565db3" font-weight="700">4</text>
+<rect x="308" y="45" width="272" height="99" rx="4" fill="#faede5" stroke="none" stroke-width="1"/>
+<text x="319" y="69" text-anchor="start" font-size="17" fill="#964b29" font-weight="650">Groupe B · têtes 3 et 4</text>
+<text x="321" y="98" text-anchor="start" font-size="19" fill="#964b29" font-weight="680">K</text>
+<text x="352" y="98" text-anchor="start" font-size="18" fill="#27324a" font-weight="500">(4 + 8) / 2</text>
+<path d="M478 92 h34 m-6 -5 6 5 -6 5" fill="none" stroke="#964b29" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="530" y="98" text-anchor="start" font-size="21" fill="#964b29" font-weight="700">6</text>
+<text x="321" y="128" text-anchor="start" font-size="19" fill="#964b29" font-weight="680">V</text>
+<text x="352" y="128" text-anchor="start" font-size="18" fill="#27324a" font-weight="500">(4 + 8) / 2</text>
+<path d="M478 122 h34 m-6 -5 6 5 -6 5" fill="none" stroke="#964b29" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="530" y="128" text-anchor="start" font-size="21" fill="#964b29" font-weight="700">6</text>
+<line x1="17" y1="162" x2="580" y2="162" stroke="#cdd3dc" stroke-width="1"/>
+<text x="17" y="194" text-anchor="start" font-size="19" fill="#27324a" font-weight="680">Cache du groupe A</text>
+<text x="279" y="194" text-anchor="start" font-size="20" fill="#27324a" font-weight="680">Poids après softmax</text>
+<text x="28" y="232" text-anchor="start" font-size="16" fill="#505b70" font-weight="500">Position</text>
+<text x="134" y="232" text-anchor="middle" font-size="17" fill="#565db3" font-weight="680">K</text>
+<text x="191" y="232" text-anchor="middle" font-size="17" fill="#565db3" font-weight="680">V</text>
+<line x1="17" y1="243" x2="210" y2="243" stroke="#cdd3dc" stroke-width="1"/>
+<text x="33" y="273" text-anchor="start" font-size="17" fill="#27324a" font-weight="500">Token 1</text>
+<text x="134" y="273" text-anchor="middle" font-size="20" fill="#27324a" font-weight="650">1</text>
+<text x="191" y="273" text-anchor="middle" font-size="20" fill="#27324a" font-weight="650">4</text>
+<text x="33" y="312" text-anchor="start" font-size="17" fill="#27324a" font-weight="500">Token 2</text>
+<text x="134" y="312" text-anchor="middle" font-size="20" fill="#27324a" font-weight="650">2</text>
+<text x="191" y="312" text-anchor="middle" font-size="20" fill="#27324a" font-weight="650">8</text>
+<line x1="234" y1="187" x2="234" y2="331" stroke="#cdd3dc" stroke-width="1"/>
+<text x="255" y="251" text-anchor="start" font-size="17" fill="#27324a" font-weight="640">q = +1</text>
+<rect x="332" y="227" width="66.96" height="33" rx="0" fill="#565db3" stroke="none" stroke-width="1"/>
+<rect x="398.96" y="227" width="181.04" height="33" rx="0" fill="#cbdedb" stroke="none" stroke-width="1"/>
+<text x="365.48" y="250" text-anchor="middle" font-size="16" fill="white" font-weight="650">27 %</text>
+<text x="489.47999999999996" y="250" text-anchor="middle" font-size="16" fill="#27324a" font-weight="650">73 %</text>
+<text x="255" y="318" text-anchor="start" font-size="17" fill="#27324a" font-weight="640">q = −1</text>
+<rect x="332" y="294" width="181.04" height="33" rx="0" fill="#565db3" stroke="none" stroke-width="1"/>
+<rect x="513.04" y="294" width="66.96" height="33" rx="0" fill="#cbdedb" stroke="none" stroke-width="1"/>
+<text x="422.52" y="317" text-anchor="middle" font-size="16" fill="white" font-weight="650">73 %</text>
+<text x="546.52" y="317" text-anchor="middle" font-size="16" fill="#27324a" font-weight="650">27 %</text>
+<rect x="314" y="350" width="13" height="13" rx="0" fill="#565db3" stroke="none" stroke-width="1"/>
+<text x="336" y="363" text-anchor="start" font-size="16" fill="#505b70" font-weight="500">Token 1</text>
+<rect x="447" y="350" width="13" height="13" rx="0" fill="#cbdedb" stroke="none" stroke-width="1"/>
+<text x="469" y="363" text-anchor="start" font-size="16" fill="#505b70" font-weight="500">Token 2</text>
+</g>
+</svg>

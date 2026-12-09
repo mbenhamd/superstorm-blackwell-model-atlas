@@ -1,0 +1,207 @@
+@media (min-width: 900px) {
+  .academy {
+    grid-template-columns: clamp(232px, 19.3vw, 270px) minmax(0, 1fr);
+  }
+}
+
+.library-tree {
+  padding: 1px 10px 20px;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.library-tree ul {
+  list-style: none;
+}
+.library-tree .nav-heading {
+  margin: 15px 3px 6px;
+  padding: 14px 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tree-row {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.tree-destination,
+.tree-toggle,
+.tree-section,
+.tree-leaf,
+.tree-related a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tree-destination {
+  flex: 1;
+  min-height: 33px;
+  font-weight: 500;
+}
+
+.tree-roots > li > .tree-row > .tree-destination {
+  font-weight: 580;
+}
+.tree-destination > .lucide,
+.tree-section > .lucide,
+.tree-toggle > .lucide {
+  color: var(--muted);
+}
+.tree-toggle {
+  justify-content: center;
+  flex: 0 0 28px;
+  color: var(--muted);
+  padding: 0;
+}
+
+.tree-section {
+  width: 100%;
+  min-height: 31px;
+  font-size: 12.5px;
+  font-weight: 550;
+}
+.tree-section > .tree-label {
+  flex: 1;
+}
+.tree-count {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--muted);
+  font: 10px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.tree-toggle[aria-expanded="true"] > .lucide,
+.tree-section[aria-expanded="true"] > .lucide {
+  transform: rotate(90deg);
+}
+.tree-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tree-children {
+  border-inline-start: 1px solid var(--line-strong);
+  margin: 2px 0 7px 13px;
+  padding-inline-start: 6px;
+}
+.tree-roots > li > .tree-children {
+  margin-inline-start: 15px;
+}
+.tree-children[hidden] {
+  display: none;
+}
+.tree-children .tree-children {
+  margin-inline-start: 9px;
+}
+.tree-chapter-index {
+  margin-bottom: 4px;
+}
+.tree-chapter-index .tree-destination {
+  font-size: 12px;
+  color: var(--muted);
+}
+.tree-leaf {
+  min-height: 29px;
+  font-weight: 430;
+  font-size: 12.5px;
+}
+.tree-step {
+  flex: 0 0 1.4em;
+  color: var(--muted);
+  font: 11px/1.4 var(--mono);
+  text-align: end;
+}
+
+.tree-row[data-on-path] > :is(.tree-destination, .tree-section) {
+  color: var(--accent-strong);
+}
+.tree-row[data-on-path] > .tree-destination > .lucide {
+  color: var(--accent);
+}
+.library-tree a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 620;
+}
+.library-tree .tree-leaf[aria-current="page"] {
+  box-shadow: inset 2px 0 var(--accent);
+}
+.library-tree :is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .library-tree :is(a, button):hover {
+    background-color: var(--hover);
+    color: var(--ink);
+  }
+  .library-tree a[aria-current="page"]:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+}
+
+.tree-related {
+  margin: 4px 0 8px 8px;
+  padding: 3px 0 2px 8px;
+  border-inline-start: 1px dashed var(--line-strong);
+}
+.tree-related p {
+  margin: 0 0 2px;
+  padding-inline: 5px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+}
+.tree-related a {
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  padding: 4px 5px;
+  font-size: 12px;
+}
+@media (max-width: 899px), (pointer: coarse) {
+  .mobile-drawer .brand-row {
+    padding-bottom: 17px;
+  }
+  .mobile-drawer .library-tree {
+    padding-inline: 9px;
+  }
+  .library-tree
+    :is(.tree-destination, .tree-toggle, .tree-section, .tree-leaf, .tree-related a) {
+    min-height: 44px;
+  }
+  .tree-toggle {
+    flex-basis: 44px;
+  }
+  .mobile-drawer .tree-destination {
+    font-size: 14px;
+  }
+  .mobile-drawer .tree-section,
+  .mobile-drawer .tree-leaf {
+    font-size: 13.5px;
+  }
+  .mobile-drawer .brand-row > .icon-btn,
+  .theme-control {
+    min-height: 44px;
+  }
+  .mobile-drawer .brand-row > .icon-btn {
+    min-width: 44px;
+  }
+}
+@media (max-height: 480px) {
+  .mobile-drawer .brand-row {
+    padding-block: 4px;
+  }
+  .mobile-drawer .sidebar-bottom {
+    padding-block: 2px;
+  }
+}

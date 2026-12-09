@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="448" viewBox="0 0 320 224" role="img" aria-labelledby="titre description">
+  <title id="titre">Même pixel sur la frontière, deux propriétaires possibles</title>
+  <desc id="description">Dans les deux scènes construites, le point désigne le pixel (12, 8). Avec une confiance globale de 0,91, la tasse est admise et son score local de 0,70 bat 0,60. Lorsque sa confiance tombe à 0,82, sous le seuil 0,85, la soucoupe gagne le même pixel avec 0,60.</desc>
+  <defs>
+    <g id="scene">
+      <rect width="140" height="91" rx="5" fill="#f0f0e7" stroke="#b3bfb3"/>
+      <ellipse cx="70" cy="69" rx="56" ry="12" fill="#d2c8a9" stroke="#81785c" stroke-width="1.4"/>
+      <path d="M91 28q24 -11 22 5t-22 13" fill="none" stroke="#647c70" stroke-width="5"/>
+      <path d="M32 22h62l-5 36q-4 12 -23 12t-27 -12z" fill="#b5c5b7" stroke="#647c70" stroke-width="1.5"/>
+      <ellipse cx="63" cy="22" rx="31" ry="6" fill="#907b67" stroke="#647c70" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <rect width="320" height="224" rx="8" fill="#fbfaf5"/>
+  <g font-family="system-ui,sans-serif" fill="#203932" font-size="15">
+    <text x="14" y="24" font-size="17" font-weight="650">Pixel (12, 8) · seuil global 0,85</text>
+    <g font-weight="650" text-anchor="middle">
+      <text x="81" y="53">Tasse admise</text><text x="238" y="53">Tasse écartée</text>
+    </g>
+    <use href="#scene" x="11" y="65"/><use href="#scene" x="168" y="65"/>
+    <g stroke="#263f3a" stroke-width="2">
+      <rect x="68" y="122" width="22" height="22" rx="2" fill="#22745e"/>
+      <rect x="225" y="122" width="22" height="22" rx="2" fill="#9d512d"/>
+    </g>
+    <g fill="white" text-anchor="middle" font-size="15" font-weight="700">
+      <text x="79" y="139">T</text><text x="236" y="139">S</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="81" y="180">0,91 ≥ 0,85</text><text x="238" y="180">0,82 &lt; 0,85</text>
+      <text x="81" y="205" fill="#205e4e" font-weight="650">Tasse · 0,70</text>
+      <text x="238" y="205" fill="#884627" font-weight="650">Soucoupe · 0,60</text>
+    </g>
+  </g>
+</svg>

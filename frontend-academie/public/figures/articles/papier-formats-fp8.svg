@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" role="img" aria-labelledby="title description">
+  <title id="title">FP8 · deux codages du voisin le plus proche de 1,14</title>
+  <desc id="description">Le quatrième bit d’exposant d’E4M3 laisse trois bits pour la fraction, alors qu’E5M2 en laisse deux. Le pas est deux fois plus fin en E4M3 près de 1.</desc>
+  <defs>
+    <pattern id="grid" width="60" height="42" patternUnits="userSpaceOnUse"><path d="M0 0v42" fill="none" stroke="#fbfcf8" stroke-width="4"/></pattern>
+    <style>text{font-family:system-ui,sans-serif;fill:#172f35}.sm{font-size:15px}.b{font-size:19px;font-weight:660}.bits{font:23px ui-monospace,monospace;text-anchor:middle}.tick{font-size:15px;text-anchor:middle}.grid{stroke:#899c99;stroke-width:1.6}</style>
+  </defs>
+  <rect width="820" height="460" fill="#fafbf6"/>
+  <g class="sm"><text x="32" y="43">Bits retenus</text><circle cx="231" cy="38" r="6" fill="#b9c9d9"/><text x="244" y="43">signe</text><circle cx="352" cy="38" r="6" fill="#7db99f"/><text x="365" y="43">exposant</text><circle cx="507" cy="38" r="6" fill="#e6bb76"/><text x="520" y="43">fraction</text></g>
+  <g transform="translate(180 62)">
+    <rect width="60" height="40" fill="#dbe4ed"/><rect x="60" width="240" height="40" fill="#c2e0d1"/><rect x="300" width="180" height="40" fill="#f5d9a8"/><rect width="480" height="40" fill="url(#grid)"/>
+    <text class="bits" y="28" x="30 90 150 210 270 330 390 450">00111001</text>
+  </g>
+  <text class="b" x="32" y="88">E4M3</text><text class="b" x="688" y="88">1,125</text>
+  <g transform="translate(180 118)">
+    <rect width="60" height="40" fill="#dbe4ed"/><rect x="60" width="300" height="40" fill="#c2e0d1"/><rect x="360" width="120" height="40" fill="#f5d9a8"/><rect width="480" height="40" fill="url(#grid)"/>
+    <text class="bits" y="28" x="30 90 150 210 270 330 390 450">00111101</text>
+  </g>
+  <text class="b" x="32" y="144">E5M2</text><text class="b" x="688" y="144">1,25</text>
+  <path d="M32 188H786" stroke="#cdd8d2"/>
+  <text class="sm" x="32" y="224">Valeur à coder</text><text x="341.28" y="221" text-anchor="middle" style="fill:#9d4c17;font-size:17px;font-weight:650">1,14</text>
+  <path d="M341.28 229V331" stroke="#ad561f" stroke-width="2" stroke-dasharray="4 4"/>
+  <text class="b" x="32" y="258">E4M3</text><text class="b" x="32" y="325">E5M2</text>
+  <g class="grid" fill="none"><path d="M180 252H756M180 319H756"/><path d="M180 245v14m144-14v14m144-14v14m144-14v14m144-14v14M180 312v14m288-14v14m288-14v14"/></g>
+  <g class="tick"><text x="180" y="279">1</text><text x="324" y="279">1,125</text><text x="468" y="279">1,25</text><text x="612" y="279">1,375</text><text x="756" y="279">1,5</text><text x="180" y="347">1</text><text x="468" y="347">1,25</text><text x="756" y="347">1,5</text></g>
+  <path d="M324 252H341.28M341.28 319H468" fill="none" stroke="#ad561f" stroke-width="5"/>
+  <g fill="#205e4e"><circle cx="324" cy="252" r="6"/><circle cx="468" cy="319" r="6"/></g><g fill="#c86928"><circle cx="341.28" cy="252" r="5"/><circle cx="341.28" cy="319" r="5"/></g>
+  <rect x="30" y="386" width="759" height="52" rx="9" fill="#e8eee8"/>
+  <g class="sm"><text x="49" y="419">Maximum fini à échelle 1</text><text x="367" y="419" font-weight="650">E4M3 · 448</text><text x="585" y="419" font-weight="650">E5M2 · 57 344</text></g>
+</svg>

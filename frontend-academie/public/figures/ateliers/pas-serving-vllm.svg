@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="353" viewBox="0 0 336 235" role="img" aria-labelledby="titre description">
+  <title id="titre">Traduction des blocs logiques de A et B en trois pages physiques</title>
+  <desc id="description">Les blocs de A pointent vers les pages 0 et 2, celui de B vers la page 1. Les nouvelles écritures A5 et B4 sont encadrées. Sur la page 2, les trois cases hachurées sont réservées à A.</desc>
+  <style>
+    svg { --bg:#f4f5f4; --ink:#1c2a30; --line:#6a7478; --a:#175776; --af:#e1edf3; --b:#65437d; --bf:#eee8f2; }
+    @media(prefers-color-scheme:dark) { svg { --bg:#23292c; --ink:#edf2f2; --line:#a9b5b7; --a:#a2d4eb; --af:#253d48; --b:#dbc1e9; --bf:#413449; } }
+    text { font:600 16px system-ui,sans-serif; fill:var(--ink); }
+    .h { font-size:15px; font-weight:700; } .small { font-size:14px; }
+    .a { fill:var(--af); stroke:var(--a); } .b { fill:var(--bf); stroke:var(--b); }
+    .route { fill:none; stroke-width:2.4; stroke-linejoin:round; }
+    .new { fill:none; stroke:var(--ink); stroke-width:2.2; }
+  </style>
+  <defs>
+    <pattern id="reserve" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="var(--a)" stroke-opacity=".38" stroke-width="1"/></pattern>
+    <marker id="ma" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--a)"/></marker>
+    <marker id="mb" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--b)"/></marker>
+  </defs>
+  <rect width="336" height="235" rx="8" fill="var(--bg)"/>
+  <text x="12" y="23" class="h">Blocs logiques</text><text x="157" y="23" class="h">Pages physiques</text>
+  <g stroke-width="1.3">
+    <rect class="a" x="12" y="45" width="78" height="29" rx="5"/><rect class="a" x="12" y="82" width="78" height="29" rx="5"/>
+    <rect class="b" x="12" y="132" width="78" height="29" rx="5"/>
+  </g>
+  <g text-anchor="middle" class="small">
+    <text class="small" x="51" y="65">A · bloc 0</text><text class="small" x="51" y="102">A · bloc 1</text><text class="small" x="51" y="152">B · bloc 0</text>
+  </g>
+  <path class="route" d="M90 60H151" stroke="var(--a)" marker-end="url(#ma)"/>
+  <path class="route" d="M90 97H120V181H151" stroke="var(--a)" marker-end="url(#ma)"/>
+  <path d="M90 147H104V120H151" fill="none" stroke="var(--bg)" stroke-width="7"/>
+  <path class="route" d="M90 147H104V120H151" stroke="var(--b)" marker-end="url(#mb)"/>
+  <g class="small">
+    <text class="small" x="158" y="41">Page 0</text><text class="small" x="158" y="101">Page 1</text><text class="small" x="158" y="162">Page 2</text>
+  </g>
+  <g stroke-width="1.2">
+    <rect class="a" x="157" y="46" width="164" height="28" rx="2"/><path d="M198 46v28m41 -28v28m41 -28v28" stroke="var(--a)"/>
+    <rect class="b" x="157" y="106" width="164" height="28" rx="2"/><path d="M198 106v28m41 -28v28m41 -28v28" stroke="var(--b)"/>
+    <rect class="a" x="157" y="167" width="164" height="28" rx="2"/><path d="M198 167v28m41 -28v28m41 -28v28" stroke="var(--a)"/>
+    <rect x="198" y="167" width="123" height="28" fill="url(#reserve)"/>
+    <rect x="282" y="108" width="37" height="24" rx="2" class="new"/><rect x="159" y="169" width="37" height="24" rx="2" class="new"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="177" y="66">A1</text><text x="218" y="66">A2</text><text x="259" y="66">A3</text><text x="300" y="66">A4</text>
+    <text x="177" y="126">B1</text><text x="218" y="126">B2</text><text x="259" y="126">B3</text><text x="300" y="126">B4</text>
+    <text x="177" y="187">A5</text>
+  </g>
+  <rect x="14" y="212" width="15" height="13" rx="2" class="new"/><text class="small" x="35" y="223">écrit ce tour</text>
+  <rect x="155" y="212" width="16" height="13" fill="url(#reserve)" stroke="var(--a)"/><text class="small" x="178" y="223">réservé à A</text>
+</svg>

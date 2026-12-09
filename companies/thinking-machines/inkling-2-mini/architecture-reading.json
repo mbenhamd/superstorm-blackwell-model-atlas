@@ -1,0 +1,75 @@
+{
+  "diagram": {
+    "file": "figures/modeles/inkling-2-mini.svg",
+    "title": "Comment 24 couches physiques deviennent-elles 48 visites et 48 caches ?",
+    "alt": "Les 24 couches stockées se découpent en prélude (0–5), cœur bouclé (6–17 répété trois fois) et coda (18–23). Chaque passe du cœur réutilise les mêmes poids mais conserve son propre cache KV et son état de convolution, portant le parcours à 48 couches logiques et alimentant le brouillon DSpark par les entrées des visites logiques 5, 23 et 41 plus la sortie post-norme finale en 48.",
+    "caption": "Les poids résident une seule fois sur le GPU (24 couches, 18,78 Gio), mais le calcul séquentiel et les caches KV/convolution sont comptés sur les 48 visites logiques (8 globales et 40 à fenêtre de 1 024 tokens).",
+    "regions": [
+      {
+        "label": "Découper les 24 couches physiques",
+        "explanation": "Le checkpoint stocke 24 blocs : un prélude de 6 couches (0–5, attention globale en 5), un cœur de 12 couches (6–17, globales en 11 et 17) et une coda de 6 couches (18–23, globale en 23). Les experts des couches 0–19 sont en NVFP4 ; ceux des couches 20–23 en MXFP8.",
+        "box": [2, 14, 96, 22]
+      },
+      {
+        "label": "Déplier les trois passes du cœur",
+        "explanation": "Les couches 6–17 s’exécutent trois fois par token avec les mêmes poids. À partir de la passe 2, un contrôleur à porte de rang 64 fusionne un message issu de la passe précédente. Chaque passe possède son propre cache KV et son propre état de convolution courte.",
+        "box": [2, 39, 96, 31]
+      },
+      {
+        "label": "Séparer poids stockés, caches et calcul actif",
+        "explanation": "Au lieu de 4 couches globales, les 3 passes créent 8 couches globales logiques (32 Kio/token en BF16) et 40 fenêtres glissantes plafonnées à 1 024 tokens (160 Mio/requête). Le passage répété fait monter le calcul actif effectif de 3,4 G à ~5,4 G paramètres par token.",
+        "box": [2, 74, 96, 13]
+      },
+      {
+        "label": "Brancher le brouillon DSpark intégré",
+        "explanation": "Le fichier mtp.safetensors (635,8 Mo, 317,9 M paramètres BF16) contient un brouillon DSpark à 3 couches (bloc de 8 tokens) qui capture les états partiels AttnRes en entrée des visites logiques [5, 23, 41] (juste avant les couches globales 5 du prélude, 11 en passe 2 et 17 en passe 3) plus la sortie post-norme finale (sentinelle 48 après la visite 47).",
+        "box": [2, 89, 96, 10]
+      }
+    ],
+    "source": {
+      "id": "inkling-2-mini-CFG",
+      "at": "text_config.num_hidden_layers, local_layer_ids, loop_config (core_start=6, core_end=18, num_passes=3, gate_rank=64) et mtp_config.target_layer_ids."
+    }
+  },
+  "worked": {
+    "title": "Calculer les visites et le cache KV d’une requête à 1 million de tokens",
+    "assumptions": "Trois passes par défaut (is_varloop=false), caches non partagés entre passes, KV en BF16 (2 octets par scalaire), 8 têtes KV de dimension 128, fenêtre glissante de 1 024 tokens. Calcul d’ordre de grandeur avant fragmentation et états de convolution.",
+    "steps": [
+      {
+        "label": "Compter les couches logiques globales et glissantes",
+        "detail": "Le prélude apporte 1 globale + 5 glissantes. Le cœur répété 3 fois apporte 3 × 2 = 6 globales et 3 × 10 = 30 glissantes. La coda apporte 1 globale + 5 glissantes. Total : 8 globales et 40 glissantes (48 visites)."
+      },
+      {
+        "label": "Évaluer un token dans une couche KV",
+        "detail": "Avec K et V, 8 têtes KV, head_dim = 128 et 2 octets en BF16 : 2 × 8 × 128 × 2 = 4 096 octets (4 Kio) par token et par couche logique."
+      },
+      {
+        "label": "Additionner la partie globale et la fenêtre bornée à 1M tokens",
+        "detail": "Les 8 couches globales consomment 8 × 4 Kio = 32 Kio/token, soit 32 Gio pour 1 048 576 tokens. Les 40 couches glissantes saturent à 1 024 tokens : 40 × 4 Kio × 1 024 = 160 Mio. Le KV brut vaut 32,16 Gio par requête, soit le double d’un calcul qui oublierait le bouclage."
+      }
+    ],
+    "conclusion": "Le bouclage réduit de moitié la taille des poids par rapport à un modèle de 48 couches distinctes, mais ne divise pas par trois le cache KV ni le nombre séquentiel de couches traversées par token en décodage."
+  },
+  "check": {
+    "question": "Si l’on partageait expérimentalement un seul cache KV entre les 3 passes du cœur, combien de couches globales distinctes resteraient stockées ?",
+    "answer": "Quatre (les indices physiques 5, 11, 17 et 23) au lieu de huit, réduisant la croissance globale de 32 Kio/token à 16 Kio/token en BF16. Cette option reste expérimentale et ne s’applique pas au mode par défaut avec caches séparés."
+  },
+  "sources": [
+    {
+      "id": "inkling-2-mini-CFG",
+      "at": "text_config (24 couches, 20 locales, 4 globales, 8 têtes KV, dim 128), loop_config et mtp_config."
+    },
+    {
+      "id": "inkling-2-mini-CARD",
+      "at": "Section 3 (Model Properties : 26,4B total, 3,4B actifs, ~5,4B actifs effectifs sur 3 passes)."
+    },
+    {
+      "id": "inkling-2-mini-VLLM-RECIPE",
+      "at": "Overview : séparation des 48 caches KV et des 48 états de convolution par passe."
+    },
+    {
+      "id": "inkling-2-mini-QCFG",
+      "at": "Groupes de précision : NVFP4 (couches 0–19), MXFP8 (couches 20–23), BF16 et FP32."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" role="img" aria-labelledby="name description">
+  <title id="name">FlashAttention · une ligne, deux tuiles</title>
+  <desc id="description">La troisième clé augmente le maximum. Avant de combiner les contributions locales, on divise les deux sommes précédentes par deux.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#246557" stroke-width="1.6"/></marker>
+    <style>text{font-family:system-ui,sans-serif;fill:#172f35}.small{font-size:15px}.label{font-size:18px;font-weight:650}.math{font:20px ui-monospace,monospace}.sub{fill:#4a6364;font-size:15px}</style>
+  </defs>
+  <rect width="820" height="460" fill="#fafbf6"/>
+  <g transform="translate(30 34)">
+    <text class="label" x="0" y="28">Une requête q</text>
+    <text class="sub" x="0" y="55">Trois clés visibles</text>
+    <path d="M152 39H218" stroke="#246557" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="239" width="161" height="76" rx="8" fill="#deeee6"/><rect x="406" width="161" height="76" rx="8" fill="#deeee6"/><rect x="581" width="175" height="76" rx="8" fill="#fbe7c9"/>
+    <g class="small"><text x="255" y="29">Score 0</text><text x="255" y="55">Valeur 2</text><text x="423" y="29">Score ln 2</text><text x="423" y="55">Valeur 5</text><text x="597" y="29">Score ln 4</text><text x="597" y="55">Valeur 8</text></g>
+    <path d="M247 83v5h312v-5m30 0v5h159v-5" fill="none" stroke="#71938b" stroke-width="2"/>
+  </g>
+  <g transform="translate(30 169)">
+    <rect width="345" height="161" rx="12" fill="#e1efe8" stroke="#b5cfc4"/>
+    <text class="label" x="20" y="34">Tuile A · maximum ln 2</text>
+    <text class="small" x="20" y="66">Poids relatifs ½ et 1</text>
+    <path d="M20 81h305" stroke="#afc7be"/>
+    <text class="math" x="20" y="115">ℓ = ½ + 1 = 1,5</text><text class="math" x="20" y="144">u = ½ × 2 + 5 = 6</text>
+  </g>
+  <path d="M378 247H418" stroke="#246557" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(427 169)">
+    <rect width="362" height="161" rx="12" fill="#fbecd5" stroke="#ddc79e"/>
+    <text class="label" x="20" y="34">Tuile B · maximum ln 4</text>
+    <text class="small" x="20" y="66">État de A × ½, puis ajout de B</text>
+    <path d="M20 81h321" stroke="#d7c6a9"/>
+    <text class="math" x="20" y="115">ℓ = 1,5 × ½ + 1 = 1,75</text><text class="math" x="20" y="144">u = 6 × ½ + 8 = 11</text>
+  </g>
+  <path d="M610 335v30" stroke="#246557" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="372" width="759" height="61" rx="10" fill="#193e3a"/>
+  <text x="52" y="410" style="fill:white;font-size:20px;font-weight:650">Sortie de la ligne</text>
+  <text x="394" y="410" style="fill:white;font:22px ui-monospace,monospace">u / ℓ = 11 / 1,75 = 44/7</text>
+</svg>

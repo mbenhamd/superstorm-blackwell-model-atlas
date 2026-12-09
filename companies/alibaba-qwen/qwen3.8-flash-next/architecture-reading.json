@@ -1,0 +1,95 @@
+{
+  "diagram": {
+    "file": "figures/modeles/qwen3.8-flash-next.svg",
+    "title": "Quelles lignes de la table lexicale le token courant fait-il lire ?",
+    "alt": "Les identifiants 17, 42 et 9 fournissent un bigramme et un trigramme. Chaque groupe de huit fonctions de hachage récupère huit lignes. Leur concaténation arrive dans le deuxième bloc du décodeur.",
+    "caption": "Les identifiants sont inventés pour le calcul. Chaque barre jaune à la sortie du hachage représente une ligne lue parmi les poids appris. Le dessin ne présume pas de son emplacement physique.",
+    "regions": [
+      {
+        "label": "Former deux suffixes",
+        "explanation": "Avec 9 comme token courant, le couple (42, 9) forme un bigramme et le triplet (17, 42, 9) un trigramme. Les trois numéros sont des identifiants de tokens, pas des adresses de lignes.",
+        "box": [
+          2,
+          15,
+          40,
+          39
+        ]
+      },
+      {
+        "label": "Transformer les suffixes en adresses",
+        "explanation": "Une fonction de hachage associe une suite d’identifiants à une adresse dans une table. Huit fonctions traitent le bigramme et huit autres le trigramme. Pour chaque adresse, le module lit une ligne de 160 valeurs dans les poids appris.",
+        "box": [
+          32,
+          15,
+          65,
+          41
+        ]
+      },
+      {
+        "label": "Alimenter le deuxième bloc",
+        "explanation": "En juxtaposant les seize lignes, on obtient le vecteur lexical Eₜ. Les portes du module PLE règlent son apport aux branches résiduelles du deuxième bloc (indice 1). Ce bloc utilise Gated DeltaNet (GDN). La première attention par microblocs (QSA) arrive à l’indice 3.",
+        "box": [
+          2,
+          58,
+          95,
+          25
+        ]
+      },
+      {
+        "label": "Modifier le token le plus ancien",
+        "explanation": "Avec (31, 42, 9), le bigramme (42, 9) reste le même. Les huit fonctions correspondantes redonnent exactement leurs adresses. L’entrée des huit fonctions de trigramme a changé.",
+        "box": [
+          2,
+          84,
+          95,
+          11
+        ]
+      }
+    ],
+    "source": {
+      "id": "TOPQ-SGL-BLOG",
+      "at": "Per-Layer Embeddings (PLE), Architecture : suffixes, seize adresses, 160 valeurs par ligne, concaténation et injection dans les branches."
+    }
+  },
+  "worked": {
+    "title": "Comparer deux préfixes à la lecture du même token",
+    "assumptions": "On utilise les mêmes poids et les mêmes fonctions de hachage. Les deux séquences se terminent respectivement par (17, 42, 9) et (31, 42, 9). On observe uniquement le vecteur lu dans la table PLE pour le token 9.",
+    "steps": [
+      {
+        "label": "Retrouver la partie commune",
+        "detail": "Dans les deux séquences, les deux derniers identifiants sont 42 et 9. Chaque fonction de bigramme voit donc la même entrée dans les deux cas. Les huit lignes ainsi obtenues fournissent 8 × 160 = 1 280 valeurs communes."
+      },
+      {
+        "label": "Examiner la partie variable",
+        "detail": "Le triplet contient aussi le token situé deux positions avant 9. Le remplacement de 17 par 31 peut changer les huit adresses de trigramme. Deux entrées différentes peuvent toutefois aboutir à la même adresse, ce qu’on appelle une collision de hachage."
+      },
+      {
+        "label": "Raccorder la lecture au décodeur",
+        "detail": "Chaque séquence produit 16 × 160 = 2 560 valeurs. Le deuxième bloc reçoit ce vecteur lexical en plus de la représentation venue du premier bloc. Les dix experts routés et l’expert partagé du bloc transforment ensuite la représentation selon le mécanisme de mélange d’experts."
+      }
+    ],
+    "conclusion": "Au moins 1 280 des 2 560 coordonnées lues ont la même valeur dans les deux séquences, avant les portes du bloc. Le contexte transmis par le premier bloc peut aussi différer, même lorsque deux suffixes donnent la même adresse."
+  },
+  "check": {
+    "question": "Si un préfixe plus long change uniquement avant les trois derniers tokens, combien des seize adresses de cette lecture doivent coïncider ?",
+    "answer": "Les seize. Les bigrammes et les trigrammes actuels sont identiques, donc chaque fonction reçoit exactement les mêmes identifiants. Le reste du modèle peut encore distinguer les deux contextes."
+  },
+  "sources": [
+    {
+      "id": "qwen3.8-flash-next-CFG",
+      "at": "text_config.ple_layer_ids, ngram_size, heads_per_ngram, ple_embed_dim et layer_types."
+    },
+    {
+      "id": "qwen3.8-flash-next-CARD",
+      "at": "Model Overview, N-gram Embedding, Hidden Layout et Mixture Of Experts : deuxième bloc, ordre GDN/QSA, dix experts routés et un partagé."
+    },
+    {
+      "id": "TOPQ-SGL-BLOG",
+      "at": "Per-Layer Embeddings (PLE), Architecture : suffixes, seize adresses, 160 valeurs par ligne, concaténation et injection dans les branches."
+    },
+    {
+      "id": "RR-QWEN-VLLM-PIN-NVIDIA",
+      "at": "Initialisation de Qwen4ExpDecoderLayer, test (self.layer_idx + 1) in ple_layer_ids, puis forward du bloc avec PLE."
+    }
+  ]
+}

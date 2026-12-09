@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="438" viewBox="0 0 540 438" role="img" aria-labelledby="titre desc">
+  <title id="titre">Deux tranches de K alimentent la même tuile de sortie</title>
+  <desc id="desc">Chaque ligne montre une sous-matrice d’activations multipliée par les poids reconstruits de deux canaux. La première tranche donne les lignes (2, −2) et (−2, 2). La seconde donne (9, 3) et (−1, 1). Leur somme donne (11, 1) et (−3, 3).</desc>
+  <defs>
+    <g id="grille" stroke="currentColor" stroke-width="1" fill="none"><rect width="112" height="60" rx="4"/><path d="M56 0v60 M0 30h112"/></g>
+  </defs>
+  <rect x="1" y="1" width="538" height="436" rx="12" fill="#faf8f3" stroke="#d7d4ca"/>
+  <g font-family="system-ui, sans-serif" fill="#182c31">
+    <g font-size="16" font-weight="650"><text x="19" y="29">X · activations</text><text x="197" y="29">Wᵀ · poids</text><text x="373" y="29">Somme partielle</text></g>
+    <g font-size="14" fill="#4d5a5a"><text x="19" y="54">lignes = jetons</text><text x="197" y="54">colonnes = canaux</text></g>
+    <g font-size="15" font-weight="650" fill="#07584c"><text x="19" y="85">k = 0 et 1</text><text x="197" y="85">échelle de poids 0,5</text></g>
+    <g color="#76a59a" fill="#e2f1e9">
+      <rect x="19" y="97" width="112" height="60" rx="4"/><rect x="197" y="97" width="112" height="60" rx="4"/><rect x="373" y="97" width="112" height="60" rx="4"/>
+      <use href="#grille" x="19" y="97"/><use href="#grille" x="197" y="97"/><use href="#grille" x="373" y="97"/>
+    </g>
+    <g font-size="17" text-anchor="middle"><text x="47" y="118">2</text><text x="103" y="118">−1</text><text x="47" y="149">0</text><text x="103" y="149">2</text>
+      <text x="225" y="118">0,5</text><text x="281" y="118">−0,5</text><text x="225" y="149">−1</text><text x="281" y="149">1</text>
+      <text x="401" y="118">2</text><text x="457" y="118">−2</text><text x="401" y="149">−2</text><text x="457" y="149">2</text></g>
+    <g font-size="27" text-anchor="middle"><text x="164" y="135">×</text><text x="341" y="135">=</text></g>
+    <g font-size="15" font-weight="650" fill="#79441d"><text x="19" y="201">k = 2 et 3</text><text x="197" y="201">échelle de poids 1</text></g>
+    <g color="#bb865e" fill="#f7eadb">
+      <rect x="19" y="213" width="112" height="60" rx="4"/><rect x="197" y="213" width="112" height="60" rx="4"/><rect x="373" y="213" width="112" height="60" rx="4"/>
+      <use href="#grille" x="19" y="213"/><use href="#grille" x="197" y="213"/><use href="#grille" x="373" y="213"/>
+    </g>
+    <g font-size="17" text-anchor="middle"><text x="47" y="234">1</text><text x="103" y="234">3</text><text x="47" y="265">−1</text><text x="103" y="265">1</text>
+      <text x="225" y="234">3</text><text x="281" y="234">0</text><text x="225" y="265">2</text><text x="281" y="265">1</text>
+      <text x="401" y="234">9</text><text x="457" y="234">3</text><text x="401" y="265">−1</text><text x="457" y="265">1</text></g>
+    <g font-size="27" text-anchor="middle"><text x="164" y="251">×</text><text x="341" y="251">=</text><text x="429" y="193">+</text></g>
+    <path d="M19 300H505" fill="none" stroke="#a1aba5"/>
+    <g font-size="17"><text x="19" y="340" font-weight="650">Y = XWᵀ</text><text x="19" y="367">Addition case par case</text><text x="19" y="393" fill="#4d5a5a" font-size="15">Jeton 0, canal 0 · 2 + 9 = 11</text></g>
+    <rect x="373" y="330" width="112" height="60" rx="4" fill="#e3eaf6"/><use href="#grille" x="373" y="330" color="#8699bd"/>
+    <g font-size="17" text-anchor="middle" font-weight="650"><text x="401" y="351">11</text><text x="457" y="351">1</text><text x="401" y="382">−3</text><text x="457" y="382">3</text></g>
+  </g>
+</svg>

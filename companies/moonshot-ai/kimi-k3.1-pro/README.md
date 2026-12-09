@@ -1,10 +1,12 @@
 # Kimi K3.1 Pro
 
-**November 20, 2026.** The native revision remains d9e99b07. NVIDIA now publishes a separate mixed NVFP4 checkpoint. Inferact’s non-preview DSpark is also available. Current engine references are vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)
+**December 9, 2026 update.** **Kimi K3.1 Pro graduated into both upstream stable engine releases:** vLLM **`v0.35.0`** (`4cc0dd4cb9`, `#66037` / `#66532` / `#65685` / `#66027` / `#68701`, registering `KimiK31ForConditionalGeneration` and GQA DSpark drafts) and SGLang **`v1.0.0`** (`168f85b3a1`, `KimiK31ForConditionalGeneration` with DSA indexer in `kimi_k3.py`). Under live **Artificial Analysis Intelligence Index v5.0.2**, Kimi K3.1 Pro (Max) scores **46.554** (`+0.101` vs v5.0.1 `46.453`). B300 KServe execution remains unmeasured. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
+**November 20, 2026 (prior baseline).** The native revision remains d9e99b07. NVIDIA now publishes a separate mixed NVFP4 checkpoint. Inferact’s non-preview DSpark is also available. Prior engine references were vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)
 
 Moonshot describes K3.1 Pro as a post-trained Kimi K3. Each of the 24 gated MLA layers gains a DeepSeek Sparse Attention (DSA) indexer that selects up to 2,048 history tokens per query. The indexers add 120 BF16 tensors totaling 357,052,416 bytes. The other 497,220 tensor names have the same stored shapes and dtypes as native K3. Serving adds indexer computation and a cache for indexer keys. [kimi-k3.1-pro-CARD](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/README.md) [kimi-k3.1-pro-CFG](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/config.json) [Checkpoint comparison](architecture.md#memory-and-performance-consequences)
 
-**First serving comparison.** Qualify native MXFP4 TP8 target-only on a K3.1-capable development build under KServe. Neither stable engine serves K3.1. Compare the NVIDIA mixed NVFP4 target separately on its exporter-documented development images. [Precision evidence](precision.md)
+**First serving comparison.** Qualify native MXFP4 TP8 target-only on **vLLM `v0.35.0`** or **SGLang `v1.0.0`** under required KServe (both stable releases now include K3.1). Compare the NVIDIA mixed NVFP4 target separately on its exporter-documented images. [Precision evidence](precision.md)
 
 [Architecture](architecture.md) · [Precision and variants](precision.md) · [Serving decisions](serving.md) · [Sources](sources.md) · [Model catalog](../../../catalog/models.json)
 
@@ -34,7 +36,7 @@ Moonshot describes K3.1 Pro as a post-trained Kimi K3. Each of the 24 gated MLA 
 | Serialized tensor bytes (index) | 1,561,217,377,280 bytes (1,454.00 GiB) |
 | License scope | Kimi K3.1-Pro License; pinned file reviewed |
 | Verification level | Pinned card, configuration, license and index reviewed. November 20 comparison covers all 96 native shard headers in each version. GPU execution remains unmeasured. |
-| AA Intelligence Index v5.0.1 (third-party) | max: 46.453 (v5.0 46.003). AA weights link equals this repository; AA records no revision, precision or endpoint. Predecessor [Kimi K3](../kimi-k3/README.md) is scored separately. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [AA-MODEL-KIMI-K3-1-PRO](https://artificialanalysis.ai/models/kimi-k3-1-pro) |
+| AA Intelligence Index v5.0.2 (third-party) | max: **46.554** (v5.0.1 `46.453`, v5.0 `46.003`). AA weights link equals this repository; AA records no revision, precision or endpoint. Predecessor [Kimi K3](../kimi-k3/README.md) is scored separately. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [D09-AA-MODEL-KIMI-K3-1-PRO](https://artificialanalysis.ai/models/kimi-k3-1-pro) |
 
 The positional limit is not a promise of usable concurrent context. KDA state slots, MLA-plus-indexer KV, draft caches and images each consume separate budgets. [kimi-k3.1-pro-CFG](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/config.json)
 
@@ -44,8 +46,7 @@ Artificial Analysis lists release date 2026-10-23, 2.8T total / 104B active and 
 
 ## The most important unresolved checks
 
-- vLLM v0.34.0 contains partial K3.1 code. Both stable engines lack a complete serving path.
-- Image-digest ancestry of the `kimi-k31` builds.
+- Exact image-digest provenance for `vllm/vllm-openai:v0.35.0` (`sha256:626d4b15...`) and `lmsysorg/sglang:v1.0.0` vs `v1.0.0-runtime` (note Dec 1 vs Dec 4 Docker Hub timestamp divergence).
 - DSA indexer and sparse-MLA kernel dispatch on SM103.
 - Actual per-rank residency and KV/state capacity after load.
 - Natural (not synthetic) draft acceptance for the target workload.

@@ -1,5 +1,13 @@
 # Muse Glimmer 30B: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains MuseGlimmerForConditionalGeneration / MuseGlimmerForCausalLM and DFlashMuseGlimmerAssistantModel on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1, plus anchor-first DFlash updates. Local B300 execution remains unmeasured.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains MuseGlimmerForConditionalGeneration in muse_glimmer.py with strict 1.0 CLI/env validation, --admin-api-key, and sgl-router 0.1.0. Local B300 execution remains unmeasured.
+
+**KServe summary.** KServe vLLM v0.35.0 TP1 BF16 and SGLang v1.0.0 TP1 as controls. Compare target-only against the separate DFlash drafter before claiming speedup. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 release and benchmark controls
 
 Meta head 1297fd7d changes chat_template.jinja to inject the requested JSON schema into the prompt. Red Hat FP8 head 024ba7df changes only README metadata. Keep the pinned base template for the original comparison and test the new template independently with the same constrained-decoding settings. [Updated Meta template](https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/1297fd7dfeac4598948a5d15886968435c81c2b7/chat_template.jinja) [Updated Red Hat FP8 card](https://huggingface.co/RedHatAI/Muse-Glimmer-30B-FP8-block/raw/024ba7df2e23285cdb72616eb624c5b514ebceb1/README.md)

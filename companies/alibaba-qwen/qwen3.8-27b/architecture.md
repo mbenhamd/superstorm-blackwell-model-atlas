@@ -4,6 +4,16 @@
 
 Vision/text → [GDN → GDN → GDN → gated full attention] × 16, with dense MLPs → output head; optional MTP.
 
+## When does token history overtake recurrent state?
+
+![One token traverses three Gated DeltaNet layers and one global attention layer per group. The matrices keep their shape while the two KV rows gain a column.](architecture-flow.svg)
+
+Follow one text sequence from 2,304 to 2,305 tokens. Count one unsharded copy of the current recurrent matrices at FP32 (four bytes per value) and separate, unpadded global keys and values at BF16 (two bytes per value). The first four boxes are zero-based layer indices. Each layer also has a dense feed-forward network, omitted from the drawing. [Publisher card, Model Overview](https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md) · [Pinned text configuration](https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/config.json).
+
+1. **Update the matrices.** In each Gated DeltaNet layer (GDN), the incoming representation updates a matrix for each of 48 value heads. Each matrix has 128 × 128 entries. One layer therefore holds 3 MiB and the 48 recurrent layers together hold 144 MiB. The entries change with the next token, while the dimensions stay fixed. [vLLM GDN state-shape inputs](https://raw.githubusercontent.com/vllm-project/vllm/4ba787ec9959e566d3b587a796dff07673324da5/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py).
+2. **Append the token history.** In each grouped-query attention layer (GQA), 24 query heads use four stored key/value heads of width 256. Keys determine which positions receive attention and values supply their content. The new position adds `2 × 4 × 256 × 2 = 4,096` bytes per global layer. Across 16 global layers that adds 64 KiB. [Pinned head counts, dimensions and layer order](https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/config.json).
+3. **Find the crossing.** At 2,304 positions, `2,304 × 64 KiB = 144 MiB`. At 2,305, the global history leads by 64 KiB. This equality concerns two logical payloads for one sequence. Convolution history, additional snapshots, padding and the engine’s allocator would also enter a physical memory budget.
+
 ## How the parts work together
 
 Three Gated DeltaNet layers are followed by a gated full-attention layer, repeated through the text backbone. The linear-attention path maintains a recurrent matrix state with a short convolutional component. Full-attention layers retain ordinary token-history cache. Consequently, the model has both a context-dependent cache and a concurrency-dependent state pool.

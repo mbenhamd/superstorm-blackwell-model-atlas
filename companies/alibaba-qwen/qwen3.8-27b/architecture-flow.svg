@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Qwen 3.8 27B | Fixed recurrent matrices and growing token history</title>
+<desc id="figure-desc">Three Gated DeltaNet layers and one grouped-query attention layer repeat sixteen times. For one sequence, recurrent matrices occupy 144 MiB at FP32. Global keys and values add 64 KiB per token at BF16 and match 144 MiB at 2,304 tokens.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #192e39; }
+  .title { font-size: 32px; font-weight: 720; letter-spacing: -.8px; }
+  .label { font-size: 23px; font-weight: 650; }
+  .big { font-size: 32px; font-weight: 720; }
+  .note { font-size: 18px; font-weight: 500; fill: #415665; }
+  .cap { font-size: 16px; font-weight: 680; letter-spacing: .8px; fill: #455568; }
+  .op { fill: #d7eee9; stroke: #286b63; stroke-width: 1.8px; }
+  .full { fill: #e6e8f8; stroke: #555b95; stroke-width: 1.8px; }
+  .state { fill: #ffedc8; stroke: #956911; stroke-width: 1.8px; }
+  .tile { fill: #fff; stroke: #70828b; stroke-width: 1.5px; }
+  .line, .read, .rule, .grid { fill: none; stroke-linejoin: round; }
+  .line { stroke: #29454e; stroke-width: 2.5px; }
+  .read { stroke: #94620c; stroke-width: 2.5px; stroke-dasharray: 6 4; }
+  .rule { stroke: #bdc9cb; stroke-width: 1.3px; }
+  .grid { stroke: #be964c; stroke-width: 1.2px; }
+</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#29454e"/></marker></defs>
+<rect width="840" height="520" fill="#f8faf8"/>
+<text x="28" y="49" text-anchor="start" class="title">Qwen 3.8 27B</text>
+<text x="810" y="46" text-anchor="end" class="cap" data-fr="1 SÉQUENCE  /  1 TOKEN">1 SEQUENCE  /  1 TOKEN</text>
+<path d="M28 66H812" class="rule"/>
+<g id="region-1">
+<title>Token through the first four layers</title><desc>Layers 0–2 update recurrent Gated DeltaNet states. Layer 3 uses global grouped-query attention. This four-layer pattern repeats 16 times. Each layer also has a dense feed-forward network.</desc>
+<text x="30" y="99" text-anchor="start" class="big">xₜ</text>
+<text x="80" y="98" text-anchor="start" class="label">→</text>
+<rect x="130" y="79" width="118" height="52" rx="5" class="op"/>
+<text x="189" y="113" text-anchor="middle" class="label">GDN</text>
+<text x="189" y="155" text-anchor="middle" class="note">0</text>
+<path d="M248 105h26" class="line" marker-end="url(#arrow)"/>
+<rect x="279" y="79" width="118" height="52" rx="5" class="op"/>
+<text x="338" y="113" text-anchor="middle" class="label">GDN</text>
+<text x="338" y="155" text-anchor="middle" class="note">1</text>
+<path d="M397 105h26" class="line" marker-end="url(#arrow)"/>
+<rect x="428" y="79" width="118" height="52" rx="5" class="op"/>
+<text x="487" y="113" text-anchor="middle" class="label">GDN</text>
+<text x="487" y="155" text-anchor="middle" class="note">2</text>
+<path d="M546 105h26" class="line" marker-end="url(#arrow)"/>
+<rect x="577" y="79" width="118" height="52" rx="5" class="full"/>
+<text x="636" y="113" text-anchor="middle" class="label">GQA</text>
+<text x="636" y="155" text-anchor="middle" class="note">3</text>
+<text x="721" y="113" text-anchor="start" class="big">×16</text>
+<text x="30" y="155" text-anchor="start" class="note" data-fr="indice">index</text>
+</g>
+<path d="M28 175H812M412 189V397" class="rule"/>
+<g id="region-2">
+<title>Fixed-size recurrent matrix</title><desc>The new token changes entries in each of 48 matrices per GDN layer. Each matrix keeps its shape of 128 × 128, irrespective of sequence length.</desc>
+<text x="30" y="209" text-anchor="start" class="label">GDN</text>
+<text x="105" y="209" text-anchor="start" class="label">Sₜ₋₁ → Sₜ</text>
+<rect x="51" y="251" width="98" height="78" rx="1" class="state"/>
+<rect x="44" y="258" width="98" height="78" rx="1" class="state"/>
+<rect x="37" y="265" width="98" height="78" rx="1" class="state"/>
+<path d="M61.5 265v78" class="grid"/>
+<path d="M37 284.5h98" class="grid"/>
+<path d="M86.0 265v78" class="grid"/>
+<path d="M37 304.0h98" class="grid"/>
+<path d="M110.5 265v78" class="grid"/>
+<path d="M37 323.5h98" class="grid"/>
+<text x="164" y="281" text-anchor="start" class="label">48 × 128 × 128</text>
+<text x="164" y="310" text-anchor="start" class="note" data-fr="FP32  ·  3 Mio / GDN">FP32  ·  3 MiB / GDN</text>
+<text x="35" y="392" text-anchor="start" class="label" data-fr="48 GDN  ×  3 Mio  =  144 Mio">48 GDN  ×  3 MiB  =  144 MiB</text>
+</g>
+<g id="region-3">
+<title>Growing key and value history</title><desc>A new token adds keys and values for four KV heads in each global layer. Its 24 query heads share those four heads and can weight the stored values differently.</desc>
+<text x="436" y="209" text-anchor="start" class="label">GQA</text>
+<text x="513" y="209" text-anchor="start" class="label">KV₁ … KVₜ</text>
+<text x="438" y="260" text-anchor="start" class="label">K</text>
+<rect x="475" y="233" width="72" height="37" rx="2" class="state"/>
+<text x="511" y="258" text-anchor="middle" class="note">1</text>
+<rect x="554" y="233" width="72" height="37" rx="2" class="tile"/>
+<text x="590" y="258" text-anchor="middle" class="note">…</text>
+<rect x="633" y="233" width="72" height="37" rx="2" class="state"/>
+<text x="669" y="258" text-anchor="middle" class="note">t−1</text>
+<rect x="712" y="233" width="72" height="37" rx="2" class="state"/>
+<text x="748" y="258" text-anchor="middle" class="note">t</text>
+<text x="438" y="305" text-anchor="start" class="label">V</text>
+<rect x="475" y="278" width="72" height="37" rx="2" class="state"/>
+<text x="511" y="303" text-anchor="middle" class="note">1</text>
+<rect x="554" y="278" width="72" height="37" rx="2" class="tile"/>
+<text x="590" y="303" text-anchor="middle" class="note">…</text>
+<rect x="633" y="278" width="72" height="37" rx="2" class="state"/>
+<text x="669" y="303" text-anchor="middle" class="note">t−1</text>
+<rect x="712" y="278" width="72" height="37" rx="2" class="state"/>
+<text x="748" y="303" text-anchor="middle" class="note">t</text>
+<text x="438" y="345" text-anchor="start" class="note">4 × 256   ·   BF16   ·   K + V</text>
+<text x="438" y="392" text-anchor="start" class="label" data-fr="16 GQA  →  +64 Kio / token">16 GQA  →  +64 KiB / token</text>
+</g>
+<g id="region-4">
+<title>Equal payload at 2,304 positions</title><desc>With the illustrated unsharded FP32 matrices and BF16 KV, the two logical payloads are equal at 2,304 positions. One more token adds 64 KiB to KV and changes the matrices in place.</desc>
+<rect x="28" y="422" width="784" height="72" rx="5" class="tile"/>
+<text x="52" y="452" text-anchor="start" class="label">2 304 tokens</text>
+<text x="52" y="479" text-anchor="start" class="note" data-fr="GDN = KV = 144 Mio">GDN = KV = 144 MiB</text>
+<path d="M405 436v44" class="rule"/>
+<text x="429" y="452" text-anchor="start" class="label">2 305 tokens</text>
+<text x="429" y="479" text-anchor="start" class="note" data-fr="GDN = 144 Mio  ·  KV = 144 Mio + 64 Kio">GDN = 144 MiB  ·  KV = 144 MiB + 64 KiB</text>
+</g>
+</svg>

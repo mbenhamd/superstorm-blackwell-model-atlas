@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="700" viewBox="0 0 560 700" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="titre description" xml:lang="fr">
+  <title id="titre">Deux phrases, les mêmes lignes Engram</title>
+  <desc id="description">Le mécanicien et la direction serrent la vis. Les trois derniers tokens sont identiques et désignent les mêmes lignes. La clé et la valeur retrouvées sont les mêmes. Deux états cachés choisis pour l’exercice donnent des portes de 0,804 et de 0,196. Chaque panneau ouvre son détail.</desc>
+  <metadata>
+    <meta xmlns="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/>
+  </metadata>
+  <defs>
+    <style>
+      :root { display: block; width: 100%; height: auto; overflow: hidden; }
+      :root:has(#detail-suffixe:target) { aspect-ratio: 532 / 140; }
+      :root:has(#detail-lignes:target) { aspect-ratio: 532 / 203; }
+      :root:has(#detail-projections:target) { aspect-ratio: 532 / 98; }
+      :root:has(#detail-porte:target) { aspect-ratio: 532 / 189; }
+      text { font-family: Inter, Arial, Helvetica, sans-serif; fill: #20343b; }
+      .heading { font-size: 24px; font-weight: 720; }
+      .body { font-size: 20px; font-weight: 550; }
+      .label { font-size: 18px; font-weight: 680; }
+      .number { font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .muted { fill: #465f65; }
+      .green { fill: #0e655a; }
+      .white { fill: #fff; }
+      .tile { stroke: #bdccc8; stroke-width: 1.4; }
+      .rail { fill: none; stroke: #526e71; stroke-width: 2; stroke-linejoin: round; }
+      a { cursor: zoom-in; text-decoration: none; }
+      a:focus-visible .tile { stroke: #12645c; stroke-width: 4; }
+    </style>
+    <g id="fleche" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 5H14m-5-5 5 5-5 5"/>
+    </g>
+    <g id="agrandir" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12 12 1M4 1h8v8"/>
+    </g>
+  </defs>
+  <view id="detail-suffixe" viewBox="14 14 532 140"/>
+  <view id="detail-lignes" viewBox="14 168 532 203"/>
+  <view id="detail-projections" viewBox="14 385 532 98"/>
+  <view id="detail-porte" viewBox="14 497 532 189"/>
+  <rect width="560" height="700" fill="#f3f5ef"/>
+
+  <a href="#detail-suffixe" aria-label="Agrandir le suffixe commun">
+    <rect class="tile" x="14" y="14" width="532" height="140" rx="10" fill="#fffef9"/>
+    <text class="heading" x="34" y="49">Même fin de phrase</text>
+    <use href="#agrandir" x="510" y="32" color="#597076"/>
+    <text class="body" x="34" y="93">Le mécanicien</text>
+    <text class="body" x="34" y="132">La direction</text>
+    <path class="rail" d="M178 87h12q7 0 11 8l2 5q3 7 11 7h15m-61 18h21q8 0 11-7l3-6q3-5 11-5"/>
+    <use href="#fleche" x="218" y="102" color="#526e71"/>
+    <rect x="239" y="66" width="285" height="72" rx="6" fill="#dff2e9" stroke="#90b5a9"/>
+    <path d="M342 67v70m84-70v70" stroke="#a8c9bc"/>
+    <g text-anchor="middle">
+      <text class="body green" x="291" y="95">serre</text>
+      <text class="body green" x="384" y="95">la</text>
+      <text class="body green" x="475" y="95">vis</text>
+      <text class="label muted" x="291" y="124">ID 2</text>
+      <text class="label muted" x="384" y="124">ID 5</text>
+      <text class="label muted" x="475" y="124">ID 7</text>
+    </g>
+  </a>
+
+  <a href="#detail-lignes" aria-label="Agrandir les lignes adressées">
+    <rect class="tile" x="14" y="168" width="532" height="203" rx="10" fill="#fffef9"/>
+    <text class="heading" x="34" y="205">Quelles lignes sont lues ?</text>
+    <use href="#agrandir" x="510" y="186" color="#597076"/>
+    <path d="M279 222v133" stroke="#cedbd5" stroke-dasharray="3 5"/>
+    <text class="label green" x="35" y="238">Bigramme · 7 lignes</text>
+    <text class="label green" x="299" y="238">Trigramme · 11 lignes</text>
+    <text class="body" x="35" y="264">« la vis »</text>
+    <text class="body" x="299" y="264">« serre la vis »</text>
+    <g fill="#f0f3ed" stroke="#b6c8c0">
+      <rect x="35" y="280" width="42" height="36" rx="4"/>
+      <rect x="83" y="280" width="42" height="36" rx="4" fill="#126c60" stroke="#126c60"/>
+      <rect x="131" y="280" width="42" height="36" rx="4"/>
+      <rect x="212" y="280" width="42" height="36" rx="4"/>
+      <rect x="299" y="280" width="42" height="36" rx="4"/>
+      <rect x="347" y="280" width="42" height="36" rx="4"/>
+      <rect x="395" y="280" width="42" height="36" rx="4" fill="#126c60" stroke="#126c60"/>
+      <rect x="476" y="280" width="48" height="36" rx="4"/>
+    </g>
+    <g class="number" text-anchor="middle">
+      <text x="56" y="305">0</text><text x="104" y="305" class="white">1</text>
+      <text x="152" y="305">2</text><text x="192" y="303" class="muted">…</text><text x="233" y="305">6</text>
+      <text x="320" y="305">0</text><text x="368" y="305">1</text>
+      <text x="416" y="305" class="white">2</text><text x="456" y="303" class="muted">…</text><text x="500" y="305">10</text>
+    </g>
+    <text class="body" x="35" y="349">Ligne 1</text>
+    <use href="#fleche" x="119" y="338" color="#126c60"/>
+    <text class="body green" x="146" y="349">valeur 1</text>
+    <text class="body" x="299" y="349">Ligne 2</text>
+    <use href="#fleche" x="383" y="338" color="#126c60"/>
+    <text class="body green" x="410" y="349">valeur 1</text>
+  </a>
+
+  <a href="#detail-projections" aria-label="Agrandir les projections de clé et de valeur">
+    <rect class="tile" x="14" y="385" width="532" height="98" rx="10" fill="#e1efe9"/>
+    <text class="label green" x="34" y="415">Lignes réunies</text>
+    <text class="number" x="34" y="455">e = (1, 1)</text>
+    <path class="rail" d="M170 444h30q8 0 12-10l1-3q3-9 12-9h29m-65 22h11q9 0 13 10l1 2q3 8 12 8h28"/>
+    <use href="#fleche" x="246" y="417" color="#526e71"/>
+    <use href="#fleche" x="246" y="459" color="#526e71"/>
+    <text class="body" x="278" y="428">Clé</text><text class="number" x="358" y="428">k = (1, 1)</text>
+    <text class="body" x="278" y="469">Valeur</text><text class="number" x="358" y="469">v = (2, 0)</text>
+    <use href="#agrandir" x="510" y="399" color="#597076"/>
+  </a>
+
+  <a href="#detail-porte" aria-label="Agrandir l’effet de la porte contextuelle">
+    <rect class="tile" x="14" y="497" width="532" height="189" rx="10" fill="#fffef9"/>
+    <text class="heading" x="34" y="534">La porte dépend du contexte</text>
+    <use href="#agrandir" x="510" y="515" color="#597076"/>
+    <text class="label muted" x="34" y="563">État caché</text>
+    <text class="label muted" x="180" y="563">Porte α de 0 à 1</text>
+    <text class="label muted" x="458" y="563">α × v₁</text>
+    <path d="M34 574h492m-492 56h492" stroke="#d7dfd9"/>
+    <text class="body" x="34" y="599">Mécanicien</text>
+    <text class="label muted" x="34" y="622">(1, 1)</text>
+    <text class="body" x="34" y="655">Direction</text>
+    <text class="label muted" x="34" y="678">(−1, −1)</text>
+    <g>
+      <rect x="180" y="595" width="140" height="14" rx="7" fill="#d8e5de"/>
+      <rect x="180" y="595" width="112.62" height="14" rx="7" fill="#117465"/>
+      <rect x="180" y="651" width="140" height="14" rx="7" fill="#e9e2d4"/>
+      <rect x="180" y="651" width="27.38" height="14" rx="7" fill="#a26116"/>
+    </g>
+    <text class="number" x="334" y="609">0,804</text><text class="number" x="451" y="609">1,609</text>
+    <text class="number" x="334" y="665">0,196</text><text class="number" x="451" y="665">0,391</text>
+  </a>
+</svg>

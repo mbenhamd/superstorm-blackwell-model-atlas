@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Qwen 3.8 Flash Next | How a token addresses a learned table</title>
+<desc id="figure-desc">Illustrative token IDs 17, 42 and 9 form a two-token and a three-token suffix. Eight hash heads per suffix select rows of 160 values. Their concatenation supplies 2,560 values to the second decoder block. Changing only 17 preserves the bigram addresses.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #192e39; }
+  .title { font-size: 32px; font-weight: 720; letter-spacing: -.8px; }
+  .label { font-size: 23px; font-weight: 650; }
+  .big { font-size: 32px; font-weight: 720; }
+  .note { font-size: 18px; font-weight: 500; fill: #415665; }
+  .cap { font-size: 16px; font-weight: 680; letter-spacing: .8px; fill: #455568; }
+  .op { fill: #d7eee9; stroke: #286b63; stroke-width: 1.8px; }
+  .full { fill: #e6e8f8; stroke: #555b95; stroke-width: 1.8px; }
+  .state { fill: #ffedc8; stroke: #956911; stroke-width: 1.8px; }
+  .tile { fill: #fff; stroke: #70828b; stroke-width: 1.5px; }
+  .line, .read, .rule, .grid { fill: none; stroke-linejoin: round; }
+  .line { stroke: #29454e; stroke-width: 2.5px; }
+  .read { stroke: #94620c; stroke-width: 2.5px; stroke-dasharray: 6 4; }
+  .rule { stroke: #bdc9cb; stroke-width: 1.3px; }
+  .grid { stroke: #be964c; stroke-width: 1.2px; }
+</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#29454e"/></marker></defs>
+<rect width="840" height="520" fill="#f8faf8"/>
+<text x="28" y="49" text-anchor="start" class="title">Qwen 3.8 Flash Next</text>
+<text x="810" y="46" text-anchor="end" class="cap" data-fr="N-GRAMME  /  PLE">N-GRAM  /  PLE</text>
+<path d="M28 66H812" class="rule"/>
+<g id="region-1">
+<title>Read the last two and three token IDs</title><desc>The example token IDs 17, 42 and 9 form two suffixes ending at token 9, the bigram (42, 9) and the trigram (17, 42, 9).</desc>
+<text x="30" y="107" text-anchor="start" class="note">xₜ₋₂</text>
+<text x="140" y="107" text-anchor="start" class="note">xₜ₋₁</text>
+<text x="251" y="107" text-anchor="start" class="note">xₜ</text>
+<rect x="30" y="119" width="90" height="66" rx="5" class="tile"/>
+<text x="75" y="163" text-anchor="middle" class="big">17</text>
+<rect x="141" y="119" width="90" height="66" rx="5" class="tile"/>
+<text x="186" y="163" text-anchor="middle" class="big">42</text>
+<rect x="252" y="119" width="90" height="66" rx="5" class="full"/>
+<text x="297" y="163" text-anchor="middle" class="big">9</text>
+<text x="30" y="223" text-anchor="start" class="label">(42, 9)</text>
+<text x="160" y="223" text-anchor="start" class="note" data-fr="bigramme">2-gram</text>
+<text x="30" y="264" text-anchor="start" class="label">(17, 42, 9)</text>
+<text x="160" y="264" text-anchor="start" class="note" data-fr="trigramme">3-gram</text>
+</g>
+<g id="region-2">
+<title>Hash both suffixes to retrieve learned rows</title><desc>Eight hash functions process each suffix. The resulting addresses select sixteen learned rows, each 160 values wide.</desc>
+<text x="404" y="106" text-anchor="start" class="cap" data-fr="HACHAGE">HASH</text>
+<text x="601" y="106" text-anchor="start" class="cap">PLE</text>
+<rect x="402" y="134" width="118" height="58" rx="5" class="op"/>
+<text x="461" y="171" text-anchor="middle" class="label">h₁ … h₈</text>
+<path d="M523 163H566" class="line" marker-end="url(#arrow)"/>
+<rect x="580" y="134" width="22" height="44" rx="2" class="state"/>
+<rect x="608" y="134" width="22" height="44" rx="2" class="state"/>
+<rect x="636" y="134" width="22" height="44" rx="2" class="state"/>
+<rect x="664" y="134" width="22" height="44" rx="2" class="state"/>
+<rect x="692" y="134" width="22" height="44" rx="2" class="state"/>
+<rect x="720" y="134" width="22" height="44" rx="2" class="state"/>
+<rect x="748" y="134" width="22" height="44" rx="2" class="state"/>
+<rect x="776" y="134" width="22" height="44" rx="2" class="state"/>
+<text x="684" y="199" text-anchor="middle" class="note">8 × 160</text>
+<rect x="402" y="211" width="118" height="58" rx="5" class="op"/>
+<text x="461" y="248" text-anchor="middle" class="label">h₁ … h₈</text>
+<path d="M523 240H566" class="line" marker-end="url(#arrow)"/>
+<rect x="580" y="211" width="22" height="44" rx="2" class="state"/>
+<rect x="608" y="211" width="22" height="44" rx="2" class="state"/>
+<rect x="636" y="211" width="22" height="44" rx="2" class="state"/>
+<rect x="664" y="211" width="22" height="44" rx="2" class="state"/>
+<rect x="692" y="211" width="22" height="44" rx="2" class="state"/>
+<rect x="720" y="211" width="22" height="44" rx="2" class="state"/>
+<rect x="748" y="211" width="22" height="44" rx="2" class="state"/>
+<rect x="776" y="211" width="22" height="44" rx="2" class="state"/>
+<text x="684" y="276" text-anchor="middle" class="note">8 × 160</text>
+<path d="M274 215H365V163H395" class="line" marker-end="url(#arrow)"/>
+<path d="M274 256H377V240H395" class="line" marker-end="url(#arrow)"/>
+</g>
+<path d="M28 292H812" class="rule"/>
+<g id="region-3">
+<title>Concatenate the 16 retrieved rows</title><desc>Concatenating the rows produces 2,560 features. Gates inject them at backbone layer 1, a GDN layer. The first QSA attention layer is at index 3.</desc>
+<text x="30" y="329" text-anchor="start" class="label">dim(Eₜ)  =  8 × 160  +  8 × 160  =  2 560</text>
+<rect x="33" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="42" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="51" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="60" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="69" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="78" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="87" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="96" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="105" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="114" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="123" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="132" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="141" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="150" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="159" y="350" width="7" height="30" rx="1" class="state"/>
+<rect x="168" y="350" width="7" height="30" rx="1" class="state"/>
+<path d="M182 365H248V375" class="line" marker-end="url(#arrow)"/>
+<rect x="30" y="383" width="128" height="39" rx="5" class="op"/>
+<text x="94.0" y="410" text-anchor="middle" class="label">0 · GDN</text>
+<rect x="184" y="383" width="178" height="39" rx="5" class="op"/>
+<text x="273.0" y="410" text-anchor="middle" class="label">1 · PLE/GDN</text>
+<rect x="389" y="383" width="138" height="39" rx="5" class="op"/>
+<text x="458.0" y="410" text-anchor="middle" class="label">2 · GDN</text>
+<rect x="554" y="383" width="144" height="39" rx="5" class="full"/>
+<text x="626.0" y="410" text-anchor="middle" class="label">3 · QSA</text>
+<path d="M159 402h18" class="line" marker-end="url(#arrow)"/>
+<path d="M363 402h18" class="line" marker-end="url(#arrow)"/>
+<path d="M528 402h18" class="line" marker-end="url(#arrow)"/>
+<text x="720" y="410" text-anchor="start" class="label">… 47</text>
+</g>
+<g id="region-4">
+<title>Change the oldest token while preserving the bigram</title><desc>Changing 17 to 31 preserves the bigram. Its eight addresses and rows stay the same. The trigram hash inputs change, although a hash collision is possible.</desc>
+<path d="M28 438H812" class="rule"/>
+<text x="30" y="470" text-anchor="start" class="label">(31, 42, 9)</text>
+<text x="185" y="470" text-anchor="start" class="label">→</text>
+<text x="230" y="470" text-anchor="start" class="label" data-fr="bigramme  =  (42, 9)">2-gram  =  (42, 9)</text>
+<text x="504" y="470" text-anchor="start" class="label" data-fr="trigramme  =  (31, 42, 9)">3-gram  =  (31, 42, 9)</text>
+</g>
+</svg>

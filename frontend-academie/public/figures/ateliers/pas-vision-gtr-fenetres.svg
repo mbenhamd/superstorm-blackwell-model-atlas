@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="504" viewBox="0 0 320 252" role="img" aria-labelledby="titre description">
+  <title id="titre">Deux fenêtres décalées donnent deux lectures au même endroit</title>
+  <desc id="description">Dans l’exemple pédagogique de six colonnes, A couvre les colonnes globales 0 à 3 et B les colonnes 2 à 5. La colonne globale 2 est la colonne locale 2 de A et 0 de B. Deux lectures sont disponibles aux colonnes globales 2 et 3.</desc>
+  <rect width="320" height="252" rx="8" fill="#fbfaf5"/>
+  <g font-family="system-ui,sans-serif" fill="#1c3734" font-size="15">
+    <text x="13" y="24" font-size="17" font-weight="650">Six colonnes dans l’image</text>
+    <text x="13" y="49">Coordonnée globale x</text>
+    <path d="M54 77H306" stroke="#66827e" stroke-width="1.5"/>
+    <g text-anchor="middle" font-weight="650">
+      <text x="75" y="71">0</text><text x="117" y="71">1</text><text x="159" y="71">2</text>
+      <text x="201" y="71">3</text><text x="243" y="71">4</text><text x="285" y="71">5</text>
+    </g>
+    <g stroke="#acbdb4" stroke-dasharray="3 4">
+      <path d="M54 80V190M96 80V190M138 80V190M180 80V190M222 80V190M264 80V190M306 80V190"/>
+    </g>
+    <rect x="138" y="80" width="84" height="111" fill="#cee7de" fill-opacity=".72"/>
+    <g stroke="#456b64" stroke-width="1.3">
+      <rect x="54" y="97" width="168" height="30" fill="#cfede3"/><path d="M96 97v30M138 97v30M180 97v30"/>
+    </g>
+    <g stroke="#94623f" stroke-width="1.3">
+      <rect x="138" y="141" width="168" height="30" fill="#fbe7d0"/><path d="M180 141v30M222 141v30M264 141v30"/>
+    </g>
+    <text x="15" y="118" font-size="17" font-weight="700">A</text><text x="15" y="162" font-size="17" font-weight="700">B</text>
+    <g text-anchor="middle">
+      <text x="75" y="117">0</text><text x="117" y="117">1</text><text x="159" y="117" font-weight="700">2</text><text x="201" y="117">3</text>
+      <text x="159" y="161" font-weight="700">0</text><text x="201" y="161">1</text><text x="243" y="161">2</text><text x="285" y="161">3</text>
+    </g>
+    <path d="M138 177v8h84v-8M180 185v10" fill="none" stroke="#395f55" stroke-width="1.8"/>
+    <text x="180" y="212" text-anchor="middle" font-weight="650">Deux lectures en x = 2 et 3</text>
+    <text x="13" y="239">A et B indiquent leurs indices locaux.</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="342" viewBox="0 0 336 228" role="img" aria-labelledby="titre description">
+  <title id="titre">Un tronc KV partagé, puis deux suffixes distincts</title>
+  <desc id="description">La demande 41, 12, 8, 3, 9 suit le tronc de quatre positions de la réplique A. L’ancienne feuille 7 conserve son état hérité du tronc. La nouvelle position 9 doit écrire son propre état.</desc>
+  <style>
+    svg { --bg:#f4f5f4; --ink:#192a2f; --soft:#53616a; --keep:#246351; --kf:#dfede6; --old:#77858b; --of:#e6e9e9; --add:#94521f; --nf:#f8e9da; }
+    @media(prefers-color-scheme:dark) { svg { --bg:#23292c; --ink:#edf2f2; --soft:#b6c1c4; --keep:#abe2c5; --kf:#263e34; --old:#b1bbbf; --of:#30383c; --add:#f4bd87; --nf:#47392f; } }
+    text { font:600 16px system-ui,sans-serif; fill:var(--ink); }
+    .sub { font-size:14px; fill:var(--soft); } .label { font-weight:720; }
+    .trunk { fill:var(--kf); stroke:var(--keep); stroke-width:1.5; }
+    .old { fill:var(--of); stroke:var(--old); stroke-width:1.6; } .next { fill:var(--nf); stroke:var(--add); stroke-width:2; stroke-dasharray:5 3; }
+  </style>
+  <rect width="336" height="228" rx="8" fill="var(--bg)"/>
+  <text x="14" y="24" class="label">Index local de A</text>
+  <text x="14" y="53" class="sub">4 états KV réutilisables</text>
+  <circle cx="23" cy="82" r="6" fill="var(--keep)"/><path d="M29 82H55" stroke="var(--keep)" stroke-width="2.4"/>
+  <rect class="trunk" x="55" y="65" width="226" height="34" rx="5"/>
+  <path d="M111.5 65v34m56.5 -34v34m56.5 -34v34" stroke="var(--keep)"/>
+  <g text-anchor="middle"><text x="83" y="88">41</text><text x="140" y="88">12</text><text x="196" y="88">8</text><text x="253" y="88">3</text></g>
+  <path d="M168 99V117H88V140" fill="none" stroke="var(--old)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M168 117H248V140" fill="none" stroke="var(--add)" stroke-width="2.4" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <circle cx="168" cy="117" r="3.5" fill="var(--ink)"/>
+  <rect class="old" x="37" y="140" width="102" height="33" rx="5"/>
+  <rect class="next" x="197" y="140" width="102" height="33" rx="5"/>
+  <g text-anchor="middle">
+    <text x="88" y="162">7</text><text x="248" y="162">9</text>
+    <text x="88" y="194">Ancien prompt</text><text x="248" y="194">Nouveau prompt</text>
+    <text x="88" y="214" class="sub">KV résident</text><text x="248" y="214" class="sub">KV à calculer</text>
+  </g>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="448" viewBox="0 0 720 448" role="img" aria-labelledby="title desc">
+  <title id="title">GLM 5.3 Flash · two independent layer schedules</title>
+  <desc id="desc">The attention strip has 34 KDA and 11 sparse MLA layers. The first three KDA layers use a dense feed-forward network. All other layers use a mixture of experts. Layer 3 retrieves sparse history and routes to experts. Layer 4 updates recurrent memory and also routes to experts.</desc>
+  <style>
+    text { font-family: "Inter", "Segoe UI", sans-serif; fill: #202d38; }
+    .head { font-size: 32px; font-weight: 720; letter-spacing: -.7px; }
+    .sub { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 500; }
+    .meta { font-size: 16px; font-weight: 600; fill: #4a5b67; }
+    .large { font-size: 28px; font-weight: 720; }
+    .mono { font-size: 18px; font-family: "SFMono-Regular", Consolas, monospace; }
+    .iv { fill: #41448b; } .dk { fill: #175f63; } .am { fill: #885300; }
+    .on { fill: #fff; font-weight: 660; }
+    .page { fill: #f9faf7; }
+    .frame { fill: #fff; stroke: #c3cccb; stroke-width: 1.4; }
+    .inkfill { fill: #245e64; }
+    .local { fill: #d9eae7; stroke: #28686a; stroke-width: 1.5; }
+    .stored { fill: #fff0cf; stroke: #996720; stroke-width: 1.6; }
+    .active { fill: #434a87; }
+    .indexed { fill: #e8e9f4; stroke: #4b528f; stroke-width: 1.5; }
+    .line, .light, .dashed, .brace { fill: none; stroke-linejoin: round; }
+    .line { stroke: #315b61; stroke-width: 2; }
+    .light { stroke: #b7c1c2; stroke-width: 1.3; }
+    .brace { stroke: #916616; stroke-width: 2; }
+    .dashed { stroke: #53606d; stroke-width: 1.7; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L5.5 3.5L1 6" fill="none" stroke="#315b61" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect width="720" height="448" class="page"/>
+<text x="22" y="39" class="head" text-anchor="start" data-fr="1 token · 45 couches">1 token · 45 layers</text>
+<text x="698" y="37" class="sub dk" text-anchor="end">GLM 5.3 Flash</text>
+<path d="M22 60H698" class="light"/>
+<g id="region-1"><title>Two schedules on a common layer axis</title><desc>The bars represent 34 recurrent KDA layers and the diamonds mark 11 sparse MLA layers. The bracket below divides the same 45 layers into three dense and 42 expert feed-forward blocks.</desc>
+<rect x="33.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<text x="38.0" y="96" class="meta" text-anchor="middle">0</text>
+<rect x="47.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="62.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M81.5 106l6 10-6 10-6-10Z" class="active"/>
+<text x="81.5" y="96" class="meta" text-anchor="middle">3</text>
+<rect x="91.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="105.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="120.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M139.5 106l6 10-6 10-6-10Z" class="active"/>
+<text x="139.5" y="96" class="meta" text-anchor="middle">7</text>
+<rect x="149.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="163.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="178.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M197.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="207.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="221.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="236.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M255.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="265.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="279.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="294.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M313.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="323.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="337.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="352.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M371.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="381.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="395.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="410.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M429.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="439.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="453.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="468.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M487.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="497.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="511.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="526.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M545.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="555.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="569.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="584.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M603.5 106l6 10-6 10-6-10Z" class="active"/>
+<rect x="613.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="627.5" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<rect x="642.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<path d="M661.5 106l6 10-6 10-6-10Z" class="active"/>
+<text x="661.5" y="96" class="meta" text-anchor="end">43</text>
+<rect x="671.0" y="108" width="10" height="17" rx="2" class="inkfill"/>
+<text x="676.0" y="96" class="meta" text-anchor="start">44</text>
+<path d="M33 134v7h39v-7" class="brace"/>
+<path d="M80 134v7h602v-7" class="brace"/>
+<text x="33" y="166" class="meta am" text-anchor="start">Dense ×3</text>
+<text x="379" y="166" class="meta am" text-anchor="middle">MoE ×42</text>
+</g>
+<g id="region-2"><title>Layer 3 reads history and routes to experts</title><desc>Layer 3 reads history at positions selected by its indexer. Then eight of its 288 routed experts and one shared expert transform the token.</desc>
+<rect x="22" y="192" width="323" height="150" rx="4" class="frame"/>
+<text x="38" y="222" class="sub iv" text-anchor="start" data-fr="L3 · MLA éparse">L3 · sparse MLA</text>
+<path d="M54 235l8 9-8 9-8-9Z" class="active"/>
+<path d="M81 235l8 9-8 9-8-9Z" class="indexed"/>
+<path d="M108 235l8 9-8 9-8-9Z" class="active"/>
+<path d="M135 235l8 9-8 9-8-9Z" class="indexed"/>
+<path d="M162 235l8 9-8 9-8-9Z" class="active"/>
+<path d="M189 235l8 9-8 9-8-9Z" class="active"/>
+<text x="38" y="277" class="body" text-anchor="start" data-fr="Historique indexé">Indexed history</text>
+<path d="M38 296H329" class="light"/>
+<text x="38" y="325" class="body am" text-anchor="start" data-fr="MoE · 8 / 288 + 1 partagé">MoE · 8 / 288 + 1 shared</text>
+</g>
+<g id="region-3"><title>Layer 4 updates its recurrent state and also routes</title><desc>Layer 4 writes the token into its recurrent state S. Its feed-forward block still uses eight routed experts and one shared expert.</desc>
+<rect x="362" y="192" width="336" height="150" rx="4" class="frame"/>
+<text x="378" y="222" class="sub dk" text-anchor="start">L4 · KDA</text>
+<rect x="378" y="233" width="54" height="30" rx="2" class="local"/>
+<text x="405" y="255" class="sub dk" text-anchor="middle">Sₜ₋₁</text>
+<path d="M442 248H483" class="line" marker-end="url(#arrow)"/>
+<rect x="493" y="233" width="49" height="30" rx="2" class="local"/>
+<text x="517" y="255" class="sub dk" text-anchor="middle">Sₜ</text>
+<text x="378" y="285" class="body" text-anchor="start" data-fr="État récurrent">Recurrent state</text>
+<path d="M378 296H682" class="light"/>
+<text x="378" y="325" class="body am" text-anchor="start" data-fr="MoE · 8 / 288 + 1 partagé">MoE · 8 / 288 + 1 shared</text>
+</g>
+<g id="region-4"><title>Expert selections across all target layers</title><desc>Across 42 MoE layers, eight routed choices per layer give 336 routed expert applications for one token. There is also one shared-expert application at each of those layers.</desc>
+<text x="22" y="380" class="large am" text-anchor="start">42 MoE × 8</text>
+<path d="M193 371H230" class="line" marker-end="url(#arrow)"/>
+<text x="248" y="380" class="large" text-anchor="start" data-fr="336 sélections routées">336 routed selections</text>
+<text x="22" y="414" class="body" text-anchor="start" data-fr="3 couches denses   ·   42 appels à l’expert partagé">3 dense layers   ·   42 shared-expert applications</text>
+</g>
+</svg>

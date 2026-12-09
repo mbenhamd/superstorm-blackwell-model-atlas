@@ -17,6 +17,18 @@ The paper is arXiv 2610.24628 ("Muse Glimmer 30B: An On-Device Agentic Model"). 
 
 Image or video frames → ViT perception encoder (50 layers; 37 windowed, 13 full attention) → 2×2 pixel-shuffle merge → two-layer adapter and projection into the 6,656-wide text space → 52 dense decoder layers in the pattern [sliding, sliding, sliding, global] ×13 → untied output head → logit pre-scale and tanh soft-cap → sampling.
 
+## What happens at the first sliding-window boundary?
+
+![At token index 2048, the local layers lose direct access to position 0 while the global layers retain it.](architecture-flow.svg)
+
+L denotes a zero-based text layer and t a zero-based position. Consider a single text sequence growing from 2,048 to 2,049 tokens. Count separate BF16 keys and values across the target model, with the current position included in the window. Assume the runtime can release every expired local position.
+
+1. **Shift the window.** At t = 2,047, local layer 2 and global layer 3 can both use positions 0–2,047. At t = 2,048, layer 2 can use 1–2,048. Layer 3 can still use 0–2,048. The crossed cell marks a position outside the local query’s direct reach.
+2. **Size one record.** A key helps score a position and its value carries the information to combine. The 32 query heads share two key/value (KV) heads. Each layer adds 2 KV heads × (128 key + 128 value elements) × 2 bytes = 1,024 bytes for the new position.
+3. **Count net growth.** All 52 layers produce a new record. The 39 local layers can each release an old record, so their retained payload stays level. Each of the 13 global layers keeps one more record. The logical cache therefore grows by **13,312 bytes (13 KiB)**. Page rounding and prefix retention can change the physical allocation.
+
+The publisher configuration gives the repeated layer types, window and head geometry. The pinned SGLang model passes 2,047 as the local lookback for a 2,048-position window. [muse-glimmer-30b-CFG](https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/config.json) · [muse-glimmer-30b-CARD](https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/README.md) · [muse-glimmer-30b-S-MODEL](https://raw.githubusercontent.com/sgl-project/sglang/297e54fd105e974cdf401e5b4d20253a22c16f90/python/sglang/srt/models/muse_glimmer.py)
+
 ## Mechanisms
 
 **Dense decoder.** Every text layer has a SwiGLU MLP (`hidden_activation: silu`, intermediate size 19,968). There are no router, expert or MoE fields in the configuration, and the index contains no expert tensors. Each decoded token therefore passes through all 52 attention and MLP blocks. [muse-glimmer-30b-CFG](https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/config.json) [muse-glimmer-30b-INDEX](https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/model.safetensors.index.json)

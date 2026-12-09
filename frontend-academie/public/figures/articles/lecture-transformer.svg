@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420" role="img" aria-labelledby="heading description">
+<title id="heading">Visibilité des positions en traduction</title><desc id="description">Trois matrices montrent les liens autorisés, source-source, cible-cible triangulaire et cible-source.</desc>
+<style>text { font-family:Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }</style>
+<rect width="780" height="420" fill="#fbfbf9"/>
+<text x="24" y="35" text-anchor="start" font-size="24" font-weight="700" fill="#202532">Quelles clés chaque position peut-elle lire ?</text>
+<line x1="24" y1="52" x2="756" y2="52" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<line x1="261" y1="67" x2="261" y2="321" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<line x1="517" y1="67" x2="517" y2="321" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="131" y="86" text-anchor="middle" font-size="21" font-weight="700" fill="#202532">Encodeur</text>
+<text x="131" y="110" text-anchor="middle" font-size="17" font-weight="400" fill="#4c5664">source vers source</text>
+<text x="98" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₁</text>
+<text x="129" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₂</text>
+<text x="160" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₃</text>
+<text x="191" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₄</text>
+<text x="74" y="175" text-anchor="end" font-size="17" font-weight="600" fill="#126760">s₁</text>
+<rect x="83" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="97.5" cy="168.5" r="3" fill="#126760"/>
+<rect x="114" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="128.5" cy="168.5" r="3" fill="#126760"/>
+<rect x="145" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="159.5" cy="168.5" r="3" fill="#126760"/>
+<rect x="176" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="190.5" cy="168.5" r="3" fill="#126760"/>
+<text x="74" y="206" text-anchor="end" font-size="17" font-weight="600" fill="#126760">s₂</text>
+<rect x="83" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="97.5" cy="199.5" r="3" fill="#126760"/>
+<rect x="114" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="128.5" cy="199.5" r="3" fill="#126760"/>
+<rect x="145" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="159.5" cy="199.5" r="3" fill="#126760"/>
+<rect x="176" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="190.5" cy="199.5" r="3" fill="#126760"/>
+<text x="74" y="237" text-anchor="end" font-size="17" font-weight="600" fill="#126760">s₃</text>
+<rect x="83" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="97.5" cy="230.5" r="3" fill="#126760"/>
+<rect x="114" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="128.5" cy="230.5" r="3" fill="#126760"/>
+<rect x="145" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="159.5" cy="230.5" r="3" fill="#126760"/>
+<rect x="176" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="190.5" cy="230.5" r="3" fill="#126760"/>
+<text x="74" y="268" text-anchor="end" font-size="17" font-weight="600" fill="#126760">s₄</text>
+<rect x="83" y="247" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="97.5" cy="261.5" r="3" fill="#126760"/>
+<rect x="114" y="247" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="128.5" cy="261.5" r="3" fill="#126760"/>
+<rect x="145" y="247" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="159.5" cy="261.5" r="3" fill="#126760"/>
+<rect x="176" y="247" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="190.5" cy="261.5" r="3" fill="#126760"/>
+<text x="131" y="304" text-anchor="middle" font-size="18" font-weight="600" fill="#4c5664">4 × 4 scores</text>
+<text x="387" y="86" text-anchor="middle" font-size="21" font-weight="700" fill="#202532">Décodeur</text>
+<text x="387" y="110" text-anchor="middle" font-size="17" font-weight="400" fill="#4c5664">cible vers cible</text>
+<text x="369" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#514996">d₁</text>
+<text x="400" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#514996">d₂</text>
+<text x="431" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#514996">d₃</text>
+<text x="345" y="175" text-anchor="end" font-size="17" font-weight="600" fill="#514996">d₁</text>
+<rect x="354" y="154" width="29" height="29" rx="3" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<circle cx="368.5" cy="168.5" r="3" fill="#514996"/>
+<rect x="385" y="154" width="29" height="29" rx="3" fill="#f1f0ec" stroke="#bdc4ca" stroke-width="1"/>
+<line x1="392" y1="176" x2="407" y2="161" stroke="#4c5664" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="416" y="154" width="29" height="29" rx="3" fill="#f1f0ec" stroke="#bdc4ca" stroke-width="1"/>
+<line x1="423" y1="176" x2="438" y2="161" stroke="#4c5664" stroke-width="1.8" stroke-linecap="round"/>
+<text x="345" y="206" text-anchor="end" font-size="17" font-weight="600" fill="#514996">d₂</text>
+<rect x="354" y="185" width="29" height="29" rx="3" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<circle cx="368.5" cy="199.5" r="3" fill="#514996"/>
+<rect x="385" y="185" width="29" height="29" rx="3" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<circle cx="399.5" cy="199.5" r="3" fill="#514996"/>
+<rect x="416" y="185" width="29" height="29" rx="3" fill="#f1f0ec" stroke="#bdc4ca" stroke-width="1"/>
+<line x1="423" y1="207" x2="438" y2="192" stroke="#4c5664" stroke-width="1.8" stroke-linecap="round"/>
+<text x="345" y="237" text-anchor="end" font-size="17" font-weight="600" fill="#514996">d₃</text>
+<rect x="354" y="216" width="29" height="29" rx="3" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<circle cx="368.5" cy="230.5" r="3" fill="#514996"/>
+<rect x="385" y="216" width="29" height="29" rx="3" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<circle cx="399.5" cy="230.5" r="3" fill="#514996"/>
+<rect x="416" y="216" width="29" height="29" rx="3" fill="#e9e7fa" stroke="#514996" stroke-width="1"/>
+<circle cx="430.5" cy="230.5" r="3" fill="#514996"/>
+<text x="387" y="304" text-anchor="middle" font-size="18" font-weight="600" fill="#4c5664">3 × 3 scores</text>
+<text x="643" y="86" text-anchor="middle" font-size="21" font-weight="700" fill="#202532">Attention croisée</text>
+<text x="643" y="110" text-anchor="middle" font-size="17" font-weight="400" fill="#4c5664">cible vers source</text>
+<text x="610" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₁</text>
+<text x="641" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₂</text>
+<text x="672" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₃</text>
+<text x="703" y="146" text-anchor="middle" font-size="17" font-weight="600" fill="#126760">s₄</text>
+<text x="586" y="175" text-anchor="end" font-size="17" font-weight="600" fill="#514996">d₁</text>
+<rect x="595" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="609.5" cy="168.5" r="3" fill="#126760"/>
+<rect x="626" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="640.5" cy="168.5" r="3" fill="#126760"/>
+<rect x="657" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="671.5" cy="168.5" r="3" fill="#126760"/>
+<rect x="688" y="154" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="702.5" cy="168.5" r="3" fill="#126760"/>
+<text x="586" y="206" text-anchor="end" font-size="17" font-weight="600" fill="#514996">d₂</text>
+<rect x="595" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="609.5" cy="199.5" r="3" fill="#126760"/>
+<rect x="626" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="640.5" cy="199.5" r="3" fill="#126760"/>
+<rect x="657" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="671.5" cy="199.5" r="3" fill="#126760"/>
+<rect x="688" y="185" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="702.5" cy="199.5" r="3" fill="#126760"/>
+<text x="586" y="237" text-anchor="end" font-size="17" font-weight="600" fill="#514996">d₃</text>
+<rect x="595" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="609.5" cy="230.5" r="3" fill="#126760"/>
+<rect x="626" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="640.5" cy="230.5" r="3" fill="#126760"/>
+<rect x="657" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="671.5" cy="230.5" r="3" fill="#126760"/>
+<rect x="688" y="216" width="29" height="29" rx="3" fill="#d7efea" stroke="#126760" stroke-width="1"/>
+<circle cx="702.5" cy="230.5" r="3" fill="#126760"/>
+<text x="643" y="304" text-anchor="middle" font-size="18" font-weight="600" fill="#4c5664">3 × 4 scores</text>
+<line x1="24" y1="330" x2="756" y2="330" stroke="#bdc4ca" stroke-width="1" stroke-linecap="round"/>
+<text x="24" y="360" text-anchor="start" font-size="17" font-weight="600" fill="#202532">Lignes = requêtes</text>
+<text x="262" y="360" text-anchor="start" font-size="17" font-weight="600" fill="#202532">Colonnes = clés</text>
+<text x="516" y="360" text-anchor="start" font-size="17" font-weight="400" fill="#4c5664">Case barrée = interdite</text>
+<text x="24" y="393" text-anchor="start" font-size="17" font-weight="400" fill="#4c5664">Entrées cible décalées</text>
+<text x="225" y="393" text-anchor="start" font-size="18" font-weight="600" fill="#514996">d₁ = début</text>
+<text x="406" y="393" text-anchor="start" font-size="18" font-weight="600" fill="#514996">d₂ = y₁</text>
+<text x="583" y="393" text-anchor="start" font-size="18" font-weight="600" fill="#514996">d₃ = y₂</text>
+
+</svg>

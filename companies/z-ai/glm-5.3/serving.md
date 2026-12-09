@@ -1,5 +1,13 @@
 # GLM 5.3: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Glm5NextForConditionalGeneration / Glm5NextMTPModel in registry.py on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1 with Blackwell flashinfer_nvlink_one_sided all2all default. B300 runtime execution and FP8/NVFP4 accuracy parity remain unmeasured.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains Glm5NextForConditionalGeneration in glm5_next.py. The catalog recipe's --reasoning-parser glm45 and --tool-call-parser glm47 both remain valid in v1.0.0 (only legacy --tool-call-parser glm45 was removed under #51074). Admin endpoints require --admin-api-key. Keep prior FP8/DCP8 caution until FlashInfer issue #6389 is verified resolved in the deployed build.
+
+**KServe summary.** Use official block-FP8 TP8, DCP1 and target-only on KServe as the reference. Compare vLLM’s Inferact and SGLang’s RadixArk NVFP4 recipes. Keep RedHat and NVIDIA exports as separate accuracy and loader probes. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 engine and benchmark review
 
 **vLLM v0.34.0.** The v0.34 sparse-MLA prefill path can shard query tokens under TP for eligible large prefill batches (default threshold 1,024 tokens). DCP, PCP and HiSparse exclude this path. The dense MQA indexer defaults to FP32 logits. `indexer_logits_dtype` can select BF16 there. The separate sparse MQA logits path computes BF16. The recipe’s NVFP4 entry is Inferact, whose expert-only ModelOpt metadata differs from the RedHat compressed-tensors and NVIDIA mixed exports. [release recipe](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/recipes/models/zai-org/GLM-5.3.yaml) [prefill sharding PR](https://github.com/vllm-project/vllm/pull/63956) [indexer precision PR](https://github.com/vllm-project/vllm/pull/64580) [release attention configuration](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/config/attention.py) [Release indexer](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/model_executor/layers/sparse_attn_indexer.py)

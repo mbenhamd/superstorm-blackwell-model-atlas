@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 320 226" role="img" aria-labelledby="titre description">
+  <title id="titre">Deux masques partagent le même pixel</title>
+  <desc id="description">Exemple construit sur une carte de deux lignes et deux colonnes. La requête q₁ sélectionne la ligne du haut. La requête q₂ sélectionne le haut droit et le bas gauche. Leur seul pixel commun se trouve en x = 1, y = 0.</desc>
+  <defs>
+    <pattern id="rayures" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#ffead5"/>
+      <path d="M-2 2L2 -2 M0 7L7 0 M5 9L9 5" stroke="#ad632e" stroke-width="1.5"/>
+    </pattern>
+    <g id="grille" stroke="#526764" stroke-width="1.3" fill="none">
+      <rect width="52" height="52"/><path d="M26 0V52M0 26H52"/>
+    </g>
+  </defs>
+  <rect width="320" height="226" rx="8" fill="#fbfaf5"/>
+  <g font-family="system-ui,sans-serif" fill="#1e3836" font-size="15">
+    <text x="16" y="23" font-size="17" font-weight="650">Masques au seuil strict &gt; 0</text>
+    <text x="16" y="53" font-weight="650">q₁</text>
+    <g transform="translate(49 35)">
+      <rect width="52" height="52" fill="white"/><rect width="52" height="26" fill="#7dc4ae"/><use href="#grille"/>
+    </g>
+    <text x="16" y="141" font-weight="650">q₂</text>
+    <g transform="translate(49 123)">
+      <rect width="52" height="52" fill="white"/><path d="M26 0h26v26H26zM0 26h26v26H0z" fill="url(#rayures)"/><use href="#grille"/>
+    </g>
+    <g fill="none" stroke="#526764" stroke-width="1.8">
+      <path d="M109 60Q129 60 146 101M109 150Q130 150 146 110M139 108l8 -3 -1 9"/>
+    </g>
+    <text x="175" y="53" font-weight="650">Superposition</text>
+    <g transform="translate(175 66)">
+      <rect width="100" height="100" fill="white"/>
+      <path d="M0 0h100v50H0z" fill="#7dc4ae"/>
+      <path d="M0 50h50v50H0z" fill="url(#rayures)"/>
+      <path d="M50 0h50v50H50z" fill="url(#rayures)"/>
+      <path d="M50 0h50L50 50z" fill="#7dc4ae"/>
+      <path d="M50 50L100 0" stroke="#314c47" stroke-width="1.3"/>
+      <path d="M50 0v100M0 50h100" stroke="#526764" stroke-width="1.3"/>
+      <rect width="100" height="100" stroke="#526764" stroke-width="1.3" fill="none"/>
+      <rect x="51" y="1" width="48" height="48" fill="none" stroke="#273d37" stroke-width="2.5"/>
+    </g>
+    <path d="M277 91h16v88h-86v8" fill="none" stroke="#526764" stroke-width="1.5"/>
+    <text x="16" y="205">Pixel commun</text>
+    <text x="130" y="205" font-weight="650">(x = 1, y = 0)</text>
+  </g>
+</svg>

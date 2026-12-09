@@ -1,5 +1,13 @@
 # Qwen 3.8 27B: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Qwen3_5ForConditionalGeneration / Qwen3_5MTP (used by Qwen3.8-27B) on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1. Keep KV dtype and attention backend explicit; verify NVIDIA QAD/NVFP4 dispatch on B300 before claiming parity.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains qwen3_5.py / qwen3_5_mtp.py, adds experimental --enable-unified-memory for hybrid Mamba/GDN models (#48012), removes default flash-attn-4 installation (#48829), and enforces strict 1.0 flag rejection (--tool-call-parser qwen25 removed -> qwen).
+
+**KServe summary.** KServe TP1 target-only with identical KV and protocol settings. Compare BF16, official FP8, NVIDIA PTQ/QAD, Red Hat and Inferact independently, then native MTP on targets with a complete compatible draft. Keep QAD target-only until a compatible draft is identified. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 release and benchmark controls
 
 The BF16 and official FP8 repositories added assistant-generation boundaries to chat_template.jinja and response_template to tokenizer_config.json. The Hub tree comparison found unchanged weight object IDs and model configurations. Retain the earlier revisions for release comparisons, and compare the new tokenizer/template revisions separately with multi-turn reasoning and tool-call fixtures. [27B tokenizer at new head](https://huggingface.co/Qwen/Qwen3.8-27B/raw/37561816e66b5b9153b1b64c10968c18c1e6f4a0/tokenizer_config.json) [27B FP8 template at new head](https://huggingface.co/Qwen/Qwen3.8-27B-FP8/raw/c3a462cc3d38cf351f3b26cbd763469eeb74ef81/chat_template.jinja)

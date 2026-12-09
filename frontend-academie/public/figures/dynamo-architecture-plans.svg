@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" role="img" aria-labelledby="dyn-title dyn-desc">
+<title id="dyn-title">NVIDIA Dynamo · Plans Kubernetes, mémoire directe, stockage direct et protocoles réseau</title>
+<desc id="dyn-desc">Vue d'ensemble des quatre plans de communication NVIDIA Dynamo (Découverte K8s/etcd, Requêtes TCP/NATS, Événements ZMQ/NATS, Données NIXL RDMA/NVLink/GDS), des ressources Kubernetes (DGD, DGDR, DCD, DGDSA, Grove) et de la hiérarchie mémoire G1 HBM, G2 RAM hôte directe, G3 NVMe/GDS et G4 stockage partagé.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #192e39; }
+  .title { font-size: 22px; font-weight: 720; letter-spacing: -.4px; }
+  .cap { font-size: 12.5px; font-weight: 700; letter-spacing: .7px; fill: #455568; }
+  .lbl { font-size: 15px; font-weight: 660; }
+  .note { font-size: 12px; font-weight: 500; fill: #415665; }
+  .box-ctrl { fill: #e6e8f8; stroke: #555b95; stroke-width: 1.7px; }
+  .box-gpu { fill: #d7eee9; stroke: #286b63; stroke-width: 1.7px; }
+  .box-mem { fill: #ffedc8; stroke: #956911; stroke-width: 1.7px; }
+  .box-net { fill: #fff; stroke: #70828b; stroke-width: 1.5px; }
+  .box-warn { fill: #fde6e2; stroke: #a63a2a; stroke-width: 1.6px; }
+  .line { fill: none; stroke: #29454e; stroke-width: 2.1px; stroke-linejoin: round; }
+  .dash { fill: none; stroke: #94620c; stroke-width: 2px; stroke-dasharray: 6 4; stroke-linejoin: round; }
+  .rule { fill: none; stroke: #bdc9cb; stroke-width: 1.2px; }
+</style>
+<defs>
+  <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#29454e"/></marker>
+  <marker id="arr-g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#94620c"/></marker>
+</defs>
+
+<rect width="880" height="540" fill="#f8faf8"/>
+<text x="26" y="38" class="title">NVIDIA Dynamo · Architecture &amp; protocoles</text>
+<text x="854" y="36" text-anchor="end" class="cap">KUBERNETES · NIXL · KV OFFLOAD</text>
+<path d="M26 52H854" class="rule"/>
+
+<!-- Band 1: Control Plane & YAML Kinds -->
+<text x="26" y="76" class="cap">1. PLAN DE CONTRÔLE KUBERNETES (nvidia.com/v1beta1 · frontière KServe explicite)</text>
+<rect x="26" y="88" width="188" height="62" rx="6" class="box-ctrl"/>
+<text x="120" y="113" text-anchor="middle" class="lbl">DGDR (Intention)</text>
+<text x="120" y="135" text-anchor="middle" class="note">SLA TTFT/ITL → Profiler</text>
+
+<path d="M216 119H244" class="line" marker-end="url(#arr)"/>
+
+<rect x="252" y="88" width="218" height="62" rx="6" class="box-ctrl"/>
+<text x="361" y="113" text-anchor="middle" class="lbl">DGD (Graphe vivant)</text>
+<text x="361" y="135" text-anchor="middle" class="note">Agrégé ou P/D · Grove / LWS</text>
+
+<path d="M472 119H500" class="line" marker-end="url(#arr)"/>
+
+<rect x="508" y="88" width="170" height="62" rx="6" class="box-net"/>
+<text x="593" y="113" text-anchor="middle" class="lbl">DCD + Pods</text>
+<text x="593" y="135" text-anchor="middle" class="note">Frontend · P · D</text>
+
+<rect x="692" y="88" width="162" height="62" rx="6" class="box-net"/>
+<text x="773" y="113" text-anchor="middle" class="lbl">DGDSA + Planner</text>
+<text x="773" y="135" text-anchor="middle" class="note">/scale · HPA · KEDA</text>
+
+<path d="M26 168H854" class="rule"/>
+
+<!-- Band 2: Four Communication Planes -->
+<text x="26" y="192" class="cap">2. QUATRE PLANS DE COMMUNICATION (contrôle et événements découplés du transfert KV)</text>
+
+<rect x="26" y="204" width="194" height="72" rx="6" class="box-net"/>
+<text x="123" y="227" text-anchor="middle" class="lbl">Plan 1 · Découverte</text>
+<text x="123" y="247" text-anchor="middle" class="note">DynamoWorkerMetadata</text>
+<text x="123" y="264" text-anchor="middle" class="note">+ EndpointSlice (ou etcd)</text>
+
+<rect x="236" y="204" width="194" height="72" rx="6" class="box-net"/>
+<text x="333" y="227" text-anchor="middle" class="lbl">Plan 2 · Requêtes RPC</text>
+<text x="333" y="247" text-anchor="middle" class="note">TCP direct (ou NATS)</text>
+<text x="333" y="264" text-anchor="middle" class="note">msgpack/json · métadonnées</text>
+
+<rect x="446" y="204" width="194" height="72" rx="6" class="box-net"/>
+<text x="543" y="227" text-anchor="middle" class="lbl">Plan 3 · Événements</text>
+<text x="543" y="247" text-anchor="middle" class="note">ZMQ pub/sub (ou NATS)</text>
+<text x="543" y="264" text-anchor="middle" class="note">blocs KV · FPM Planner</text>
+
+<rect x="656" y="204" width="198" height="72" rx="6" class="box-gpu"/>
+<text x="755" y="227" text-anchor="middle" class="lbl">Plan 4 · Données NIXL</text>
+<text x="755" y="247" text-anchor="middle" class="note">Point-à-point zéro-copie</text>
+<text x="755" y="264" text-anchor="middle" class="note">NVLink · IB/RoCE · EFA · GDS</text>
+
+<path d="M26 294H854" class="rule"/>
+
+<!-- Band 3: Direct RAM & Direct Storage + Transport Hierarchy -->
+<text x="26" y="318" class="cap">3. HIÉRARCHIE MÉMOIRE DIRECTE (vocabulaire KVBM : G1 → G4) ET TRANSPORT NIXL</text>
+
+<rect x="26" y="330" width="188" height="80" rx="6" class="box-gpu"/>
+<text x="120" y="354" text-anchor="middle" class="lbl">G1 · HBM GPU (VRAM)</text>
+<text x="120" y="375" text-anchor="middle" class="note">KV actif Paged / Radix</text>
+<text x="120" y="394" text-anchor="middle" class="note">288 Go nominal / B300</text>
+
+<path d="M216 370H242" class="dash" marker-end="url(#arr-g)"/>
+
+<rect x="250" y="330" width="194" height="80" rx="6" class="box-mem"/>
+<text x="347" y="354" text-anchor="middle" class="lbl">G2 · RAM hôte directe</text>
+<text x="347" y="375" text-anchor="middle" class="note">LMCache · LMCache MP</text>
+<text x="347" y="394" text-anchor="middle" class="note">(CUDA IPC) · HiCache</text>
+
+<path d="M446 370H472" class="dash" marker-end="url(#arr-g)"/>
+
+<rect x="480" y="330" width="184" height="80" rx="6" class="box-mem"/>
+<text x="572" y="354" text-anchor="middle" class="lbl">G3 · NVMe / GDS</text>
+<text x="572" y="375" text-anchor="middle" class="note">GPUDirect Storage (DMA)</text>
+<text x="572" y="394" text-anchor="middle" class="note">ou FlexKV io_uring</text>
+
+<path d="M666 370H690" class="dash" marker-end="url(#arr-g)"/>
+
+<rect x="698" y="330" width="156" height="80" rx="6" class="box-net"/>
+<text x="776" y="354" text-anchor="middle" class="lbl">G4 · Partagé / S3</text>
+<text x="776" y="375" text-anchor="middle" class="note">Lustre · EFS · S3</text>
+<text x="776" y="394" text-anchor="middle" class="note">Mooncake · RWX</text>
+
+<!-- Band 4: Transport Ladder & UCX Trap Callout -->
+<path d="M26 424H854" class="rule"/>
+<rect x="26" y="438" width="540" height="82" rx="6" class="box-net"/>
+<text x="40" y="460" class="lbl">Transport NIXL (P → D) · UCX auto vs opt-in AWS EFA</text>
+<text x="40" y="482" class="note">UCX (UCX_PROTO_INFO=y) : NVLink/IMEX → IB/RoCE → TCP (~98 s vs 200–500 ms)</text>
+<text x="40" y="502" class="note">AWS EFA (hors UCX) : opt-in LIBFABRIC + --make-efa + privileged: true</text>
+
+<rect x="578" y="438" width="276" height="82" rx="6" class="box-warn"/>
+<text x="592" y="460" class="lbl">Piège K8s (même nœud)</text>
+<text x="592" y="482" class="note">Sans IMEX ni hostPID+privileged,</text>
+<text x="592" y="502" class="note">repli TCP · sharedMemorySize: 16Gi</text>
+</svg>

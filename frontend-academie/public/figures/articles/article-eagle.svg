@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="titre description">
+<title id="titre">Arbre et masque causal EAGLE</title>
+<desc id="description">Les nœuds A, B, C, D et E sont évalués ensemble. D voit A, B et D. E voit A, C et E. Le parcours retenu A, C, E fournit aussi le token F à la feuille.</desc>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="720" height="414" rx="0" fill="#fbfbfd" stroke="none" stroke-width="1"/>
+<text x="25" y="36" font-size="25" fill="#202233" font-weight="700" text-anchor="start">Un arbre, cinq historiques causaux</text>
+<text x="25" y="63" font-size="17" fill="#505463" font-weight="400" text-anchor="start">Exemple glouton · A est acquis · le préfixe antérieur reste visible partout</text>
+<line x1="24" y1="79" x2="696" y2="79" stroke="#d4d7e1" stroke-width="1"/>
+<text x="28" y="111" font-size="19" fill="#202233" font-weight="700" text-anchor="start">Candidats du brouillon</text>
+<text x="379" y="111" font-size="19" fill="#202233" font-weight="700" text-anchor="start">Colonnes visibles par ligne</text>
+<line x1="65" y1="218" x2="170" y2="161" stroke="#89899b" stroke-width="2"/>
+<line x1="170" y1="161" x2="273" y2="161" stroke="#89899b" stroke-width="2"/>
+<line x1="65" y1="218" x2="170" y2="267" stroke="#126b63" stroke-width="4"/>
+<line x1="170" y1="267" x2="273" y2="267" stroke="#126b63" stroke-width="4"/>
+<circle cx="65" cy="218" r="21" fill="#d4eeea" stroke="#126b63" stroke-width="2"/>
+<text x="65" y="225" font-size="21" fill="#126b63" font-weight="700" text-anchor="middle">A</text>
+<circle cx="170" cy="161" r="21" fill="#ffffff" stroke="#89899b" stroke-width="2"/>
+<text x="170" y="168" font-size="21" fill="#202233" font-weight="700" text-anchor="middle">B</text>
+<circle cx="170" cy="267" r="21" fill="#d4eeea" stroke="#126b63" stroke-width="2"/>
+<text x="170" y="274" font-size="21" fill="#126b63" font-weight="700" text-anchor="middle">C</text>
+<circle cx="273" cy="161" r="21" fill="#ffffff" stroke="#89899b" stroke-width="2"/>
+<text x="273" y="168" font-size="21" fill="#202233" font-weight="700" text-anchor="middle">D</text>
+<circle cx="273" cy="267" r="21" fill="#d4eeea" stroke="#126b63" stroke-width="2"/>
+<text x="273" y="274" font-size="21" fill="#126b63" font-weight="700" text-anchor="middle">E</text>
+<line x1="343" y1="100" x2="343" y2="313" stroke="#d4d7e1" stroke-width="1"/>
+<text x="30" y="311" font-size="17" fill="#126b63" font-weight="600" text-anchor="start">Chemin retenu</text>
+<line x1="167" y1="304" x2="213" y2="304" stroke="#126b63" stroke-width="4"/>
+<text x="464" y="139" font-size="17" fill="#505463" font-weight="650" text-anchor="middle">A</text>
+<text x="505" y="139" font-size="17" fill="#505463" font-weight="650" text-anchor="middle">B</text>
+<text x="546" y="139" font-size="17" fill="#505463" font-weight="650" text-anchor="middle">C</text>
+<text x="587" y="139" font-size="17" fill="#505463" font-weight="650" text-anchor="middle">D</text>
+<text x="628" y="139" font-size="17" fill="#505463" font-weight="650" text-anchor="middle">E</text>
+<text x="430" y="168" font-size="18" fill="#202233" font-weight="650" text-anchor="end">A</text>
+<rect x="447" y="148" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="465" cy="161" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="488" y="148" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="529" y="148" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="570" y="148" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="611" y="148" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<text x="430" y="199" font-size="18" fill="#202233" font-weight="650" text-anchor="end">B</text>
+<rect x="447" y="179" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="465" cy="192" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="488" y="179" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="506" cy="192" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="529" y="179" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="570" y="179" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="611" y="179" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<text x="430" y="230" font-size="18" fill="#202233" font-weight="650" text-anchor="end">C</text>
+<rect x="447" y="210" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="465" cy="223" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="488" y="210" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="529" y="210" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="547" cy="223" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="570" y="210" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="611" y="210" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<text x="430" y="261" font-size="18" fill="#202233" font-weight="650" text-anchor="end">D</text>
+<rect x="447" y="241" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="465" cy="254" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="488" y="241" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="506" cy="254" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="529" y="241" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="570" y="241" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="588" cy="254" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="611" y="241" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<text x="430" y="292" font-size="18" fill="#202233" font-weight="650" text-anchor="end">E</text>
+<rect x="447" y="272" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="465" cy="285" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="488" y="272" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="529" y="272" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="547" cy="285" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="570" y="272" width="37" height="27" rx="2" fill="#f1f1f6" stroke="#c4c6cf" stroke-width="1"/>
+<rect x="611" y="272" width="37" height="27" rx="2" fill="#126b63" stroke="#c4c6cf" stroke-width="1"/>
+<circle cx="629" cy="285" r="3.8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="374" y="321" font-size="15" fill="#505463" font-weight="400" text-anchor="start">Point = visible</text>
+<text x="533" y="321" font-size="15" fill="#505463" font-weight="400" text-anchor="start">Vide = masqué</text>
+<rect x="24" y="337" width="672" height="56" rx="6" fill="#d4eeea" stroke="none" stroke-width="1"/>
+<text x="41" y="372" font-size="19" fill="#126b63" font-weight="700" text-anchor="start">Chemin</text>
+<text x="123" y="372" font-size="21" fill="#505463" font-weight="600" text-anchor="start">A</text>
+<text x="154" y="372" font-size="21" fill="#126b63" font-weight="700" text-anchor="start">→  C   →  E</text>
+<text x="279" y="372" font-size="21" fill="#544799" font-weight="700" text-anchor="start">→  F</text>
+<text x="363" y="372" font-size="17" fill="#202233" font-weight="400" text-anchor="start">F est choisi à la feuille E.</text>
+</g>
+</svg>

@@ -1,6 +1,8 @@
 # Muse Glimmer 30B
 
-**November 20, 2026 review.** Meta head 1297fd7d changes chat_template.jinja to inject the requested JSON schema into the prompt. Red Hat FP8 head 024ba7df changes only README metadata. Keep the pinned base template for the original comparison and test the new template independently with the same constrained-decoding settings. [Current engine and benchmark analysis](serving.md#november-20-release-and-benchmark-controls).
+**December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`, adding anchor-first DFlash2 speculative decoding) and **SGLang v1.0.0** (`168f85b3a1`, strict flag validation and `--admin-api-key`) under mandatory KServe. Under live **Artificial Analysis Intelligence Index v5.0.2**, Muse Glimmer High scores **6.310** (v5.0.1 `6.341`). B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
+**November 20, 2026 review (prior baseline).** Meta head 1297fd7d changes chat_template.jinja to inject the requested JSON schema into the prompt. Red Hat FP8 head 024ba7df changes only README metadata. Keep the pinned base template for the original comparison and test the new template independently with the same constrained-decoding settings. [November 20 engine and benchmark analysis](serving.md#november-20-release-and-benchmark-controls).
 
 **As of 2026-11-06.** Dense multimodal model with 29.78B serialized parameters: 52 text layers in a [3 sliding (2,048) + 1 global NoPE] pattern, GQA with 32 query and 2 KV heads, and a 1.85B ViT perception encoder.
 
@@ -39,7 +41,7 @@ Serving consequence: Muse has the smallest per-token cache of the three (13,312 
 | Official drafter | `meta-models/Muse-Glimmer-30B-assistant` @ `c676cce9` (DFlash, 5 layers, block 16) |
 | License scope | Apache-2.0; pinned `LICENSE` is byte-identical to the apache.org text; `USAGE_POLICY.md` shipped alongside |
 | Verification level | Pinned cards, configs, index and headers inspected; engine source at release tags inspected; no model load or B300 benchmark |
-| AA Intelligence Index v5.0.1 (third-party) | high: 6.341 (v5.0 6.341). AA-Briefcase Elo 477.83 is below the 500 normalization floor, so that component contributes zero. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [AA-MODEL-MUSE-GLIMMER](https://artificialanalysis.ai/models/muse-glimmer) |
+| AA Intelligence Index v5.0.2 (third-party) | high: **6.310** (v5.0.1 `6.341`, v5.0 `6.341`). AA-Briefcase Elo 477.83 is below the 500 normalization floor, so that component contributes zero. Not reproduced; not tied to this revision or any export. [Details](../../../reports/intelligence-index.md) [D09-AA-MODEL-MUSE-GLIMMER](https://artificialanalysis.ai/models/muse-glimmer) |
 
 The positional limit does not guarantee usable context under arbitrary batching, image load or cache precision. [muse-glimmer-30b-INDEX](https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/model.safetensors.index.json) [muse-glimmer-30b-LICENSE](https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/cec94fcfd6512f2cfe708138c32533b346ea4f69/LICENSE)
 

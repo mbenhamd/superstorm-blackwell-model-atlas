@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="448" viewBox="0 0 720 448" role="img" aria-labelledby="title desc">
+  <title id="title">DeepSeek V4.1 Flash 1017 · a block with one new position</title>
+  <desc id="desc">Layer 20 creates a ratio-one global entry at position 16384. With a block size of eight, 2048 complete blocks and one single-position block are visible. The candidate mask retains the last block and 2047 others. Layer 24 selects 512 individual global positions. Layers 25 through 27 reuse that list.</desc>
+  <style>
+    text { font-family: "Inter", "Segoe UI", sans-serif; fill: #202d38; }
+    .head { font-size: 32px; font-weight: 720; letter-spacing: -.7px; }
+    .sub { font-size: 20px; font-weight: 650; }
+    .body { font-size: 18px; font-weight: 500; }
+    .meta { font-size: 16px; font-weight: 600; fill: #4a5b67; }
+    .large { font-size: 28px; font-weight: 720; }
+    .mono { font-size: 18px; font-family: "SFMono-Regular", Consolas, monospace; }
+    .iv { fill: #41448b; } .dk { fill: #175f63; } .am { fill: #885300; }
+    .on { fill: #fff; font-weight: 660; }
+    .page { fill: #f9faf7; }
+    .frame { fill: #fff; stroke: #c3cccb; stroke-width: 1.4; }
+    .inkfill { fill: #245e64; }
+    .local { fill: #d9eae7; stroke: #28686a; stroke-width: 1.5; }
+    .stored { fill: #fff0cf; stroke: #996720; stroke-width: 1.6; }
+    .active { fill: #434a87; }
+    .indexed { fill: #e8e9f4; stroke: #4b528f; stroke-width: 1.5; }
+    .line, .light, .dashed, .brace { fill: none; stroke-linejoin: round; }
+    .line { stroke: #315b61; stroke-width: 2; }
+    .light { stroke: #b7c1c2; stroke-width: 1.3; }
+    .brace { stroke: #916616; stroke-width: 2; }
+    .dashed { stroke: #53606d; stroke-width: 1.7; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L5.5 3.5L1 6" fill="none" stroke="#315b61" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect width="720" height="448" class="page"/>
+<text x="22" y="39" class="head" text-anchor="start">16 384 → 16 385 tokens</text>
+<text x="698" y="36" class="sub dk" text-anchor="end">1017   /   1:1 KV</text>
+<path d="M22 61H698" class="light"/>
+<text x="22" y="95" class="sub am" text-anchor="start" data-fr="L20 · KV global">L20 · global KV</text>
+<text x="22" y="129" class="meta" text-anchor="start" data-fr="Bloc 2047">Block 2047</text>
+<rect x="22" y="141" width="34" height="32" rx="2" class="stored"/>
+<rect x="58" y="141" width="34" height="32" rx="2" class="stored"/>
+<rect x="94" y="141" width="34" height="32" rx="2" class="stored"/>
+<rect x="130" y="141" width="34" height="32" rx="2" class="stored"/>
+<rect x="166" y="141" width="34" height="32" rx="2" class="stored"/>
+<rect x="202" y="141" width="34" height="32" rx="2" class="stored"/>
+<rect x="238" y="141" width="34" height="32" rx="2" class="stored"/>
+<rect x="274" y="141" width="34" height="32" rx="2" class="stored"/>
+<text x="22" y="197" class="mono" text-anchor="start">16376 … 16383</text>
+<g id="region-1"><title>Layer 20 opens a new block</title><desc>In layer 20’s global history, positions 16,376–16,383 fill block 2,047. Position 16,384 opens block 2,048 and its other seven slots are empty.</desc>
+<text x="366" y="129" class="meta" text-anchor="start" data-fr="Bloc 2048">Block 2048</text>
+<rect x="366" y="141" width="34" height="32" rx="2" class="active"/>
+<rect x="402" y="141" width="34" height="32" rx="2" class="frame"/>
+<rect x="438" y="141" width="34" height="32" rx="2" class="frame"/>
+<rect x="474" y="141" width="34" height="32" rx="2" class="frame"/>
+<rect x="510" y="141" width="34" height="32" rx="2" class="frame"/>
+<rect x="546" y="141" width="34" height="32" rx="2" class="frame"/>
+<rect x="582" y="141" width="34" height="32" rx="2" class="frame"/>
+<rect x="618" y="141" width="34" height="32" rx="2" class="frame"/>
+<text x="366" y="197" class="mono iv" text-anchor="start">16384</text>
+<text x="697" y="198" class="sub am" text-anchor="end">+1 KV</text>
+</g>
+<g id="region-2"><title>Layer 20 retains the newest block among its candidates</title><desc>Layer 20 keeps the newest block and 2,047 of the preceding full blocks. This leaves 2,047 × 8 + 1 eligible positions for later selection.</desc>
+<rect x="22" y="217" width="676" height="80" rx="4" class="frame"/>
+<text x="38" y="244" class="meta" text-anchor="start" data-fr="L20 · masque de sélection">L20 · candidate mask</text>
+<text x="38" y="279" class="sub" text-anchor="start" data-fr="2 049 blocs">2 049 blocks</text>
+<path d="M181 272H224" class="line" marker-end="url(#arrow)"/>
+<text x="240" y="279" class="sub iv" text-anchor="start">2 047 × 8 + 1</text>
+<path d="M402 272H447" class="line" marker-end="url(#arrow)"/>
+<text x="462" y="279" class="sub am" text-anchor="start">16 377 positions</text>
+</g>
+<g id="region-3"><title>Layer 24 chooses individual positions</title><desc>Layer 24 selects 512 individual global positions from 16,377 candidates. Retaining the newest block makes its occupied position eligible. The final global selection can still omit it.</desc>
+<text x="22" y="337" class="sub iv" text-anchor="start">L24 · top-k</text>
+<rect x="22" y="353" width="284" height="54" rx="3" class="indexed"/>
+<text x="164" y="387" class="large iv" text-anchor="middle">512 / 16 377</text>
+</g>
+<path d="M316 379H387" class="line" marker-end="url(#arrow)"/>
+<g id="region-4"><title>Layers 25–27 reuse the addresses</title><desc>Layers 25–27 reuse layer 24’s addresses to read global KV from layer 20. Each also attends to its own local window.</desc>
+<text x="405" y="337" class="sub dk" text-anchor="start" data-fr="L25–27 · réemploi">L25–27 · reuse</text>
+<rect x="405" y="353" width="292" height="54" rx="3" class="local"/>
+<text x="551" y="387" class="sub dk" text-anchor="middle" data-fr="512 · KV de L20">512 · KV from L20</text>
+</g>
+</svg>

@@ -1,5 +1,13 @@
 # GLM 5.3 Flash: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Glm5NextForConditionalGeneration / Glm5NextMTPModel and brings major Blackwell defaults: latency_specialized enabled by default on GB300 (+27.0% publisher-reported E2E throughput, #63102, #67099) and unused MTP post-attention row skipping (+4.2% E2E throughput, #67104). Local B300 KServe measurement remains required. Note vLLM v0.35.0 breaking change #67237 requires the Rust preprocessing path for multimodal GLM-5.3-Flash inputs.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains Glm5NextForConditionalGeneration in glm5_next.py with strict 1.0 flag validation, --admin-api-key, and sgl-router 0.1.0, and changes defaults to --hybrid-cache-checkpoints-level 2 (#49886) and --mamba-full-memory-ratio 0.25 / --mamba-radix-cache-strategy extra_buffer_lazy (#50018). Note only legacy --tool-call-parser glm45 was removed (--reasoning-parser glm45 and --tool-call-parser glm47 remain valid).
+
+**KServe summary.** Compare native FP8 on two TP4 groups against one TP8 group under KServe. Compare RedHat, RadixArk and NVIDIA NVFP4 exports at the same topology before changing state precision, MTP or expert parallelism. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 engine and benchmark review
 
 **vLLM v0.34.0.** The v0.34 FP8 MegaMoE path fuses routed/shared experts and expert dispatch/combine for official block-FP8 with TP1, DP and EP. The reported 1.6× compares four B200 GPUs at concurrency 96 against generic DEP4 with MTP acceptance fixed at 3.61. The NVFP4 variant selected in the recipe is RedHat’s distinct compressed-tensors export. [release recipe](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/recipes/models/zai-org/GLM-5.3-Flash.yaml) [FP8 MegaMoE measurements](https://github.com/vllm-project/vllm/pull/60895)

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="444" viewBox="0 0 760 444" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Mistral Large 4 · two sources for each sparse attention read</title>
+  <desc id="figure-desc">In layers 35 through 39, layers 37 and 38 reuse the position list of layer 36 and produce their own KV. Layer 39 computes its own list and reads the KV produced by layer 35.</desc>
+  <defs>
+    <style>.sans{font-family:"Helvetica Neue",Arial,sans-serif}.mono{font-family:"Menlo","Consolas",monospace}</style>
+    <marker id="teal-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#075f64"/>
+    </marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#814619"/>
+    </marker>
+    <marker id="ink-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#172f38"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="444" fill="#f8f6ee" stroke="none" stroke-width="1.5" rx="0"/>
+  <g id="region-1">
+    <title>A query selects positions</title><desc>At zero-based position 4,096, the query has 4,097 causal positions available. The indexer selects up to 2,048, which can include older positions.</desc>
+    <text x="23" y="38" class="mono" font-size="22" font-weight="650" text-anchor="start" fill="#172f38">t = 4096</text>
+    <text x="23" y="86" class="sans" font-size="36" font-weight="700" text-anchor="start" fill="#172f38">4097</text>
+    <text x="130" y="84" class="sans" font-size="21" font-weight="600" text-anchor="start" fill="#4d6065">positions</text>
+    <path d="M243 75H300" fill="none" stroke="#075f64" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal-arrow)"/>
+    <text x="323" y="83" class="mono" font-size="24" font-weight="700" text-anchor="start" fill="#075f64">top-k</text>
+    <path d="M414 75H470" fill="none" stroke="#075f64" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal-arrow)"/>
+    <text x="495" y="84" class="sans" font-size="34" font-weight="700" text-anchor="start" fill="#075f64">≤ 2048</text>
+  </g>
+  <path d="M24 110H736" fill="none" stroke="#c7cecb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="region-2">
+    <title>Position lists across layers 35–39</title><desc>The two outlined circles mark layers 37 and 38, which borrow layer 36’s position list. Layer 39 performs its own selection and can choose different addresses.</desc>
+    <text x="193" y="148" class="mono" font-size="22" font-weight="700" text-anchor="middle" fill="#172f38">L35</text>
+    <text x="321" y="148" class="mono" font-size="22" font-weight="700" text-anchor="middle" fill="#172f38">L36</text>
+    <text x="449" y="148" class="mono" font-size="22" font-weight="700" text-anchor="middle" fill="#172f38">L37</text>
+    <text x="577" y="148" class="mono" font-size="22" font-weight="700" text-anchor="middle" fill="#172f38">L38</text>
+    <text x="705" y="148" class="mono" font-size="22" font-weight="700" text-anchor="middle" fill="#172f38">L39</text>
+    <text x="23" y="207" class="sans" font-size="21" font-weight="700" text-anchor="start" fill="#075f64">Index</text>
+    <circle cx="193" cy="199" r="28" fill="#075f64" stroke="#075f64" stroke-width="2.3"/>
+    <text x="193" y="206" class="mono" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">I35</text>
+    <circle cx="321" cy="199" r="28" fill="#075f64" stroke="#075f64" stroke-width="2.3"/>
+    <text x="321" y="206" class="mono" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">I36</text>
+    <circle cx="449" cy="199" r="28" fill="#f8f6ee" stroke="#075f64" stroke-width="2.3"/>
+    <text x="449" y="206" class="mono" font-size="18" font-weight="700" text-anchor="middle" fill="#075f64">I36</text>
+    <circle cx="577" cy="199" r="28" fill="#f8f6ee" stroke="#075f64" stroke-width="2.3"/>
+    <text x="577" y="206" class="mono" font-size="18" font-weight="700" text-anchor="middle" fill="#075f64">I36</text>
+    <circle cx="705" cy="199" r="28" fill="#075f64" stroke="#075f64" stroke-width="2.3"/>
+    <text x="705" y="206" class="mono" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">I39</text>
+    <path d="M321 228v23h256v-20" fill="none" stroke="#075f64" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal-arrow)"/>
+    <path d="M449 251v-20" fill="none" stroke="#075f64" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal-arrow)"/>
+  </g>
+  <path d="M24 273H736" fill="none" stroke="#c7cecb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="region-3">
+    <title>Latent KV across layers 35–39</title><desc>Layers 35–38 each contribute a new latent row. Layer 39 uses its own selected addresses to read from layer 35’s KV cache. The address list and content have different owners.</desc>
+    <text x="23" y="329" class="sans" font-size="21" font-weight="700" text-anchor="start" fill="#814619">KV</text>
+    <rect x="160" y="298" width="66" height="46" fill="#f7e6bf" stroke="#814619" stroke-width="2" rx="2"/>
+    <text x="193" y="329" class="mono" font-size="21" font-weight="700" text-anchor="middle" fill="#814619">Z35</text>
+    <text x="193" y="369" class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#4d6065">L35</text>
+    <rect x="288" y="298" width="66" height="46" fill="#f7e6bf" stroke="#814619" stroke-width="2" rx="2"/>
+    <text x="321" y="329" class="mono" font-size="21" font-weight="700" text-anchor="middle" fill="#814619">Z36</text>
+    <text x="321" y="369" class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#4d6065">L36</text>
+    <rect x="416" y="298" width="66" height="46" fill="#f7e6bf" stroke="#814619" stroke-width="2" rx="2"/>
+    <text x="449" y="329" class="mono" font-size="21" font-weight="700" text-anchor="middle" fill="#814619">Z37</text>
+    <text x="449" y="369" class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#4d6065">L37</text>
+    <rect x="544" y="298" width="66" height="46" fill="#f7e6bf" stroke="#814619" stroke-width="2" rx="2"/>
+    <text x="577" y="329" class="mono" font-size="21" font-weight="700" text-anchor="middle" fill="#814619">Z38</text>
+    <text x="577" y="369" class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#4d6065">L38</text>
+    <rect x="672" y="298" width="66" height="46" fill="#f8f6ee" stroke="#814619" stroke-width="2" rx="2" stroke-dasharray="5 4"/>
+    <text x="705" y="329" class="mono" font-size="21" font-weight="700" text-anchor="middle" fill="#814619">Z35</text>
+    <text x="705" y="369" class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#4d6065">L39</text>
+    <path d="M159 322h-15v78h602v-78h-6" fill="none" stroke="#814619" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+  </g>
+</svg>

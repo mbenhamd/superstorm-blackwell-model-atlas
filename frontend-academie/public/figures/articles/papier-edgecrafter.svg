@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="365" viewBox="0 0 600 365" role="img" aria-labelledby="titre description">
+<title id="titre">Deux cibles pour une sortie projetée</title><desc id="description">Géométrie de la perte de distillation et dimensions de la pyramide du détecteur.</desc>
+<rect x="0" y="0" width="600" height="365" rx="0" fill="#fcfbf8" stroke="none" stroke-width="1"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="20" y="31" text-anchor="start" font-size="21" fill="#27324a" font-weight="680">Espace des caractéristiques</text>
+<text x="393" y="31" text-anchor="start" font-size="21" fill="#27324a" font-weight="680">Pyramide</text>
+<line x1="379" y1="16" x2="379" y2="341" stroke="#cdd3dc" stroke-width="1"/>
+<line x1="102" y1="297" x2="102" y2="49.5" stroke="#dcdfe6" stroke-width="1"/>
+<line x1="57" y1="252" x2="304.5" y2="252" stroke="#dcdfe6" stroke-width="1"/>
+<text x="102" y="322" text-anchor="middle" font-size="17" fill="#505b70" font-weight="500">1</text>
+<text x="41" y="258" text-anchor="end" font-size="17" fill="#505b70" font-weight="500">1</text>
+<line x1="147" y1="297" x2="147" y2="49.5" stroke="#dcdfe6" stroke-width="1"/>
+<line x1="57" y1="207" x2="304.5" y2="207" stroke="#dcdfe6" stroke-width="1"/>
+<line x1="192" y1="297" x2="192" y2="49.5" stroke="#dcdfe6" stroke-width="1"/>
+<line x1="57" y1="162" x2="304.5" y2="162" stroke="#dcdfe6" stroke-width="1"/>
+<text x="192" y="322" text-anchor="middle" font-size="17" fill="#505b70" font-weight="500">3</text>
+<text x="41" y="168" text-anchor="end" font-size="17" fill="#505b70" font-weight="500">3</text>
+<line x1="237" y1="297" x2="237" y2="49.5" stroke="#dcdfe6" stroke-width="1"/>
+<line x1="57" y1="117" x2="304.5" y2="117" stroke="#dcdfe6" stroke-width="1"/>
+<line x1="282" y1="297" x2="282" y2="49.5" stroke="#dcdfe6" stroke-width="1"/>
+<line x1="57" y1="72" x2="304.5" y2="72" stroke="#dcdfe6" stroke-width="1"/>
+<text x="282" y="322" text-anchor="middle" font-size="17" fill="#505b70" font-weight="500">5</text>
+<text x="41" y="78" text-anchor="end" font-size="17" fill="#505b70" font-weight="500">5</text>
+<path d="M57 64 V297 H341" fill="none" stroke="#27324a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="52" text-anchor="start" font-size="18" fill="#505b70" font-weight="500">y</text>
+<text x="341" y="316" text-anchor="start" font-size="18" fill="#505b70" font-weight="500">x</text>
+<line x1="102" y1="72" x2="282" y2="252" stroke="#964b29" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="147" y1="207" x2="102" y2="72" stroke="#565db3" stroke-width="2.4"/>
+<line x1="147" y1="207" x2="282" y2="252" stroke="#565db3" stroke-width="2.4"/>
+<path d="M102,64 l8,8 -8,8 -8,-8 Z" fill="#faede5" stroke="#964b29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282,244 l8,8 -8,8 -8,-8 Z" fill="#faede5" stroke="#964b29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="147" cy="207" r="7" fill="#565db3" stroke="none" stroke-width="1"/>
+<circle cx="192" cy="162" r="8" fill="#fcfbf8" stroke="#176a64" stroke-width="3.8"/>
+<text x="116" y="76" text-anchor="start" font-size="18" fill="#964b29" font-weight="650">a (1, 5)</text>
+<text x="217" y="283" text-anchor="start" font-size="18" fill="#964b29" font-weight="650">b (5, 1)</text>
+<text x="83" y="241" text-anchor="start" font-size="18" fill="#565db3" font-weight="650">z (2, 2)</text>
+<text x="207" y="153" text-anchor="start" font-size="18" fill="#176a64" font-weight="650">(3, 3)</text>
+<rect x="402" y="58" width="66" height="66" rx="0" fill="#f8f8fd" stroke="#565db3" stroke-width="1.8"/><line x1="410.25" y1="58" x2="410.25" y2="124" stroke="#565db3" stroke-width="0.9"/><line x1="402" y1="66.25" x2="468" y2="66.25" stroke="#565db3" stroke-width="0.9"/><line x1="418.5" y1="58" x2="418.5" y2="124" stroke="#565db3" stroke-width="0.9"/><line x1="402" y1="74.5" x2="468" y2="74.5" stroke="#565db3" stroke-width="0.9"/><line x1="426.75" y1="58" x2="426.75" y2="124" stroke="#565db3" stroke-width="0.9"/><line x1="402" y1="82.75" x2="468" y2="82.75" stroke="#565db3" stroke-width="0.9"/><line x1="435.0" y1="58" x2="435.0" y2="124" stroke="#565db3" stroke-width="0.9"/><line x1="402" y1="91.0" x2="468" y2="91.0" stroke="#565db3" stroke-width="0.9"/><line x1="443.25" y1="58" x2="443.25" y2="124" stroke="#565db3" stroke-width="0.9"/><line x1="402" y1="99.25" x2="468" y2="99.25" stroke="#565db3" stroke-width="0.9"/><line x1="451.5" y1="58" x2="451.5" y2="124" stroke="#565db3" stroke-width="0.9"/><line x1="402" y1="107.5" x2="468" y2="107.5" stroke="#565db3" stroke-width="0.9"/><line x1="459.75" y1="58" x2="459.75" y2="124" stroke="#565db3" stroke-width="0.9"/><line x1="402" y1="115.75" x2="468" y2="115.75" stroke="#565db3" stroke-width="0.9"/>
+<text x="482" y="92.0" text-anchor="start" font-size="18" fill="#27324a" font-weight="650">80 × 80</text>
+<text x="482" y="115.0" text-anchor="start" font-size="16" fill="#505b70" font-weight="500">pas 8</text>
+<rect x="412" y="157" width="48" height="48" rx="0" fill="#f8f8fd" stroke="#565db3" stroke-width="1.8"/><line x1="421.6" y1="157" x2="421.6" y2="205" stroke="#565db3" stroke-width="0.9"/><line x1="412" y1="166.6" x2="460" y2="166.6" stroke="#565db3" stroke-width="0.9"/><line x1="431.2" y1="157" x2="431.2" y2="205" stroke="#565db3" stroke-width="0.9"/><line x1="412" y1="176.2" x2="460" y2="176.2" stroke="#565db3" stroke-width="0.9"/><line x1="440.8" y1="157" x2="440.8" y2="205" stroke="#565db3" stroke-width="0.9"/><line x1="412" y1="185.8" x2="460" y2="185.8" stroke="#565db3" stroke-width="0.9"/><line x1="450.4" y1="157" x2="450.4" y2="205" stroke="#565db3" stroke-width="0.9"/><line x1="412" y1="195.4" x2="460" y2="195.4" stroke="#565db3" stroke-width="0.9"/>
+<text x="482" y="182.0" text-anchor="start" font-size="18" fill="#27324a" font-weight="650">40 × 40</text>
+<text x="482" y="205.0" text-anchor="start" font-size="16" fill="#505b70" font-weight="500">pas 16</text>
+<rect x="417" y="240" width="36" height="36" rx="0" fill="#f8f8fd" stroke="#565db3" stroke-width="1.8"/><line x1="429.0" y1="240" x2="429.0" y2="276" stroke="#565db3" stroke-width="0.9"/><line x1="417" y1="252.0" x2="453" y2="252.0" stroke="#565db3" stroke-width="0.9"/><line x1="441.0" y1="240" x2="441.0" y2="276" stroke="#565db3" stroke-width="0.9"/><line x1="417" y1="264.0" x2="453" y2="264.0" stroke="#565db3" stroke-width="0.9"/>
+<text x="482" y="259.0" text-anchor="start" font-size="18" fill="#27324a" font-weight="650">20 × 20</text>
+<text x="482" y="282.0" text-anchor="start" font-size="16" fill="#505b70" font-weight="500">pas 32</text>
+<text x="21" y="349" text-anchor="start" font-size="16" fill="#964b29" font-weight="500">Cibles gelées (◇)</text>
+<text x="177" y="349" text-anchor="start" font-size="16" fill="#176a64" font-weight="500">Minimum (○)</text>
+</g>
+</svg>

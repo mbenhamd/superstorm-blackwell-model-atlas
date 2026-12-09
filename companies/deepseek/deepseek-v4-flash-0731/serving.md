@@ -1,5 +1,13 @@
 # DeepSeek V4 Flash 0731: serving and optimization on B300
 
+## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
+
+**vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains DeepseekV4ForCausalLM, DeepseekV4ForConditionalGeneration, DeepSeekV4MTPModel, and DSparkDeepseekV4ForCausalLM on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1. B300 runtime qualification remains unexecuted.
+
+**SGLang `v1.0.0` (`168f85b3a1`).** v1.0.0 retains deepseek_v4.py, deepseek_v4_nextn.py, and deepseek_v4_dspark.py, adds Paged Experts (16 GB GPU + 62 GB host RAM offload), and enforces strict 1.0 CLI validation (attention backend value 'compressed' removed in favor of 'dsv4', 'nsa' -> 'dsa').
+
+**KServe summary.** Compare native 0731 target-only on vLLM TP1/DP4+EP and SGLang TP4, using two groups of four for matched node throughput. Evaluate NVIDIA and RedHat 0731 NVFP4 as separate target-only export probes. Prior November 20 and earlier engine sections below are retained as historical baselines; no B300 benchmark was executed here. [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
+
 ## November 20 engine and benchmark review
 
 **vLLM v0.34.0.** v0.34 includes the sparse-prefill FULL-graph exclusion from a V4.1 incident. Its B300 failure trigger has not been established for 0731. The release recipe selects v0.28.0 for the native 0731 variant and seven DSpark proposals on NVIDIA. The native config and reference inference loop use five proposals. Compare that width with the recipe’s seven under the same sampling settings. Its unsuffixed NVFP4 entries belong to the preview checkpoint. Preserve the native 0731 parser and compare speculation against target-only for the exact bundled draft. [release recipe](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/recipes/models/deepseek-ai/DeepSeek-V4-Flash.yaml) [sparse graph gate](https://github.com/vllm-project/vllm/pull/59986)

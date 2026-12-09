@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Muse Glimmer 30B · crossing the local attention window</title>
+  <desc id="figure-desc">At zero-based token position 2048, the 39 local text layers can access positions 1 through 2048. The 13 global layers can also access position 0. With minimal window retention and BF16 KV the net growth is 13 KiB.</desc>
+  <defs>
+    <style>.sans{font-family:"Helvetica Neue",Arial,sans-serif}.mono{font-family:"Menlo","Consolas",monospace}</style>
+    <marker id="teal-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#075f64"/>
+    </marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#814619"/>
+    </marker>
+    <marker id="ink-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#172f38"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="400" fill="#f8f6ee" stroke="none" stroke-width="1.5" rx="0"/>
+  <g id="region-1">
+    <title>Three local layers, then one global layer</title><desc>Layers 0–2 read only the recent 2,048 positions. Layer 3 can read the entire causal prefix. The sequence of four layers repeats 13 times. The local layers apply rotary position encoding.</desc>
+    <text x="23" y="36" class="mono" font-size="22" font-weight="700" text-anchor="start" fill="#172f38">L 0–51</text>
+    <rect x="24" y="53" width="113" height="62" fill="#dcf1ea" stroke="#075f64" stroke-width="2" rx="4"/>
+    <text x="81" y="78" class="mono" font-size="20" font-weight="700" text-anchor="middle" fill="#075f64">L0</text>
+    <text x="81" y="101" class="sans" font-size="19" font-weight="500" text-anchor="middle" fill="#172f38">local</text>
+    <rect x="151" y="53" width="113" height="62" fill="#dcf1ea" stroke="#075f64" stroke-width="2" rx="4"/>
+    <text x="208" y="78" class="mono" font-size="20" font-weight="700" text-anchor="middle" fill="#075f64">L1</text>
+    <text x="208" y="101" class="sans" font-size="19" font-weight="500" text-anchor="middle" fill="#172f38">local</text>
+    <rect x="278" y="53" width="113" height="62" fill="#dcf1ea" stroke="#075f64" stroke-width="2" rx="4"/>
+    <text x="335" y="78" class="mono" font-size="20" font-weight="700" text-anchor="middle" fill="#075f64">L2</text>
+    <text x="335" y="101" class="sans" font-size="19" font-weight="500" text-anchor="middle" fill="#172f38">local</text>
+    <rect x="405" y="53" width="113" height="62" fill="#e9e9f4" stroke="#474c82" stroke-width="2" rx="0"/>
+    <text x="462" y="78" class="mono" font-size="20" font-weight="700" text-anchor="middle" fill="#474c82">L3</text>
+    <text x="462" y="101" class="sans" font-size="19" font-weight="500" text-anchor="middle" fill="#172f38">global</text>
+    <path d="M24 125v7h494v-7" fill="none" stroke="#4d6065" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="539" y="91" class="sans" font-size="35" font-weight="650" text-anchor="start" fill="#172f38">× 13</text>
+  </g>
+  <path d="M24 152H736" fill="none" stroke="#c7cecb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="region-2">
+    <title>Position zero leaves the local window</title><desc>At zero-based position 2,048, the local range starts at position 1. The global attention layer still has direct access to position 0.</desc>
+    <text x="23" y="192" class="mono" font-size="25" font-weight="700" text-anchor="start" fill="#172f38">t = 2048</text>
+    <text x="135" y="232" class="mono" font-size="19" font-weight="650" text-anchor="middle" fill="#4d6065">0</text>
+    <text x="207" y="232" class="mono" font-size="19" font-weight="650" text-anchor="middle" fill="#4d6065">1</text>
+    <text x="268" y="232" class="mono" font-size="19" font-weight="650" text-anchor="middle" fill="#4d6065">…</text>
+    <text x="332" y="232" class="mono" font-size="19" font-weight="650" text-anchor="middle" fill="#4d6065">2047</text>
+    <text x="415" y="232" class="mono" font-size="19" font-weight="650" text-anchor="middle" fill="#4d6065">2048</text>
+    <text x="23" y="273" class="sans" font-size="19" font-weight="700" text-anchor="start" fill="#075f64">local</text>
+    <rect x="109" y="244" width="52" height="40" fill="none" stroke="#4d6065" stroke-width="1.5" rx="2" stroke-dasharray="4 4"/>
+    <path d="M123 274l24 -20" fill="none" stroke="#4d6065" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="181" y="244" width="52" height="40" fill="#dcf1ea" stroke="#075f64" stroke-width="2" rx="2"/>
+    <path d="M194 260h26 M194 268h26" fill="none" stroke="#075f64" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="268" y="275" class="sans" font-size="27" font-weight="700" text-anchor="middle" fill="#075f64">···</text>
+    <rect x="306" y="244" width="52" height="40" fill="#dcf1ea" stroke="#075f64" stroke-width="2" rx="2"/>
+    <path d="M319 260h26 M319 268h26" fill="none" stroke="#075f64" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="389" y="244" width="52" height="40" fill="#dcf1ea" stroke="#075f64" stroke-width="2" rx="2"/>
+    <path d="M402 260h26 M402 268h26" fill="none" stroke="#075f64" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="23" y="341" class="sans" font-size="19" font-weight="700" text-anchor="start" fill="#474c82">global</text>
+    <rect x="109" y="312" width="52" height="40" fill="#e9e9f4" stroke="#474c82" stroke-width="2" rx="2"/>
+    <path d="M122 328h26 M122 336h26" fill="none" stroke="#474c82" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="181" y="312" width="52" height="40" fill="#e9e9f4" stroke="#474c82" stroke-width="2" rx="2"/>
+    <path d="M194 328h26 M194 336h26" fill="none" stroke="#474c82" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="268" y="343" class="sans" font-size="27" font-weight="700" text-anchor="middle" fill="#474c82">···</text>
+    <rect x="306" y="312" width="52" height="40" fill="#e9e9f4" stroke="#474c82" stroke-width="2" rx="2"/>
+    <path d="M319 328h26 M319 336h26" fill="none" stroke="#474c82" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="389" y="312" width="52" height="40" fill="#e9e9f4" stroke="#474c82" stroke-width="2" rx="2"/>
+    <path d="M402 328h26 M402 336h26" fill="none" stroke="#474c82" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="111" y="378" class="mono" font-size="19" font-weight="600" text-anchor="start" fill="#4d6065">K + V</text>
+  </g>
+  <path d="M475 178V379" fill="none" stroke="#c7cecb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="region-3">
+    <title>Net growth of retained KV</title><desc>With strictly bounded local windows, each saturated local layer adds one KV pair and releases another. The 13 global layers each add 1 KiB of logical BF16 KV.</desc>
+    <text x="498" y="191" class="mono" font-size="22" font-weight="700" text-anchor="start" fill="#172f38">Δ KV · BF16</text>
+    <text x="499" y="237" class="sans" font-size="19" font-weight="650" text-anchor="start" fill="#075f64" data-fr="39 locales">39 local</text>
+    <text x="499" y="270" class="sans" font-size="31" font-weight="700" text-anchor="start" fill="#172f38" data-fr="+0 Kio">+0 KiB</text>
+    <path d="M499 289H728" fill="none" stroke="#c7cecb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="499" y="325" class="sans" font-size="19" font-weight="650" text-anchor="start" fill="#474c82" data-fr="13 globales">13 global</text>
+    <text x="499" y="364" class="sans" font-size="33" font-weight="700" text-anchor="start" fill="#814619" data-fr="+13 Kio">+13 KiB</text>
+  </g>
+</svg>

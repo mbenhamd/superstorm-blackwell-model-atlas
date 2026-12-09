@@ -1,0 +1,87 @@
+{
+  "diagram": {
+    "file": "figures/modeles/deepseek-v4.1-flash-1017.svg",
+    "title": "L’attention globale lit-elle la dernière position d’un bloc retenu ?",
+    "alt": "À la couche 20, le token en position 16384 ouvre un bloc d’une seule position. Le filtre garde ce bloc et 2 047 blocs pleins. La couche 24 choisit 512 positions parmi 16 377, puis les couches 25 à 27 reprennent ses adresses.",
+    "caption": "Le bloc de huit sert à présélectionner des candidats. L’attention lit ensuite des positions individuelles dans le cache global de la couche 20. La fenêtre locale de chaque couche constitue un autre accès.",
+    "regions": [
+      {
+        "label": "Ouvrir le bloc 2048",
+        "explanation": "À raison d’une entrée KV globale par token, les positions 16376 à 16383 remplissent le bloc 2047. La position 16384 occupe seule le bloc suivant. Les sept cases blanches sont encore vides.",
+        "box": [
+          48.4,
+          23.4,
+          50.2,
+          23.2
+        ]
+      },
+      {
+        "label": "Garder le bloc le plus récent",
+        "explanation": "Pour ce token, la couche 20 conserve le dernier bloc et 2 047 des blocs pleins précédents. Le masque désigne les positions que les couches suivantes pourront sélectionner. Une seule case du dernier bloc est occupée.",
+        "box": [
+          1.4,
+          46.9,
+          97.2,
+          21.2
+        ]
+      },
+      {
+        "label": "Choisir 512 positions",
+        "explanation": "L’indexeur de la couche 24 établit sa propre liste de 512 adresses parmi les 16 377 positions candidates. La présence d’un bloc dans le masque laisse ses positions en compétition.",
+        "box": [
+          1.4,
+          70.5,
+          42.9,
+          23.5
+        ]
+      },
+      {
+        "label": "Réutiliser les adresses de la couche 24",
+        "explanation": "Les couches 25 à 27 reprennent la liste de la couche 24 pour lire les vecteurs KV produits à la couche 20. Chacune consulte également sa propre fenêtre locale.",
+        "box": [
+          54.4,
+          70.5,
+          44.2,
+          23.5
+        ]
+      }
+    ],
+    "source": {
+      "id": "deepseek-v4.1-flash-1017-INFER-SRC",
+      "at": "select_candidate_blocks (maximum par bloc, dernier bloc imposé), Indexer.forward (masque et topk), Attention._compress_topk_idxs et _compress_kv."
+    }
+  },
+  "worked": {
+    "title": "Combien de positions reste-t-il dans le masque ?",
+    "assumptions": "Une séquence de texte passe de 16 384 à 16 385 tokens. On suit le dernier token en décodage dans la voie globale du décodeur. Positions, couches et blocs sont numérotés à partir de zéro.",
+    "steps": [
+      {
+        "label": "Ajouter la position 16384",
+        "detail": "La couche 20 écrit une représentation clé-valeur (KV) par position. Les 16 384 premières occupent exactement 2 048 blocs de huit. L’écriture suivante ouvre un 2 049ᵉ bloc."
+      },
+      {
+        "label": "Appliquer la limite de 2 048 blocs",
+        "detail": "Le filtre agrège les scores en prenant le maximum dans chaque bloc. Il réserve une place au bloc le plus récent, puis garde 2 047 blocs pleins. Il reste 2 047 × 8 + 1 = 16 377 positions candidates. La couche 20 produit aussi sa propre liste de 512 adresses pour les couches 20 à 23."
+      },
+      {
+        "label": "Classer à nouveau à la couche 24",
+        "detail": "L’indexeur de la couche 24 applique le masque aux scores de cette requête et retient 512 positions individuelles. Les couches 25 à 27 lisent le cache global de 20 avec ces adresses. Chacune consulte également sa propre fenêtre de 128 positions récentes."
+      }
+    ],
+    "conclusion": "L’inclusion du bloc récent garantit à la position 16384 une place parmi les candidats. Son score individuel détermine si elle figure dans la lecture globale de la couche 24. Le code de référence calcule les scores avant d’appliquer le masque."
+  },
+  "check": {
+    "question": "Pourquoi le masque contient-il sept positions de moins que 2 048 × 8 ?",
+    "answer": "Le bloc le plus récent a pris la place d’un bloc plein alors qu’il contient un seul token. Les sept autres cases correspondent à des positions futures. Seules 16 377 positions existent dans les blocs retenus pour cette requête."
+  },
+  "sources": [
+    {
+      "id": "deepseek-v4.1-flash-1017-INFER-SRC",
+      "at": "select_candidate_blocks (maximum par bloc, dernier bloc imposé), Indexer.forward (masque et topk), Attention._compress_topk_idxs et _compress_kv."
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017-CFG",
+      "at": "text_config.compress_ratios[20:40], kv_source_layer_ids, index_source_layer_ids, candidate_source_layer_id, candidate_block_size, candidate_topk_blocks, index_topk, sliding_window."
+    }
+  ]
+}

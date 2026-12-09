@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="320" viewBox="0 0 660 320" role="img" aria-labelledby="t d">
+  <title id="t">Sortie SwiGLU y = 4 × SiLU(g) pour g = 1</title>
+  <desc id="d">Courbe exacte de y = 4 × g × σ(g) pour g entre −3 et 2. Au point g = 1, la sortie vaut y ≈ 2,924.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 19px; font-weight: 700; }
+      .lbl { font-size: 15px; font-weight: 650; }
+      .sub { font-size: 13px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14.5px; font-weight: 650; }
+      .teal { fill: #e3f3ef; stroke: #126760; stroke-width: 1.8; }
+      .indigo { fill: #eceafc; stroke: #514996; stroke-width: 1.8; }
+      .slate { fill: #eef2f6; stroke: #5a6c7d; stroke-width: 1.7; }
+      .amber { fill: #fff4e0; stroke: #986119; stroke-width: 1.8; }
+      .white { fill: #ffffff; stroke: #8a9aad; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="660" height="320" fill="#fbfbf9"/>
+  <text x="24" y="34" class="h">Sortie y = 4 × SiLU(g)</text>
+  <text x="624" y="34" text-anchor="end" class="sub">SiLU(g) = g / (1 + e⁻ᵍ)</text>
+  <line x1="24" y1="46" x2="636" y2="46" stroke="#d5dce3" stroke-width="1"/>
+  <line x1="74" y1="262.0" x2="624" y2="262.0" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="64" y="266.5" text-anchor="end" class="sub">-2</text>
+  <line x1="74" y1="222.0" x2="624" y2="222.0" stroke="#95a5b5" stroke-width="1.5"/>
+  <text x="64" y="226.5" text-anchor="end" class="sub">0</text>
+  <line x1="74" y1="182.0" x2="624" y2="182.0" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="64" y="186.5" text-anchor="end" class="sub">2</text>
+  <line x1="74" y1="142.0" x2="624" y2="142.0" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="64" y="146.5" text-anchor="end" class="sub">4</text>
+  <line x1="74" y1="102.0" x2="624" y2="102.0" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="64" y="106.5" text-anchor="end" class="sub">6</text>
+  <line x1="74" y1="62.0" x2="624" y2="62.0" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="64" y="66.5" text-anchor="end" class="sub">8</text>
+  <line x1="404.0" y1="62" x2="404.0" y2="262" stroke="#95a5b5" stroke-width="1.5"/>
+  <line x1="74" y1="62" x2="74" y2="262" stroke="#5a6c7d" stroke-width="1.5"/>
+  <line x1="74" y1="262" x2="624" y2="262" stroke="#5a6c7d" stroke-width="1.5"/>
+  <line x1="74.0" y1="262" x2="74.0" y2="268" stroke="#5a6c7d" stroke-width="1.3"/>
+  <text x="74.0" y="285" text-anchor="middle" class="sub">−3</text>
+  <line x1="184.0" y1="262" x2="184.0" y2="268" stroke="#5a6c7d" stroke-width="1.3"/>
+  <text x="184.0" y="285" text-anchor="middle" class="sub">−2</text>
+  <line x1="294.0" y1="262" x2="294.0" y2="268" stroke="#5a6c7d" stroke-width="1.3"/>
+  <text x="294.0" y="285" text-anchor="middle" class="sub">−1</text>
+  <line x1="404.0" y1="262" x2="404.0" y2="268" stroke="#5a6c7d" stroke-width="1.3"/>
+  <text x="404.0" y="285" text-anchor="middle" class="sub">0</text>
+  <line x1="514.0" y1="262" x2="514.0" y2="268" stroke="#5a6c7d" stroke-width="1.3"/>
+  <text x="514.0" y="285" text-anchor="middle" class="sub">1</text>
+  <line x1="624.0" y1="262" x2="624.0" y2="268" stroke="#5a6c7d" stroke-width="1.3"/>
+  <text x="624.0" y="285" text-anchor="middle" class="sub">2</text>
+  <text x="349" y="307" text-anchor="middle" class="lbl">Entrée de porte g</text>
+  <path d="M 74.0 233.4 L 79.5 233.7 L 85.0 234.1 L 90.5 234.5 L 96.0 234.8 L 101.5 235.2 L 107.0 235.6 L 112.5 236.0 L 118.0 236.4 L 123.5 236.8 L 129.0 237.2 L 134.5 237.6 L 140.0 238.0 L 145.5 238.4 L 151.0 238.8 L 156.5 239.2 L 162.0 239.6 L 167.5 239.9 L 173.0 240.3 L 178.5 240.7 L 184.0 241.1 L 189.5 241.4 L 195.0 241.8 L 200.5 242.1 L 206.0 242.4 L 211.5 242.7 L 217.0 243.0 L 222.5 243.3 L 228.0 243.5 L 233.5 243.7 L 239.0 243.9 L 244.5 244.0 L 250.0 244.2 L 255.5 244.2 L 261.0 244.3 L 266.5 244.3 L 272.0 244.2 L 277.5 244.1 L 283.0 244.0 L 288.5 243.8 L 294.0 243.5 L 299.5 243.2 L 305.0 242.8 L 310.5 242.4 L 316.0 241.8 L 321.5 241.2 L 327.0 240.6 L 332.5 239.8 L 338.0 239.0 L 343.5 238.1 L 349.0 237.1 L 354.5 236.0 L 360.0 234.8 L 365.5 233.6 L 371.0 232.2 L 376.5 230.8 L 382.0 229.2 L 387.5 227.6 L 393.0 225.8 L 398.5 224.0 L 404.0 222.0 L 409.5 220.0 L 415.0 217.8 L 420.5 215.6 L 426.0 213.2 L 431.5 210.8 L 437.0 208.2 L 442.5 205.6 L 448.0 202.8 L 453.5 200.0 L 459.0 197.1 L 464.5 194.1 L 470.0 191.0 L 475.5 187.8 L 481.0 184.6 L 486.5 181.2 L 492.0 177.8 L 497.5 174.4 L 503.0 170.8 L 508.5 167.2 L 514.0 163.5 L 519.5 159.8 L 525.0 156.0 L 530.5 152.1 L 536.0 148.2 L 541.5 144.3 L 547.0 140.3 L 552.5 136.2 L 558.0 132.2 L 563.5 128.0 L 569.0 123.9 L 574.5 119.7 L 580.0 115.5 L 585.5 111.3 L 591.0 107.0 L 596.5 102.7 L 602.0 98.4 L 607.5 94.1 L 613.0 89.8 L 618.5 85.4 L 624.0 81.1" fill="none" stroke="#364b5c" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Dashed projection to axes -->
+  <line x1="404.0" y1="163.5" x2="514.0" y2="163.5" stroke="#126760" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="514.0" y1="222.0" x2="514.0" y2="163.5" stroke="#126760" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <!-- Callout leader & clean non-colliding badge -->
+  <line x1="514.0" y1="163.5" x2="296.0" y2="110.0" stroke="#126760" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="514.0" cy="163.5" r="6.5" fill="#126760" stroke="#fbfbf9" stroke-width="2"/>
+  <rect x="220" y="88" width="154" height="44" rx="8" fill="#e3f3ef" stroke="#126760" stroke-width="1.8"/>
+  <text x="297" y="106" text-anchor="middle" font-size="12" font-weight="650" fill="#126760">g = 1</text>
+  <text x="297" y="124" text-anchor="middle" class="mono" fill="#126760">y ≈ 2,924</text>
+</svg>

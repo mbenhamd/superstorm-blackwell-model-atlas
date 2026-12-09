@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Inkling 2 Mini | Looped 12-layer core and 48 per-pass caches</title>
+<desc id="figure-desc">Inkling 2 Mini stores 24 physical layers: a 6-layer prelude (0-5), a 12-layer core (6-17), and a 6-layer coda (18-23). The 12-layer core executes three passes per token with shared weights, rank-64 cross-pass gated feedback, and separate KV and short-convolution caches per pass, yielding 48 logical layer visits (40 sliding W=1,024 and 8 global) and tapping logical layers 5, 23, 41 and 48 for the 3-layer DSpark draft.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #192e39; }
+  .title { font-size: 31px; font-weight: 720; letter-spacing: -.7px; }
+  .label { font-size: 19px; font-weight: 660; }
+  .mid { font-size: 15.5px; font-weight: 640; }
+  .note { font-size: 13px; font-weight: 500; fill: #415665; }
+  .tiny { font-size: 12px; font-weight: 600; fill: #7c5209; }
+  .cap { font-size: 14px; font-weight: 700; letter-spacing: .8px; fill: #455568; }
+  .op { fill: #d7eee9; stroke: #286b63; stroke-width: 1.8px; }
+  .full { fill: #e6e8f8; stroke: #555b95; stroke-width: 1.9px; }
+  .state { fill: #ffedc8; stroke: #956911; stroke-width: 1.8px; }
+  .tile { fill: #fff; stroke: #70828b; stroke-width: 1.5px; }
+  .line, .read, .rule { fill: none; stroke-linejoin: round; }
+  .line { stroke: #29454e; stroke-width: 2.3px; }
+  .read { stroke: #94620c; stroke-width: 2.2px; stroke-dasharray: 6 4; }
+  .rule { stroke: #bdc9cb; stroke-width: 1.3px; }
+</style>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#29454e"/></marker>
+  <marker id="arrow-gold" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 6 3 0 6Z" fill="#94620c"/></marker>
+</defs>
+
+<rect width="840" height="520" fill="#f8faf8"/>
+<text x="28" y="47" text-anchor="start" class="title">Inkling 2 Mini</text>
+<text x="812" y="45" text-anchor="end" class="cap" data-fr="CŒUR BOUCLÉ  /  48 VISITES">LOOPED CORE  /  48 VISITS</text>
+<path d="M28 63H812" class="rule"/>
+
+<g id="region-1">
+  <title>Partition the 24 physical layers into prelude, core and coda</title>
+  <desc>Stored weights span 24 physical layers: prelude 0-5 (5 sliding + 1 global), looped core 6-17 (10 sliding + 2 global, shared across 3 passes), and coda 18-23 (5 sliding + 1 global).</desc>
+  <text x="30" y="91" text-anchor="start" class="cap" data-fr="24 COUCHES PHYSIQUES EN MÉMOIRE (18,78 Gio)">24 PHYSICAL WEIGHT LAYERS (18.78 GiB)</text>
+
+  <rect x="30" y="104" width="212" height="72" rx="6" class="op"/>
+  <text x="136" y="131" text-anchor="middle" class="label" data-fr="Prélude · 0–5">Prelude · 0–5</text>
+  <text x="136" y="153" text-anchor="middle" class="note" data-fr="6 couches · 1× · global #5">6 layers · 1× · global #5</text>
+  <text x="136" y="170" text-anchor="middle" class="note" data-fr="experts NVFP4">NVFP4 experts</text>
+
+  <path d="M245 140H278" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="286" y="104" width="268" height="72" rx="6" class="full"/>
+  <text x="420" y="131" text-anchor="middle" class="label" data-fr="Cœur bouclé · 6–17 (3×)">Loop core · 6–17 (3×)</text>
+  <text x="420" y="153" text-anchor="middle" class="note" data-fr="12 couches · poids partagés · #11, #17">12 layers · shared weights · #11, #17</text>
+  <text x="420" y="170" text-anchor="middle" class="note" data-fr="experts NVFP4 (0–19)">NVFP4 experts (0–19)</text>
+
+  <path d="M557 140H590" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="598" y="104" width="212" height="72" rx="6" class="op"/>
+  <text x="704" y="131" text-anchor="middle" class="label" data-fr="Coda · 18–23">Coda · 18–23</text>
+  <text x="704" y="153" text-anchor="middle" class="note" data-fr="6 couches · 1× · global #23">6 layers · 1× · global #23</text>
+  <text x="704" y="170" text-anchor="middle" class="note" data-fr="NVFP4 (18–19) · MXFP8 (20–23)">NVFP4 (18–19) · MXFP8 (20–23)</text>
+</g>
+
+<path d="M28 194H812" class="rule"/>
+
+<g id="region-2">
+  <title>Unroll three core passes with gated feedback and separate per-pass caches</title>
+  <desc>Layers 6-17 run three times per token. Passes 2 and 3 merge rank-64 gated messages from the previous pass's residual blocks, and each pass reads and writes its own dedicated KV and short-convolution cache.</desc>
+  <text x="30" y="220" text-anchor="start" class="cap" data-fr="DÉPLIAGE DU CŒUR : 3 PASSES × 12 COUCHES = 36 VISITES">UNROLLED CORE: 3 PASSES × 12 LAYERS = 36 VISITS</text>
+
+  <rect x="30" y="234" width="214" height="58" rx="6" class="full"/>
+  <text x="137" y="259" text-anchor="middle" class="mid" data-fr="Passe 1 · couches 6–17">Pass 1 · layers 6–17</text>
+  <text x="137" y="279" text-anchor="middle" class="note" data-fr="depuis sortie du prélude">from prelude output</text>
+
+  <path d="M247 263H306" class="read" marker-end="url(#arrow-gold)"/>
+  <text x="278" y="251" text-anchor="middle" class="tiny" data-fr="rang 64">rank-64</text>
+
+  <rect x="313" y="234" width="214" height="58" rx="6" class="full"/>
+  <text x="420" y="259" text-anchor="middle" class="mid" data-fr="Passe 2 · couches 6–17">Pass 2 · layers 6–17</text>
+  <text x="420" y="279" text-anchor="middle" class="note" data-fr="prélude + porte passe 1">prelude + pass-1 gate</text>
+
+  <path d="M530 263H589" class="read" marker-end="url(#arrow-gold)"/>
+  <text x="561" y="251" text-anchor="middle" class="tiny" data-fr="rang 64">rank-64</text>
+
+  <rect x="596" y="234" width="214" height="58" rx="6" class="full"/>
+  <text x="703" y="259" text-anchor="middle" class="mid" data-fr="Passe 3 · couches 6–17">Pass 3 · layers 6–17</text>
+  <text x="703" y="279" text-anchor="middle" class="note" data-fr="prélude + porte passe 2">prelude + pass-2 gate</text>
+
+  <path d="M137 294V313" class="line" marker-end="url(#arrow)"/>
+  <path d="M420 294V313" class="line" marker-end="url(#arrow)"/>
+  <path d="M703 294V313" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="319" width="194" height="36" rx="5" class="state"/>
+  <text x="137" y="342" text-anchor="middle" class="note" data-fr="KV + conv · passe 1 (12)">KV + conv · pass 1 (12)</text>
+
+  <rect x="323" y="319" width="194" height="36" rx="5" class="state"/>
+  <text x="420" y="342" text-anchor="middle" class="note" data-fr="KV + conv · passe 2 (12)">KV + conv · pass 2 (12)</text>
+
+  <rect x="606" y="319" width="194" height="36" rx="5" class="state"/>
+  <text x="703" y="342" text-anchor="middle" class="note" data-fr="KV + conv · passe 3 (12)">KV + conv · pass 3 (12)</text>
+</g>
+
+<path d="M28 372H812" class="rule"/>
+
+<g id="region-3">
+  <title>Separate stored weight size from logical cache and active-parameter count</title>
+  <desc>48 logical layer visits allocate 8 global KV caches (32 KiB/token in BF16) plus 40 sliding W=1,024 caches (160 MiB/req cap), while repeating the core raises effective active parameters from 3.4B to ~5.4B per token.</desc>
+  <rect x="30" y="388" width="380" height="56" rx="6" class="tile"/>
+  <text x="220" y="412" text-anchor="middle" class="mid" data-fr="48 caches logiques : 8 globaux + 40 glissants">48 logical caches: 8 global + 40 sliding</text>
+  <text x="220" y="434" text-anchor="middle" class="note" data-fr="BF16 KV : 32 Kio/tok global + 160 Mio fenêtre (W=1 024)">BF16 KV: 32 KiB/tok global + 160 MiB window (W=1,024)</text>
+
+  <rect x="430" y="388" width="380" height="56" rx="6" class="tile"/>
+  <text x="620" y="412" text-anchor="middle" class="mid" data-fr="26,4 G poids → 3,4 G uniques / ~5,4 G effectifs">26.4B weights → 3.4B unique / ~5.4B effective</text>
+  <text x="620" y="434" text-anchor="middle" class="note" data-fr="128 experts routés (top-8, 0 partagé) · +1,0 G / passe">128 routed experts (top-8, 0 shared) · +1.0B / extra pass</text>
+</g>
+
+<g id="region-4">
+  <title>Feed the bundled 3-layer DSpark draft from four logical checkpoints</title>
+  <desc>The bundled 635.8 MB DSpark speculator (block_size=8, markov_rank=256) captures AttnRes partial-block inputs entering logical visits 5, 23 and 41 (before global layers 5, 11 and 17) plus the post-final-norm output at sentinel 48.</desc>
+  <path d="M28 460H812" class="rule"/>
+  <text x="30" y="492" text-anchor="start" class="mid" data-fr="Brouillon DSpark intégré (3 couches, bloc 8) :">Bundled DSpark draft (3 layers, block 8):</text>
+  <text x="382" y="492" text-anchor="start" class="note" data-fr="entrées [5, 23, 41] + norme finale [48]">inputs [5, 23, 41] + final norm [48]</text>
+</g>
+</svg>

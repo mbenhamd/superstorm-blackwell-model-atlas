@@ -1,23 +1,23 @@
 {
-  "as_of": "2026-11-20",
+  "as_of": "2026-12-09",
   "upstreams": [
     {
       "key": "vllm",
       "repo": "https://github.com/vllm-project/vllm.git",
-      "release": "v0.34.0",
-      "release_published_at": "2026-11-16T23:22:00Z",
-      "inspected_ref": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-      "commit_date": "2026-11-14T10:15:55Z",
+      "release": "v0.35.0",
+      "release_published_at": "2026-12-08T11:07:57Z",
+      "inspected_ref": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "commit_date": "2026-12-07T07:29:15Z",
       "nightly_artifact_verified": false,
-      "image_digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+      "image_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
       "release_prerelease": false,
-      "release_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-      "release_checked_at": "2026-11-20T19:06:39Z",
+      "release_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "release_checked_at": "2026-12-09T17:51:59Z",
       "latest_branch": "main",
-      "latest_branch_ref": "b492a09c10118f43bfaf5ff75f17fa10fe86e0a6",
-      "latest_branch_commit_date": "2026-11-20T19:20:48Z",
-      "latest_branch_checked_at": "2026-11-20T19:33:06Z",
-      "source_review_scope": "v0.34.0 selected release source, all twelve release recipes, and distinct main and nightly channel observations on November 20. See reports/vllm-v034-upgrade.md.",
+      "latest_branch_ref": "090fad9329d3b2bf244685728ff1edcb8eb4076e",
+      "latest_branch_commit_date": "2026-12-09T17:41:39Z",
+      "latest_branch_checked_at": "2026-12-09T17:51:59Z",
+      "source_review_scope": "v0.35.0 release notes, registry.py inspection (Inkling2LoopForConditionalGeneration + Inkling2DSparkModel present; Qwen4MoeForConditionalGeneration absent until main PR #71659), and Dec 9 main/image observations. See reports/dec-2026-engine-and-model-refresh.md.",
       "prior_branch_observations": [
         {
           "latest_branch": "main",
@@ -95,6 +95,13 @@
           "latest_branch_commit_date": "2026-11-20T18:58:54Z",
           "latest_branch_checked_at": "2026-11-20T19:01:24Z",
           "latest_branch_source_id": "V034-MAIN"
+        },
+        {
+          "latest_branch": "main",
+          "latest_branch_ref": "b492a09c10118f43bfaf5ff75f17fa10fe86e0a6",
+          "latest_branch_commit_date": "2026-11-20T19:20:48Z",
+          "latest_branch_checked_at": "2026-11-20T19:33:06Z",
+          "latest_branch_source_id": "V034-MAIN"
         }
       ],
       "expanded_source_review": {
@@ -109,8 +116,8 @@
         "scope": "Selected cache/configuration/scheduler and model-specific source; no binary or whole-tree certification",
         "review_completed_at": "2026-10-16T09:09:05.186135+00:00"
       },
-      "release_source_id": "V034-RELEASE",
-      "latest_branch_source_id": "N20-V-MAIN-LATER",
+      "release_source_id": "D09-VLLM-V035-REL",
+      "latest_branch_source_id": "D09-VLLM-MAIN-1752",
       "attention_precision_review": {
         "release_ref": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
         "development_ref": "07f3857fb93772fed64e06642cdb0b8c03e0b249",
@@ -254,6 +261,13 @@
           "release_commit": "4ba787ec9959e566d3b587a796dff07673324da5",
           "release_checked_at": "2026-11-06T08:40:00Z",
           "release_source_id": "V033-RELEASE"
+        },
+        {
+          "release": "v0.34.0",
+          "release_published_at": "2026-11-16T23:22:00Z",
+          "release_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+          "commit_date": "2026-11-14T10:15:55Z",
+          "release_source_id": "V034-RELEASE"
         }
       ],
       "v032_b300_review": {
@@ -381,41 +395,21 @@
           "binary_executed": false
         }
       },
-      "image_digest_scope": "Registry index, linux/amd64 manifest and immutable image configuration. Source revision and CUDA version are build metadata. Runtime behavior on the installed platform is untested.",
+      "image_digest_scope": "vllm/vllm-openai:v0.35.0 OCI manifest & config inspected 2026-12-09: index sha256:626d4b15..., ai.vllm.build.commit=e16080dbffc222034c85eb8cc0bcce00a2ef0463 (3 commits ahead of tag 4cc0dd4cb9 for Dec 9 CUDA 13.2 Docker rebuild). No image execution.",
       "release_image_metadata": {
-        "tag": "vllm/vllm-openai:v0.34.0",
-        "retrieved_at": "2026-11-20T19:01:24Z",
-        "last_updated": "2026-11-16T22:23:01.54028Z",
-        "index_digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
-        "platform_manifests": [
-          {
-            "digest": "sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484",
-            "platform": {
-              "architecture": "amd64",
-              "os": "linux"
-            }
-          },
-          {
-            "digest": "sha256:e40eb98263fa13418dda684147d73e8ec4a2b0e056a37e955dc189cd1b11dd16",
-            "platform": {
-              "architecture": "arm64",
-              "os": "linux"
-            }
-          }
-        ],
+        "tag": "vllm/vllm-openai:v0.35.0",
+        "index_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+        "last_updated": "2026-12-09T09:36:04Z",
+        "oci_build_commit": "e16080dbffc222034c85eb8cc0bcce00a2ef0463",
         "source_ids": [
-          "V034-IMAGE"
-        ],
-        "image_layers_downloaded": false,
-        "image_config_inspected": false,
-        "binary_executed": false,
-        "source_provenance_attested": false
+          "D09-VLLM-V035-IMG",
+          "D09-VLLM-V035-OCI"
+        ]
       },
       "latest_release_page_recheck": {
-        "retrieved_at": "2026-11-20T19:06:39Z",
-        "resolved_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-        "source_id": "V034-LATEST",
-        "scope": "Latest release identity returned by the official GitHub API."
+        "checked_at": "2026-12-09T17:51:59Z",
+        "release": "v0.35.0",
+        "source_id": "D09-VLLM-V035-REL"
       },
       "release_metadata_rechecks": [
         {
@@ -438,37 +432,20 @@
         }
       ],
       "latest_stable_recheck": {
-        "checked_on": "2026-11-20",
-        "release": "v0.34.0",
-        "release_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-        "source_id": "V034-RELEASE",
-        "scope": "November 20 selected source and release notes. The upstream tag, PyPI release, CUDA wheel indexes, branch head and registry metadata identify separate artifacts."
+        "checked_at": "2026-12-09T17:51:59Z",
+        "release": "v0.35.0",
+        "release_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+        "source_id": "D09-VLLM-V035-REL"
       },
       "stable_image_metadata_recheck": {
-        "source_id": "V034-IMAGE",
-        "retrieved_at": "2026-11-20T19:01:24Z",
-        "response_sha256": "eb81cc32a874e07510bef4450009e8ddc4e10c2c79d12c4fadc508b4b25e44f4",
-        "scope": "The November 20 tag check identified the registry index. The later linux/amd64 check verified the linked image config and its source and CUDA labels.",
-        "digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
-        "platforms": [
-          {
-            "os": "linux",
-            "architecture": "amd64",
-            "digest": "sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484"
-          },
-          {
-            "os": "linux",
-            "architecture": "arm64",
-            "digest": "sha256:e40eb98263fa13418dda684147d73e8ec4a2b0e056a37e955dc189cd1b11dd16"
-          }
-        ],
-        "amd64_configuration": {
-          "configuration_digest": "sha256:0372147e2b3daa1baa5c6aa9b90ae5de2f926e25742650f91fa24dbca9cc645a",
-          "source_revision_label": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-          "cuda_version_env": "13.0.2",
-          "retrieved_at": "2026-11-20T19:33:01Z",
-          "source_id": "N20-V-OCI-STABLE"
-        }
+        "checked_at": "2026-12-09T17:51:59Z",
+        "tag": "vllm/vllm-openai:v0.35.0",
+        "index_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+        "oci_build_commit": "e16080dbffc222034c85eb8cc0bcce00a2ef0463",
+        "source_ids": [
+          "D09-VLLM-V035-IMG",
+          "D09-VLLM-V035-OCI"
+        ]
       },
       "benchmark_insights_review": {
         "checked_at": "2026-10-26T18:00:13.245Z",
@@ -537,20 +514,20 @@
     {
       "key": "sglang",
       "repo": "https://github.com/sgl-project/sglang.git",
-      "release": "v0.5.23",
-      "release_published_at": "2026-11-02T22:14:10Z",
-      "inspected_ref": "297e54fd105e974cdf401e5b4d20253a22c16f90",
-      "commit_date": "2026-10-29T05:22:02Z",
+      "release": "v1.0.0",
+      "release_published_at": "2026-12-04T22:25:32Z",
+      "inspected_ref": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+      "commit_date": "2026-11-30T22:13:14Z",
       "nightly_artifact_verified": false,
-      "image_digest": "sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+      "image_digest": "sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97",
       "release_prerelease": false,
-      "release_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
-      "release_checked_at": "2026-11-20T19:02:15+00:00",
+      "release_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+      "release_checked_at": "2026-12-09T17:51:59Z",
       "latest_branch": "main",
-      "latest_branch_ref": "9fc0e2a6ba197f19f00165327adbb7c48cdf8281",
-      "latest_branch_commit_date": "2026-11-20T18:53:25Z",
-      "latest_branch_checked_at": "2026-11-20T19:01:08+00:00",
-      "source_review_scope": "November 20 selected stable and main implementation and cookbook cells. See reports/sglang-2026-11-20.md.",
+      "latest_branch_ref": "f0707d2d2e98678a14206ce34abf7193644cd272",
+      "latest_branch_commit_date": "2026-12-09T13:14:40Z",
+      "latest_branch_checked_at": "2026-12-09T17:51:59Z",
+      "source_review_scope": "v1.0.0 release notes and srt/models inspection (neither inkling2.py, mistral_large_4.py, nor Qwen4MoeForConditionalGeneration in v1.0.0 tag; inkling2.py merged on main via PR #51926; mistral_large_4.py merged on main via PR #47271; Qwen4MoeForConditionalGeneration in open PR #55182 and lmsysorg/sglang:qwen4). See reports/dec-2026-engine-and-model-refresh.md.",
       "prior_branch_observations": [
         {
           "latest_branch": "main",
@@ -641,9 +618,16 @@
           "latest_branch_commit_date": "2026-11-06T08:22:25Z",
           "latest_branch_checked_at": "2026-11-06T08:25:00Z",
           "latest_branch_source_id": "RR-GM-SGLANG-MAIN"
+        },
+        {
+          "latest_branch": "main",
+          "latest_branch_ref": "9fc0e2a6ba197f19f00165327adbb7c48cdf8281",
+          "latest_branch_commit_date": "2026-11-20T18:53:25Z",
+          "latest_branch_checked_at": "2026-11-20T19:01:08+00:00",
+          "latest_branch_source_id": "N20-S-MAIN"
         }
       ],
-      "release_tag_object": "7df5dd09bc2f0e7e1509a1f7c2a40dff00ad8a01",
+      "release_tag_object": "c7703591a5ac4b77e5d3b28ade902ee0458b2f71",
       "expanded_source_review": {
         "selected_ref": "4e0609ea277d09393d752fcb79181e3416d94c56",
         "checked_at": "2026-10-15T22:38:42.878432+00:00",
@@ -656,8 +640,8 @@
         "scope": "Selected cache/configuration/scheduler and model-specific source; no binary or whole-tree certification",
         "review_completed_at": "2026-10-16T09:09:05.186135+00:00"
       },
-      "latest_branch_source_id": "RR-GM-SGLANG-MAIN",
-      "release_source_id": "RR-GM-SGLANG-RELEASE",
+      "latest_branch_source_id": "D09-SGLANG-MAIN",
+      "release_source_id": "D09-SGLANG-V100-REL",
       "attention_precision_review": {
         "release_ref": "e00930c5489053f26d86b179cee0d087f846acbb",
         "scope": "Selected attention factories, attention compatibility hook and cache dtype definitions; current main is metadata-only for this addition",
@@ -819,32 +803,19 @@
         ],
         "binary_executed": false
       },
-      "image_digest_scope": "Registry index, linux/amd64 manifest and immutable image configuration. Source revision and CUDA version are build metadata. Runtime behavior on the installed platform is untested.",
+      "image_digest_scope": "lmsysorg/sglang:v1.0.0 OCI config inspected 2026-12-09: index sha256:02dea624... (pushed 2026-12-01T05:11Z, tag created 2026-12-01T00:44Z) has ai.sglang.build.commit=168f85b3a1d85935da845cef2dd7fdd777329db1 (exact v1.0.0 tag); v1.0.0-runtime (sha256:3770a68e..., pushed 2026-12-04T01:02Z) has ai.sglang.build.commit=ab0e3e13a68280917f0611a4b17638de08155786 (1 commit ahead restoring runtime workflow); inkling-2-mini (sha256:efac853b...) has ai.sglang.build.commit=03fde9cc392a5f84a54a365635ffed0061cdf1b8 (Nov 20 nightly).",
       "release_image_metadata": {
-        "tag": "lmsysorg/sglang:v0.5.23",
-        "retrieved_at": "2026-11-20T19:02:15+00:00",
-        "index_digest": "sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
-        "platform_manifests": [
-          {
-            "digest": "sha256:f7876bef696ccf9cf75a2bf7ccb82970f5fac577f082fb8ca95c9a59d2160eb5",
-            "platform": {
-              "os": "linux",
-              "architecture": "amd64"
-            }
-          },
-          {
-            "digest": "sha256:7f132b890eb6d55f6a8ded87f85e359434878d0fb7f6758582cf759ffb35b5d8",
-            "platform": {
-              "os": "linux",
-              "architecture": "arm64"
-            }
-          }
-        ],
+        "tag": "lmsysorg/sglang:v1.0.0",
+        "index_digest": "sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97",
+        "last_updated": "2026-12-01T05:11:51Z",
+        "oci_build_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+        "runtime_tag_index_digest": "sha256:3770a68e212566200004d4f526fc1d518762a59f281e83817b8e1220a61ebec0",
+        "runtime_tag_oci_build_commit": "ab0e3e13a68280917f0611a4b17638de08155786",
         "source_ids": [
-          "S0523-IMAGE"
-        ],
-        "image_layers_downloaded": false,
-        "source_provenance_attested": false
+          "D09-SGLANG-V100-IMG",
+          "D09-VLLM-V035-OCI",
+          "D09-SGLANG-V100-TAG"
+        ]
       },
       "followup_metadata_observations": [
         {
@@ -859,49 +830,21 @@
         }
       ],
       "latest_stable_recheck": {
-        "checked_on": "2026-11-20",
-        "release": "v0.5.23",
-        "release_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
-        "release_tag_object": "7df5dd09bc2f0e7e1509a1f7c2a40dff00ad8a01",
-        "release_published_at": "2026-11-02T22:14:10Z",
-        "release_prerelease": false,
-        "source_id": "RR-GM-SGLANG-RELEASE",
-        "source_ids": [
-          "RR-GM-SGLANG-RELEASE",
-          "N20-S-RELEASE-LIST",
-          "N20-S-PYPI",
-          "S0523-TAG",
-          "N20-S-REF"
-        ],
-        "previous_release": "v0.5.22",
-        "previous_release_commit": "baa9befa381511cd4d56f83980951e5a45fffc6d"
+        "checked_at": "2026-12-09T17:51:59Z",
+        "release": "v1.0.0",
+        "release_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+        "release_tag_object": "c7703591a5ac4b77e5d3b28ade902ee0458b2f71",
+        "source_id": "D09-SGLANG-V100-REL"
       },
       "stable_image_metadata_recheck": {
-        "tag": "v0.5.23",
-        "digest": "sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
-        "last_updated": "2026-10-30T01:46:51.58698Z",
-        "platforms": [
-          {
-            "os": "linux",
-            "architecture": "amd64",
-            "digest": "sha256:f7876bef696ccf9cf75a2bf7ccb82970f5fac577f082fb8ca95c9a59d2160eb5"
-          },
-          {
-            "os": "linux",
-            "architecture": "arm64",
-            "digest": "sha256:7f132b890eb6d55f6a8ded87f85e359434878d0fb7f6758582cf759ffb35b5d8"
-          }
-        ],
-        "retrieved_at": "2026-11-20T19:02:15+00:00",
-        "source_id": "S0523-IMAGE",
-        "latest_alias_digest": "sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
-        "amd64_configuration": {
-          "configuration_digest": "sha256:f3a303d4028dc4597e312c96ada28fa19509f46559601a94e89dc630ac1ef152",
-          "source_revision_label": "297e54fd105e974cdf401e5b4d20253a22c16f90",
-          "cuda_version_env": "13.0.3",
-          "retrieved_at": "2026-11-20T19:33:01Z",
-          "source_id": "N20-S-OCI-STABLE"
-        }
+        "checked_at": "2026-12-09T17:51:59Z",
+        "tag": "lmsysorg/sglang:v1.0.0",
+        "index_digest": "sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97",
+        "oci_build_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+        "source_ids": [
+          "D09-SGLANG-V100-IMG",
+          "D09-VLLM-V035-OCI"
+        ]
       },
       "benchmark_insights_review": {
         "checked_at": "2026-10-26T18:00:13.193Z",
@@ -973,7 +916,7 @@
       "image_digest": null,
       "release_prerelease": false,
       "release_commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
-      "release_checked_at": "2026-11-20T19:03:09+00:00",
+      "release_checked_at": "2026-12-09T17:51:59Z",
       "latest_branch": "master",
       "latest_branch_ref": "30da28a7b26041f396736276f4e66d7a97009c60",
       "latest_branch_commit_date": "2026-11-20T09:37:44Z",
@@ -1124,7 +1067,9 @@
         "branch_source_inspected": false,
         "binary_executed": false,
         "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification."
-      }
+      },
+      "latest_prerelease": "v0.22.0-rc0",
+      "latest_prerelease_published_at": "2026-11-28T01:16:36Z"
     },
     {
       "key": "guidellm",
@@ -6133,9 +6078,74 @@
           "scope": "Current head and immutable README/configuration; no weight-payload identity or runtime qualification."
         }
       ]
+    },
+    {
+      "hf_id": "thinkingmachines/Inkling-2-Mini",
+      "model_key": "inkling-2-mini",
+      "variant": "native",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "listed_weight_file_bytes": 20161820584,
+      "checked_at": "2026-12-09T15:30:00+00:00",
+      "source_ids": [
+        "inkling-2-mini-CARD",
+        "inkling-2-mini-CFG",
+        "inkling-2-mini-QCFG",
+        "inkling-2-mini-TREE"
+      ]
+    },
+    {
+      "hf_id": "Qwen/Qwen4-35B-A3B",
+      "model_key": "qwen4-35b-a3b",
+      "variant": "bf16",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "listed_weight_file_bytes": 113646722552,
+      "checked_at": "2026-12-09T15:30:00+00:00",
+      "source_ids": [
+        "qwen4-35b-a3b-CARD",
+        "qwen4-35b-a3b-CFG",
+        "qwen4-35b-a3b-TREE"
+      ]
+    },
+    {
+      "hf_id": "Qwen/Qwen4-35B-A3B-FP8",
+      "model_key": "qwen4-35b-a3b",
+      "variant": "fp8",
+      "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+      "listed_weight_file_bytes": 60165780266,
+      "checked_at": "2026-12-09T15:30:00+00:00",
+      "source_ids": [
+        "qwen4-35b-a3b-FP8-CARD",
+        "qwen4-35b-a3b-FP8-CFG",
+        "qwen4-35b-a3b-FP8-TREE"
+      ]
+    },
+    {
+      "hf_id": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "model_key": "qwen4-35b-a3b",
+      "variant": "radixark-nvfp4",
+      "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "listed_weight_file_bytes": 46877915780,
+      "checked_at": "2026-12-09T15:30:00+00:00",
+      "source_ids": [
+        "qwen4-35b-a3b-RADIXARK-NVFP4-CARD",
+        "qwen4-35b-a3b-RADIXARK-NVFP4-TREE"
+      ]
+    },
+    {
+      "hf_id": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "model_key": "qwen4-35b-a3b",
+      "variant": "draft-dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "listed_weight_file_bytes": 790326352,
+      "checked_at": "2026-12-09T15:30:00+00:00",
+      "source_ids": [
+        "qwen4-35b-a3b-RADIXARK-DFLASH2-CARD",
+        "qwen4-35b-a3b-RADIXARK-DFLASH2-CFG",
+        "qwen4-35b-a3b-RADIXARK-DFLASH2-TREE"
+      ]
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node.",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2.",
   "development_controller_metadata_observations": [
     {
       "id": "KEXP-DEVIMAGE",
@@ -7411,5 +7421,520 @@
       "scope": "Later low-precision FA4 source; initial MXFP8 release-candidate restrictions, not qualified vLLM integration",
       "binary_executed": false
     }
-  ]
+  ],
+  "academy_channel_observation": {
+    "observed_at": "2026-12-07T14:15:56.212075+00:00",
+    "scope": "Upstream metadata for the French Academy. The November per-model compatibility and image reviews retain their dated scope. Installed cluster versions were not supplied.",
+    "projects": [
+      {
+        "name": "vLLM",
+        "stable": {
+          "tag": "v0.34.0",
+          "published_at": "2026-11-16T23:22:00Z",
+          "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+          "source_ids": [
+            "V034-LATEST",
+            "AC-TAG-vLLM"
+          ]
+        },
+        "development_branch": {
+          "branch": "main",
+          "commit": "6c22c50e23c20b2fe80ee912246b2e1a377a91ec",
+          "source_id": "V034-MAIN"
+        },
+        "development_artifact": {
+          "listing_source_id": "V034-WHEELS",
+          "example_listed_wheel": "vllm-0.34.0rc1.dev156+g4e3463c87-cp38-abi3-manylinux_2_28_x86_64.whl",
+          "scope": "Advertised filename in the queried CUDA 13.0 index. Metadata only."
+        }
+      },
+      {
+        "name": "SGLang",
+        "stable": {
+          "tag": "v1.0.0",
+          "published_at": "2026-12-04T22:25:32Z",
+          "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+          "source_ids": [
+            "muse-glimmer-30b-S-LATEST",
+            "AC-TAG-SGLang"
+          ]
+        },
+        "development_branch": {
+          "branch": "main",
+          "commit": "9b73353868d303ff2fa7882c7f7fe844254bb860",
+          "source_id": "TOPR-S-HEAD"
+        },
+        "development_artifact": {
+          "listing_source_id": "TOPR-S-WHEELS",
+          "example_listed_wheel": "sglang-1.0.1.dev20261207+g2d0875fb4a-cp312-cp312-manylinux_2_39_x86_64.whl",
+          "scope": "Advertised filename in the queried CUDA 13.0 index. Metadata only."
+        }
+      },
+      {
+        "name": "KServe",
+        "stable": {
+          "tag": "v0.21.0",
+          "published_at": "2026-09-25T17:04:20Z",
+          "commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+          "source_ids": [
+            "KS20-RELEASE",
+            "AC-TAG-KServe"
+          ]
+        },
+        "development_branch": {
+          "branch": "master",
+          "commit": "50272e868428b1062c4427415c2b41cec105ba81",
+          "source_id": "KS20-MASTER-REF"
+        },
+        "development_artifact": {
+          "source_id": "AC-KS-CONTROLLER-PUBLISH",
+          "scope": "Master push publishes the mutable latest controller tag. The workflow does not identify a qualified nightly serving stack."
+        }
+      }
+    ],
+    "subsequent_branch_check": {
+      "V034-MAIN": {
+        "observed_at": "2026-12-07T16:46:09.653650+00:00",
+        "commit": "72e544e17c2521c74cf77c5cbe19ef5f27b1f6d2",
+        "response_sha256": "ac68dc9f54bbecc14f06c0d3fe842bc5eca1de273a81afe9a2b5d3220f75f995"
+      },
+      "TOPR-S-HEAD": {
+        "observed_at": "2026-12-07T16:46:09.667147+00:00",
+        "commit": "8c64c435cdcc5aba98bf384ae1a36c8ddb31eb67",
+        "response_sha256": "579a6de074dd8d185c01a032592bed890e1a5ee01209bd30a9d95d442ab5fbe0"
+      },
+      "KS20-MASTER-REF": {
+        "observed_at": "2026-12-07T16:46:09.701047+00:00",
+        "commit": "f924ecee2f9a066fe30c51521202cbb9b0522374",
+        "response_sha256": "48c64380e7ed3117648f03768954aeb0d580b276b6e0340b8733e2c1f3b8e579"
+      }
+    }
+  },
+  "academy_model_metadata_observation": {
+    "scope": "December 7 comparison of the 12 native publisher configurations and README files at the atlas revisions and observed Hub heads. Checksums cover these files only. The Academy maps use the pinned revisions.",
+    "models": {
+      "kimi-k3": {
+        "config_source_id": "kimi-k3-CFG",
+        "card_source_id": "kimi-k3-CARD",
+        "artifact": "moonshotai/Kimi-K3",
+        "atlas_revision": "f831ab66814297da540d832a5235f8e904f29d06",
+        "observed_head": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
+        "checked_at": "2026-12-07T14:21:19.414347+00:00",
+        "pinned_config_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+        "head_config_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+        "pinned_readme_sha256": "57de265b5842dfa465c6e73b368b0e15a89b8793b5450528dad577da202cc6fe",
+        "head_readme_sha256": "466acd9fc8428e5a8522694bfe4969351ec547dc1ba29ee3735743d0f1cd2fc9"
+      },
+      "kimi-k3.1-pro": {
+        "config_source_id": "kimi-k3.1-pro-CFG",
+        "card_source_id": "kimi-k3.1-pro-CARD",
+        "artifact": "moonshotai/Kimi-K3.1-Pro",
+        "atlas_revision": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
+        "observed_head": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+        "checked_at": "2026-12-07T14:21:19.410257+00:00",
+        "pinned_config_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+        "head_config_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+        "pinned_readme_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
+        "head_readme_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085"
+      },
+      "glm-5.3": {
+        "config_source_id": "glm-5.3-CFG",
+        "card_source_id": "glm-5.3-CARD",
+        "artifact": "zai-org/GLM-5.3",
+        "atlas_revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "observed_head": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "checked_at": "2026-12-07T14:21:19.402893+00:00",
+        "pinned_config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "head_config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "pinned_readme_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
+        "head_readme_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf"
+      },
+      "glm-5.3-flash": {
+        "config_source_id": "glm-5.3-flash-CFG",
+        "card_source_id": "glm-5.3-flash-CARD",
+        "artifact": "zai-org/GLM-5.3-Flash",
+        "atlas_revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "observed_head": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "checked_at": "2026-12-07T14:21:19.405300+00:00",
+        "pinned_config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "head_config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "pinned_readme_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
+        "head_readme_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02"
+      },
+      "deepseek-v4-flash-0731": {
+        "config_source_id": "deepseek-v4-flash-0731-CFG",
+        "card_source_id": "deepseek-v4-flash-0731-CARD",
+        "artifact": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "atlas_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+        "observed_head": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+        "checked_at": "2026-12-07T14:21:19.393456+00:00",
+        "pinned_config_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+        "head_config_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+        "pinned_readme_sha256": "252acafdc9204d0dba3fde1b0a93d71cd1664a4ceadfe222b60117ed0ccc56ff",
+        "head_readme_sha256": "252acafdc9204d0dba3fde1b0a93d71cd1664a4ceadfe222b60117ed0ccc56ff"
+      },
+      "deepseek-v4.1-flash-1017": {
+        "config_source_id": "deepseek-v4.1-flash-1017-CFG",
+        "card_source_id": "deepseek-v4.1-flash-1017-CARD",
+        "artifact": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "atlas_revision": "1bae0e1088993b9b82de08f59de5be5a34e42170",
+        "observed_head": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "checked_at": "2026-12-07T14:21:19.400648+00:00",
+        "pinned_config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "head_config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "pinned_readme_sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a",
+        "head_readme_sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a"
+      },
+      "qwen3.8-27b": {
+        "config_source_id": "qwen3.8-27b-CFG",
+        "card_source_id": "qwen3.8-27b-CARD",
+        "artifact": "Qwen/Qwen3.8-27B",
+        "atlas_revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+        "observed_head": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "checked_at": "2026-12-07T14:21:19.419078+00:00",
+        "pinned_config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+        "head_config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+        "pinned_readme_sha256": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
+        "head_readme_sha256": "7c24f46af1e0024e6ce9b799df6f4865f9200acf3b6f92b6530c37248cc9e821"
+      },
+      "qwen3.8-flash-next": {
+        "config_source_id": "qwen3.8-flash-next-CFG",
+        "card_source_id": "qwen3.8-flash-next-CARD",
+        "artifact": "Qwen/Qwen3.8-Flash-Next",
+        "atlas_revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540",
+        "observed_head": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+        "checked_at": "2026-12-07T14:21:19.419123+00:00",
+        "pinned_config_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+        "head_config_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+        "pinned_readme_sha256": "35ca37ccc366f1ba478dab33841a2c0c18ce53fd62f291ca05341f7728b225b2",
+        "head_readme_sha256": "5c151489c5de6ba51318e5e03d9ffb80622f118b37e7af550a6c174c5a9fe104"
+      },
+      "gemma-4-31b-it": {
+        "config_source_id": "gemma-4-31b-it-CFG",
+        "card_source_id": "gemma-4-31b-it-CARD",
+        "artifact": "google/gemma-4-31B-it",
+        "atlas_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "observed_head": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "checked_at": "2026-12-07T14:21:19.406741+00:00",
+        "pinned_config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "head_config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "pinned_readme_sha256": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b",
+        "head_readme_sha256": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b"
+      },
+      "mistral-medium-3.5": {
+        "config_source_id": "mistral-medium-3.5-CFG",
+        "card_source_id": "mistral-medium-3.5-CARD",
+        "artifact": "mistralai/Mistral-Medium-3.5-128B",
+        "atlas_revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab",
+        "observed_head": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "checked_at": "2026-12-07T14:21:19.395226+00:00",
+        "pinned_config_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
+        "head_config_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
+        "pinned_readme_sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465",
+        "head_readme_sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465"
+      },
+      "mistral-large-4": {
+        "config_source_id": "mistral-large-4-CFG",
+        "card_source_id": "mistral-large-4-CARD",
+        "artifact": "mistralai/Mistral-Large-4-1T-A52B",
+        "atlas_revision": "af26e7869af601441d5cdf75a1272469ddc3d059",
+        "observed_head": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "checked_at": "2026-12-07T14:21:19.409524+00:00",
+        "pinned_config_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+        "head_config_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+        "pinned_readme_sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c",
+        "head_readme_sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c"
+      },
+      "muse-glimmer-30b": {
+        "config_source_id": "muse-glimmer-30b-CFG",
+        "card_source_id": "muse-glimmer-30b-CARD",
+        "artifact": "meta-models/Muse-Glimmer-30B",
+        "atlas_revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+        "observed_head": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+        "checked_at": "2026-12-07T14:21:19.402934+00:00",
+        "pinned_config_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+        "head_config_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+        "pinned_readme_sha256": "2ba646dcbe5b3b97daedc59e64ef19505312fa99b6598cacc0b82d93f4d74163",
+        "head_readme_sha256": "2ba646dcbe5b3b97daedc59e64ef19505312fa99b6598cacc0b82d93f4d74163"
+      }
+    }
+  },
+  "inference_execution_review": {
+    "observed_at": "2026-12-07T18:18:07+00:00",
+    "scope": "Source review of request routing, engine scheduling and GPU execution for the Academy. Upstream channels and Dynamo build defaults are distinct from installed KServe resources and images.",
+    "projects": [
+      {
+        "project": "vLLM",
+        "stable": {
+          "source_id": "V034-LATEST",
+          "tag": "v0.34.0",
+          "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+          "published_at": "2026-11-16T23:22:00Z"
+        },
+        "development_branch": {
+          "source_id": "V034-MAIN",
+          "name": "main",
+          "commit": "3b3ffc977c2acdaebfd3b02ac61ad88584266408"
+        },
+        "development_artifact": {
+          "source_id": "V034-WHEELS",
+          "listing_sha256": "a5e9b2deca42216ad210a5925a599ad63260903a2cc7699d995d2074d109c353",
+          "sample_listed_wheel": "vllm-0.34.0rc1.dev156+g4e3463c87-cp38-abi3-manylinux_2_28_x86_64.whl",
+          "scope": "One item in the CUDA 13.0 development wheel listing. Metadata only."
+        }
+      },
+      {
+        "project": "SGLang",
+        "stable": {
+          "source_id": "muse-glimmer-30b-S-LATEST",
+          "tag": "v1.0.0",
+          "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+          "published_at": "2026-12-04T22:25:32Z"
+        },
+        "development_branch": {
+          "source_id": "TOPR-S-HEAD",
+          "name": "main",
+          "commit": "3444d7b4731f53a419a0beff57283da4ebfb9819"
+        },
+        "development_artifact": {
+          "source_id": "TOPR-S-WHEELS",
+          "listing_sha256": "31b8a029878577c1af64758bf545fca9848aef2221337f5f670f42999159f7f5",
+          "sample_listed_wheel": "sglang-1.0.1.dev20261207+g2d0875fb4a-cp312-cp312-manylinux_2_39_x86_64.whl",
+          "scope": "One item in the CUDA 13.0 development wheel listing. Metadata only."
+        }
+      },
+      {
+        "project": "NVIDIA Dynamo",
+        "stable": {
+          "source_id": "ACA-EXEC-DYNAMO-RELEASE",
+          "tag": "v1.7.1",
+          "commit": "c3420db28514c60335e7bb1dc514f084bf2c51c3",
+          "published_at": "2026-12-04T02:46:11Z"
+        },
+        "development_branch": {
+          "source_id": "ACA-EXEC-DYNAMO-MAIN",
+          "name": "main",
+          "commit": "41e1e337e06a184950dd57cfb0ff11f909537dd8"
+        },
+        "development_artifact": {
+          "source_id": "ACA-EXEC-DYNAMO-NIGHTLY",
+          "scope": "Source workflow for scheduled development CI; this does not identify a released serving image."
+        }
+      },
+      {
+        "project": "KServe",
+        "stable": {
+          "source_id": "KS20-RELEASE",
+          "tag": "v0.21.0",
+          "commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+          "published_at": "2026-09-25T17:04:20Z"
+        },
+        "development_branch": {
+          "source_id": "KS20-MASTER-REF",
+          "name": "master",
+          "commit": "f924ecee2f9a066fe30c51521202cbb9b0522374"
+        },
+        "development_artifact": {
+          "source_id": "ACA-EXEC-KSERVE-BUILD",
+          "scope": "Controller publication workflow on master. Controller and serving runtime artifacts are separate."
+        }
+      }
+    ],
+    "dynamo_worker_build_defaults": {
+      "dynamo": "v1.7.1",
+      "gpu_context": "CUDA 13.0",
+      "vllm": "v0.33.0",
+      "sglang": "v0.5.23",
+      "source_ids": [
+        "ACA-EXEC-DYNAMO-RELEASE",
+        "ACA-EXEC-DYNAMO-BUILD"
+      ],
+      "scope": "Published build context. Actual image contents and local deployment unverified."
+    }
+  },
+  "academy_edge_execution_review": {
+    "observed_on": "2026-12-07",
+    "scope": "Identities for the Academy lessons on conditional memory, local inference, graph partitioning and GPU networking. The tested local archive ran on Apple M5 Pro. NPU and fabric examples describe published profiles, source inspection and calculations.",
+    "engram": {
+      "paper": {
+        "source_id": "ACA-EDGE-ENGRAM-PAPER",
+        "revision": "arXiv:2601.07372v2"
+      },
+      "author_demonstration": {
+        "source_id": "ENGRAM-AUTHORS-DEMO",
+        "revision": "fb7f84a21f91223715394a33a1dc24bbfb7f788e"
+      },
+      "checkpoint_sample": {
+        "source_id": "ACA-EDGE-ENGRAM-1017-ROWS",
+        "revision": "1bae0e1088993b9b82de08f59de5be5a34e42170",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "hub_main_observed": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "verification": "Partial payload of the pinned revision, zero-based layer 1, bigram heads 0 and 1."
+      }
+    },
+    "llama.cpp": {
+      "release": {
+        "source_id": "ACA-EDGE-LLAMA-RELEASE",
+        "revision": "1579b02545274244eb159d204218d8dfab37baf0",
+        "tag": "v1.1.1"
+      },
+      "development_branch": {
+        "name": "master",
+        "commit": "5c28615b8266246ce5859320fad5ca622682e4aa",
+        "url": "https://github.com/ggml-org/llama.cpp/commit/5c28615b8266246ce5859320fad5ca622682e4aa"
+      },
+      "tested_archive": {
+        "source_id": "ACA-EDGE-LLAMA-BUILD",
+        "revision": "1579b02545274244eb159d204218d8dfab37baf0",
+        "tag": "b12977",
+        "asset_sha256": "3eca6041c3a4e1a42c56136c34b88c55f5dc52028b8947f3e688548de1d7b1c9"
+      },
+      "gguf_specification": {
+        "source_id": "ACA-EDGE-GGUF-SPEC",
+        "revision": "4b326040f9303c302abf1ab9703261be2286b167"
+      },
+      "sample_model": {
+        "source_id": "ACA-EDGE-GGUF-STORIES",
+        "revision": "499bc8821c6b12b4e53c5bffcb21ec206f212d81",
+        "model": "ggml-org/models-moved",
+        "path": "tinyllamas/stories260K.gguf",
+        "sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
+      }
+    },
+    "qualcomm_reference": {
+      "onnxruntime_qnn_ep": {
+        "source_id": "ACA-EDGE-QNN-RELEASE",
+        "tag": "v2.8.0",
+        "commit": "6c9a5e22a795d1576e056a73751a0f2f39d06894"
+      },
+      "windows_arm64_example": {
+        "onnxruntime": "1.29.0",
+        "qairt": "2.52.0"
+      }
+    },
+    "nccl_transport_source": {
+      "source_id": "ACA-EDGE-RDMA-NCCL-NET",
+      "revision": "b91894bd5b190c874d98a017f93f5daa515b65d0",
+      "tag": "v2.29.7-1"
+    },
+    "serving_channels_observed_at": "2026-12-07T21:11:08+00:00",
+    "serving_channels": [
+      {
+        "project": "vLLM",
+        "stable": {
+          "source_id": "V034-LATEST",
+          "tag": "v0.34.0",
+          "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+          "published_at": "2026-11-16T23:22:00Z"
+        },
+        "development_branch": {
+          "source_id": "V034-MAIN",
+          "name": "main",
+          "commit": "ad1d7b40531aad1947864300a96edcfa13918985"
+        },
+        "development_artifact": {
+          "source_id": "V034-WHEELS",
+          "listing_sha256": "a5e9b2deca42216ad210a5925a599ad63260903a2cc7699d995d2074d109c353",
+          "sample_listed_wheel": "vllm-0.34.0rc1.dev156+g4e3463c87-cp38-abi3-manylinux_2_28_x86_64.whl",
+          "scope": "One item in the CUDA 13.0 development wheel listing. Metadata only."
+        }
+      },
+      {
+        "project": "SGLang",
+        "stable": {
+          "source_id": "muse-glimmer-30b-S-LATEST",
+          "tag": "v1.0.0",
+          "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+          "published_at": "2026-12-04T22:25:32Z"
+        },
+        "development_branch": {
+          "source_id": "TOPR-S-HEAD",
+          "name": "main",
+          "commit": "7623e374c41fda7de826adc57b8f5ae558e262c4"
+        },
+        "development_artifact": {
+          "source_id": "TOPR-S-WHEELS",
+          "listing_sha256": "31b8a029878577c1af64758bf545fca9848aef2221337f5f670f42999159f7f5",
+          "sample_listed_wheel": "sglang-1.0.1.dev20261207+g2d0875fb4a-cp312-cp312-manylinux_2_39_x86_64.whl",
+          "scope": "One item in the CUDA 13.0 development wheel listing. Metadata only."
+        }
+      },
+      {
+        "project": "KServe",
+        "stable": {
+          "source_id": "KS20-RELEASE",
+          "tag": "v0.21.0",
+          "commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+          "published_at": "2026-09-25T17:04:20Z"
+        },
+        "development_branch": {
+          "source_id": "KS20-MASTER-REF",
+          "name": "master",
+          "commit": "49006bdab984ea5f59366939e74fb6d86e85f0da"
+        },
+        "development_artifact": {
+          "source_id": "ACA-EDGE-KSERVE-DEV-WORKFLOW",
+          "scope": "Controller publication workflow on master. Controller and serving runtime artifacts are separate."
+        }
+      }
+    ]
+  },
+  "december_9_channel_observation": {
+    "observed_at": "2026-12-09T17:51:59Z",
+    "vllm_stable": {
+      "tag": "v0.35.0",
+      "commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "commit_date": "2026-12-07T07:29:15Z",
+      "published_at": "2026-12-08T11:07:57Z",
+      "image_index_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+      "oci_build_commit": "e16080dbffc222034c85eb8cc0bcce00a2ef0463"
+    },
+    "vllm_main": {
+      "commit": "090fad9329d3b2bf244685728ff1edcb8eb4076e",
+      "commit_date": "2026-12-09T17:41:39Z",
+      "qwen4_pr_merge": "937ab3837e9b19af5e79681c800e3c2edd3920e5",
+      "qwen4_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+    },
+    "sglang_stable": {
+      "tag": "v1.0.0",
+      "tag_object": "c7703591a5ac4b77e5d3b28ade902ee0458b2f71",
+      "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+      "commit_date": "2026-11-30T22:13:14Z",
+      "published_at": "2026-12-04T22:25:32Z",
+      "image_index_digest": "sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97",
+      "image_oci_build_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+      "runtime_image_index_digest": "sha256:3770a68e212566200004d4f526fc1d518762a59f281e83817b8e1220a61ebec0",
+      "runtime_image_oci_build_commit": "ab0e3e13a68280917f0611a4b17638de08155786"
+    },
+    "sglang_main": {
+      "commit": "f0707d2d2e98678a14206ce34abf7193644cd272",
+      "commit_date": "2026-12-09T13:14:40Z",
+      "inkling2_pr_merge": "48177212585eeaabca4db7e434c00a9c8a7ae604",
+      "inkling2_image_digest": "sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de",
+      "inkling2_image_oci_build_commit": "03fde9cc392a5f84a54a365635ffed0061cdf1b8",
+      "mistral_large_4_pr_merge": "1a4459760000d4858b097537cd64127289f4f25b",
+      "qwen4_open_pr": 55182,
+      "qwen4_open_pr_status": "open (unmerged)",
+      "qwen4_open_pr_head": "0603a611f81edc21d3d639568a9bde063f35926d",
+      "qwen4_open_pr_updated_utc": "2026-12-09T15:56:53Z",
+      "qwen4_image_digest": "sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd"
+    },
+    "kserve": {
+      "stable": "v0.21.0",
+      "prerelease": "v0.22.0-rc0",
+      "cluster_installed_version": "unknown"
+    },
+    "dynamo": {
+      "stable": "v1.7.1",
+      "main_commit": "32dd630fe4",
+      "main_commit_date": "2026-12-09T17:34:46Z",
+      "qwen4_prerelease": "v1.8.0-qwen4-35B-dev.1"
+    },
+    "aa_index": {
+      "version": "v5.0.2",
+      "effective_date": "2026-11-24",
+      "changes": "Terminal-Bench 4.1 replaces Terminal-Bench 4.0 (updated verifiers) and FrontierCode-AA 2.0 regraded with Cognition's updated trajectory scanner and LLM judge review."
+    },
+    "hf_new_model_heads_unchanged_at_reverify": true
+  }
 }

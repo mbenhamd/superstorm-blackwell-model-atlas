@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310" role="img" aria-labelledby="t d">
+  <title id="t">Compaction automatique Codex au seuil de fenêtre via /responses/compact</title>
+  <desc id="d">Quand l’historique approche le seuil auto_compact_limit (~90 % de la fenêtre), Codex appelle /responses/compact qui remplace les anciens tours par une liste réduite incluant un état de compaction latent, libérant de la marge pour la suite.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .h { font-size: 18px; font-weight: 700; }
+      .lbl { font-size: 13.5px; font-weight: 650; }
+      .sub { font-size: 12.5px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 650; }
+    </style>
+  </defs>
+  <rect width="680" height="310" fill="#fbfbf9"/>
+  <text x="24" y="32" class="h">Seuil de fenêtre atteint → compaction via /responses/compact</text>
+  <line x1="24" y1="45" x2="656" y2="45" stroke="#d5dce3" stroke-width="1"/>
+
+  <!-- Before compaction -->
+  <text x="24" y="84" class="lbl">Avant seuil (≈ 90 %)</text>
+  <rect x="24" y="96" width="632" height="40" rx="7" fill="#eef2f6" stroke="#c5cfd8"/>
+  <rect x="24" y="96" width="90" height="40" rx="7" fill="#126760"/>
+  <text x="69" y="121" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">Préfixe</text>
+  <rect x="116" y="96" width="452" height="40" rx="4" fill="#d96b60"/>
+  <text x="342" y="121" text-anchor="middle" font-size="13" font-weight="650" fill="#ffffff">Tours 1..48 · lectures de fichiers &amp; logs de tests accumulés</text>
+  <line x1="572" y1="84" x2="572" y2="148" stroke="#986119" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="578" y="88" font-size="12" font-weight="700" fill="#986119">seuil</text>
+
+  <!-- Arrow down -->
+  <path d="M340 144 V178" stroke="#514996" stroke-width="2.2"/>
+  <polygon points="334,174 346,174 340,184" fill="#514996"/>
+  <rect x="354" y="150" width="234" height="28" rx="6" fill="#eceafc" stroke="#514996"/>
+  <text x="471" y="169" text-anchor="middle" class="mono" fill="#3f377d">POST /responses/compact</text>
+
+  <!-- After compaction -->
+  <text x="24" y="206" class="lbl">Après compaction</text>
+  <rect x="24" y="218" width="632" height="40" rx="7" fill="#eef2f6" stroke="#c5cfd8"/>
+  <rect x="24" y="218" width="90" height="40" rx="7" fill="#126760"/>
+  <text x="69" y="243" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">Préfixe</text>
+  <rect x="116" y="218" width="138" height="40" rx="4" fill="#514996"/>
+  <text x="185" y="243" text-anchor="middle" font-size="12.5" font-weight="650" fill="#ffffff">Item compacté</text>
+  <rect x="256" y="218" width="92" height="40" rx="4" fill="#d7efea" stroke="#126760"/>
+  <text x="302" y="243" text-anchor="middle" font-size="12" font-weight="650" fill="#0f5a54">Queue récente</text>
+  <text x="502" y="243" text-anchor="middle" class="sub">Marge libre pour les tours suivants</text>
+
+  <text x="24" y="290" class="sub">Compromis : la compaction évite le débordement, mais décide à seuil fixe ce qui disparaît et réinitialise le cache en aval.</text>
+</svg>

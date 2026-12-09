@@ -1,0 +1,77 @@
+{
+  "diagram": {
+    "file": "figures/modeles/deepseek-v4-flash-0731.svg",
+    "title": "Le token 2051 sera-t-il lu deux fois sous des formes différentes ?",
+    "alt": "À la couche 2, les positions 2044 à 2051 contribuent à l’entrée comprimée 512. La fenêtre locale couvre les positions 1924 à 2051. L’indexeur choisit 512 entrées comprimées sur 513.",
+    "caption": "Les nombres du haut sont des positions de tokens. Ceux du cache comprimé numérotent des vecteurs. Le token 2051 figure toujours dans la fenêtre locale. L’entrée comprimée à laquelle il contribue peut aussi être lue.",
+    "regions": [
+      {
+        "label": "Former l’entrée 512",
+        "explanation": "Les huit cases couvrent deux groupes consécutifs de quatre positions. Quand le second groupe se termine, le compresseur C4 combine des projections des deux groupes et écrit un seul vecteur KV, la représentation clé-valeur que l’attention peut consulter.",
+        "box": [
+          1.4,
+          16.9,
+          46.6,
+          54.3
+        ]
+      },
+      {
+        "label": "Choisir 512 adresses",
+        "explanation": "La bande supérieure contient les 128 positions récentes. Dans la bande inférieure, les adresses 0 à 512 désignent 513 vecteurs comprimés. L’indexeur, qui classe ces adresses pour le token courant, en retient 512.",
+        "box": [
+          50.7,
+          16.9,
+          47.7,
+          54.3
+        ]
+      },
+      {
+        "label": "Réunir les deux lectures",
+        "explanation": "La couche lit la fenêtre et les adresses choisies dans une même opération d’attention. Les deux ensembles de représentations peuvent se rapporter aux mêmes tokens d’origine.",
+        "box": [
+          1.4,
+          74.0,
+          97.2,
+          22.0
+        ]
+      }
+    ],
+    "source": {
+      "id": "deepseek-v4-flash-0731-INFER-SRC",
+      "at": "Compressor.__init__ et forward (overlap, should_compress), Indexer.forward (topk), Attention.forward et get_window_topk_idxs."
+    }
+  },
+  "worked": {
+    "title": "Passer de 2 051 à 2 052 tokens dans la couche 2",
+    "assumptions": "Un seul token de texte arrive en décodage. La première position porte l’indice 0. On compte les entrées logiques de la couche cible d’indice 2 selon le code de référence.",
+    "steps": [
+      {
+        "label": "Fermer un groupe de quatre",
+        "detail": "Avec 2 051 tokens, 512 groupes sont complets et trois tokens attendent le quatrième. À la position 2051, le compresseur atteint 2 052 ÷ 4 = 513 groupes complets et écrit l’entrée d’indice 512. Aux quatre dernières positions s’ajoutent les projections du groupe précédent."
+      },
+      {
+        "label": "Classer les 513 entrées",
+        "detail": "Le nouvel élément possède aussi une clé dans l’index. Pour ce token, l’indexeur attribue des scores aux 513 entrées, puis renvoie les 512 meilleures adresses. L’entrée écartée pour cette lecture reste disponible au token suivant."
+      },
+      {
+        "label": "Compter les représentations lues",
+        "detail": "La fenêtre locale contient les positions 1924 à 2051 incluses, soit 128 positions. Avec les 512 vecteurs comprimés choisis, l’attention lit 640 entrées. Le même token d’origine peut contribuer aux deux voies."
+      }
+    ],
+    "conclusion": "Le pas de quatre fixe la fréquence d’écriture. Le plafond de 512 fixe le nombre de lectures comprimées pour une requête. À la longueur suivante, 2 053, la fenêtre avance et aucun nouveau groupe de quatre ne se termine."
+  },
+  "check": {
+    "question": "Le token 2051 se trouve dans la fenêtre. L’attention doit-elle aussi lire l’entrée comprimée 512 ?",
+    "answer": "La lecture directe du token 2051 est garantie dans cette fenêtre. L’entrée comprimée 512 participe au classement des 513 entrées et peut arriver dernière. Ses coordonnées restent alors stockées pour les requêtes suivantes."
+  },
+  "sources": [
+    {
+      "id": "deepseek-v4-flash-0731-INFER-SRC",
+      "at": "Compressor.__init__ et forward (overlap, should_compress), Indexer.forward (topk), Attention.forward et get_window_topk_idxs."
+    },
+    {
+      "id": "deepseek-v4-flash-0731-CFG",
+      "at": "compress_ratios[2], sliding_window, index_topk, num_hidden_layers."
+    }
+  ]
+}

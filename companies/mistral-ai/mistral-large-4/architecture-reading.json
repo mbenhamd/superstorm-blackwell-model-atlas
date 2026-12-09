@@ -1,0 +1,81 @@
+{
+  "diagram": {
+    "file": "figures/modeles/mistral-large-4.svg",
+    "title": "Qui choisit les positions et qui conserve leur contenu ?",
+    "alt": "Dans les couches 35 à 39, les couches 37 et 38 reprennent les indices de 36 mais produisent leurs propres KV. La couche 39 produit ses indices et lit les KV de 35.",
+    "caption": "I est la liste des positions retenues pour la requête courante. Z est le vecteur latent, une représentation compacte des clés et valeurs d’une position. Le suffixe indique la couche productrice. Les flèches relient un producteur aux couches qui réutilisent son résultat.",
+    "regions": [
+      {
+        "label": "Limiter le nombre de lectures",
+        "explanation": "Pour le jeton d’indice 4 096, le passé et le jeton courant fournissent 4 097 positions causales. Un indexeur classe les positions et en propose au plus 2 048 pour l’attention. Une ancienne position peut faire partie de cette sélection.",
+        "box": [
+          1,
+          2,
+          91,
+          22
+        ]
+      },
+      {
+        "label": "Réutiliser une sélection",
+        "explanation": "Les disques pleins désignent les couches qui calculent leur liste. Les disques évidés de L37 et L38 reprennent I36. L39 recommence le classement et peut sélectionner un autre ensemble de positions.",
+        "box": [
+          1,
+          26,
+          98,
+          33
+        ]
+      },
+      {
+        "label": "Réutiliser des vecteurs",
+        "explanation": "Chaque rectangle plein représente une couche qui produit un nouveau vecteur latent pour le jeton. Le contour pointillé en L39 indique une lecture dans le cache produit par L35. La sélection propre à L39 indique quelles lignes de ce cache consulter.",
+        "box": [
+          1,
+          63,
+          98,
+          33
+        ]
+      }
+    ],
+    "source": {
+      "id": "mistral-large-4-CFG",
+      "at": "text_config.index_topk, indexer_types[35:40], kv_source_layers[35:40], num_hidden_layers et kv_lora_rank."
+    }
+  },
+  "worked": {
+    "title": "Suivre une requête de la couche 35 à la couche 39",
+    "assumptions": "On décode le jeton de texte d’indice 4 096. Les couches sont numérotées à partir de zéro. On suit uniquement l’attention dans cinq des 72 couches. Les symboles I et Z servent à distinguer les listes d’indices et les vecteurs en mémoire.",
+    "steps": [
+      {
+        "label": "Former la première liste",
+        "detail": "L35 produit les KV du nouveau jeton et calcule une sélection I35. Avec 4 097 positions admissibles et une limite de 2 048, au moins 2 049 positions restent en dehors de cette lecture. Leurs données peuvent servir à une requête ultérieure."
+      },
+      {
+        "label": "Garder la liste, changer le contenu",
+        "detail": "L36 calcule I36 et produit ses propres KV. L37 puis L38 lisent les positions indiquées par I36 dans leurs caches respectifs. Le numéro de position est commun, mais les vecteurs qui s’y trouvent proviennent de couches différentes."
+      },
+      {
+        "label": "Changer la liste, garder le producteur",
+        "detail": "L39 calcule I39 et demande au cache de L35 les vecteurs correspondants. Entre L35 et L39 incluses, trois couches ont calculé une liste et quatre couches ont ajouté un vecteur latent au cache. Les clés propres aux indexeurs sont hors de ce décompte."
+      }
+    ],
+    "conclusion": "La provenance des indices et celle des vecteurs répondent à deux questions distinctes. Connaître l’une ne permet pas de déduire l’autre, ni de savoir quelles positions un texte donné fera sélectionner."
+  },
+  "check": {
+    "question": "Si la position 12 figure dans I39, quel vecteur la couche 39 doit-elle lire ?",
+    "answer": "Elle lit le vecteur de la position 12 dans le cache de la couche 35. L39 choisit ici l’adresse de lecture et L35 a produit le contenu à cette adresse."
+  },
+  "sources": [
+    {
+      "id": "mistral-large-4-CFG",
+      "at": "text_config.index_topk, indexer_types[35:40], kv_source_layers[35:40], num_hidden_layers et kv_lora_rank."
+    },
+    {
+      "id": "mistral-large-4-PARAMS",
+      "at": "dsa.topk, dsa.sharing et kv_sharing.source_layers_str, entrées 35 à 39 en numérotation à partir de zéro."
+    },
+    {
+      "id": "V034-ML4-ATTENTION-CACHE",
+      "at": "MistralMLAAttention.__init__, _project_qkv et forward, pour la couche source des KV et le tampon commun des indices sélectionnés dans vLLM v0.34.0."
+    }
+  ]
+}

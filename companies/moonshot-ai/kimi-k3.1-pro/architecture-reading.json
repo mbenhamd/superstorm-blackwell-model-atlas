@@ -1,0 +1,85 @@
+{
+  "diagram": {
+    "file": "figures/modeles/kimi-k3.1-pro.svg",
+    "title": "Comment 32 têtes interrogent une clé commune",
+    "alt": "À la quatrième couche, une requête latente de largeur 1 536 donne 32 vecteurs de largeur 128. Chaque position fournit une seule clé de largeur 128. Dans cet exemple, au plus 2 048 des 8 192 positions passent à la lecture MLA.",
+    "caption": "Le dessin isole l’indexeur de la première couche d’attention éparse DSA. En bas, chaque segment représente une quantité de 1 024 positions. Le classement peut sélectionner des adresses éloignées les unes des autres.",
+    "regions": [
+      {
+        "label": "Former les 32 requêtes",
+        "explanation": "Au passage du nouveau token, la projection transforme le vecteur latent de requête en 32 vecteurs de largeur 128. Chaque tête fournit une comparaison différente avec la clé d’une position.",
+        "box": [
+          2,
+          16,
+          47,
+          43
+        ]
+      },
+      {
+        "label": "Ajouter une seule clé",
+        "explanation": "Le vecteur de couche du nouveau token possède 7 168 composantes. La projection de clé en produit 128. Les 32 têtes utilisent la même clé à cette position, ce qui distingue la largeur d’une clé de la largeur totale des requêtes.",
+        "box": [
+          50,
+          16,
+          48,
+          43
+        ]
+      },
+      {
+        "label": "Limiter la lecture MLA",
+        "explanation": "L’indexeur combine les contributions des têtes pour classer les positions. Chaque rectangle représente une quantité de 1 024 positions. Pour cette requête, la MLA peut lire au plus 2 048 des 8 192 positions. Les adresses retenues peuvent être dispersées dans le préfixe.",
+        "box": [
+          15,
+          64,
+          70,
+          33
+        ]
+      }
+    ],
+    "source": {
+      "id": "kimi-k3.1-pro-CFG",
+      "at": "text_config.q_lora_rank et dsa_config : dsa_layers, index_num_heads, index_head_dim et index_topk."
+    }
+  },
+  "worked": {
+    "title": "Ajouter une position à 8 191 clés",
+    "assumptions": "Une seule séquence, dans la couche 4 en numérotation éditeur. Les 8 191 positions précédentes et la position courante sont toutes admissibles. L’indexeur conserve une clé par position. On compte les composantes logiques avant tout choix de format de stockage.",
+    "steps": [
+      {
+        "label": "Déployer la requête du token",
+        "detail": "Le vecteur latent de 1 536 composantes passe par la projection de requête. La sortie comporte 32 × 128 = 4 096 composantes pour comparer le token courant aux positions admissibles."
+      },
+      {
+        "label": "Prolonger le tableau de clés",
+        "detail": "La projection de clé transforme les 7 168 composantes du token en 128 composantes partagées entre les têtes. Avec cette entrée, la couche conserve 8 192 × 128 = 1 048 576 composantes de clés d’index. L’augmentation est de 128."
+      },
+      {
+        "label": "Passer les adresses à l’attention",
+        "detail": "Le classement propose au plus 2 048 adresses à la MLA, l’attention qui lit les représentations latentes de ces positions. Pour la requête considérée, 2 048 ÷ 8 192 = 25 % des positions au maximum participent à cette lecture."
+      }
+    ],
+    "conclusion": "Les 32 têtes multiplient les points de vue de la requête courante. Une seule clé d’index par position suffit à ces comparaisons. Les clés des positions écartées restent disponibles pour un prochain token."
+  },
+  "check": {
+    "question": "Que change un token de plus lorsque l’historique passe de 8 192 à 8 193 positions ?",
+    "answer": "La couche ajoute une clé de 128 composantes. Le plafond de lecture MLA reste de 2 048 adresses pour la nouvelle requête. Leur identité peut changer avec ses scores."
+  },
+  "sources": [
+    {
+      "id": "kimi-k3.1-pro-CFG",
+      "at": "text_config.q_lora_rank et dsa_config : dsa_layers, index_num_heads, index_head_dim et index_topk."
+    },
+    {
+      "id": "kimi-k3.1-pro-HDR-00004",
+      "at": "En-tête du shard 4, language_model.model.layers.3.self_attn.indexer : wq_b.weight [4096,1536], wk.weight [128,7168], weights_proj.weight [32,7168]."
+    },
+    {
+      "id": "V034-K31-MAIN-DSA",
+      "at": "KimiK3DSAIndexer, projections wq_index et wkv_index, clé partagée et cache k_cache."
+    },
+    {
+      "id": "kimi-k3.1-pro-CARD",
+      "at": "§ 2, Model Summary, note sur le passage de Gated MLA à Gated DSA."
+    }
+  ]
+}

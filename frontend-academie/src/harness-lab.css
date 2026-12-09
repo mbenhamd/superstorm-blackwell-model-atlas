@@ -1,0 +1,114 @@
+.harness-lab {
+  display: grid;
+  gap: 14px;
+  --h-pos: #126760;
+  --h-neg: #b84035;
+}
+
+[data-theme="dark"] .harness-lab {
+  --h-pos: #49d1c4;
+  --h-neg: #f08075;
+}
+
+.harness-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.harness-tabs button {
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font: 560 13px/1.3 inherit;
+  cursor: pointer;
+}
+
+.harness-tabs button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.harness-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.harness-intro {
+  margin: 0;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.harness-event {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--subtle);
+  border-left: 3px solid var(--accent);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.harness-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.harness-svg text {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.harness-svg .h-lbl { font-size: 13.5px; font-weight: 650; fill: var(--ink); }
+.harness-svg .h-sub { font-size: 11.5px; fill: var(--muted); }
+.harness-svg .h-mono { font-family: var(--mono); font-size: 12px; font-weight: 650; fill: var(--ink); }
+.harness-svg .h-track { fill: var(--subtle); stroke: var(--line); stroke-width: 1; }
+.harness-svg .h-hit { fill: #178277; }
+.harness-svg .h-fresh { fill: #5a52a8; }
+.harness-svg .h-edit { fill: #c27820; }
+.harness-svg .h-fp { fill: #6c7f94; }
+.harness-svg .h-delta-pos { font-family: var(--mono); font-size: 13px; font-weight: 700; fill: var(--h-pos); }
+.harness-svg .h-delta-neg { font-family: var(--mono); font-size: 13px; font-weight: 700; fill: var(--h-neg); }
+
+[data-theme="dark"] .harness-svg .h-hit { fill: #35c2b5; }
+[data-theme="dark"] .harness-svg .h-fresh { fill: #8f86e6; }
+[data-theme="dark"] .harness-svg .h-edit { fill: #e09c44; }
+[data-theme="dark"] .harness-svg .h-fp { fill: #8fa3b8; }
+
+.harness-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.harness-cards > div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--subtle);
+  display: grid;
+  gap: 4px;
+}
+
+.harness-cards strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.harness-cards p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}

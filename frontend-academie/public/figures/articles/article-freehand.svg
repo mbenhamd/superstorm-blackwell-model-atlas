@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="448" viewBox="0 0 800 448" role="img" aria-labelledby="t d">
+  <title id="t">Harnais classiques contre Freehand sur les trois axes A1, A2 et A3</title>
+  <desc id="d">En haut à gauche, les harnais classiques fixent à l’avance les règles (A1), une vingtaine d’outils et timeouts fixes (A2) et la compaction à seuil (A3). En haut à droite, Freehand réduit le préfixe à ~0,35K tokens, expose un seul outil bash et laisse le modèle éditer transcript.json avec un compteur. En bas, les moyennes sur Terminal-Bench 4 illustrent l’inversion béquille vers cage entre modèles intermédiaires et frontières.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f2d3a; font-variant-numeric: tabular-nums; }
+      .title { font-size: 21px; font-weight: 720; }
+      .sec { font-size: 14.5px; font-weight: 700; }
+      .lbl { font-size: 12.5px; font-weight: 650; }
+      .sub { font-size: 11.5px; fill: #4a5a6a; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 650; }
+      .p-left { fill: #f4f6f9; stroke: #9aa8b8; stroke-width: 1.5; }
+      .p-right { fill: #edf7f5; stroke: #126760; stroke-width: 1.8; }
+      .p-bot { fill: #ffffff; stroke: #c5cfd8; stroke-width: 1.4; }
+    </style>
+  </defs>
+  <rect width="800" height="448" fill="#fbfbf9"/>
+  <text x="24" y="34" class="title">Freehand : rendre les décisions d’exécution au modèle</text>
+  <line x1="24" y1="48" x2="776" y2="48" stroke="#d5dce3" stroke-width="1"/>
+
+  <!-- Region 1: Mainstream harnesses (box: [2, 12, 46, 48]) -->
+  <rect x="24" y="60" width="364" height="202" rx="10" class="p-left"/>
+  <text x="38" y="84" class="sec" fill="#3a4c5e">Harnais classiques (Codex, Claude, Gemini)</text>
+  <text x="38" y="103" class="sub">Décisions figées avant la tâche (Tableau 1, p. 4)</text>
+
+  <rect x="38" y="116" width="336" height="38" rx="6" fill="#ffffff" stroke="#c5cfd8"/>
+  <text x="48" y="133" class="lbl">A1 · Stratégie prescrite</text>
+  <text x="48" y="148" class="sub">Préfixe ~8,5K à ~15,1K · règles, workflows, rappels</text>
+
+  <rect x="38" y="162" width="336" height="38" rx="6" fill="#ffffff" stroke="#c5cfd8"/>
+  <text x="48" y="179" class="lbl">A2 · Suite d’outils &amp; timeouts figés</text>
+  <text x="48" y="194" class="sub">16 à 34 outils prédéfinis · coupures fixes</text>
+
+  <rect x="38" y="208" width="336" height="38" rx="6" fill="#ffffff" stroke="#c5cfd8"/>
+  <text x="48" y="225" class="lbl">A3 · Compaction à seuil fixe</text>
+  <text x="48" y="240" class="sub">Résumé automatique vers 80–90 % de fenêtre</text>
+
+  <!-- Region 2: Freehand design (box: [52, 12, 46, 48]) -->
+  <rect x="412" y="60" width="364" height="202" rx="10" class="p-right"/>
+  <text x="426" y="84" class="sec" fill="#0f5a54">Freehand (Zeng et al., déc. 2026)</text>
+  <text x="426" y="103" class="sub">Un shell, sa propre mémoire et un compteur (§ 3)</text>
+
+  <rect x="426" y="116" width="336" height="38" rx="6" fill="#ffffff" stroke="#8dc2b8"/>
+  <text x="436" y="133" class="lbl" fill="#0f5a54">A1 · Prompt purement descriptif</text>
+  <text x="436" y="148" class="sub">~200 mots (~0,35K) · 0 règle de workflow</text>
+
+  <rect x="426" y="162" width="336" height="38" rx="6" fill="#ffffff" stroke="#8dc2b8"/>
+  <text x="436" y="179" class="lbl" fill="#0f5a54">A2 · Un seul outil : bash</text>
+  <text x="436" y="194" class="sub">Scripts libres · timeout choisi par le modèle</text>
+
+  <rect x="426" y="208" width="336" height="38" rx="6" fill="#ffffff" stroke="#8dc2b8"/>
+  <text x="436" y="225" class="lbl" fill="#0f5a54">A3 · transcript.json + compteur par tour</text>
+  <text x="436" y="240" class="sub">Élagage &amp; images par le modèle (coût, temps)</text>
+
+  <!-- Region 3: Crutch-to-cage results (box: [2, 62, 96, 36]) -->
+  <rect x="24" y="280" width="752" height="150" rx="10" class="p-bot"/>
+  <text x="38" y="304" class="sec">Résultats rapportés : béquille sur modèles intermédiaires, cage sur modèles frontières</text>
+
+  <!-- Left sub-panel: lower tier -->
+  <rect x="38" y="318" width="352" height="96" rx="7" fill="#fff9ee" stroke="#d8b57c"/>
+  <text x="50" y="338" class="lbl" fill="#7a4c10">Intermédiaires · Terminal-Bench 4 (Fig. 5, p. 10)</text>
+  <text x="50" y="359" class="mono">DS V4.1 Flash : Harnais 28,9 % vs FH 23,8 %</text>
+  <text x="50" y="378" class="mono">GPT-6 Sol : Codex 34,9 % vs FH 29,2 %</text>
+  <text x="50" y="397" class="mono">Sonnet 5.5 : Claude Code 41,6 % vs 34,9 %</text>
+
+  <!-- Right sub-panel: frontier -->
+  <rect x="404" y="318" width="358" height="96" rx="7" fill="#edf7f5" stroke="#8dc2b8"/>
+  <text x="416" y="338" class="lbl" fill="#0f5a54">Frontières · 11 configs / 5 bancs (Tab. 2 &amp; 9)</text>
+  <text x="416" y="359" class="mono" fill="#0f5a54">Macro : +5,1 pts (11/11 au-dessus 1er-parti)</text>
+  <text x="416" y="378" class="mono" fill="#0f5a54">Coût agrégé : −49,2 % (IC95 [41,5 ; 54,9])</text>
+  <text x="416" y="397" class="mono" fill="#0f5a54">TB4 : Astra 57,1 · Opus 61,9 · Gemini 57,1</text>
+</svg>
