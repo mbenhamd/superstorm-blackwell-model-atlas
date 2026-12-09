@@ -11,6 +11,7 @@ import { hfUrl, shortSha } from "../../lib/atlas.js";
 import { num, pct } from "../../lib/display.js";
 import { restoreOpener } from "../../lib/focus-return.js";
 import { attentionFacts, kindColor, ORDER_LABEL, type ArchEntry } from "./architecture-data.js";
+import { ArchitectureWalkthrough } from "./architecture-walkthrough.js";
 import { LayerStrip, paramsText } from "./architecture-map.js";
 import { KvCell } from "./architecture-tables.js";
 
@@ -62,7 +63,7 @@ export function ArchitectureSheet({ entry, onClose, enginePair }: { entry: ArchE
   return (
     <Sheet open={Boolean(entry)} onOpenChange={(next) => { if (!next) onClose(); }}>
       <SheetContent
-        side="right" className="w-full gap-0 p-0 sm:max-w-[560px]" data-testid="arch-sheet" tabIndex={-1}
+        side="right" className="w-full gap-0 p-0 sm:max-w-[760px]" data-testid="arch-sheet" tabIndex={-1}
         onOpenAutoFocus={(event) => { event.preventDefault(); (event.currentTarget as HTMLElement).focus(); }}
         onCloseAutoFocus={(event) => restoreOpener(event)}
       >
@@ -77,7 +78,8 @@ export function ArchitectureSheet({ entry, onClose, enginePair }: { entry: ArchE
                 <Badge variant="outline" data-testid="arch-sheet-order">{arch.layerCount} layers · {ORDER_LABEL[arch.order]}</Badge>
               </div>
             </SheetHeader>
-            <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-3 py-4 sm:px-5 sm:py-5">
+              <ArchitectureWalkthrough entry={entry} />
               <dl className={dl}>
                 <dt className="text-muted-foreground">Weights</dt>
                 <dd className="min-w-0"><a className="hover:text-link font-mono text-[12px] [overflow-wrap:anywhere] underline-offset-2 hover:underline" href={hfUrl(model.hfId, model.revision)} target="_blank" rel="noreferrer" data-testid="arch-sheet-weights">{model.hfId}<span className="whitespace-nowrap">@{shortSha(model.revision)}<ExternalLink className="ml-1 inline size-3 align-[-1px]" aria-hidden="true" /></span></a></dd>
@@ -93,7 +95,7 @@ export function ArchitectureSheet({ entry, onClose, enginePair }: { entry: ArchE
                   {arch.kvSharing ? <li>{arch.kvSharing.note}</li> : null}
                   {arch.noRope ? <li>{arch.noRope.note}</li> : null}
                   {arch.notes.map((note) => <li key={note}>{note}</li>)}
-                  <li>Layer numbers on this page are one-based; configuration fields count from zero (layer 36 here is index 35).</li>
+                  <li>The layer strip counts from one. Configuration fields count from zero, so layer 36 in the strip is index 35.</li>
                 </ul>
               </Section>
 
@@ -118,7 +120,7 @@ export function ArchitectureSheet({ entry, onClose, enginePair }: { entry: ArchE
                   <dt className="text-muted-foreground">KV / token</dt>
                   <dd className="min-w-0 space-y-1">
                     <KvCell entry={entry} align="left" />
-                    <p className="text-muted-foreground text-[12px] text-pretty">{arch.kv.bytesPerToken !== null ? `BF16: ${arch.kv.formula}.` : arch.kv.reason}{arch.kv.windowed ? ` Sliding layers add ${num(arch.kv.windowed.bytesPerToken)} B per token for at most ${num(arch.kv.windowed.window)} tokens (${num(arch.kv.windowed.layers)} layers).` : ""}{arch.kv.excludes.length ? ` Excludes ${arch.kv.excludes.join("; ")}.` : ""}</p>
+                    <p className="text-muted-foreground text-[12px] text-pretty">{arch.kv.bytesPerToken !== null ? `BF16: ${arch.kv.formula}.` : arch.kv.reason}{arch.kv.windowed ? ` Sliding layers add ${num(arch.kv.windowed.bytesPerToken)} B per token for at most ${num(arch.kv.windowed.window)} tokens (${num(arch.kv.windowed.layers)} ${arch.kv.windowed.layers > (arch.counts.find((c) => c.kind === "sliding")?.count ?? arch.kv.windowed.layers) ? "logical layers" : "layers"}).` : ""}{arch.kv.excludes.length ? ` Excludes ${arch.kv.excludes.join("; ")}.` : ""}</p>
                   </dd>
                 </dl>
               </Section>

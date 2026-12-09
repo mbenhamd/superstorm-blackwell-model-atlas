@@ -137,8 +137,8 @@ const definitions: Record<string, string> = {
   "tok/min/GPU": "Tokens per minute per GPU: tok/s × 60 ÷ GPUs of the run. Sustainable figures count input + output tokens; output-only figures say so.",
   "C_max": "The last measured concurrency level that is still inside the SLO.",
   "Safety margin": "Planning multiplier applied to observed throughput at C_max (×0.8 by default). Its operational headroom requires validation under the intended traffic.",
-  Intelligence: "Artificial Analysis Intelligence Index v5.0.1: a third-party, model-level score (0–100) for a lab or provider endpoint at a stated effort. It does not transfer to a quantized export, engine or GPU.",
-  Quality: "Highest AA Intelligence Index v5.0.1 score published for the model across its effort settings. The revision and precision served by AA’s endpoint are unknown.",
+  Intelligence: "Artificial Analysis Intelligence Index v5.0.2: a third-party, model-level score (0–100) for a lab or provider endpoint at a stated effort. It does not transfer to a quantized export, engine or GPU.",
+  Quality: "Highest AA Intelligence Index v5.0.2 score published for the model across its effort settings. The revision and precision served by AA’s endpoint are unknown.",
   Frontier: "Configurations not beaten on both intelligence and sustainable throughput (tok/min/GPU) by another configuration on the same dataset.",
 };
 /** A term with a dotted underline that explains itself on hover and keyboard focus. */

@@ -141,7 +141,7 @@ function Recommended({ model }: { model: Model }) {
   return (
     <Card className="gap-4 rounded-lg py-4" data-testid="model-recommended" aria-labelledby="model-recommended-title">
       <CardHeader className="px-4">
-        <CardDescription id="model-recommended-title">First candidate</CardDescription>
+        <CardDescription id="model-recommended-title">{first?.status === "compatibility-probe" ? "First compatibility probe" : first && first.status !== "candidate" ? "First reference setup" : "First candidate"}</CardDescription>
         <CardTitle className="text-[15px] leading-snug font-semibold">{headline}</CardTitle>
         {atlas?.evidenceStatus ? <CardAction><Tooltip><TooltipTrigger asChild><Badge variant="neutral" tabIndex={0} className="cursor-help">Evidence status</Badge></TooltipTrigger><TooltipContent className="max-w-80 text-pretty">{atlas.evidenceStatus}</TooltipContent></Tooltip></CardAction> : null}
         {model.recommended ? <p className="text-ink-2 col-span-full text-[13px] leading-relaxed text-pretty" data-testid="model-recommended-note">{model.recommended}</p> : null}
@@ -525,10 +525,16 @@ export function ModelsPage() {
         </dl>
       </div>
       <Tabs value={state.modelTab} onValueChange={(value) => updateView((s) => { s.modelTab = value === "precision" ? "precision" : "overview"; })}>
-        <TabsList variant="pill" className="mb-1">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="precision">Precision</TabsTrigger>
-        </TabsList>
+        <div className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <TabsList variant="pill">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="precision">Precision</TabsTrigger>
+          </TabsList>
+          <a href={routeUrl("architecture", { model: model.id, tab: "walkthroughs" })} data-testid="model-walkthrough"
+            className="text-link focus-visible:ring-ring inline-flex min-h-9 items-center gap-1.5 rounded-sm text-[13px] font-medium underline-offset-2 outline-none hover:underline focus-visible:ring-2">
+            <Layers aria-hidden="true" className="size-4" />Token walkthrough<ArrowRight aria-hidden="true" className="size-3.5" />
+          </a>
+        </div>
         <TabsContent value="overview" className="pt-3"><ModelOverviewTab model={model} /></TabsContent>
         <TabsContent value="precision" className="pt-3"><PrecisionTab model={model} /></TabsContent>
       </Tabs>

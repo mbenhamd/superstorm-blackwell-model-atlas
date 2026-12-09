@@ -107,6 +107,7 @@ describe("display helpers: units, derivation, source link text, workloads", () =
 
   test("a derived metric states its derivation once; the name loses its '(derived)' suffix", () => {
     expect(derivationText({ derived: true, note: "derived: ÷ 8 GPUs" }, 8)).toBe("derived: aggregate ÷ 8 GPUs");
+    expect(derivationText({ derived: true, note: "derived: custom formula" }, 1)).toBe("derived: custom formula");
     expect(derivationText({ derived: true, note: null }, 1)).toBe("derived: aggregate ÷ 1 GPU");
     expect(derivationText({ derived: true, note: null }, null)).toBe("derived: aggregate ÷ GPU count");
     expect(derivationText({ derived: false, note: null }, 8)).toBeNull();

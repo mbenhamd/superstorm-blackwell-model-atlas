@@ -18,8 +18,8 @@ const count = (a: ModelArchitecture, kind: MixerKind) => a.counts.find((item) =>
 const every = (from: number, to: number, step: number) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
 describe("every atlas model", () => {
-  test("12 models, each with one layer per recorded layer and no count that disagrees with its configuration", () => {
-    expect(ATLAS.models).toHaveLength(12);
+  test("14 models, each with one layer per recorded layer and no count that disagrees with its configuration", () => {
+    expect(ATLAS.models).toHaveLength(14);
     for (const item of ATLAS.models) {
       const a = deriveArchitecture(item);
       expect(a.layers.length, item.id).toBe(item.configProjection.layers);
@@ -40,6 +40,7 @@ describe("every atlas model", () => {
       "deepseek-v4-flash-0731": "recorded", "deepseek-v4.1-flash-1017": "recorded", "qwen3.8-27b": "interval",
       "qwen3.8-flash-next": "interval", "gemma-4-31b-it": "ratio-derived", "mistral-medium-3.5": "uniform",
       "mistral-large-4": "uniform", "muse-glimmer-30b": "ratio-derived",
+      "inkling-2-mini": "recorded", "qwen4-35b-a3b": "interval",
     });
   });
 });
@@ -81,6 +82,22 @@ describe("hybrid linear-attention models", () => {
     expect(where(a, "sparse")).toEqual(every(3, 47, 4));
     expect(count(a, "gdn")).toBe(36);
     expect(a.index?.provenance).toBe("not-recorded");
+  });
+
+  test("Qwen4 35B A3B: three Gated DeltaNet layers then one sparse (QSA) layer, 10 times", () => {
+    const a = arch("qwen4-35b-a3b");
+    expect(a.layers).toHaveLength(40);
+    expect(where(a, "sparse")).toEqual(every(3, 39, 4));
+    expect(count(a, "gdn")).toBe(30);
+    expect(a.index).toMatchObject({ provenance: "report", own: 10, reused: 0 });
+  });
+
+  test("Inkling 2 Mini: 24 physical layers (20 sliding W=1,024 + 4 global at 5,11,17,23) with 3-pass core KV accounting", () => {
+    const a = arch("inkling-2-mini");
+    expect(a.layers).toHaveLength(24);
+    expect(where(a, "full")).toEqual([5, 11, 17, 23]);
+    expect(count(a, "sliding")).toBe(20);
+    expect(a.notes.join(" ")).toMatch(/48 logical layer visits/);
   });
 });
 
@@ -169,12 +186,16 @@ describe("KV per token (calculation from configuration fields, BF16)", () => {
   test("GQA: 2 × KV heads × head dim × 2 B × attention layers", () => {
     expect(kv("qwen3.8-27b").bytesPerToken).toBe(2 * 4 * 256 * 2 * 16);
     expect(kv("qwen3.8-flash-next").bytesPerToken).toBe(2 * 2 * 256 * 2 * 12);
+    expect(kv("qwen4-35b-a3b").bytesPerToken).toBe(2 * 2 * 256 * 2 * 10);
     expect(kv("mistral-medium-3.5").bytesPerToken).toBe(360_448);
     expect(kv("qwen3.8-27b").excludes.join(" ")).toMatch(/48 Gated DeltaNet layers/);
   });
   test("sliding layers are capped at the window: Muse Glimmer 13,312 B/token global + 39,936 B/token up to 2,048 tokens", () => {
     expect(kv("muse-glimmer-30b").bytesPerToken).toBe(13_312);
     expect(kv("muse-glimmer-30b").windowed).toEqual({ bytesPerToken: 39_936, window: 2048, layers: 39 });
+    // Inkling 2 Mini: 8 logical global layers (32,768 B/tok) + 40 logical sliding layers (163,840 B/tok capped at 1,024 tokens).
+    expect(kv("inkling-2-mini").bytesPerToken).toBe(32_768);
+    expect(kv("inkling-2-mini").windowed).toEqual({ bytesPerToken: 163_840, window: 1024, layers: 40 });
   });
   test("MLA: (kv_lora_rank + qk_rope_head_dim) per KV-owning layer; NoPE layers store the latent only", () => {
     expect(kv("glm-5.3").bytesPerToken).toBe(78 * 576 * 2);
@@ -223,5 +244,7 @@ describe("fallbacks and formatting", () => {
     expect(expertFacts(model("mistral-large-4"))).toMatchObject({ routed: 128, perToken: 4, shared: 1, densePrefix: 1, draft: null });
     expect(expertFacts(model("deepseek-v4-flash-0731")).draftNote).toMatch(/3 DSpark stages/);
     expect(expertFacts(model("qwen3.8-flash-next")).draft).toEqual({ value: 1, field: "mtp_layers" });
+    expect(expertFacts(model("qwen4-35b-a3b"))).toMatchObject({ dense: false, routed: 256, perToken: 8, shared: 1, draft: { value: 1, field: "mtp_layers" } });
+    expect(expertFacts(model("inkling-2-mini"))).toMatchObject({ dense: false, routed: 128, perToken: 8, shared: 0, draft: { value: 3, field: "mtp_layers" } });
   });
 });

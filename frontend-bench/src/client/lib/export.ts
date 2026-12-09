@@ -1,4 +1,4 @@
-import { atlasMeta } from "./atlas.js";
+import { atlasMeta, intelligence } from "./atlas.js";
 import { safeCsv } from "../../domain/metrics.js";
 import type { RankedDeployment } from "../../domain/types.js";
 import { appState } from "../state.js";
@@ -20,7 +20,7 @@ export function exportRows(rows: RankedDeployment[], name = "configurations"): v
   const test = Boolean(appState.snapshot.testData);
   const round = (value: number | null, digits = 1) => value === null ? null : Math.round(value * 10 ** digits) / 10 ** digits;
   download(`bench-${name}${test ? "-TEST-DATA" : ""}.csv`, safeCsv([
-    ["Evidence", "Configuration ID", "Configuration", "Model", "Export", "Configured export revision", "Precision", "Status", "Engine", "Configured build", "Latest recheck release", "Tested on B300", "Run runtime_version", "Hardware", "GPUs", "System replicas (run)", "Workload", "AA Intelligence Index v5.0.1 (base model, published)",
+    ["Evidence", "Configuration ID", "Configuration", "Model", "Export", "Configured export revision", "Precision", "Status", "Engine", "Configured build", "Latest recheck release", "Tested on B300", "Run runtime_version", "Hardware", "GPUs", "System replicas (run)", "Workload", `AA Intelligence Index ${intelligence.version} (base model, published)`,
       "Sustainable total tok/min/GPU (computed from measured, ×margin)", "Sustainable output tok/min/GPU (computed from measured, ×margin)", "Observed total tok/s/GPU at C_max (measured, no margin)", "C_max (concurrency)", "TTFT p95 at C_max (ms)", "ITL p95 at C_max (ms)", "Incomplete requests (all levels)",
       "SLO preset", "Policy prefill speed (tok/s)", "Policy ITL p95 ceiling (ms)", "Policy min success rate", "Policy margin", "Catalog as of", "Participating GPUs (measured rate denominator)"],
     ...rows.map((row) => {

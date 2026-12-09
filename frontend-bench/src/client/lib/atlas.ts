@@ -20,7 +20,7 @@ export const artifactsOf = (modelId: string): AtlasArtifact[] => ATLAS.artifacts
 export const unavailableExportsOf = (modelId: string) => ATLAS.unavailableExports.filter((item) => item.modelId === modelId);
 export const aaRelease = (modelId: string): AaRelease | undefined => ATLAS.intelligence.releases.find((release) => release.catalogKey === modelId);
 
-/** Highest published v5.0.1 variant of a catalog model, with its effort setting; null when AA has no composite. */
+/** Highest published AA variant of a catalog model, with its effort setting; null when AA has no composite. */
 export function aaHeadline(modelId: string): { index: number; variant: AaVariant; release: AaRelease } | null {
   const release = aaRelease(modelId);
   const variant = release?.variants.find((item) => item.slug === release.highest?.slug);

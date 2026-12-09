@@ -49,10 +49,10 @@ const rejects = (mutate: (input: Record<string, any>) => void, message: RegExp) 
 };
 
 describe("committed external dataset", () => {
-  test("validates: 596 records (490 ladders, 106 points) from 177 sources, every one evidence 'external'", () => {
-    expect(records).toHaveLength(596);
-    expect(records.filter((record) => record.kind === "ladder")).toHaveLength(490);
-    expect(Object.keys(data.sources)).toHaveLength(177);
+  test("validates: 610 records (497 ladders, 113 points) from 182 sources, every one evidence 'external'", () => {
+    expect(records).toHaveLength(610);
+    expect(records.filter((record) => record.kind === "ladder")).toHaveLength(497);
+    expect(Object.keys(data.sources)).toHaveLength(182);
     expect(records.every((record) => record.evidence === "external")).toBe(true);
     expect(new Set(records.map((record) => record.id)).size).toBe(records.length);
     expect(records.every((record) => data.sources[record.sourceId] && ATLAS.models.some((model) => model.id === record.modelId))).toBe(true);

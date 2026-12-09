@@ -6,11 +6,13 @@
  * ../catalog/aa-intelligence-index.json, ../evidence/sources.json and, when present,
  * data/hf-card-benchmarks.json (publisher benchmark tables transcribed from the pinned Hugging Face cards).
  *
- * Writes: src/data/atlas.json, committed so the console and the offline preview build without the atlas.
+ * Model reports supply their illustrated English sections, SVGs and focus regions.
+ * Writes: src/data/{atlas,architecture-readings}.json, committed for independent builds.
  *   bun run import:atlas          regenerate
  *   bun run import:atlas --check  fail when the committed snapshot is stale
  */
 import { join } from "node:path";
+import { architectureReadings } from "./import-architecture.js";
 
 const root = join(import.meta.dir, "..");
 const atlas = join(root, "..");
@@ -58,9 +60,9 @@ const source = (id: string | null | undefined) => {
 /** Precision class from the atlas variant key and its precision text (the text wins when it names a format). */
 function precisionClass(key: string, text: string): "BF16" | "FP8" | "NVFP4" | "MXFP4" | "FP4/FP8" {
   const t = text.toLowerCase();
+  if (key === "native" && t.includes("fp4") && t.includes("fp8")) return "FP4/FP8";
   if (key.includes("nvfp4") || t.startsWith("nvfp4") || /\bnvfp4\b.*w4a4|modelopt.*nvfp4|nvfp4 experts/.test(t)) return "NVFP4";
   if (t.includes("mxfp4")) return "MXFP4";
-  if (key === "native" && t.includes("fp4") && t.includes("fp8")) return "FP4/FP8";
   if (key.includes("fp8") || t.includes("fp8")) return "FP8";
   return "BF16";
 }
@@ -212,17 +214,17 @@ const releases = (aa.releases as Json[]).map((r) => ({
   openWeights: Boolean(r.open_weights),
   weightsUrl: (r.aa_weights_url ?? null) as string | null,
   deprecatedTo: (r.aa_deprecated_to ?? null) as string | null,
-  highest: r.highest_published_variant?.v5_0_1 ? { slug: r.highest_published_variant.v5_0_1.aa_slug as string, index: r.highest_published_variant.v5_0_1.index as number } : null,
+  highest: r.highest_published_variant?.v5_0_2 ? { slug: r.highest_published_variant.v5_0_2.aa_slug as string, index: r.highest_published_variant.v5_0_2.index as number } : null,
   variants: (r.variants as Json[]).map((v) => ({
     slug: v.aa_slug as string,
     name: v.aa_name as string,
     effort: v.effort as string,
     reasoning: Boolean(v.is_reasoning),
-    index: (v.v5_0_1?.index ?? null) as number | null,
-    status: v.v5_0_1?.status as string,
-    missing: (v.v5_0_1?.missing_components ?? []) as string[],
-    components: (v.v5_0_1?.components ?? {}) as Record<string, number | null>,
-    source: source(v.v5_0_1?.source_id),
+    index: (v.v5_0_2?.index ?? null) as number | null,
+    status: v.v5_0_2?.status as string,
+    missing: (v.v5_0_2?.missing_components ?? []) as string[],
+    components: (v.v5_0_2?.components ?? {}) as Record<string, number | null>,
+    source: source(v.v5_0_2?.source_id),
   })),
 }));
 
@@ -246,12 +248,12 @@ const snapshot = {
   intelligence: {
     name: aa.index.name as string,
     publisher: aa.index.publisher as string,
-    version: "v5.0.1",
+    version: "v5.0.2",
     asOf: aa.as_of as string,
     scale: aa.index.scale as string,
     compositeRule: aa.index.composite_rule as string,
     components: (aa.index.components as Json[]).map((c) => ({ category: c.category as string, evaluation: c.evaluation as string, weight: c.weight as number, scoring: c.scoring as string })),
-    method: source("AA-II-METHOD"),
+    method: source("D09-AA-METHOD"),
     evidenceLabel: aa.evidence_label as string,
     applicability: aa.applicability as string[],
     releases,
@@ -259,12 +261,18 @@ const snapshot = {
   cardBenchmarks: cards ? { extractedOn: cards.extracted_on as string, method: cards.method as string, cards: cards.cards as Json[] } : null,
 };
 
+const readingOut = join(root, "src/data/architecture-readings.json");
+const readings = await architectureReadings(atlas, models);
 const text = `${JSON.stringify(snapshot, null, 1)}\n`;
 if (process.argv.includes("--check")) {
   const current = await Bun.file(out).text().catch(() => "");
   if (current !== text) { console.error("src/data/atlas.json is stale; run bun run import:atlas"); process.exit(1); }
-  console.log("src/data/atlas.json matches the atlas");
+  if (await Bun.file(readingOut).text().catch(() => "") !== readings) {
+    throw new Error("src/data/architecture-readings.json is stale; run bun run import:atlas");
+  }
+  console.log("Catalog and architecture snapshots match the atlas");
 } else {
   await Bun.write(out, text);
+  await Bun.write(readingOut, readings);
   console.log(`Pinned atlas ${atlasCommit.slice(0, 7)}: ${models.length} models, ${artifacts.length} exports, ${configs.length} configurations, ${releases.length} AA releases${cards ? `, ${(cards.cards as Json[]).length} HF cards` : ", no HF card benchmarks yet"}`);
 }

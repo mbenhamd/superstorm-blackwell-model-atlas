@@ -27,3 +27,8 @@ Pages lead with catalog, HF and AA facts and leave performance panels empty unti
 - **Topology** comes from the run. The November 20 correction uses `num_gpus` as the denominator for a single replica. A multi-replica run requires `systemConfig.measuredDeploymentGpus`, the fixed total GPU allocation represented by service-wide rates. An absent allocation preserves measured levels and counts while excluding normalized rates and rankings. The configured engine build is stored in `runtimeVersion`, while the run tag is recorded in `runtimeTag`.
 - **TEST fixtures** (`"_test"` entries) set `snapshot.testData`; the UI shows a non-dismissible banner and `import:runs` rejects them before any write.
 - **Missing stays missing:** a level with no requests has `successRate: null`; capacity fields with no measured level (`rawPeakTpsPerGpu`, `incomplete`, `errored`, all sustainable and deployment-wide figures) are null, never 0.
+
+## Addendum (9 December 2026): AA v5.0.2 and 14-family expansion
+
+- Intelligence updated from Artificial Analysis Intelligence Index v5.0.1 to **v5.0.2** (effective 2026-11-24; retrieved 2026-12-09 via `D09-AA-METHOD`) across all 26 tracked releases (14 catalog families + 12 frontier references, 76 variants, 73 scored). Historical v5.0 and v5.0.1 snapshots are never mixed with v5.0.2 denominators.
+- Catalog expanded to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), 65 B300 configurations, 71 pinned Hugging Face cards, and 610 external published records across 182 sources.

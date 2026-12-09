@@ -287,11 +287,17 @@ export const displayUnit = (metric: Pick<ExternalMetric, "unit" | "kind">): stri
 
 /**
  * The derivation of a "derived" per-GPU value, stated once: "derived: aggregate ÷ 8 GPUs" (GPU count from the note
- * "derived: ÷ 8 GPUs", else the record's GPU count); null when the metric is not derived.
+ * "derived: ÷ 8 GPUs", else the record's GPU count), or the explicit custom derivation note when it is not a plain
+ * "÷ N GPUs" division; null when the metric is not derived.
  */
 export function derivationText(metric: Pick<ExternalMetric, "derived" | "note">, gpuCount: number | null): string | null {
   if (!metric.derived) return null;
-  const count = metric.note?.match(/÷\s*(\d+)\s*GPU/i)?.[1] ?? (gpuCount ? String(gpuCount) : null);
+  const division = metric.note?.match(/÷\s*(\d+)\s*GPU/i);
+  if (metric.note && !division) {
+    const trimmed = metric.note.trim();
+    return /^derived\b/i.test(trimmed) ? trimmed : `derived: ${trimmed}`;
+  }
+  const count = division?.[1] ?? (gpuCount ? String(gpuCount) : null);
   return `derived: aggregate ÷ ${count ? `${count} GPU${count === "1" ? "" : "s"}` : "GPU count"}`;
 }
 

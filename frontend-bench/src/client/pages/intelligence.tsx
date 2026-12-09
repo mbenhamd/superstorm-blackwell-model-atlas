@@ -61,7 +61,7 @@ function IntelligenceMeta() {
   const cells = rows.reduce((sum, row) => sum + names.filter((name) => rawValue(row, name) !== null).length, 0);
   return (
     <p data-testid="intelligence-kpis" className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-      <Badge variant="neutral">AA v5.0.1 · model level</Badge>
+      <Badge variant="neutral">AA {intelligence.version} · model level</Badge>
       <span><span className="text-foreground font-medium tabular-nums">{scored}</span> of {models.length} models with an AA composite</span>
       <span aria-hidden="true">·</span>
       <span>top <span className="text-foreground font-medium tabular-nums">{indexes.length ? num(Math.max(...indexes), 1) : "—"}</span></span>
@@ -181,7 +181,7 @@ function ParametersChart() {
   );
 }
 
-/** What each index component measures, from AA's methodology page (AA-II-METHOD, retrieved 2026-11-07). */
+/** What each index component measures, from AA's methodology page (D09-AA-METHOD, v5.0.2, retrieved 2026-12-09). */
 const componentGuide: Record<string, string> = {
   "AA-Briefcase": "Expert-built multi-week knowledge-work projects over thousands of source files.",
   "AutomationBench-AA": "SaaS workflows across simulated business apps via REST API tools (Zapier).",

@@ -8,13 +8,12 @@ import { join, relative, resolve } from "node:path";
 import { mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { chromium } from "playwright";
+import { servePreview } from "./preview.js";
 
 const root = join(import.meta.dir, "..");
 const repoRoot = resolve(root, "..");
 const out = resolve(process.env.SCREENSHOT_DIR ?? join(tmpdir(), "bench-console-screenshots"));
 if (!relative(repoRoot, out).startsWith("..")) throw new Error(`SCREENSHOT_DIR must be outside the repository (${repoRoot}); got ${out}`);
-const port = 4174;
-const origin = `http://127.0.0.1:${port}`;
 const routes: [string, string][] = [
   ["tldr", "tldr"],
   ["intelligence", "intelligence"],
@@ -26,6 +25,8 @@ const routes: [string, string][] = [
   ["models-overview", "models?model=deepseek-v4-flash-0731&tab=overview"],
   ["models-precision", "models?model=qwen3.8-27b&tab=precision"],
   ["architecture", "architecture"],
+  ["architecture-walkthroughs", "architecture?tab=walkthroughs"],
+  ["architecture-model", "architecture?tab=walkthroughs&model=gemma-4-31b-it"],
   ["architecture-attention", "architecture?tab=attention"],
   ["deployments", "deployments"],
   ["published", "published"],
@@ -34,12 +35,9 @@ const routes: [string, string][] = [
 ];
 const only = process.argv.slice(2);
 await mkdir(out, { recursive: true });
-const server = Bun.spawn([process.execPath, "scripts/preview.ts"], { cwd: root, env: { ...process.env, PORT: String(port) }, stdout: "ignore", stderr: "inherit" });
+const server = servePreview(0);
+const origin = server.url.origin;
 try {
-  for (let attempt = 0; attempt < 50; attempt++) {
-    try { if ((await fetch(origin)).ok) break; } catch { /* waiting */ }
-    await Bun.sleep(100);
-  }
   const browser = await chromium.launch();
   const shots: { name: string; width: number; height: number; theme: "light" | "dark" }[] = [
     { name: "desktop", width: 1440, height: 900, theme: "light" },
@@ -59,14 +57,17 @@ try {
       if (only.length && !only.includes(name)) continue;
       await page.goto(`${origin}/#/${path}`);
       await page.reload();
+      await page.locator("main h1").waitFor({ state: "attached" });
       await page.waitForTimeout(350);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       // Grow the viewport to the document height before capturing: a plain full-page capture resizes during the
       // shot, and charts that track their container can be caught mid-resize (drawn at a fraction of their size).
-      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      // A fixed sheet should retain the viewport and scroll area that the reader actually sees.
+      const sheetOpen = await page.getByRole("dialog").isVisible();
+      const height = sheetOpen ? shot.height : await page.evaluate(() => document.documentElement.scrollHeight);
       await page.setViewportSize({ width: shot.width, height: Math.min(Math.max(height, shot.height), 16000) });
       await page.waitForTimeout(400);
-      await page.screenshot({ path: join(out, `${name}-${shot.name}.png`), fullPage: true });
+      await page.screenshot({ path: join(out, `${name}-${shot.name}.png`), fullPage: !sheetOpen });
       await page.setViewportSize({ width: shot.width, height: shot.height });
       console.log(`${name}-${shot.name}.png${overflow > 0 ? `  OVERFLOW ${overflow}px` : ""}`);
     }
@@ -75,5 +76,5 @@ try {
   }
   await browser.close();
 } finally {
-  server.kill();
+  server.stop(true);
 }

@@ -1,5 +1,28 @@
 # Verification record
 
+## December 9, 2026 vLLM v0.35.0, SGLang v1.0.0, Inkling 2 Mini, Qwen4 35B A3B refresh & 6-agent audit
+
+Refreshed the console snapshot and external dataset on December 9, 2026 (`14` model families, `54` published weight exports + `2` requested exports with no Hub artifact, `65` B300 configurations, `26` Artificial Analysis Intelligence Index **v5.0.2** releases / `76` variants / `73` scored, `71` pinned Hugging Face cards, `14` illustrated model walkthroughs with `49` detail regions, and `610` external published records across `182` sources). A 6-agent parallel adversarial audit across engine releases, model math, AA v5.0.2, external published benchmarks, NVIDIA Dynamo docs, and cross-repo/UI coherence identified 64 findings; all confirmed flaws were remediated prior to these final gate runs.
+
+- `bun run import:atlas --check` passed (`Catalog and architecture snapshots match the atlas`: `14` models, `54` exports, `65` configurations, `26` AA releases, `71` HF cards).
+- `bun scripts/import-external.ts --check` passed (`610` records, `497` ladders, `182` sources; `docs/SOURCES.md` in sync).
+- `bun run typecheck` passed (`0` errors across server/domain and client TypeScript projects).
+- `bun run test:unit` passed: **219 pass, 0 fail, 3,017 expect() calls** across 11 files (including updated `derivationText()` custom-note coverage and Qwen4 35B A3B 10-own-indexer report coverage).
+- `bun run build` regenerated `public/` (`app.js` 3606 KiB, `styles.css` 155 KiB) and offline `preview.html` (3762 KiB).
+- `bun run design:lint` passed with `0` errors and `0` warnings.
+- `bun run test:browser` passed: **85 pass, 0 fail, 1,528 expect() calls** (54.32s) against the finished build.
+- Scope limits: PostgreSQL integration and live B300 / KServe cluster execution remain outside these checks.
+
+## December 7, 2026 illustrated model walkthroughs
+
+The Architecture sheet now opens on the worked example for its model. The checked English snapshot contains twelve report sections, twelve diagrams and 41 named detail regions. The parent-side import checks the snapshot against the report section containing each diagram, the English SVG group titles and descriptions, the region coordinates and the model revision.
+
+- Bun 1.4.4 passed frozen dependency installation, both import checks, both TypeScript projects, all 217 unit tests and the production build. Playwright passed all 85 browser tests against the finished build. Design lint returned zero warnings and zero errors.
+- A separate copy of the Console, outside the atlas, installed with its frozen lockfile and built its own preview. With Chromium offline, that preview decoded all twelve thumbnails, opened every model and selected all 41 regions at 320 pixels. It made zero HTTP(S) requests and produced zero page errors.
+- The browser suite compared the displayed caption and accessible description for every crop against its own SVG group. Keyboard inspection covered opening each model from the illustrated index, choosing a detail, zooming, panning with arrow keys, closing and returning to the opener. The illustrated sheet was inspected at 1440, 390 and 320 pixels in light and dark. Captures used an ephemeral port to avoid reusing another local preview.
+- Initial browser checks exposed test timing around sheet focus return and platform-specific native select key handling. The final assertions wait for focus restoration and exercise native typeahead. One intervening browser run overlapped a rebuild and timed out loading the Intelligence route. The complete suite passed on the settled assets.
+- This pass covered the reading interface and file-based packaging. Screen-reader announcement quality, database integration and serving performance were outside the checks.
+
 ## November 20, 2026 claim and benchmark audit
 
 The console uses research snapshot `5a429c3`. All 50 configured export records now agree with their upstream identity rechecks. All 67 retained Hugging Face README files matched the immutable remote bytes. All 74 AA effort variants matched the published model records, including three without a composite. For the 17 cards added in the refresh, the claim review checked 25 tables and 1,646 retained cells. These checks concern publication and attribution. Evaluated endpoint precision, local B300 performance and installed KServe behavior remain unmeasured.

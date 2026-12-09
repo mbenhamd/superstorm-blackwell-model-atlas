@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { appState, applyTheme, MAX_COMPARE, navigate, persistLocal, routeLabels, routeUrl, update, updateView, useAppState, type Route } from "../../state.js";
 import { compactNum } from "../../lib/display.js";
 import { BrandMark } from "./primitives.js";
-import { atlasMeta } from "../../lib/atlas.js";
+import { atlasMeta, intelligence } from "../../lib/atlas.js";
 
 const catalogAsOf = atlasMeta.asOf;
 
@@ -175,7 +175,7 @@ export function DataBadge() {
           Catalog {catalogAsOf} · HF + AA · {runs} run{runs === 1 ? "" : "s"}{state.snapshot.testData ? " (TEST)" : ""}
         </a>
       </TooltipTrigger>
-      <TooltipContent className="max-w-72">Models, exports and configurations as of {catalogAsOf}, pinned to immutable Hugging Face revisions. Intelligence scores are Artificial Analysis v5.0.1 (model-level). {measured ? `${runs} imported run${runs === 1 ? "" : "s"}; ${measured} configuration × dataset rows carry a measured run${state.snapshot.testData ? " from TEST fixture entries (invented values)" : ""}.` : "No measured runs are loaded; throughput fields stay empty rather than estimated."}</TooltipContent>
+      <TooltipContent className="max-w-72">Models, exports and configurations as of {catalogAsOf}, pinned to immutable Hugging Face revisions. Intelligence scores are Artificial Analysis {intelligence.version} (model-level). {measured ? `${runs} imported run${runs === 1 ? "" : "s"}; ${measured} configuration × dataset rows carry a measured run${state.snapshot.testData ? " from TEST fixture entries (invented values)" : ""}.` : "No measured runs are loaded; throughput fields stay empty rather than estimated."}</TooltipContent>
     </Tooltip>
   );
 }

@@ -15,6 +15,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
 import { join } from "node:path";
+import { copyFile, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
 import { ATLAS } from "../src/domain/catalog.js";
 
 const root = join(import.meta.dir, "..");
@@ -26,7 +29,7 @@ const mod = process.platform === "darwin" ? "Meta" : "Control";
 const routes = [
   "tldr", "intelligence", "throughput", "throughput?run=gemma-4-31b-it.nvfp4.sglang.baseline&tab=configuration", "compare",
   "engine", "engine?pair=glm-5.3.fp8@8", "models", "models?model=deepseek-v4-flash-0731&tab=overview", "models?model=qwen3.8-27b&tab=precision",
-  "architecture", "architecture?tab=attention", "architecture?tab=experts", "architecture?model=deepseek-v4.1-flash-1017",
+  "architecture", "architecture?tab=walkthroughs", "architecture?tab=attention", "architecture?tab=experts", "architecture?model=deepseek-v4.1-flash-1017",
   "deployments", "published", "new-benchmark", "methodology",
 ];
 const aliases: [string, RegExp][] = [
@@ -357,11 +360,11 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     expect(await guide.locator("summary").innerText()).toMatch(/Components\s*·\s*10/);
     // Coverage tiles: published composites, top index (one decimal, not rounded) and published component cells.
     const kpis = await page.getByTestId("intelligence-kpis").innerText();
-    expect(kpis).toContain("46.5");
-    expect(kpis).toMatch(/11\s*of 12 models/);
+    expect(kpis).toContain("46.6");
+    expect(kpis).toMatch(/13\s*of 14 models/);
     // Unmeasured serving frontier keeps its frame: no padded shortlist, model scores stay in their own list.
     expect(await page.getByTestId("frontier-shortlist").getAttribute("data-empty")).toBe("");
-    expect(await page.locator('[data-testid="frontier-empty"] [data-lane-model]').count()).toBe(11);
+    expect(await page.locator('[data-testid="frontier-empty"] [data-lane-model]').count()).toBe(13);
     expect(await page.locator('[data-chart-panel="aa-index-versus-sustainable-throughput"] [data-point-id]').count()).toBe(0);
     expect(pageErrors).toEqual([]);
   });
@@ -403,9 +406,9 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     expect(await builds.evaluate((el) => el.closest("#engine-versions") !== null)).toBe(true);
     await builds.locator("summary").click();
     const versions = await page.getByTestId("runtime-versions").innerText();
-    // GLM 5.3 configurations record a source snapshot, not a release; the v0.34.0 recheck is shown separately.
+    // GLM 5.3 configurations record a source snapshot, not a release; the v0.35.0 recheck is shown separately.
     expect(versions).toContain("vllm (source snapshot, no release tag)");
-    expect(versions).toContain("Rechecked v0.34.0 · arguments not revalidated");
+    expect(versions).toContain("Rechecked v0.35.0 · arguments not revalidated");
     expect(pageErrors).toEqual([]);
   });
 
@@ -578,8 +581,8 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
 
   test("models: AA gauge, grouped configurations, engine review rows, export ladder, card claims collapsed with Card Δ", async () => {
     await go("models");
-    expect(await page.getByTestId("model-count").innerText()).toBe("12 of 12");
-    expect(await page.getByTestId("model-best").count()).toBe(12);
+    expect(await page.getByTestId("model-count").innerText()).toBe("14 of 14");
+    expect(await page.getByTestId("model-best").count()).toBe(14);
     await go("models?model=qwen3.8-27b&tab=overview");
     expect(await page.locator('[data-testid="model-aa"]').innerText()).toContain("20.1");
     // One view of configurations: the shared variant ladder (one collapsed block per export while unmeasured), no
@@ -761,13 +764,13 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     await go("throughput?run=qwen3.8-27b.fp8.vllm.v031.fi-fp8-kv&tab=configuration");
     expect(await page.getByTestId("run-identity").innerText()).toContain("vllm-v0.31.0");
     const recheck = await page.getByTestId("recheck-details").innerText();
-    expect(recheck).toContain("v0.34.0");
+    expect(recheck).toContain("v0.35.0");
     expect(recheck).toContain("Catalog: no B300 validation record");
     expect(recheck).toContain("Required reconciliation");
     expect(await page.getByTestId("command-block").first().innerText()).toContain("vLLM v0.31.0");
     await go("deployments");
     const cell = page.locator('[data-engine-build="v0.31.0"]').first();
-    expect(await cell.innerText()).toContain("Rechecked v0.34.0");
+    expect(await cell.innerText()).toContain("Rechecked v0.35.0");
     expect(await page.getByTestId("data-badge").innerText()).not.toMatch(/atlas|f626319/i);
     expect(pageErrors).toEqual([]);
   });
@@ -1209,8 +1212,8 @@ describe("architecture (publisher configuration fields; calculations, nothing me
 
   test("layer map: one strip per catalog model, Qwen 3.8 27B from its interval, unrecorded parameters read '—'", async () => {
     await go("architecture");
-    expect(await page.getByTestId("arch-row").count()).toBe(12);
-    expect(await page.getByTestId("arch-group").count()).toBe(7);
+    expect(await page.getByTestId("arch-row").count()).toBe(14);
+    expect(await page.getByTestId("arch-group").count()).toBe(8);
     const qwen = page.locator('[data-testid=arch-strip][data-model-id="qwen3.8-27b"]');
     expect(await qwen.getAttribute("data-order")).toBe("interval");
     expect(await qwen.getAttribute("role")).toBe("img");
@@ -1275,7 +1278,7 @@ describe("architecture (publisher configuration fields; calculations, nothing me
     await page.getByTestId("arch-tab-attention").click();
     await page.getByTestId("arch-attention").waitFor();
     expect(await param("tab")).toBe("attention");
-    expect(await page.locator("[data-testid=arch-attention] tbody tr").count()).toBe(12);
+    expect(await page.locator("[data-testid=arch-attention] tbody tr").count()).toBe(14);
     expect(await page.locator('[data-testid=arch-kv][data-model-id="qwen3.8-27b"]').innerText()).toContain("65,536 B");
     expect(await page.locator('[data-testid=arch-kv][data-model-id="kimi-k3"]').innerText()).toContain("—");
     await page.getByTestId("arch-tab-experts").click();
@@ -1320,6 +1323,105 @@ describe("architecture (publisher configuration fields; calculations, nothing me
     await page.keyboard.press("Escape");
     await sheet.waitFor({ state: "detached" });
     expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("Gemma 4 31B IT");
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("a copied preview file displays all model diagrams without fetching a scientific asset", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "bench-preview-"));
+    const copy = join(directory, "preview.html");
+    try {
+      await copyFile(join(root, "preview.html"), copy);
+      await context.setOffline(true);
+      const urls: string[] = [];
+      page.on("request", (request) => { if (/^https?:/.test(request.url())) urls.push(request.url()); });
+      await page.goto(pathToFileURL(copy).href + "#/architecture?tab=walkthroughs");
+      const images = page.locator("[data-walkthrough-model] img");
+      expect(await images.count()).toBe(ATLAS.models.length);
+      expect(await images.evaluateAll(async (nodes) => {
+        const images = nodes as HTMLImageElement[];
+        await Promise.all(images.map((image) => image.decode()));
+        return images.every((image) => image.naturalWidth > 0);
+      })).toBe(true);
+      await page.locator("[data-walkthrough-model]").first().click();
+      await page.getByLabel("Diagram detail").selectOption("1");
+      expect(await page.getByTestId("arch-walkthrough").locator(".walkthrough-prose ol li").count()).toBeGreaterThan(0);
+      expect(urls).toEqual([]);
+      expect(pageErrors).toEqual([]);
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("the illustrated index opens the pinned report and focus regions for every model offline", async () => {
+    await go("architecture?tab=walkthroughs");
+    const thumbnails = page.locator("[data-walkthrough-model]");
+    expect(await thumbnails.count()).toBe(ATLAS.models.length);
+    for (const model of ATLAS.models) {
+      const opener = page.locator(`[data-walkthrough-model="${model.id}"]`);
+      await opener.focus();
+      await page.keyboard.press("Enter");
+      const walkthrough = page.getByTestId("arch-walkthrough");
+      await walkthrough.waitFor();
+      expect(await param("model")).toBe(model.id);
+      expect(await walkthrough.getByRole("img").getAttribute("aria-label")).toMatch(/^Full diagram. .{20}/);
+      expect(await walkthrough.locator("a[href^='https://']").count()).toBeGreaterThan(0);
+      const selector = walkthrough.getByLabel("Diagram detail");
+      const descriptions = await walkthrough.locator("svg[role=img] image").evaluate((image) => {
+        const uri = image.getAttribute("href")!;
+        const bytes = Uint8Array.from(atob(uri.split(",")[1]!), (c) => c.charCodeAt(0));
+        const source = new DOMParser().parseFromString(new TextDecoder().decode(bytes), "image/svg+xml");
+        return [...source.querySelectorAll("g[id^='region-']")].map((group) => ({
+          index: Number(group.id.slice(7)) - 1,
+          label: group.querySelector(":scope > title")?.textContent?.trim(),
+          description: group.querySelector(":scope > desc")?.textContent?.trim(),
+        }));
+      });
+      expect(descriptions.length).toBeGreaterThanOrEqual(3);
+      expect(await selector.locator("option").count()).toBe(descriptions.length + 1);
+      const caption = walkthrough.locator("figcaption");
+      for (const { index, label, description } of descriptions) {
+        expect(description).toBeTruthy();
+        await selector.selectOption(String(index));
+        expect(await caption.isVisible()).toBe(true);
+        expect(await caption.innerText()).toBe(description!);
+        const crop = walkthrough.getByRole("img", { name: label!, exact: true });
+        expect(await crop.getAttribute("aria-describedby")).toBe(await caption.getAttribute("id"));
+      }
+      await selector.selectOption("-1");
+      expect(await caption.innerText()).toBe("");
+      expect(await walkthrough.getByRole("img").getAttribute("aria-label")).toMatch(/^Full diagram. .{20}/);
+      await page.keyboard.press("Escape");
+      await page.getByTestId("arch-sheet").waitFor({ state: "detached" });
+      await page.waitForFunction((id) => document.activeElement?.getAttribute("data-walkthrough-model") === id, model.id);
+    }
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("a model detail links to its diagram; phone users can select, enlarge and pan it with a keyboard", async () => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await go("models?model=mistral-large-4&tab=overview");
+      await page.getByTestId("model-walkthrough").click();
+      const figure = page.getByTestId("arch-flow-figure");
+      const select = figure.getByRole("combobox", { name: "Diagram detail" });
+      await select.focus();
+      const full = await figure.getByRole("img").getAttribute("viewBox");
+      // Native select typeahead picks “A query selects positions” on macOS and Linux.
+      await page.keyboard.press("a");
+      expect(await select.inputValue()).toBe("0");
+      expect(await figure.getByRole("img").getAttribute("viewBox")).not.toBe(full);
+      await figure.getByRole("button", { name: "Enlarge diagram" }).focus();
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      const pane = figure.getByRole("region");
+      expect(await pane.evaluate((el) => el === document.activeElement && el.scrollWidth > el.clientWidth)).toBe(true);
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(() => (document.activeElement?.scrollLeft ?? 0) > 0);
+      expect(await overflow()).toBeLessThanOrEqual(0);
+      expect(await page.getByTestId("arch-sheet").evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+      await figure.getByRole("button", { name: "Fit diagram to width" }).click();
+      expect(await pane.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+    }
     expect(pageErrors).toEqual([]);
   });
 

@@ -68,15 +68,15 @@ describe("catalog snapshot", () => {
     const d = snapshot.deployments.find((item) => item.id === "qwen3.8-27b.fp8.vllm.v031.fi-fp8-kv")!;
     expect(d.runtimeVersion).toBe("v0.31.0");
     expect(d.reviewedOn).toBe("2026-10-17");
-    expect(d.recheck?.engineRelease).toBe("v0.34.0");
+    expect(d.recheck?.engineRelease).toBe("v0.35.0");
     expect(d.recheck?.testedOnTarget).toBe(false);
     expect(d.recheck?.argumentStatus).toContain("not full CLI or runtime validation");
     expect(d.recheck?.reconciliation.length).toBeGreaterThan(0);
-    expect(d.priorRechecks.map((item) => item.engineRelease)).toEqual(["v0.32.0", "v0.33.0"]);
+    expect(d.priorRechecks.map((item) => item.engineRelease)).toEqual(["v0.32.0", "v0.33.0", "v0.34.0"]);
     // A configuration with only a source snapshot keeps "not recorded"; the recheck release is never substituted.
     const snapshotOnly = snapshot.deployments.find((item) => item.id === "kimi-k3.native.sglang.baseline")!;
     expect(snapshotOnly.runtimeVersion).toBe("not recorded");
-    expect(snapshotOnly.recheck?.engineRelease).toBe("v0.5.23");
+    expect(snapshotOnly.recheck?.engineRelease).toBe("v1.0.0");
     expect(snapshot.deployments.every((item) => item.runtimeVersion === (ATLAS.configurations.find((c) => c.id === item.id)?.engineRelease ?? "not recorded"))).toBe(true);
   });
 

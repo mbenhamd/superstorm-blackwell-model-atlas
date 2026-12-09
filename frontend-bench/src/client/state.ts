@@ -6,8 +6,8 @@ import { migrateExperiment, parseExperiment, transitionExperiment } from "../dom
 
 export type Route = "tldr" | "intelligence" | "throughput" | "compare" | "engine" | "models" | "architecture" | "deployments" | "published" | "new-benchmark" | "methodology";
 export type ModelTab = "overview" | "precision";
-/** Architecture view: layer map (default, no URL parameter), `tab=attention` or `tab=experts`. */
-export type ArchTab = "layers" | "attention" | "experts";
+/** Architecture view: layer map (default, no URL parameter), `tab=attention`, `tab=experts`, or `tab=walkthroughs`. */
+export type ArchTab = "layers" | "attention" | "experts" | "walkthroughs";
 export type Theme = "light" | "dark";
 export type SortKey = "model" | "quality" | "capacity" | "latency" | "memory";
 
@@ -113,7 +113,7 @@ export function readRoute(): void {
   const tab = params.get("tab");
   appState.modelTab = tab === "precision" ? "precision" : "overview";
   appState.runTab = route === "throughput" && tab === "configuration" ? "configuration" : "sweep";
-  appState.archTab = route === "architecture" && (tab === "attention" || tab === "experts") ? tab : "layers";
+  appState.archTab = route === "architecture" && (tab === "attention" || tab === "experts" || tab === "walkthroughs") ? tab : "layers";
   appState.versionOverlay = route === "throughput" && params.get("overlay") === "versions";
   appState.logScale = params.get("scale") === "log";
   appState.frontierOnly = params.get("frontier") === "1";

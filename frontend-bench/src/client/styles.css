@@ -214,3 +214,23 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* The bounded English report excerpt in the Architecture sheet. */
+.walkthrough-prose {
+  color: var(--secondary-ink);
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.walkthrough-prose > * + * { margin-top: 0.8rem; }
+.walkthrough-prose :is(h3, h4, strong) { color: var(--foreground); font-weight: 600; }
+.walkthrough-prose :is(h3, h4) { margin-top: 1rem; }
+.walkthrough-prose ol { list-style: decimal; }
+.walkthrough-prose ul { list-style: disc; }
+.walkthrough-prose :is(ol, ul) { padding-inline-start: 1.5rem; }
+.walkthrough-prose li { padding-inline-start: 0.25rem; }
+.walkthrough-prose li + li { margin-top: 0.6rem; }
+.walkthrough-prose li::marker { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.walkthrough-prose code { font-size: 0.94em; }
+.walkthrough-prose a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.walkthrough-prose a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

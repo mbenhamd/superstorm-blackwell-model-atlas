@@ -148,6 +148,8 @@ interface ReportFacts {
   intervalPattern?: string;
   /** The report states one mixer kind in every layer. */
   uniform?: string;
+  /** Additional model-specific architectural notes from the pinned report. */
+  extraNotes?: readonly string[];
 }
 const REPORT: Record<string, ReportFacts> = {
   "glm-5.3": {
@@ -169,6 +171,21 @@ const REPORT: Record<string, ReportFacts> = {
   "deepseek-v4.1-flash-1017": { revision: "1bae0e1088993b9b82de08f59de5be5a34e42170" },
   "qwen3.8-27b": { revision: "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0", intervalPattern: "[GDN → GDN → GDN → gated full attention] × 16" },
   "qwen3.8-flash-next": { revision: "de4b8e4d43b917e7706784d8bb445c9af86a3540", intervalPattern: "12 groups of three GDN layers and one QSA layer" },
+  "qwen4-35b-a3b": {
+    revision: "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    intervalPattern: "10 groups of three GDN layers and one QSA layer",
+    indexReused: [],
+    indexNote: "Catalog report: all 10 QSA sparse-attention layers (zero-based 3, 7, …, 39) run their own indexer (no inter-layer indexer reuse); MTP-3 reuses the preceding QSA selection when IndexShare is enabled.",
+    extraNotes: [
+      "Native QAT NVFP4 KV cache reduces QSA KV payload from the 20.0 GiB BF16 calculation at 1M tokens to ~5.63 GiB (~0.5625 B/element) before FP8 indexer, MTP, and GDN state checkpoints.",
+    ],
+  },
+  "inkling-2-mini": {
+    revision: "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+    extraNotes: [
+      "Unique active parameters: 3.4B per token; effective active compute across 3 loop passes: ~5.4B (+1.0B per additional pass).",
+    ],
+  },
   "gemma-4-31b-it": { revision: "842da3794eaa0b77d5f08bae87a17459d91ff475", ratioPattern: "[five local sliding layers → one global layer] × 10" },
   "muse-glimmer-30b": { revision: "cec94fcfd6512f2cfe708138c32533b346ea4f69", ratioPattern: "[sliding, sliding, sliding, global] × 13" },
   "mistral-medium-3.5": { revision: "22b2b868a15677cfa6061277ed2f653d1349a9ab", uniform: "88 dense GQA layers; sliding_window is null." },
@@ -347,6 +364,50 @@ function deriveDraft(model: ArchitectureInput, layerCount: number, facts: Report
     };
   }
 
+  /* Explicit local sliding-window positions (Inkling 2 Mini, including looped-core per-pass KV accounting). */
+  const localIds = ints(p, "local_layer_ids");
+  if (localIds) {
+    const window = n(p, "sliding_window");
+    const heads = n(p, "attention_heads");
+    const kvHeads = n(p, "kv_heads") ?? n(p, "num_key_value_heads");
+    const headDim = n(p, "head_dim");
+    const loopStart = n(p, "loop_core_start");
+    const loopEnd = n(p, "loop_core_end");
+    const loopPasses = n(p, "loop_passes") ?? 1;
+    const inCore = (index: number) => loopStart !== null && loopEnd !== null && index >= loopStart && index < loopEnd;
+    const layers: ArchLayer[] = range(0, layerCount - 1).map((index) => {
+      const looped = loopPasses > 1 && inCore(index) ? ` (looped ${loopPasses}×)` : "";
+      return localIds.includes(index)
+        ? { index, kind: "sliding", variant: `local sliding window, ${window ?? "?"} tokens, GQA ${heads ?? "?"} / ${kvHeads ?? "?"}${looped}` }
+        : { index, kind: "full", variant: `global attention, GQA ${heads ?? "?"} / ${kvHeads ?? "?"}${looped}` };
+    });
+    const physicalLocal = layers.filter((layer) => layer.kind === "sliding").length;
+    const physicalGlobal = layers.filter((layer) => layer.kind === "full").length;
+    const logicalGlobal = layers.reduce((sum, layer) => sum + (layer.kind === "full" ? (inCore(layer.index) ? loopPasses : 1) : 0), 0);
+    const logicalLocal = layers.reduce((sum, layer) => sum + (layer.kind === "sliding" ? (inCore(layer.index) ? loopPasses : 1) : 0), 0);
+    const full = gqaKv(kvHeads, headDim, logicalGlobal, loopPasses > 1 ? "logical global layers" : "global layers");
+    const slide = gqaKv(kvHeads, headDim, logicalLocal, loopPasses > 1 ? "logical sliding layers" : "sliding layers");
+    const notes: string[] = [];
+    if (loopPasses > 1 && loopStart !== null && loopEnd !== null) {
+      notes.push(`Looped core layers ${loopStart}–${loopEnd - 1} run ${loopPasses} passes per token with shared weights and separate per-pass KV/conv caches: ${layerCount} physical layers yield ${logicalGlobal + logicalLocal} logical layer visits (${logicalGlobal} global + ${logicalLocal} sliding).`);
+    }
+    const sconv = n(p, "sconv_kernel_size");
+    const excludes = sconv !== null ? [`${logicalGlobal + logicalLocal} short-convolution states (kernel ${sconv})`] : [];
+    const globalIndices = layers.filter((layer) => layer.kind === "full").map((layer) => layer.index);
+    return {
+      layers, order: "recorded",
+      orderNote: `Positions recorded in local_layer_ids (${physicalLocal} sliding-window layers; global layers at zero-based ${indexList(globalIndices)}).${loopPasses > 1 && loopStart !== null && loopEnd !== null ? ` Core layers ${loopStart}–${loopEnd - 1} run ${loopPasses} passes per token (${logicalGlobal + logicalLocal} logical visits).` : ""}`,
+      notes,
+      checks: [
+        ...(n(p, "sliding_attention_layers") !== null ? [{ field: "sliding_attention_layers", recorded: n(p, "sliding_attention_layers")!, derived: physicalLocal }] : []),
+        ...(n(p, "full_attention_layers") !== null ? [{ field: "full_attention_layers", recorded: n(p, "full_attention_layers")!, derived: physicalGlobal }] : []),
+      ],
+      kv: full && slide && window !== null
+        ? { bytesPerToken: full.bytes, formula: full.formula, windowed: { bytesPerToken: slide.bytes, window, layers: logicalLocal }, excludes }
+        : { bytesPerToken: null, formula: "", excludes, reason: "KV heads, head dimension or window not in the snapshot projection.", short: "fields not in snapshot" },
+    };
+  }
+
   /* Sliding / global counts only (Gemma 4, Muse Glimmer): ratio-derived where the report states the pattern. */
   const local = n(p, "local_attention_layers") ?? n(p, "sliding_attention_layers");
   const global = n(p, "global_attention_layers") ?? (n(p, "sliding_attention_layers") !== null ? n(p, "full_attention_layers") : null);
@@ -450,7 +511,7 @@ export function deriveArchitecture(model: ArchitectureInput): ModelArchitecture 
   const facts = pinned && pinned.revision === model.revision ? pinned : undefined;
   const draft = deriveDraft(model, layerCount, facts);
   const counts = countsOf(draft.layers);
-  const notes = [...(draft.notes ?? [])];
+  const notes = [...(draft.notes ?? []), ...(facts?.extraNotes ?? [])];
   if (pinned && !facts) notes.push(`Report transcription recorded for revision ${pinned.revision.slice(0, 7)}; this snapshot pins ${model.revision.slice(0, 7)}, so it is not applied.`);
   const kvSharing = draft.kvSharing ?? null;
   return {
