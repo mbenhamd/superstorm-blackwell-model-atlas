@@ -17417,29 +17417,6 @@
       "method": "Official documentation page fetched and inspected",
       "scope": "LITELLM_OFFLINE_MODE is proxy-scoped; applicability to the SDK path mini uses is unestablished. The page lists vLLM among providers that build text prompts and read the HF chat template with generic fallback; in LiteLLM that is the in-process vllm/ provider (AGD-LITELLM-VLLM-INPROC), not hosted_vllm/ (AGD-LITELLM-HOSTED-VLLM). Fallback token counting confirmed. Unversioned docs page; no offline validation run."
     },
-    "AGD-DOMINO-SDK": {
-      "url": "https://raw.githubusercontent.com/dominodatalab/python-domino/c36d3cae32a7b97716dc75cbbfeac1899e113a41/README.md",
-      "title": "Domino Python SDK README (python-domino at c36d3cae32a7)",
-      "kind": "immutable primary source",
-      "accessed_on": "2026-11-06",
-      "checked_on": "2026-11-06",
-      "method": "Raw file fetched at the pinned commit (resolved via GitHub commits API for the file path) and inspected; sha256 of the response bytes",
-      "scope": "Workload reference (workloads/agentic-bash-coding/README.md): selected passages/code paths only; nothing installed, executed or graded.",
-      "first_check": {
-        "url": "https://github.com/dominodatalab/python-domino",
-        "kind": "primary documentation",
-        "accessed_on": "2026-10-29",
-        "checked_on": "2026-10-29",
-        "method": "Repository metadata plus raw README.md fetched and inspected at branch tip (master, pushed 2026-10-28)",
-        "scope": "job_start (v4, recommended) starts a new execution with command string, hardware tier, environment and commit/branch pinning; runs_start is legacy. SDK 2.2.0 with per-Domino-version matrix. Branch-scoped; no job submitted."
-      },
-      "retrieved_at": "2026-11-06T12:32:44.375683+00:00",
-      "http_status": 200,
-      "response_sha256": "be4503ea16e7b9979b58652d0b1039b8fce802e01d24937fd6d801f2b1072185",
-      "response_bytes": 50482,
-      "revision": "c36d3cae32a7b97716dc75cbbfeac1899e113a41",
-      "claim": "At c36d3cae32a7 (repository head, 2026-08-19): latest released python-domino is 2.2.0; job_start (v4, current) is recommended for all new work and runs_start (v1) is legacy; job_start selects hardware tier by name or ID."
-    },
     "AGD-MINI-ENVIRONMENTS": {
       "url": "https://mini-swe-agent.com/latest/advanced/environments/",
       "title": "mini-SWE-agent environment classes",
@@ -17447,7 +17424,7 @@
       "accessed_on": "2026-10-29",
       "checked_on": "2026-10-29",
       "method": "Official documentation page fetched and inspected",
-      "scope": "local/docker/singularity plus swerex_docker, swerex_modal, bubblewrap and contree backends; Domino is not pre-integrated. Docs are version-unpinned; no run executed."
+      "scope": "local/docker/singularity plus swerex_docker, swerex_modal, bubblewrap and contree backends. Docs are version-unpinned; no run executed."
     },
     "AGD-MINI-LOCAL-ENV": {
       "url": "https://mini-swe-agent.com/latest/reference/environments/local/",
