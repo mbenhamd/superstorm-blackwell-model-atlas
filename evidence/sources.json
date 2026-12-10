@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources.",
   "sources": {
     "HW": {
@@ -36349,6 +36349,189 @@
       "retrieved_at": "2026-12-09T18:30:00Z",
       "claim": "AWS EFA is not auto-selected over UCX (default UCX falls back to TCP ~100s TTFT): requires EFA-built image (render.py --make-efa), explicit LIBFABRIC backend opt-in, FI_PROVIDER=efa / FI_EFA_USE_DEVICE_RDMA=1, and privileged: true (IPC_LOCK alone fails with EFAULT on CUDA VRAM).",
       "scope": "Upstream documentation verification."
+    },
+    "AAC-OVERVIEW": {
+      "url": "https://aac.amd.com/help/",
+      "title": "AMD Accelerator Cloud help",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Plexus application, workload and queue workflow; Bare Metal is a separate access route.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results."
+    },
+    "AAC-BAREMETAL": {
+      "url": "https://aac.amd.com/help/bare-metal/overview/",
+      "title": "AMD Accelerator Cloud bare metal access management",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Sponsor-mediated onboarding and SSH public keys. A Plexus account alone does not grant SSH access.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results."
+    },
+    "AAC-SLURM": {
+      "url": "https://aac.amd.com/help/bare-metal/accessing-the-cluster/",
+      "title": "AMD Accelerator Cloud cluster CLI and Slurm",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Managed cluster login and Slurm allocation steps. Applicability depends on the assigned access route.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results."
+    },
+    "AAC-SSH-KEX": {
+      "url": "https://www.openssh.org/pq.html",
+      "title": "OpenSSH post-quantum key exchange",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Hybrid algorithms for transport key agreement, distinct from user authentication.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:04Z"
+    },
+    "AAC-MI355X": {
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+      "title": "AMD Instinct MI355X product specifications",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "AMD nominal HBM3E capacity per physical accelerator; not free runtime memory.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-MI350-ARCH": {
+      "url": "https://rocm.docs.amd.com/en/docs-10.0.0/reference/gpu-arch/mi350.html",
+      "title": "AMD Instinct MI350 series microarchitecture",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "MI355X architecture and example compute/memory partition combinations with per-partition capacities.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-SMI": {
+      "url": "https://rocm.docs.amd.com/projects/amdsmi/en/latest/how-to/amdsmi-cli-tool.html",
+      "title": "AMD SMI command-line reference",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "GPU enumeration, current partition information and device monitoring; check the installed CLI version.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-RVS": {
+      "url": "https://rocm.docs.amd.com/projects/ROCmValidationSuite/en/latest/ug1main.html",
+      "title": "ROCm Validation Suite user guide",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "The -g operation lists devices; validation and stress tests are separate actions.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-DOCKER": {
+      "url": "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/how-to/docker.html",
+      "title": "AMD ROCm container device access",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Manual KFD/DRI passthrough, render-device isolation and toolkit alternatives.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-PYTORCH-HIP": {
+      "url": "https://docs.pytorch.org/docs/stable/notes/hip.html",
+      "title": "PyTorch HIP semantics",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "PyTorch reuses torch.cuda APIs for HIP and exposes torch.version.hip.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-RCCL": {
+      "url": "https://github.com/ROCm/rccl-tests",
+      "title": "AMD ROCm RCCL tests",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "MPI ranks, GPU count per thread and collective benchmark arguments, errors and bandwidth.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:04Z"
+    },
+    "AAC-RCCL-ACCEPT": {
+      "url": "https://instinct.docs.amd.com/projects/system-acceptance/en/latest/common/rccl-benchmarking.html",
+      "title": "AMD Instinct system acceptance guide to RCCL benchmarking",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "GPU-enabled MPI and RCCL all-reduce validation under defined message sizes and rank placement.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:04Z"
+    },
+    "AAC-HF-CACHE": {
+      "url": "https://huggingface.co/docs/huggingface_hub/guides/manage-cache",
+      "title": "Hugging Face Hub cache layout",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Repository cache, snapshots, symlinked blobs and revisions.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-HF-CLI": {
+      "url": "https://huggingface.co/docs/huggingface_hub/guides/cli",
+      "title": "Hugging Face Hub CLI guide",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "hf download revision, cache directory, authentication and dry-run options.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-AIM": {
+      "url": "https://enterprise-ai.docs.amd.com/en/latest/aims/guides/deployment-guide.html",
+      "title": "AMD Inference Microservices quick start",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Model-specific containers, listing candidate profiles and previewing engine selection with dry-run.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-AIM-ENV": {
+      "url": "https://enterprise-ai.docs.amd.com/en/latest/aim-engine/reference/environment-variables.html",
+      "title": "AMD AIM engine environment variables",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Profile ID, precision, performance metric, and cache settings are version-dependent.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-VLLM-ROCM": {
+      "url": "https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/vllm-v1-optimization.html",
+      "title": "AMD vLLM V1 performance optimization",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "GPU visibility and multi-instance placement on ROCm; examples of workload-dependent serving tradeoffs.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-VLLM-API": {
+      "url": "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
+      "title": "vLLM quick start",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "vllm serve and OpenAI-compatible requests. Actual CLI surface depends on the deployed image.",
+      "scope": "Generic platform reference; no tenant inventory or measured inference results.",
+      "retrieved_at": "2026-12-10T15:19:03Z"
+    },
+    "AAC-PLEXUS-LAUNCH": {
+      "url": "https://aac.amd.com/help/workload/one-click-workload/",
+      "title": "AMD AAC one-click workloads",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Application details, accelerator selection, node and GPU counts, runtime, compatible queues and budget.",
+      "scope": "Published Plexus user workflow; queue and budget availability are account-specific."
+    },
+    "AAC-PLEXUS-QUEUES": {
+      "url": "https://aac.amd.com/help/users/check-queues-assigned/",
+      "title": "AMD AAC assigned queues",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "The Queues view lists assigned queues. AMD directs users without a queue to their sponsor.",
+      "scope": "Published Plexus user workflow; queue and budget availability are account-specific."
+    },
+    "AAC-PLEXUS-ENDPOINT": {
+      "url": "https://aac.amd.com/help/workload/ssh-connect-workload/",
+      "title": "AMD AAC running workload terminal and SSH",
+      "kind": "upstream documentation",
+      "accessed_on": "2026-12-10",
+      "claim": "Pending and Running states, Service Terminal and workload-specific interactive endpoints.",
+      "scope": "Published Plexus user workflow; queue and budget availability are account-specific."
     }
   }
 }

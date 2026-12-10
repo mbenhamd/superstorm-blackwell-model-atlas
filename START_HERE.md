@@ -10,6 +10,7 @@ For a guided reading in French, open [Superstorm Académie](frontend-academie/RE
 | --- | --- | --- |
 | Scope and uncertainty | [LIMITATIONS](LIMITATIONS.md) | Unmeasured quantities, missing node inventory and unresolved compatibility |
 | Hardware | [B300 reference](hardware/B300-8GPU.md) | Capacity units, compute capability, interconnect and software compatibility |
+| AMD Accelerator Cloud | [MI355X platform guide](amd/README.md) | SSH and compute access, ROCm device visibility, AIM and vLLM profiles, and comparable inference measurements |
 | Model identity | [Model catalog](catalog/models.json), [family index](README.md#model-families) | Exact target/export/draft, architecture, revision and source IDs |
 | Model mechanisms | [Illustrated architectures for all fourteen models](reports/comparison.md#follow-one-more-token-through-two-models), then each family's `precision.md` and `serving.md` | Trace a query, identify its history or recurrent state, and distinguish the weights selected for its feed-forward computation. |
 | Cross-model analysis | [Comparison](reports/comparison.md), [memory accounting](reports/memory-math.md) | Component counts, cache/state scaling and placement assumptions |

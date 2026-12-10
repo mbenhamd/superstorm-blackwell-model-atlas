@@ -1,0 +1,15 @@
+# Publish only these reviewed paths. New guides require an explicit entry.
+*
+!/.gitignore
+!/AGENTS.md
+!/README.md
+!/aac-benchmark.pub
+!/acces/
+!/acces/README.md
+!/acces/plexus.md
+!/materiel/
+!/materiel/README.md
+!/inference/
+!/inference/README.md
+!/mesures/
+!/mesures/README.md

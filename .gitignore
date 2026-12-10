@@ -8,6 +8,7 @@ upstreams/
 metadata/
 results/
 *.local.json
+instructions_importants.md
 *.safetensors
 *.bin
 *.pt

@@ -1,5 +1,13 @@
 # Repository Guidelines
 
+## Publishing AMD platform knowledge
+
+@amd/AGENTS.md
+
+Read the [AMD publication rules](amd/AGENTS.md) before committing or pushing any AMD-related material, including changes outside `amd/`. Publish generic procedures and public sources. Keep customer and operator identities, allocation details, connection targets, correspondence, secrets and raw outputs out of file contents, filenames, commit messages and pull requests.
+
+Local-only reference when present: `@amd/instructions_importants.md`. This file supplies private connection and allocation details for the operator. It must stay outside Git.
+
 ## Project Structure & Evidence
 
 This is a research atlas, not a serving implementation. Start with `README.md`, `START_HERE.md`, and `LIMITATIONS.md`. Model-family reports live under `companies/`; `catalog/` holds consolidated model records and source-derived configuration references. `frameworks/` compares vLLM and SGLang as execution engines and KServe as the deployment layer. `evidence/` is primary-source identities and retrieval dates. Keep claims traceable across these files.
