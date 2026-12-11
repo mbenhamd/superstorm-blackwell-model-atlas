@@ -13,4 +13,10 @@ Canonical repository: `mistralai/Mistral-Large-4-1T-A52B`, pinned at `af26e7869a
 
 **December 9, 2026:** **vLLM v0.35.0** includes the target and embedded DSpark (`MistralLarge4ForCausalLM`). Stable **SGLang v1.0.0** still lacks `mistral_large_4.py`, while SGLang **`main`** merged support on December 7 via **PR `#47271`** (`1a44597600`). See the [December 9 serving review](mistral-large-4/serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100).
 
+## [Mistral Small 4](mistral-small-4/README.md)
+
+Multimodal MLA + MoE model with 119.4B serialized parameters. The publisher states 6.5B active; the header-derived count is 6.10B (6.63B including the input embedding). It has 36 layers, each routing to 4 of 128 experts plus 1 shared expert. MLA caches a 256-element compressed KV latent (`kv_lora_rank`) plus a 64-element RoPE key, 320 elements per layer, and a Pixtral vision encoder is included. The repository ships static FP8 weights in two serializations (Mistral-native `consolidated-*` and Transformers `model-*`; one set is loaded). Mistral also publishes an official NVFP4 export and an EAGLE draft.
+
+Canonical repository: `mistralai/Mistral-Small-4-119B-2603`, pinned at `7ecb947bde3885a67436a956c76681660eb32456` on 2026-12-11. Catalog variants: `nvfp4` (`mistralai/Mistral-Small-4-119B-2603-NVFP4` @ `084d6258f872`), plus `redhat` and `redhat-nvfp4`, Red Hat repositories whose weights are identical to Mistral's. Mistral Small 3.2 (2506, dense 24B) is cited only as the predecessor (`mistral-small-4-SMALL32-CFG`); it is not a catalog variant or recorded artifact. See the [source record](mistral-small-4/sources.md); reviewed by source inspection of vLLM v0.35.0 and SGLang v1.0.0, no B300 execution.
+
 Quantized exports remain under the architecture’s original company. NVIDIA and RedHat are checkpoint exporters, not a second invented model family.

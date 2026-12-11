@@ -21,7 +21,9 @@ type Json = Record<string, any>;
 const read = async (path: string): Promise<Json> => JSON.parse(await Bun.file(path).text());
 
 const catalog = await read(join(atlas, "catalog/models.json"));
-const configurations = (await read(join(atlas, "catalog/configurations.json"))) as unknown as Json[];
+// This console labels its configuration rows as B300. Legacy B300 records omit hardware_platform.
+const allConfigurations = (await read(join(atlas, "catalog/configurations.json"))) as unknown as Json[];
+const configurations = allConfigurations.filter((c) => (c.hardware_platform ?? "nvidia-b300") === "nvidia-b300");
 const aa = await read(join(atlas, "catalog/aa-intelligence-index.json"));
 const registry = (await read(join(atlas, "evidence/sources.json"))).sources as Record<string, Json>;
 const cardFile = Bun.file(join(root, "data/hf-card-benchmarks.json"));

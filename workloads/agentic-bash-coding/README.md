@@ -1,5 +1,9 @@
 # Bash-only agentic coding workloads
 
+**MI355X follow-up, December 11.** SWE-bench 5.0.2 can read mini-SWE-agent 2.4.6’s predictions dictionary directly. Its grader requires image, eval script, log parser and evaluation type in each instance. The pinned SWE-bench organization’s Lite dev Parquet has those fields. The earlier Princeton dev tree lacks them. The execution campaign materializes a local validation split containing only the problem, task ID and pinned image for mini, and a separate grading input. Local CPU checks loaded six cases into both packages and constructed the six grading specifications. Inference and task grading on Docker remain to be measured. [Official dev split](https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite/tree/b0dde1093fe417d83b7184254edf8199c1f0dff5) · [Grader release](https://pypi.org/project/swebench/5.0.2/) · [Agent release](https://pypi.org/project/mini-swe-agent/2.4.6/)
+
+<!-- evidence: MI355-SWE-DEV MI355-SWE-AGENT MI355-SWE-GRADER -->
+
 **Scope: October 29, 2026 source check; November 6, 2026 corrections.** The November 6 pass pinned the SWE-bench, swe-bench-tasks, Terminal-Bench 2.1, Harbor adapter, LiteLLM, `datasets` and Exgentic card sources to commits or revisions with content hashes, and corrected the items listed in the two-pass review below. Mini-SWE-agent, Harbor and SWE-bench documentation pages remain unpinned web pages. Bash-only sandbox agents — repository issue resolution first, broader terminal tasks later — as a joint intelligence-and-serving workload for comparing vLLM and SGLang behind KServe. This note records dataset definitions, harness mechanisms, the no-Hugging-Face route, workload-shape design, live-versus-replay measurement roles and the experiment-manifest checklist. It proposes no measured winner and claims no executed run: commands, images and replay files are documented, not run.
 
 ## What is being evaluated

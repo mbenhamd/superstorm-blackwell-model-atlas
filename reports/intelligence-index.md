@@ -2,7 +2,9 @@
 
 **December 9, 2026 (UTC).** Artificial Analysis now serves **Intelligence Index v5.0.2** (rolled out **2026-11-24** per AA changelog), which upgrades `Terminal-Bench 4.0` to **`Terminal-Bench 4.1`** (same 66 tasks with updated verifiers, 10% weight unchanged) and regrades **`FrontierCode-AA 2.0`** with Cognition's updated trajectory scanner and LLM judge review (15% weight unchanged). All **26 tracked releases** (**14 catalog families** and **12 frontier reference releases**, **76 effort variants**) were captured live on December 9 under **v5.0.2**, while historical November 20 **v5.0.1** and archived **v5.0** values remain preserved in separate columns without mixing denominators. Thirteen of the fourteen catalog families have a published v5.0.2 composite (**DeepSeek V4 Flash 0731** still lacks one). **Kimi K3.1 Pro (Max)** leads catalog variants at **46.554** (`+0.101` vs v5.0.1), followed by **DeepSeek V4.1 Flash 1017 (Max)** at **32.404** and **GLM-5.3 (Max)** at **31.552**. The two new December 9 catalog families score **24.715** for **Qwen4 35B A3B (Xhigh)** and **20.132** for **Inkling 2 Mini**. Among the selected proprietary references, **Claude Fable 5.2 (Max, Default Fallback)** leads at **64.766**. [AA methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) · [AA changelog](https://artificialanalysis.ai/changelog) · [AA leaderboard](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index)
 
-The **76 effort variants** below describe AA's evaluated endpoints. Use the [index catalog](../catalog/aa-intelligence-index.json) for all ten component scores, reconstruction residuals, and source IDs of each variant. Each entry in the [model catalog](../catalog/models.json) carries its applicable effort variants and highest published v5.0.2 composite. AA does not identify the evaluated weight revision, precision or KServe deployment.
+**December 11, 2026 (UTC).** Live captures of the methodology page (`D11-AA-METHOD`), changelog (`D11-AA-CHANGELOG`) and leaderboard (`D11-AA-LEADERBOARD`) show that v5.0.2 is still current, with unchanged weights. Four catalog releases are added: [Nemotron 3 Super 120B A12B](../companies/nvidia/nemotron-3-super-120b-a12b/README.md) (no composite in v5.0, v5.0.1 or v5.0.2; AA marks it deprecated to `nemotron-3-5-super-vl`, which is not a catalog family), [Nemotron 3 Ultra 550B A55B](../companies/nvidia/nemotron-3-ultra-550b-a55b/README.md) (`11.759`), [gpt-oss-120b](../companies/openai/gpt-oss-120b/README.md) (High `3.820`; Low unscored) and [Mistral Small 4](../companies/mistral-ai/mistral-small-4/README.md) (Reasoning `4.297`; Non-reasoning unscored). On 2026-12-10 AA added three [Qwen4 35B A3B](../companies/alibaba-qwen/qwen4-35b-a3b/README.md) variants: High `22.938`, Low `22.826` and Non-reasoning `13.695`; Xhigh stays `24.715`. Coverage is now **30 releases** (18 catalog, 12 frontier reference) and **85 effort variants**, of which 79 have a published composite. The four new releases predate November 20, so their v5.0 and v5.0.1 values come from Internet Archive captures named in the [index catalog](../catalog/aa-intelligence-index.json).
+
+The **85 effort variants** (76 on December 9) below describe AA's evaluated endpoints. Use the [index catalog](../catalog/aa-intelligence-index.json) for all ten component scores, reconstruction residuals, and source IDs of each variant. Each entry in the [model catalog](../catalog/models.json) carries its applicable effort variants and highest published v5.0.2 composite. AA does not identify the evaluated weight revision, precision or KServe deployment.
 
 ## Definition (v5.0.2)
 
@@ -51,7 +53,7 @@ Never compare a v5.0.2 composite directly against a historical v5.0.1 or v5.0 nu
 
 Note the complementary profile: **Qwen4 35B A3B (Xhigh)** leads on agentic/terminal and enterprise automation tasks (`Terminal-Bench 4.1` `21.21%` vs `5.56%`, `AutomationBench-AA` `57.89%` vs `41.80%`, `AA-Briefcase` Elo `1485.08` vs `1263.39`, and non-hallucination `79.56%` vs `63.38%`), while **Inkling 2 Mini** leads on reasoning-dense `HLE-Diamond` (`15.20%` vs `11.10%`), `CritPt v2 Hard` (`17.00%` vs `13.50%`), `GDP.pdf` (`16.80%` vs `15.60%`), and `AA-Omniscience` raw accuracy (`20.53%` vs `18.93%`). Both pages carry a single evaluated variant as of December 9 (`inkling-2-mini-AA-V502`, `qwen4-35b-a3b-AA-V502`).
 
-## Catalog families (14 families · 23 effort variants)
+## Catalog families (18 families · 32 effort variants)
 
 | Release | AA variant | Effort | v5.0 | v5.0.1 | **v5.0.2** | Coverage note | Current score source |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
@@ -78,6 +80,15 @@ Note the complementary profile: **Qwen4 35B A3B (Xhigh)** leads on agentic/termi
 | [Muse Glimmer](../companies/meta/muse-glimmer-30b/README.md) | `muse-glimmer` | high | 6.341 | 6.341 | **6.310** |  | [AA model page](https://artificialanalysis.ai/models/muse-glimmer) |
 | [Inkling 2 Mini](../companies/thinking-machines/inkling-2-mini/README.md) | `inkling-2-mini` | reasoning, no effort setting | — | — | **20.132** | Post-Nov-20 release (v5.0.2 only) | [AA model page](https://artificialanalysis.ai/models/inkling-2-mini) |
 | [Qwen4 35B A3B](../companies/alibaba-qwen/qwen4-35b-a3b/README.md) | `qwen4-35b-a3b` | xhigh | — | — | **24.715** | Post-Nov-20 release (v5.0.2 only) | [AA model page](https://artificialanalysis.ai/models/qwen4-35b-a3b) |
+| [Qwen4 35B A3B](../companies/alibaba-qwen/qwen4-35b-a3b/README.md) | `qwen4-35b-a3b-high` | high | — | — | **22.938** | Post-Nov-20 release (v5.0.2 only) | [AA release page](https://artificialanalysis.ai/models/qwen4-35b-a3b) |
+| [Qwen4 35B A3B](../companies/alibaba-qwen/qwen4-35b-a3b/README.md) | `qwen4-35b-a3b-low` | low | — | — | **22.826** | Post-Nov-20 release (v5.0.2 only) | [AA release page](https://artificialanalysis.ai/models/qwen4-35b-a3b) |
+| [Qwen4 35B A3B](../companies/alibaba-qwen/qwen4-35b-a3b/README.md) | `qwen4-35b-a3b-non-reasoning` | non-reasoning | — | — | **13.695** | Post-Nov-20 release (v5.0.2 only) | [AA release page](https://artificialanalysis.ai/models/qwen4-35b-a3b) |
+| [Nemotron 3 Super 120B A12B](../companies/nvidia/nemotron-3-super-120b-a12b/README.md) | `nvidia-nemotron-3-super-120b-a12b` | reasoning, no effort setting | null | null | **null** | Missing FrontierCode-AA 2.0, Terminal-Bench-Science 0.1, CritPt v2 (Hard Subset), AA-Omniscience v1.1 accuracy, AA-Omniscience v1.1 non-hallucination; AA marks deprecated → `nemotron-3-5-super-vl` | [AA model page](https://artificialanalysis.ai/models/nvidia-nemotron-3-super-120b-a12b) |
+| [Nemotron 3 Ultra 550B A55B](../companies/nvidia/nemotron-3-ultra-550b-a55b/README.md) | `nvidia-nemotron-3-ultra-550b-a55b` | reasoning, no effort setting | 11.759 | 11.759 | **11.759** |  | [AA release page](https://artificialanalysis.ai/models/nemotron-3-ultra-550b-a55b) |
+| [gpt-oss-120b](../companies/openai/gpt-oss-120b/README.md) | `gpt-oss-120b` | high | null | 3.820 | **3.820** |  | [AA model page](https://artificialanalysis.ai/models/gpt-oss-120b) |
+| [gpt-oss-120b](../companies/openai/gpt-oss-120b/README.md) | `gpt-oss-120b-low` | low | null | null | **null** | Missing AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf, FrontierCode-AA 2.0, Terminal-Bench 4.1, Terminal-Bench-Science 0.1, CritPt v2 (Hard Subset), AA-Omniscience v1.1 accuracy, AA-Omniscience v1.1 non-hallucination, HLE-Diamond | [AA release page](https://artificialanalysis.ai/models/gpt-oss-120b) |
+| [Mistral Small 4](../companies/mistral-ai/mistral-small-4/README.md) | `mistral-small-4` | reasoning, no effort setting | 4.297 | 4.297 | **4.297** |  | [AA model page](https://artificialanalysis.ai/models/mistral-small-4) |
+| [Mistral Small 4](../companies/mistral-ai/mistral-small-4/README.md) | `mistral-small-4-non-reasoning` | non-reasoning | null | null | **null** | Missing AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf, FrontierCode-AA 2.0, Terminal-Bench 4.1, Terminal-Bench-Science 0.1, CritPt v2 (Hard Subset), AA-Omniscience v1.1 accuracy, AA-Omniscience v1.1 non-hallucination, HLE-Diamond | [AA release page](https://artificialanalysis.ai/models/mistral-small-4) |
 
 ## Frontier reference releases (12 releases · 53 effort variants)
 
@@ -139,7 +150,7 @@ All twelve proprietary reference releases retain their historical v5.0 / v5.0.1 
 | Gemini 4 Neon | `gemini-4-neon-medium` | medium | null | 54.862 | **54.913** | [AA model page](https://artificialanalysis.ai/models/gemini-4-neon-medium) |
 | Gemini 4 Neon | `gemini-4-neon-low` | low | null | 44.083 | **44.083** | [AA model page](https://artificialanalysis.ai/models/gemini-4-neon-low) |
 
-## AA category classifications (all 26 releases)
+## AA category classifications (all 30 releases)
 
 AA groups releases by weight availability, input modality and creator country. Its labels describe the release represented on the page; pinned repository licenses and engine integrations require separate verification.
 
@@ -159,6 +170,10 @@ AA groups releases by weight availability, input modality and creator country. I
 | Muse Glimmer | Open Weights | Apache 2.0 | text, image | US |
 | Inkling 2 Mini | Open Weights | Apache 2.0 | text, image | US |
 | Qwen4 35B A3B | Open Weights | Apache 2.0 | text, image, video | CN |
+| Nemotron 3 Super 120B A12B | Open Weights | Nvidia Nemotron Open Model License | text | US |
+| Nemotron 3 Ultra 550B A55B | Open Weights | OpenMDW | text | US |
+| gpt-oss-120b | Open Weights | Apache 2.0 | text | US |
+| Mistral Small 4 | Open Weights | Apache 2.0 | text, image | FR |
 | Claude Opus 5.5 | Proprietary | — | text, image | US |
 | Claude Fable 5.1 | Proprietary | — | text, image | US |
 | Claude Sonnet 5.5 | Proprietary | — | text, image | US |

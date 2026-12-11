@@ -4,7 +4,9 @@
 
 Prendre le compte, la destination, le port éventuel et la période d’accès dans les instructions personnelles d’allocation. Pour ajouter un collègue, utiliser la procédure d’invitation AMD afin que chacun accepte les conditions et enregistre sa propre clé. Pour cette inscription, le type de clé accepté et retenu est ECDSA P‑384. L’échange de clés qui protège le trafic est négocié séparément. [Accès Bare Metal AMD](https://aac.amd.com/help/bare-metal/overview/) · [Échange de clés OpenSSH](https://www.openssh.org/pq.html)
 
-Sur le **poste local**, définir un alias dans `~/.ssh/config`. Remplacer les valeurs d’exemple et comparer l’empreinte de l’hôte à celle communiquée par AMD avant la première acceptation. Une empreinte qui change mérite confirmation auprès d’AMD, y compris après reprovisionnement.
+Lire le parcours de connexion fourni pour l’allocation. Lorsqu’il indique une **passerelle SSH**, ouvrir la première session sur celle-ci, puis exécuter `ssh ALIAS_DU_NOEUD` depuis la passerelle avec le nom de calcul communiqué pour l’allocation. Si le nom court ne se résout pas, vérifier le nom complet configuré pour ce même nœud sur la passerelle. Exécuter `amd-smi list` sur le nœud de calcul.
+
+Sur le **poste local**, définir un alias dans `~/.ssh/config`. L’exemple ci-dessous suppose une connexion directe au nœud. Remplacer les valeurs d’exemple et comparer l’empreinte de l’hôte à celle communiquée par AMD avant la première acceptation. Une empreinte qui change mérite confirmation auprès d’AMD, y compris après reprovisionnement.
 
 ```sshconfig
 Host aac-travail
@@ -26,7 +28,7 @@ Le premier contrôle identifie la clé **utilisateur**. À la première connexio
 
 Sur le nœud, ouvrir `tmux new -s travail`. Détacher la session avec `Ctrl-b`, puis `d`. Après reconnexion, `tmux attach -t travail` la reprend. La persistance de la session dépend de la durée de vie du nœud et de l’allocation.
 
-Pour une API qui écoute sur le **port distant 8000**, ouvrir le tunnel sur le **poste local**. Le port local 18000 peut être modifié indépendamment. Le service doit répondre sur la boucle locale du nœud.
+Pour une API qui écoute sur le **port distant 8000**, ouvrir le tunnel sur le **poste local**. La session SSH du tunnel doit se terminer sur le nœud qui héberge l’API. Un tunnel terminé sur la passerelle associe `127.0.0.1` à la passerelle. Le port local 18000 peut être modifié indépendamment.
 
 ```bash
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18000:127.0.0.1:8000 aac-travail

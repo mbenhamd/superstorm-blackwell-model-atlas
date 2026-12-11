@@ -1,5 +1,19 @@
 # Gemma 4 31B IT: sources
 
+## December 11 additions
+
+| Source ID | Artifact | What it supports |
+| --- | --- | --- |
+| `gemma-4-31b-it-FP8DYN` | [README at `260f2143947c`](https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-dynamic/raw/260f2143947c491ee6c2885706df5564d80473b7/README.md) (local snapshot [huggingface/fp8-dynamic/README.md](huggingface/fp8-dynamic/README.md)) | Data-free FP8_DYNAMIC recipe, excluded modules, publisher accuracy and BFCLv4 tables, validation metadata |
+| `gemma-4-31b-it-FP8DYN-CFG` | [config.json](https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-dynamic/raw/260f2143947c491ee6c2885706df5564d80473b7/config.json) | Per-channel weight / per-token activation scheme, ignore list, no KV scheme |
+| `gemma-4-31b-it-FP8DYN-TREE` | [Tree at the pin](https://huggingface.co/api/models/RedHatAI/gemma-4-31B-it-FP8-dynamic/tree/260f2143947c491ee6c2885706df5564d80473b7?recursive=true&expand=false) | 33,268,122,536 B in two shards; protocol files equal to the Google base pin; the 2026-12-02 commit changed only the chat template |
+| `gemma-4-31b-it-FP8DYN-HEADERS` | Safetensors headers of both shards (HTTP range) | 410 FP8 projections, BF16 per-channel scales, BF16 embedding/vision/norm census |
+| `gemma-4-31b-it-FP8DYN-INDEX` | [model.safetensors.index.json](https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-dynamic/raw/260f2143947c491ee6c2885706df5564d80473b7/model.safetensors.index.json) | The whole index file is the BF16 base's: base totals, 1,188 base tensor names, no weight-scale entries |
+| `D11-VLLM-V035-GEMMA-RECIPE` | [vLLM v0.35.0 recipe](https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/recipes/models/Google/gemma-4-31B-it.yaml) | `fp8` cell = FP8-dynamic, `redhat_fp8` = FP8-block, FP8 KV extra argument, parsers and template |
+| `D11-VLLM-V035-GEMMA-TOOL-TEMPLATE` | [examples/tool_chat_template_gemma4.jinja](https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/examples/tool_chat_template_gemma4.jinja) | Differs from the Google canonical template in the thought channel of prior turns, the preserved-thinking gate and tool-turn closure |
+| `D11-GEMMA-REDHAT-HUB-RECHECK` | Hub trees of the Red Hat FP8-block and NVFP4 heads | 2026-12-02 commits: template final newline only, NVFP4 tokenizer `padding` block removed; weights unchanged; other Gemma pins unchanged |
+| `D11-VLLM-V035-GEMMA4-PARSERS` | [reasoning](https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/reasoning/__init__.py) and [tool](https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/tool_parsers/__init__.py) parser registries at v0.35.0 | `gemma4` reasoning and tool parser names registered at the tag |
+
 ## November 20 source review
 
 [Tagged 31B recipe](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/recipes/models/Google/gemma-4-31B-it.yaml) [Gemma vision class](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/model_executor/models/gemma4_mm.py) [Release model registry](https://raw.githubusercontent.com/vllm-project/vllm/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/model_executor/models/registry.py) [NVFP4 KV integration](https://github.com/vllm-project/vllm/pull/62117) [FlashInfer prefill](https://github.com/flashinfer-ai/flashinfer/pull/5720) [FlashInfer decode](https://github.com/flashinfer-ai/flashinfer/pull/6445) [B300 cookbook generator](https://raw.githubusercontent.com/sgl-project/sglang/297e54fd105e974cdf401e5b4d20253a22c16f90/docs/src/snippets/autoregressive/gemma4-deployment.jsx) The [serving review](serving.md#november-20-release-and-benchmark-controls) gives the applicability of each source.

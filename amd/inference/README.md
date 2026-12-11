@@ -1,5 +1,7 @@
 # Du cache de modèles au premier appel d’inférence
 
+Pour préparer une comparaison par modèle, voir les [recettes MI355X pour vLLM, SGLang, ATOM et les modèles Mistral](mi355x.md).
+
 ## Identifier exactement ce que le moteur chargera
 
 Sur l’hôte de calcul, inspecter le cache indiqué par le fournisseur. Un cache Hugging Face contient généralement un dossier `models--éditeur--modèle`, des `blobs` et des `snapshots/<révision>`. Les fichiers d’une révision peuvent être des liens vers les blobs. Monter l’ensemble du cache à un chemin cohérent dans le conteneur évite de casser ces liens. Relever la révision des poids et du tokenizer, le format de quantification et la présence de tous les shards. Partir d’un modèle déjà disponible évite un transfert si son identité convient à la comparaison. [Disposition du cache Hugging Face](https://huggingface.co/docs/huggingface_hub/guides/manage-cache)

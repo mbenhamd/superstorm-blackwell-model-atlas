@@ -8,6 +8,7 @@ Ce guide suit le parcours d’un nœud dédié AMD Instinct MI355X, de la premi�
 | Comment demander des MI355X depuis le tableau de bord ? | [Obtenir un workload GPU dans Plexus](acces/plexus.md) | Workload passé à Running et cartes visibles dans son terminal |
 | Les GPU et le stockage sont-ils disponibles depuis le conteneur ? | [Nœud, ROCm et communications](materiel/README.md) | Inventaires hôte et conteneur cohérents avec l’allocation |
 | Quel modèle est réellement chargé et avec quel moteur ? | [Cache, AIM et vLLM](inference/README.md) | Révision du modèle, image, GPU et configuration effective identifiés |
+| Quelles recettes qualifier sur MI355X pour un agent de code ? | [Modèles, versions et comparaisons](inference/mi355x.md) | Artefact, moteur et tâche identifiés pour chaque comparaison |
 | Comment comparer deux configurations et diagnostiquer un écart ? | [Mesures et diagnostic](mesures/README.md) | Même charge, même périmètre et même critère de qualité |
 
 ### Choisir le bon parcours AAC

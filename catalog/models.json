@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "models": [
     {
       "key": "kimi-k3",
@@ -961,7 +961,8 @@
         "N20-NVIDIA-KIMI-K31-PRO-NVFP4-LICENSE",
         "N20-S-K31-CAPACITY",
         "N20-S-K31-AGENTX",
-        "N20-IX-K31-B300"
+        "N20-IX-K31-B300",
+        "D11-REDHATAI-KIMI-K31-PRO-DSPARK-RECHECK"
       ],
       "revision": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
       "evidence_status": "Publisher card, configuration, license, full safetensors index and one shard header retrieved at an immutable revision on 2026-11-06; not loaded or benchmarked on hardware; stable vLLM v0.35.0 / SGLang v1.0.0 review updated 2026-12-09 (no B300 execution).",
@@ -1105,7 +1106,20 @@
           "source_id": "N20-REDHATAI-KIMI-K31-PRO-DSPARK-HEAD-CARD",
           "path": "companies/moonshot-ai/kimi-k3.1-pro/huggingface/additional/RedHatAI--Kimi-K3.1-Pro-DSpark/README.md",
           "sha256": "a39743a3035cf401710b44eb65265dd6531716a3f2e02439e13cc30aaa09d6ad",
-          "retrieved_at": "2026-11-20T19:02:53+00:00"
+          "retrieved_at": "2026-11-20T19:02:53+00:00",
+          "latest_identity_recheck": {
+            "checked_on": "2026-12-11",
+            "revision": "fdb8bdea778a5260a9d9fbc7811044de46433959",
+            "matches_retained_pin": false,
+            "current_head": "85e6bc6c2db3cbece1c2ab093c285f00c2fc4b70",
+            "changed_paths": [
+              "README.md"
+            ],
+            "source_ids": [
+              "D11-REDHATAI-KIMI-K31-PRO-DSPARK-RECHECK"
+            ],
+            "scope": "Complete Hub tree compared by Git/LFS identity. README-only change (adds a Training section); model.safetensors, config.json and config.py unchanged and still identical to Inferact/Kimi-K3.1-Pro-DSpark@50f5a10c9385. The retained README snapshot stays at the pin."
+          }
         }
       ],
       "latest_stable_review": {
@@ -6070,16 +6084,17 @@
             "retrieved_at": "2026-10-26T11:24:13.541300+00:00"
           },
           "latest_identity_recheck": {
-            "checked_on": "2026-11-20",
+            "checked_on": "2026-12-11",
             "revision": "d7242548c457ab4b45bd3adb8937f2659af4739d",
-            "matches_retained_pin": true,
-            "current_head": "d7242548c457ab4b45bd3adb8937f2659af4739d",
-            "source_ids": [
-              "N20-HF-REDHATAI-GEMMA-4-31B-IT-FP8-BLOCK",
-              "gemma-4-31b-it-FP8",
-              "gemma-4-31b-it-FP8-CFG"
+            "matches_retained_pin": false,
+            "current_head": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+            "changed_paths": [
+              "chat_template.jinja"
             ],
-            "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
+            "source_ids": [
+              "D11-GEMMA-REDHAT-HUB-RECHECK"
+            ],
+            "scope": "Compared complete Hub file trees by Git/LFS identity. The 2026-12-02 head only added the final newline to chat_template.jinja, which then equals google/gemma-4-31B-it@842da3794eaa; rendered prompts are identical at pin and head. Weights and config.json unchanged. The catalog keeps the retained pin."
           },
           "prior_identity_rechecks": [
             {
@@ -6092,6 +6107,18 @@
                 "gemma-4-31b-it-FP8-CFG"
               ],
               "scope": "Current head and immutable README/configuration; no weight-payload identity or runtime qualification."
+            },
+            {
+              "checked_on": "2026-11-20",
+              "revision": "d7242548c457ab4b45bd3adb8937f2659af4739d",
+              "matches_retained_pin": true,
+              "current_head": "d7242548c457ab4b45bd3adb8937f2659af4739d",
+              "source_ids": [
+                "N20-HF-REDHATAI-GEMMA-4-31B-IT-FP8-BLOCK",
+                "gemma-4-31b-it-FP8",
+                "gemma-4-31b-it-FP8-CFG"
+              ],
+              "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
             }
           ]
         },
@@ -6112,16 +6139,18 @@
             "retrieved_at": "2026-10-26T11:24:15.153680+00:00"
           },
           "latest_identity_recheck": {
-            "checked_on": "2026-11-20",
+            "checked_on": "2026-12-11",
             "revision": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
-            "matches_retained_pin": true,
-            "current_head": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
-            "source_ids": [
-              "N20-HF-REDHATAI-GEMMA-4-31B-IT-NVFP4",
-              "gemma-4-31b-it-NV",
-              "gemma-4-31b-it-NV-CFG"
+            "matches_retained_pin": false,
+            "current_head": "254f13461ffbfd296c7bcf1e4d8e46abbde7ec80",
+            "changed_paths": [
+              "chat_template.jinja",
+              "tokenizer.json"
             ],
-            "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
+            "source_ids": [
+              "D11-GEMMA-REDHAT-HUB-RECHECK"
+            ],
+            "scope": "Compared complete Hub file trees by Git/LFS identity. The 2026-12-02 head added the final newline to chat_template.jinja (rendered prompts identical) and removed the top-level padding block from tokenizer.json (vocabulary, added tokens, normalizer and pre-tokenizer unchanged). Weights and config.json unchanged. The catalog keeps the retained pin."
           },
           "prior_identity_rechecks": [
             {
@@ -6134,6 +6163,18 @@
                 "gemma-4-31b-it-NV-CFG"
               ],
               "scope": "Current head and immutable README/configuration; no weight-payload identity or runtime qualification."
+            },
+            {
+              "checked_on": "2026-11-20",
+              "revision": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
+              "matches_retained_pin": true,
+              "current_head": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
+              "source_ids": [
+                "N20-HF-REDHATAI-GEMMA-4-31B-IT-NVFP4",
+                "gemma-4-31b-it-NV",
+                "gemma-4-31b-it-NV-CFG"
+              ],
+              "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
             }
           ]
         },
@@ -6281,6 +6322,66 @@
               "scope": "Current head and immutable README/configuration; no weight-payload identity or runtime qualification."
             }
           ]
+        },
+        {
+          "key": "fp8-dynamic",
+          "hf_id": "RedHatAI/gemma-4-31B-it-FP8-dynamic",
+          "precision": "compressed-tensors FP8_DYNAMIC: E4M3 weights with static per-output-channel BF16 scales (data-free memoryless min-max) on the 410 text Linear projections; dynamic per-token FP8 activations; vision tower, embeddings (tied output head) and norms BF16; no serialized KV-cache scheme",
+          "status": "Exporter card, configuration, file tree and safetensors headers verified at pinned revision on 2026-12-11; not loaded or benchmarked on B300",
+          "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+          "listed_weight_file_bytes": 33268122536,
+          "weight_file_bytes_source_id": "gemma-4-31b-it-FP8DYN-TREE",
+          "serialized_tensor_census": {
+            "fp8_e4m3_tensors": 410,
+            "fp8_e4m3_elements": 29286727680,
+            "bf16_weight_scale_elements": 4229120,
+            "bf16_embedding_elements": 1409286144,
+            "bf16_vision_elements": 575743536,
+            "bf16_other_text_elements": 1331516,
+            "total_elements_including_scales": 31277317996,
+            "source_id": "gemma-4-31b-it-FP8DYN-HEADERS",
+            "bf16_vision_elements_note": "355 vision_tower tensors (569,550,384 elements) plus the embed_vision.embedding_projection projector (6,193,152 elements)",
+            "fp8_block_comparison": {
+              "fp8_block_weight_scale_elements": 1787520,
+              "size_difference_bytes": 4883608,
+              "reconciliation": "(4,229,120 - 1,787,520) x 2 B + 408 B header = 4,883,608 B",
+              "source_id": "gemma-4-31b-it-FP8DYN-HEADERS"
+            }
+          },
+          "index_metadata_note": "model.safetensors.index.json is the BF16 base index file (same Git object ID): its metadata (total_size 62,546,177,752; total_parameters 32,682,372,656) describes the base, and its weight_map lists the 1,188 base tensor names without the 410 weight_scale tensors.",
+          "protocol_files": "At this pin chat_template.jinja, tokenizer.json, tokenizer_config.json, processor_config.json and generation_config.json match google/gemma-4-31B-it@842da3794eaa by Git/LFS object ID.",
+          "engine_recipe_note": "The vLLM v0.35.0 tagged Gemma 4 31B recipe lists this repository as its \"fp8\" variant with --kv-cache-dtype fp8 (FP8-block is \"redhat_fp8\"); the v0.34.0 recipe already did. FP8 KV is a separate precision decision. vLLM PR #53175 (released) addresses FP8-KV backend selection for the same weights; the PR pins no revision, and the shards are unchanged since 9840c96b882f (2026-04-06).",
+          "huggingface_readme": {
+            "hf_id": "RedHatAI/gemma-4-31B-it-FP8-dynamic",
+            "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+            "path": "companies/google/gemma-4-31b-it/huggingface/fp8-dynamic/README.md",
+            "source_id": "gemma-4-31b-it-FP8DYN",
+            "sha256": "61792c089e54f8ff500567b0ce1a6bafb499546319ef3c3d176c4db091aee6c9",
+            "retrieved_at": "2026-12-11T09:23:02+00:00"
+          },
+          "latest_identity_recheck": {
+            "checked_on": "2026-12-11",
+            "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+            "matches_retained_pin": true,
+            "current_head": "260f2143947c491ee6c2885706df5564d80473b7",
+            "source_ids": [
+              "gemma-4-31b-it-FP8DYN-TREE",
+              "gemma-4-31b-it-FP8DYN",
+              "gemma-4-31b-it-FP8DYN-CFG"
+            ],
+            "scope": "Initial pin at the live head. Complete tree, README, configuration, index and safetensors headers checked. No weight payload or inference run."
+          },
+          "source_ids": [
+            "gemma-4-31b-it-FP8DYN",
+            "gemma-4-31b-it-FP8DYN-CFG",
+            "gemma-4-31b-it-FP8DYN-TREE",
+            "gemma-4-31b-it-FP8DYN-HEADERS",
+            "gemma-4-31b-it-FP8DYN-INDEX",
+            "D11-VLLM-V035-GEMMA-RECIPE",
+            "D11-VLLM-V035-GEMMA-TOOL-TEMPLATE",
+            "D11-VLLM-V035-GEMMA4-PARSERS"
+          ],
+          "publisher_eval_protocol": "Both Red Hat cards run BFCLv4 with --chat-template examples/tool_chat_template_gemma4.jinja, --language-model-only, --async-scheduling and thinking enabled by default; vLLM revision unstated (cards list validation on vLLM 0.24.0)."
         }
       ],
       "path": "companies/google/gemma-4-31b-it",
@@ -6323,10 +6424,19 @@
         "N20-G31-QAT-CARD",
         "N20-G31-QAT-CFG",
         "N20-G31-QAT-DRAFT-CFG",
-        "N20-G31-QAT-CT-CFG"
+        "N20-G31-QAT-CT-CFG",
+        "gemma-4-31b-it-FP8DYN",
+        "gemma-4-31b-it-FP8DYN-CFG",
+        "gemma-4-31b-it-FP8DYN-TREE",
+        "gemma-4-31b-it-FP8DYN-HEADERS",
+        "gemma-4-31b-it-FP8DYN-INDEX",
+        "D11-VLLM-V035-GEMMA-RECIPE",
+        "D11-VLLM-V035-GEMMA-TOOL-TEMPLATE",
+        "D11-GEMMA-REDHAT-HUB-RECHECK",
+        "D11-VLLM-V035-GEMMA4-PARSERS"
       ],
       "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
-      "evidence_status": "Pinned cards and configuration and selected vLLM v0.35.0 / SGLang v1.0.0 reviews updated December 9 (prior Nov 20 checks preserved). Target-node build, runtime, quality and performance remain unqualified.",
+      "evidence_status": "Pinned cards and configuration and selected vLLM v0.35.0 / SGLang v1.0.0 reviews updated December 9; December 11 adds the Red Hat FP8-dynamic variant (card, configuration, tree and safetensors headers) and the Red Hat head rechecks (prior Nov 20 checks preserved). Target-node build, runtime, quality and performance remain unqualified.",
       "source_projection_is_complete_original_config": false,
       "parameter_count_note": "total_b31 and active_b31 are rounded dense text-family shorthand, not an exact count of parameters used per token. Publisher Table1 rounds text embedding1.410B+einsums29.290B=30.700B; vision0.550B and separate drafter0.500B are additional components. No exact tensor census; do not add rounded counts as measured residency.",
       "weight_file_bytes_note": "Sum of .safetensors file sizes listed by the pinned Hugging Face tree API, including headers; not a local tensor census or runtime memory measurement",
@@ -8981,6 +9091,53 @@
             "sha256": "275cf5967a1633d7dfd1d0891fb117999870ec6e7ac4e08cafbd65f022d7c610",
             "retrieved_at": "2026-12-09T15:30:00+00:00"
           }
+        },
+        {
+          "key": "redhat",
+          "hf_id": "RedHatAI/Inkling-2-Mini",
+          "precision": "Identical to native: the same mixed NVFP4 (layers 0–19) / MXFP8 (layers 20–23) expert weights, BF16/FP32 remainder and bundled BF16 DSpark draft; every weight, configuration, quantization-map, tokenizer and chat-template object has the same Git/LFS ID as thinkingmachines/Inkling-2-Mini@fcd43a4241",
+          "status": "Hub duplicate of the publisher repository (2026-11-23); complete tree compared with the native pin on 2026-12-11. README differs (older upstream README) and .eval_results/ is absent. Not loaded on B300.",
+          "revision": "f98b94b6845acc56d7070b2f0536de90d035affa",
+          "listed_weight_file_bytes": 20161820584,
+          "weight_file_bytes_source_id": "inkling-2-mini-REDHAT-TREE",
+          "identity_check": {
+            "compared_with": "thinkingmachines/Inkling-2-Mini@fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+            "identical_paths": 13,
+            "differing_paths": [
+              "README.md"
+            ],
+            "absent_paths": [
+              ".eval_results/Inkling-2-Mini.yaml"
+            ],
+            "conclusion": "Repository identity differs; served tensors, quantization contract, tokenizer and chat template do not. Engine behaviour is expected to match the native variant when the same revision-pinned files are loaded; results from one repository name apply to the other only after confirming the loaded file hashes.",
+            "source_ids": [
+              "inkling-2-mini-REDHAT-TREE",
+              "inkling-2-mini-TREE"
+            ]
+          },
+          "huggingface_readme": {
+            "hf_id": "RedHatAI/Inkling-2-Mini",
+            "revision": "f98b94b6845acc56d7070b2f0536de90d035affa",
+            "path": "companies/thinking-machines/inkling-2-mini/huggingface/redhat/README.md",
+            "source_id": "inkling-2-mini-REDHAT-CARD",
+            "sha256": "ab4fbc79a26f57a4160eae83ff33f7ec5442f4a6cae21478fdda36b4a0c13592",
+            "retrieved_at": "2026-12-11T09:23:15+00:00"
+          },
+          "latest_identity_recheck": {
+            "checked_on": "2026-12-11",
+            "revision": "f98b94b6845acc56d7070b2f0536de90d035affa",
+            "matches_retained_pin": true,
+            "current_head": "f98b94b6845acc56d7070b2f0536de90d035affa",
+            "source_ids": [
+              "inkling-2-mini-REDHAT-TREE",
+              "inkling-2-mini-REDHAT-CARD"
+            ],
+            "scope": "Initial pin at the live head; complete Git/LFS tree compared with the native pin. No weight payload or inference run."
+          },
+          "source_ids": [
+            "inkling-2-mini-REDHAT-CARD",
+            "inkling-2-mini-REDHAT-TREE"
+          ]
         }
       ],
       "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
@@ -9045,7 +9202,9 @@
         "inkling-2-mini-AA-V502",
         "D09-VLLM-V035-REG",
         "D09-SGLANG-V100-MODELS",
-        "D09-SGLANG-PR51926"
+        "D09-SGLANG-PR51926",
+        "inkling-2-mini-REDHAT-CARD",
+        "inkling-2-mini-REDHAT-TREE"
       ],
       "aa_intelligence_index": {
         "checked_on": "2026-12-09",
@@ -9286,7 +9445,7 @@
         "qwen4-35b-a3b-VLLM-RECIPE"
       ],
       "aa_intelligence_index": {
-        "checked_on": "2026-12-09",
+        "checked_on": "2026-12-11",
         "record": "catalog/aa-intelligence-index.json",
         "canonical": "catalog/aa-intelligence-index.json is the canonical AA record; this field is a per-model summary generated from it.",
         "release_key": "qwen4-35b-a3b",
@@ -9301,9 +9460,9 @@
           "effort": "xhigh",
           "basis": "Highest published v5.0.2 variant, computed from the variant records in catalog/aa-intelligence-index.json; not an AA-published release figure.",
           "status": "published",
-          "note": null,
+          "note": "AA added High (22.938), Low (22.826) and Non-reasoning (13.695) on 2026-12-10; Xhigh is unchanged at 24.715. AA's release record names High as its default effort; the headline remains the highest published variant.",
           "source_ids": [
-            "qwen4-35b-a3b-AA-V502"
+            "D11-AA-MODEL-QWEN4-35B-A3B"
           ]
         },
         "v5_0": null,
@@ -9319,16 +9478,1492 @@
               "effort": "xhigh",
               "index": 24.715,
               "status": "published",
-              "source_id": "qwen4-35b-a3b-AA-V502"
+              "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
+            },
+            {
+              "aa_slug": "qwen4-35b-a3b-high",
+              "effort": "high",
+              "index": 22.938,
+              "status": "published",
+              "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
+            },
+            {
+              "aa_slug": "qwen4-35b-a3b-low",
+              "effort": "low",
+              "index": 22.826,
+              "status": "published",
+              "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
+            },
+            {
+              "aa_slug": "qwen4-35b-a3b-non-reasoning",
+              "effort": "non-reasoning",
+              "index": 13.695,
+              "status": "published",
+              "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
             }
           ]
         },
         "source_ids": [
-          "D09-AA-METHOD",
+          "D11-AA-METHOD",
+          "D11-AA-MODEL-QWEN4-35B-A3B",
           "qwen4-35b-a3b-AA-V502"
+        ]
+      }
+    },
+    {
+      "key": "mistral-small-4",
+      "company": "mistral-ai",
+      "name": "Mistral Small 4",
+      "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+      "headline": "Multimodal MLA + MoE (119.4B serialized / 6.5B active per publisher; ~6.10B derived); 36 layers, 128 routed experts top-4 + 1 shared, MLA kv_lora 256 (320-element cache per layer), Pixtral vision; static FP8 with dual native/HF serialization, official NVFP4 and EAGLE draft",
+      "config_projection": {
+        "architecture_class": "Mistral3ForConditionalGeneration",
+        "model_type": "mistral3",
+        "text_model_type": "mistral4",
+        "native_format": "params.json + consolidated-*.safetensors (also Transformers config.json + model-*.safetensors)",
+        "layers": 36,
+        "hidden_size": 4096,
+        "attention_heads": 32,
+        "num_key_value_heads": 32,
+        "attention": "MLA",
+        "q_lora_rank": 1024,
+        "kv_lora_rank": 256,
+        "qk_nope_head_dim": 64,
+        "qk_rope_head_dim": 64,
+        "qk_head_dim": 128,
+        "v_head_dim": 128,
+        "latent_cache_elements_per_layer": 320,
+        "n_routed_experts": 128,
+        "num_experts_per_tok": 4,
+        "n_shared_experts": 1,
+        "moe_intermediate_size": 2048,
+        "first_k_dense_replace": 0,
+        "n_group": 1,
+        "topk_group": 1,
+        "norm_topk_prob": true,
+        "routed_scaling_factor": 1.0,
+        "router_scoring_function": "not named in config.json or params.json; vLLM v0.35.0 and SGLang v1.0.0 adapters set softmax",
+        "intermediate_size": 12288,
+        "intermediate_size_note": "Present in config.json/params.json (hidden_dim); no dense FFN exists in the target (first_k_dense_replace 0). The EAGLE draft uses hidden_dim 12288 for its dense FFN.",
+        "activation": "silu",
+        "rms_norm_eps": 1e-06,
+        "vocab_size": 131072,
+        "tie_word_embeddings": false,
+        "max_position_embeddings": 1048576,
+        "rope_type": "yarn",
+        "rope_theta": 10000.0,
+        "rope_factor": 128.0,
+        "original_max_position_embeddings": 8192,
+        "beta_fast": 32.0,
+        "beta_slow": 1.0,
+        "mscale": 1.0,
+        "mscale_all_dim": 1.0,
+        "yarn_apply_scale_params_json": false,
+        "llama_4_scaling_beta": 0.1,
+        "rope_interleave": true,
+        "vision_model_type": "pixtral",
+        "vision_layers": 24,
+        "vision_hidden_size": 1024,
+        "vision_heads": 16,
+        "vision_head_dim": 64,
+        "vision_intermediate_size": 4096,
+        "vision_image_size": 1540,
+        "vision_patch_size": 14,
+        "spatial_merge_size": 2,
+        "projector_hidden_act": "gelu",
+        "image_token_index": 10,
+        "quantization": "fp8 static (activation_scheme static, weight_block_size null); modules_to_not_convert model.vision_tower, model.multi_modal_projector, lm_head",
+        "dtype": "bfloat16 (config.json); params.json has no dtype field"
+      },
+      "total_b": 119.4,
+      "active_b": 6.5,
+      "parameter_count_note": "Native consolidated set: 42,741 tensors, 119,401,327,168 elements (BF16 1,521,461,824 incl. 28,224 BF16 scale scalars; F8_E4M3 117,879,865,344), payload 120,922,788,992 B. Hub API: 119,401,317,376 (BF16 1,521,452,032 + F8_E4M3 117,879,865,344); HF index total_parameters 119,401,317,952. Components (elements): routed experts 115,964,116,992 (97.1 %); shared experts 905,969,664; attention 1,009,778,688; routers 18,874,368; norms 345,088 (340,992 layer norms + 4,096 final norm); BF16 scale scalars 28,224; embedding 536,870,912; output head 536,870,912; vision encoder 403,305,472; projector 25,166,848. Active per text token (derived, top-4 + shared): 5,558,842,368 in the 36 layers; 6,095,717,376 with output head and final norm; 6,632,588,288 with the input embedding. Publisher: '119B parameters, with 6.5B activated per token' and title 'A6B'. The 6.5B basis is not stated.",
+      "context": 262144,
+      "context_note": "Publisher card states 256k (262,144, also used by the vLLM recipe and card commands); config.json, params.json and generation_config.json set 1,048,576 positions (YaRN 128 x 8,192). Context beyond 262,144 is outside publisher-stated support.",
+      "layout": "mla-moe",
+      "license": "Apache-2.0 (card front matter and body; Hub API license apache-2.0; no LICENSE file in the repository)",
+      "recommended": "KServe vLLM v0.35.0 FP8 with explicit --tokenizer-mode/--config-format/--load-format mistral and --revision pin: TP2 publisher/recipe control (4 replicas on 8xB300) against TP1 (8 replicas; SGLang cookbook B300 row), at 262,144 context. Drop the card's FLASH_ATTN_MLA (Hopper-only). Official NVFP4 TP1 as precision challenger after FP8 accuracy control. EAGLE (k=3, draft max_model_len 65536) only after target-only control. SGLang v1.0.0 TP1 challenger with --model-config-parser mistral --load-format mistral --dtype bfloat16 --attention-backend flashinfer from a locally staged pinned snapshot.",
+      "baseline_tp": 2,
+      "variants": [
+        {
+          "key": "fp8",
+          "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+          "precision": "Static per-tensor FP8 E4M3 weights and activations (BF16 scalar qscale_weight/qscale_act) for all text attention, shared-expert and routed-expert linears; BF16 routers, norms, embedding, output head, vision encoder and projector. Two alternative serializations of the same checkpoint: Mistral-native params.json + consolidated-*.safetensors and Transformers config.json + model-*.safetensors (fused experts).",
+          "status": "Publisher checkpoint; card, config.json, params.json, generation_config.json, both indexes, all 10 safetensors headers and selected scale values checked at the pin on 2026-12-11; not loaded on B300",
+          "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+          "listed_weight_file_bytes": 120927211096,
+          "weight_file_bytes_note": "Mistral-native consolidated-00001..00007-of-00007.safetensors, the set selected by load_format mistral in vLLM v0.35.0 and SGLang v1.0.0. The alternative Transformers model-00001..00003-of-00003.safetensors set is 120,922,973,936 B; all safetensors in the repository total 241,850,185,032 B. Only one set is loaded.",
+          "weight_file_bytes_source_id": "mistral-small-4-TREE",
+          "huggingface_readme": {
+            "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+            "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+            "path": "companies/mistral-ai/mistral-small-4/huggingface/README.md",
+            "source_id": "mistral-small-4-CARD",
+            "sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+            "retrieved_at": "2026-12-11T09:23:11+00:00"
+          },
+          "source_ids": [
+            "mistral-small-4-CARD",
+            "mistral-small-4-CFG",
+            "mistral-small-4-PARAMS",
+            "mistral-small-4-TREE",
+            "mistral-small-4-HEADERS",
+            "mistral-small-4-NATIVE-INDEX",
+            "mistral-small-4-HF-INDEX"
+          ]
+        },
+        {
+          "key": "nvfp4",
+          "hf_id": "mistralai/Mistral-Small-4-119B-2603-NVFP4",
+          "precision": "compressed-tensors nvfp4-pack-quantized (version 0.13.0): routed- and shared-expert linears NVFP4 weights (group 16, FP8 E4M3 group scales, F32 global scale) with dynamic local NVFP4 activations, i.e. W4A4 despite the config-group name NVFP4A16; attention projections, routers, norms, embedding, output head, vision encoder and projector BF16; kv_cache_scheme null; Mistral-native files only.",
+          "status": "Official publisher export (card: made with llm-compressor with vLLM and Red Hat teams); params.json, tree and all 13 safetensors headers checked at the pin on 2026-12-11; no accuracy table published; not loaded on B300",
+          "revision": "084d6258f872f17ebb2e0cd77bed0f1d5c1c1a73",
+          "listed_weight_file_bytes": 70808028368,
+          "weight_file_bytes_note": "consolidated-00001..00013-of-00013.safetensors (the only weight set in the repository)",
+          "weight_file_bytes_source_id": "mistral-small-4-NVFP4-TREE",
+          "huggingface_readme": {
+            "hf_id": "mistralai/Mistral-Small-4-119B-2603-NVFP4",
+            "revision": "084d6258f872f17ebb2e0cd77bed0f1d5c1c1a73",
+            "path": "companies/mistral-ai/mistral-small-4/huggingface/nvfp4/README.md",
+            "source_id": "mistral-small-4-NVFP4-CARD",
+            "sha256": "4ac7da1b14ee8461ab1d9f25610744bcf15d89fb1fc637d42694ccd10bc70182",
+            "retrieved_at": "2026-12-11T09:42:53+00:00"
+          },
+          "source_ids": [
+            "mistral-small-4-NVFP4-CARD",
+            "mistral-small-4-NVFP4-PARAMS",
+            "mistral-small-4-NVFP4-TREE",
+            "mistral-small-4-NVFP4-HEADERS"
+          ]
+        },
+        {
+          "key": "redhat",
+          "hf_id": "RedHatAI/Mistral-Small-4-119B-2603",
+          "precision": "Identical to fp8: every weight, index, configuration, tokenizer and chat-template object has the same Git/LFS ID as mistralai/Mistral-Small-4-119B-2603@7ecb947bde",
+          "status": "Hub redistribution (created 2026-03-27); complete tree compared with the publisher pin on 2026-12-11; README differs. Not loaded on B300.",
+          "revision": "c40904333af866e11f410f729d83e1035f248222",
+          "listed_weight_file_bytes": 120927211096,
+          "weight_file_bytes_note": "Same scope as fp8 (Mistral-native set); repository safetensors total 241,850,185,032 B",
+          "weight_file_bytes_source_id": "mistral-small-4-REDHAT-TREE",
+          "identity_check": {
+            "compared_with": "mistralai/Mistral-Small-4-119B-2603@7ecb947bde3885a67436a956c76681660eb32456",
+            "identical_paths": 27,
+            "differing_paths": [
+              "README.md"
+            ],
+            "absent_paths": [],
+            "added_paths": [],
+            "conclusion": "Repository identity differs; served tensors, configuration, tokenizer and chat template do not. Results from one repository name apply to the other only after confirming the loaded file hashes.",
+            "source_ids": [
+              "mistral-small-4-REDHAT-TREE",
+              "mistral-small-4-TREE"
+            ]
+          },
+          "huggingface_readme": {
+            "hf_id": "RedHatAI/Mistral-Small-4-119B-2603",
+            "revision": "c40904333af866e11f410f729d83e1035f248222",
+            "path": "companies/mistral-ai/mistral-small-4/huggingface/redhat/README.md",
+            "source_id": "mistral-small-4-REDHAT-CARD",
+            "sha256": "9640dee5c43f13122c37bcfd40798e7b3a997ca593960bb5c3f5051274d206ec",
+            "retrieved_at": "2026-12-11T09:43:00+00:00"
+          },
+          "latest_identity_recheck": {
+            "checked_on": "2026-12-11",
+            "revision": "c40904333af866e11f410f729d83e1035f248222",
+            "matches_retained_pin": true,
+            "current_head": "c40904333af866e11f410f729d83e1035f248222",
+            "source_ids": [
+              "mistral-small-4-REDHAT-TREE",
+              "mistral-small-4-REDHAT-CARD"
+            ],
+            "scope": "Initial pin at the live head; complete Git/LFS tree compared with the publisher pin. No weight payload or inference run."
+          },
+          "source_ids": [
+            "mistral-small-4-REDHAT-CARD",
+            "mistral-small-4-REDHAT-TREE"
+          ]
+        },
+        {
+          "key": "redhat-nvfp4",
+          "hf_id": "RedHatAI/Mistral-Small-4-119B-2603-NVFP4",
+          "precision": "Identical to nvfp4: all 13 safetensors, the index, params.json, tokenizer files and chat template have the same Git/LFS IDs as mistralai/Mistral-Small-4-119B-2603-NVFP4@084d6258f8",
+          "status": "Hub redistribution (created 2026-03-27); complete tree compared with the publisher NVFP4 pin on 2026-12-11; README differs and generation_config.json is added. Not loaded on B300.",
+          "revision": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+          "listed_weight_file_bytes": 70808028368,
+          "weight_file_bytes_note": "consolidated-00001..00013-of-00013.safetensors",
+          "weight_file_bytes_source_id": "mistral-small-4-REDHAT-NVFP4-TREE",
+          "identity_check": {
+            "compared_with": "mistralai/Mistral-Small-4-119B-2603-NVFP4@084d6258f872f17ebb2e0cd77bed0f1d5c1c1a73",
+            "identical_paths": 22,
+            "differing_paths": [
+              "README.md"
+            ],
+            "absent_paths": [],
+            "added_paths": [
+              "generation_config.json"
+            ],
+            "conclusion": "Weights, quantization contract, tokenizer and chat template identical; the added generation_config.json (max_length 1048576, pad_token_id 11) can change engine generation defaults that read it.",
+            "source_ids": [
+              "mistral-small-4-REDHAT-NVFP4-TREE",
+              "mistral-small-4-NVFP4-TREE"
+            ]
+          },
+          "huggingface_readme": {
+            "hf_id": "RedHatAI/Mistral-Small-4-119B-2603-NVFP4",
+            "revision": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+            "path": "companies/mistral-ai/mistral-small-4/huggingface/redhat-nvfp4/README.md",
+            "source_id": "mistral-small-4-REDHAT-NVFP4-CARD",
+            "sha256": "4354c86d8db24e3915fa03f6d59afda15f8d0a1a7efe1a66c5c6dd0e0e9373a7",
+            "retrieved_at": "2026-12-11T09:42:55+00:00"
+          },
+          "latest_identity_recheck": {
+            "checked_on": "2026-12-11",
+            "revision": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+            "matches_retained_pin": true,
+            "current_head": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+            "source_ids": [
+              "mistral-small-4-REDHAT-NVFP4-TREE",
+              "mistral-small-4-REDHAT-NVFP4-CARD"
+            ],
+            "scope": "Initial pin at the live head; complete Git/LFS tree compared with the publisher NVFP4 pin. No weight payload or inference run."
+          },
+          "source_ids": [
+            "mistral-small-4-REDHAT-NVFP4-CARD",
+            "mistral-small-4-REDHAT-NVFP4-TREE"
+          ]
+        }
+      ],
+      "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+      "evidence_status": "Pinned cards, configurations, trees and safetensors headers, and vLLM v0.35.0 / SGLang v1.0.0 source reviews on 2026-12-11. Target-node build, runtime, quality and performance remain unqualified.",
+      "path": "companies/mistral-ai/mistral-small-4",
+      "weight_layout_metadata": {
+        "hf_index_total_size_bytes": 120922770560,
+        "native_index_total_size_bytes": 120922788992,
+        "native_file_bytes": 120927211096,
+        "hf_file_bytes": 120922973936,
+        "repository_safetensors_bytes": 241850185032,
+        "note": "Two alternative serializations of the same FP8 checkpoint. Index totals are tensor payloads (exclude safetensors headers); file bytes include headers. Only one set is loaded; never sum them as resident memory.",
+        "source_ids": [
+          "mistral-small-4-HF-INDEX",
+          "mistral-small-4-NATIVE-INDEX",
+          "mistral-small-4-TREE",
+          "mistral-small-4-HEADERS"
+        ]
+      },
+      "huggingface_readme": {
+        "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+        "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/README.md",
+        "source_id": "mistral-small-4-CARD",
+        "sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+        "retrieved_at": "2026-12-11T09:23:11+00:00"
+      },
+      "additional_huggingface_readmes": [
+        {
+          "hf_id": "mistralai/Mistral-Small-4-119B-2603-eagle",
+          "revision": "452014facb0bf9f50076ac85507694cb11b38edf",
+          "path": "companies/mistral-ai/mistral-small-4/huggingface/additional/mistralai--Mistral-Small-4-119B-2603-eagle/README.md",
+          "source_id": "mistral-small-4-EAGLE-CARD",
+          "sha256": "320248f2d312481711c37c87ee8b90d0a7546e8a753b93e78d6b20624a15b5ba",
+          "retrieved_at": "2026-12-11T09:23:14+00:00"
+        },
+        {
+          "hf_id": "RedHatAI/Mistral-Small-4-119B-2603-speculator.dspark",
+          "revision": "1dcfc8a0c2cef296881de0b0752f383ae6d2a07f",
+          "path": "companies/mistral-ai/mistral-small-4/huggingface/additional/RedHatAI--Mistral-Small-4-119B-2603-speculator.dspark/README.md",
+          "source_id": "mistral-small-4-REDHAT-DSPARK-CARD",
+          "sha256": "9cd883919804e90279cebfe19bbe3d94f05f0a0933e1f9f8abbf0a1e17a6a35b",
+          "retrieved_at": "2026-12-11T09:42:58+00:00"
+        },
+        {
+          "hf_id": "RedHatAI/Mistral-Small-4-119B-2603.dflash",
+          "revision": "71650b5580abdc97a5e0bf0b02e93a9a4105d5de",
+          "path": "companies/mistral-ai/mistral-small-4/huggingface/additional/RedHatAI--Mistral-Small-4-119B-2603.dflash/README.md",
+          "source_id": "mistral-small-4-REDHAT-DFLASH-CARD",
+          "sha256": "6c8e9a1c55b6a0aa901e11844377ff914dce8f9bf1b9eb99940e492e6d71eb8f",
+          "retrieved_at": "2026-12-11T09:42:59+00:00"
+        }
+      ],
+      "latest_stable_review": {
+        "checked_on": "2026-12-11",
+        "scope": "Pinned Hub artifacts (cards, configurations, trees, safetensors headers), vLLM v0.35.0 and SGLang v1.0.0 source at the tag commits, the vLLM in-tree recipe and the SGLang cookbook. No B300 execution.",
+        "deployment_layer": "KServe (mandatory; installed version and runtime integration unknown)",
+        "engines": {
+          "vllm": {
+            "engine_release": "v0.35.0",
+            "source_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+            "assessment": "Supported in stable v0.35.0 through the Mistral-native path: no mistral4 class exists; config_format/load_format/tokenizer_mode auto resolve to mistral (consolidated*.safetensors + params.json + tekken.json), and adapt_config_dict maps MLA + MoE + shared expert to deepseek_v3 / MistralLarge3ForCausalLM (subclass of DeepseekV3ForCausalLM) inside PixtralForConditionalGeneration. EAGLE draft maps to EagleMistralLarge3ForCausalLM. In-tree recipe (min 0.20.0) gives TP2. FLASH_ATTN_MLA (card) is limited to compute capability 9.x; SM10x default order starts with FLASHINFER_MLA, whose FlashInfer 0.7.6.post1 table includes kv_lora_rank 256 / qk_rope 64. The MLA layer declares its cache as one 320-element KV head with max_tp_shards=1 (mla_attention.py:505, 1728-1736), so each TP rank holds the full latent cache unless DCP is used; the fused q_a/kv_a projection is also unsharded (disable_tp=True).",
+            "nvfp4_assessment": "Official NVFP4 export is compressed-tensors with NVFP4 weights and dynamic NVFP4 activations; vLLM v0.35.0 selects CompressedTensorsW4A4Fp4 (W4A4). Card uses TP2 with TRITON_MLA. Kernel selection for the NVFP4 MoE on SM103 and accuracy are unverified.",
+            "source_ids": [
+              "D09-VLLM-V035-REL",
+              "D09-VLLM-V035-REG",
+              "D09-VLLM-V035-IMG",
+              "mistral-small-4-VLLM-RECIPE",
+              "mistral-small-4-VLLM-MISTRAL-CFG",
+              "mistral-small-4-VLLM-CONFIG-FORMAT",
+              "mistral-small-4-VLLM-LOADER",
+              "mistral-small-4-VLLM-TOKENIZER",
+              "mistral-small-4-VLLM-DSV2",
+              "mistral-small-4-VLLM-CUDA-PRIORITY",
+              "mistral-small-4-VLLM-FA-MLA",
+              "mistral-small-4-VLLM-FI-MLA",
+              "mistral-small-4-FLASHINFER-076-MLA",
+              "mistral-small-4-VLLM-CT",
+              "mistral-small-4-VLLM-SPEC",
+              "mistral-small-4-VLLM-MLA-COMMON",
+              "mistral-small-4-VLLM-GATE-LINEAR"
+            ],
+            "detailed_review": "companies/mistral-ai/mistral-small-4/serving.md"
+          },
+          "sglang": {
+            "engine_release": "v1.0.0",
+            "source_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+            "assessment": "Supported in stable v1.0.0: PR #20708 (merge 6b8a6545b2, 2026-03-18) is an ancestor of the tag. The Mistral parser maps the model to deepseek_v3 / MistralLarge3ForCausalLM inside PixtralForConditionalGeneration. Auto parser and native-format detection depend on the model path containing mistral-small-4; the MLA EAGLE draft is detected only if its path contains 'eagle'. params.json configs carry no dtype and dtype auto resolves to float16, so --dtype bfloat16 is required. Mistral configs are read via snapshot_download without a revision. Cookbook: B300 FP8 TP1 and NVFP4 TP1 with --attention-backend flashinfer (FlashInferMLAAttnBackend for MLA). Without --attention-backend, the DeepSeek-V2 override selects trtllm_mla on B300 (is_sm100 -> is_sm100_supported: major 10, CUDA >= 12.8); its support for kv_lora_rank 256 was not verified. The cookbook's --tp resolves to --tp-size by argparse prefix matching (static reading, not executed).",
+            "nvfp4_assessment": "Cookbook lists NVFP4 TP1 on Blackwell (~60 GB stated; headers give a 70.80 GB payload, 70,801,959,560 B). The compressed-tensors NVFP4 MoE path in SGLang v1.0.0 was not traced.",
+            "source_ids": [
+              "D09-SGLANG-V100-REL",
+              "D09-SGLANG-V100-MODELS",
+              "D09-SGLANG-V100-IMG",
+              "mistral-small-4-SGLANG-PR20708",
+              "mistral-small-4-SGLANG-PR20708-COMPARE",
+              "mistral-small-4-SGLANG-COOKBOOK",
+              "mistral-small-4-SGLANG-SNIPPET",
+              "mistral-small-4-SGLANG-MISTRAL-UTILS",
+              "mistral-small-4-SGLANG-PATH-HOOK",
+              "mistral-small-4-SGLANG-DTYPE",
+              "mistral-small-4-SGLANG-HF-COMMON",
+              "mistral-small-4-SGLANG-ATTN-REGISTRY",
+              "mistral-small-4-SGLANG-DSV2-OVERRIDE",
+              "mistral-small-4-SGLANG-RUNTIME-CONTEXT",
+              "mistral-small-4-SGLANG-DEVICE",
+              "mistral-small-4-SGLANG-LOADER",
+              "mistral-small-4-SGLANG-SERVER-ARGS"
+            ],
+            "detailed_review": "companies/mistral-ai/mistral-small-4/serving.md"
+          }
+        },
+        "hardware_scope": "One 8×NVIDIA B300 reference node",
+        "model_identity_status": "Pinned README, config.json, params.json, generation_config.json, chat_template.jinja, both safetensors indexes, Hub tree and all safetensors headers checked at 7ecb947bde (matches the live Hub head on 2026-12-11). NVFP4, EAGLE, Red Hat mirrors and drafters pinned at their live heads the same day.",
+        "source_ids": [
+          "D09-VLLM-V035-REL",
+          "D09-SGLANG-V100-REL",
+          "D09-KSERVE-REL",
+          "mistral-small-4-TREE",
+          "mistral-small-4-API"
+        ],
+        "tested_on_target": false
+      },
+      "source_ids": [
+        "mistral-small-4-CARD",
+        "mistral-small-4-CFG",
+        "mistral-small-4-PARAMS",
+        "mistral-small-4-GENCFG",
+        "mistral-small-4-API",
+        "mistral-small-4-TREE",
+        "mistral-small-4-HEADERS",
+        "mistral-small-4-HF-INDEX",
+        "mistral-small-4-NATIVE-INDEX",
+        "mistral-small-4-EAGLE-CARD",
+        "mistral-small-4-NVFP4-CARD",
+        "mistral-small-4-HUB-SEARCH",
+        "mistral-small-4-SMALL32-CFG",
+        "mistral-small-4-VLLM-RECIPE",
+        "mistral-small-4-SGLANG-COOKBOOK"
+      ],
+      "aa_intelligence_index": {
+        "checked_on": "2026-12-11",
+        "record": "catalog/aa-intelligence-index.json",
+        "canonical": "catalog/aa-intelligence-index.json is the canonical AA record; this field is a per-model summary generated from it.",
+        "release_key": "mistral-small-4",
+        "aa_release_slug": "mistral-small-4",
+        "evidence_label": "Third-party benchmark (Artificial Analysis); not reproduced; not tied to this catalog revision or any export variant",
+        "identity_scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint. AA's Reasoning and Non-reasoning entries are reasoning-mode settings of one checkpoint, not separate artifacts. The catalog revision and any quantized export variants are not established as the artifacts AA evaluated.",
+        "aa_deprecated_to": null,
+        "headline": {
+          "score": 4.297,
+          "index_version": "v5.0.2",
+          "aa_variant": "Mistral Small 4 (Reasoning)",
+          "effort": "reasoning, no effort setting",
+          "basis": "Highest published v5.0.2 variant, computed from the variant records in catalog/aa-intelligence-index.json; not an AA-published release figure.",
+          "status": "published",
+          "note": "Headline reflects Mistral Small 4 (Reasoning). Mistral Small 4 (Non-reasoning) has no v5 component scores in any version (null composite). The Reasoning composite is identical in v5.0, v5.0.1 and v5.0.2 (4.297).",
+          "source_ids": [
+            "mistral-small-4-AA-V502"
+          ]
+        },
+        "v5_0": {
+          "highest_published": {
+            "aa_slug": "mistral-small-4",
+            "index": 4.297
+          },
+          "variants": [
+            {
+              "aa_slug": "mistral-small-4",
+              "effort": "reasoning, no effort setting",
+              "index": 4.297,
+              "status": "published",
+              "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+            },
+            {
+              "aa_slug": "mistral-small-4-non-reasoning",
+              "effort": "non-reasoning",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+            }
+          ]
+        },
+        "v5_0_1": {
+          "highest_published": {
+            "aa_slug": "mistral-small-4",
+            "index": 4.297
+          },
+          "variants": [
+            {
+              "aa_slug": "mistral-small-4",
+              "effort": "reasoning, no effort setting",
+              "index": 4.297,
+              "status": "published",
+              "source_id": "AA-WB-MODEL-MISTRAL-SMALL-4-20261120191443"
+            },
+            {
+              "aa_slug": "mistral-small-4-non-reasoning",
+              "effort": "non-reasoning",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "AA-WB-MODEL-MISTRAL-SMALL-4-20261120191443"
+            }
+          ]
+        },
+        "v5_0_2": {
+          "highest_published": {
+            "aa_slug": "mistral-small-4",
+            "index": 4.297
+          },
+          "variants": [
+            {
+              "aa_slug": "mistral-small-4",
+              "effort": "reasoning, no effort setting",
+              "index": 4.297,
+              "status": "published",
+              "source_id": "mistral-small-4-AA-V502"
+            },
+            {
+              "aa_slug": "mistral-small-4-non-reasoning",
+              "effort": "non-reasoning",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "mistral-small-4-AA-V502"
+            }
+          ]
+        },
+        "source_ids": [
+          "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023",
+          "D11-AA-METHOD",
+          "mistral-small-4-AA-V502",
+          "AA-WB-MODEL-MISTRAL-SMALL-4-20261120191443",
+          "AA-WB-MODEL-MISTRAL-SMALL-4-20261124010025"
+        ]
+      }
+    },
+    {
+      "key": "gpt-oss-120b",
+      "company": "openai",
+      "name": "gpt-oss-120b",
+      "hf_id": "openai/gpt-oss-120b",
+      "headline": "MoE decoder (116.83B total / 5.13B active); 36 layers alternating 128-token sliding window and full attention with learned sinks; GQA 64q/8kv, head_dim 64; 128 experts top-4; native MXFP4 experts (60.77 GiB checkpoint); YaRN to 131,072; Harmony format required",
+      "config_projection": {
+        "architecture_class": "GptOssForCausalLM",
+        "model_type": "gpt_oss",
+        "layers": 36,
+        "hidden_size": 2880,
+        "sliding_attention_layers": 18,
+        "full_attention_layers": 18,
+        "sliding_attention_layer_indices_0based": "even (0, 2, ..., 34)",
+        "full_attention_layer_indices_0based": "odd (1, 3, ..., 35)",
+        "sliding_window": 128,
+        "attention_heads": 64,
+        "num_key_value_heads": 8,
+        "head_dim": 64,
+        "attention_bias": true,
+        "attention_sinks": "learned per-head softmax-denominator bias (sinks [64] per layer, BF16)",
+        "routed_experts": 128,
+        "experts_per_token": 4,
+        "shared_experts": 0,
+        "moe_intermediate_size": 2880,
+        "router_bias": true,
+        "hidden_act": "silu",
+        "expert_activation": "SwiGLU-OAI: clamp(gate, max=7.0), clamp(up, -7.0, 7.0), (up + 1) * gate * sigmoid(1.702 * gate); gate/up interleaved",
+        "swiglu_limit": 7.0,
+        "rope_type": "yarn",
+        "rope_theta": 150000,
+        "rope_factor": 32.0,
+        "rope_original_max_position_embeddings": 4096,
+        "rope_beta_fast": 32.0,
+        "rope_beta_slow": 1.0,
+        "rope_truncate": false,
+        "max_position_embeddings": 131072,
+        "vocab_size": 201088,
+        "tie_word_embeddings": false,
+        "rms_norm_eps": 1e-05,
+        "quant_method": "mxfp4",
+        "modules_to_not_convert": [
+          "model.layers.*.self_attn",
+          "model.layers.*.mlp.router",
+          "model.embed_tokens",
+          "lm_head"
+        ],
+        "eos_token_id_config": 200002,
+        "eos_token_id_generation_config": [
+          200002,
+          199999,
+          200012
+        ],
+        "response_format": "harmony (o200k_harmony; channels analysis/commentary/final)",
+        "dtype": "bfloat16 (non-expert tensors)"
+      },
+      "total_b": 116.83,
+      "active_b": 5.13,
+      "parameter_count_note": "Safetensors headers (root tree, 687 tensors) give 116,829,156,672 logical parameters: 114,661,785,600 MXFP4 expert values (57,330,892,800 packed uint8 bytes + 3,583,180,800 UE8M0 scale bytes), 39,813,120 expert biases, 13,275,648 router, 955,805,184 attention, 579,133,440 embedding, 579,133,440 unembedding, 210,240 norms; 65,248,815,744 B of tensor data (60.77 GiB). Active per token (paper convention: unembedding counted, embedding not): 36 x 4 x (24,883,200 + 8,640) + 13,275,648 + 955,805,184 + 210,240 + 579,133,440 = 5,132,849,472. Paper Table 1: 116.83B total, 5.13B active, 60.8GiB; card rounds to 117B / 5.1B; vLLM recipe lists 120B. Hub API total 116,829,156,672 counts U8 as logical FP4 values for one tree and excludes scale bytes; original/ and metal/ duplicate the weights and are not counted.",
+      "context": 131072,
+      "layout": "windowed-sink-moe",
+      "weight_file_bytes_note": "listed_weight_file_bytes is the pinned Hub tree sum of the 15 root Transformers-format safetensors shards, including headers (tensor data 65,248,815,744 B + 77,440 B headers). Not counted: original/ (7 shards, 65,248,869,800 B) and metal/model.bin (65,238,253,568 B); repository total 195,764,040,609 B. The redhat variant lists the same 15 LFS objects.",
+      "license": "Apache-2.0 (LICENSE and card front matter) plus a one-paragraph USAGE_POLICY (comply with applicable law)",
+      "recommended": "KServe vLLM v0.35.0 TP1 (up to 8 independent replicas on 8xB300) with --tool-call-parser openai --reasoning-parser openai_gptoss --enable-auto-tool-choice; compare default W4A16 MoE (FLASHINFER_TRTLLM_MXFP4_BF16) against the recipe's --quantization-config.moe.activation mxfp8 (W4A8), then add the nvidia/gpt-oss-120b-Eagle3-v3 draft (k=7, revision-pinned). SGLang v1.0.0 comparators: source-default trtllm_mha + flashinfer_mxfp4 (MXFP8 activations) at TP1/TP2 and the cookbook B300 TP8 command (Triton attention + Triton MoE, BF16-dequantized experts).",
+      "baseline_tp": 1,
+      "variants": [
+        {
+          "key": "native",
+          "hf_id": "openai/gpt-oss-120b",
+          "precision": "Native MXFP4 routed experts (E2M1 values packed 2 per uint8, UE8M0 scale per 32 values along K; 4.25 bits/value), BF16 attention (Q/K/V/O + biases + sinks), router, expert biases, embedding, untied unembedding and norms (quantization_config.modules_to_not_convert).",
+          "status": "Publisher card, paper (arXiv v1), config.json, original/config.json, both indexes, all 22 safetensors headers and the file tree verified at the pinned revision (equal to the live head on 2026-12-11); not loaded on B300.",
+          "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+          "listed_weight_file_bytes": 65248893184,
+          "weight_file_bytes_source_id": "gpt-oss-120b-TREE",
+          "huggingface_readme": {
+            "hf_id": "openai/gpt-oss-120b",
+            "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+            "path": "companies/openai/gpt-oss-120b/huggingface/README.md",
+            "source_id": "gpt-oss-120b-CARD",
+            "sha256": "92b0408cf5dce04e4c5e4e5f2be0361da710d3650baefd7d7519badd1c687919",
+            "retrieved_at": "2026-12-11T09:23:05+00:00"
+          }
+        },
+        {
+          "key": "redhat",
+          "hf_id": "RedHatAI/gpt-oss-120b",
+          "precision": "Identical to native: every safetensors shard (root and original/), metal/model.bin, configuration, index, tokenizer and chat-template object has the same Git/LFS ID as openai/gpt-oss-120b@b5c939de8f75.",
+          "status": "Redistribution (created 2025-09-04, lastModified 2026-11-29); complete recursive tree compared with the native pin on 2026-12-11. Only README.md differs (adds validated-runtime metadata, ModelCar OCI URI and a KServe ServingRuntime example). Not loaded on B300.",
+          "revision": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+          "listed_weight_file_bytes": 65248893184,
+          "weight_file_bytes_source_id": "gpt-oss-120b-RH-TREE",
+          "identity_check": {
+            "compared_with": "openai/gpt-oss-120b@b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+            "identical_paths": 36,
+            "differing_paths": [
+              "README.md"
+            ],
+            "absent_paths": [],
+            "conclusion": "Repository identity differs; served tensors, quantization contract, tokenizer and chat template do not. Results from one repository name apply to the other only after confirming the loaded file hashes. The Hub tag base_model:quantized:openai/gpt-oss-120b does not reflect a re-quantization.",
+            "source_ids": [
+              "gpt-oss-120b-RH-TREE",
+              "gpt-oss-120b-TREE"
+            ]
+          },
+          "huggingface_readme": {
+            "hf_id": "RedHatAI/gpt-oss-120b",
+            "revision": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+            "path": "companies/openai/gpt-oss-120b/huggingface/redhat/README.md",
+            "source_id": "gpt-oss-120b-RH-CARD",
+            "sha256": "4170319fda1089f109f9d88d7af9b7095a8c41f5c1f2a99defd4f1089d8d9906",
+            "retrieved_at": "2026-12-11T09:23:08+00:00"
+          },
+          "latest_identity_recheck": {
+            "checked_on": "2026-12-11",
+            "revision": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+            "matches_retained_pin": true,
+            "current_head": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+            "head_checked_at": "2026-12-11T10:18:58Z",
+            "source_ids": [
+              "gpt-oss-120b-RH-TREE",
+              "gpt-oss-120b-RH-CARD"
+            ],
+            "scope": "Initial pin at the live head; complete Git/LFS tree compared with the native pin. No weight payload or inference run."
+          },
+          "source_ids": [
+            "gpt-oss-120b-RH-CARD",
+            "gpt-oss-120b-RH-TREE"
+          ]
+        }
+      ],
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "evidence_status": "Verified metadata, safetensors headers, paper and engine source at pinned commits on 2026-12-11; no B300 execution",
+      "path": "companies/openai/gpt-oss-120b",
+      "huggingface_readme": {
+        "hf_id": "openai/gpt-oss-120b",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "path": "companies/openai/gpt-oss-120b/huggingface/README.md",
+        "source_id": "gpt-oss-120b-CARD",
+        "sha256": "92b0408cf5dce04e4c5e4e5f2be0361da710d3650baefd7d7519badd1c687919",
+        "retrieved_at": "2026-12-11T09:23:05+00:00"
+      },
+      "additional_huggingface_readmes": [
+        {
+          "hf_id": "nvidia/gpt-oss-120b-Eagle3-v3",
+          "revision": "975baaffe27cc031ba21ae370602735d8e3df052",
+          "path": "companies/openai/gpt-oss-120b/huggingface/additional/nvidia--gpt-oss-120b-Eagle3-v3/README.md",
+          "source_id": "gpt-oss-120b-EAGLE3-V3-CARD",
+          "sha256": "1beb5efdd7e6a9e45bbe8fe4a08f1bf191e2addc17462e05d36d6ade50db92ec",
+          "retrieved_at": "2026-12-11T09:38:45+00:00"
+        },
+        {
+          "hf_id": "lmsys/EAGLE3-gpt-oss-120b-bf16",
+          "revision": "21e624039fdac60defaaa74344e03da5627a8678",
+          "path": "companies/openai/gpt-oss-120b/huggingface/additional/lmsys--EAGLE3-gpt-oss-120b-bf16/README.md",
+          "source_id": "gpt-oss-120b-EAGLE3-LMSYS-CARD",
+          "sha256": "a65d6f351a62c776075f7285b906892a5cfabc4ca5471285cd9ce8f667bd2203",
+          "retrieved_at": "2026-12-11T09:38:46+00:00"
+        },
+        {
+          "hf_id": "nvidia/gpt-oss-120b-Eagle3-long-context",
+          "revision": "633caf45f31288cbb70ee237f7c939db707ecc94",
+          "path": "companies/openai/gpt-oss-120b/huggingface/additional/nvidia--gpt-oss-120b-Eagle3-long-context/README.md",
+          "source_id": "gpt-oss-120b-EAGLE3-LONGCTX-CARD",
+          "sha256": "d68f8d7ad37ad23cf424447dc5bae029f4217fe4b262fdc54ff30adb0a466fd5",
+          "retrieved_at": "2026-12-11T09:38:46+00:00"
+        }
+      ],
+      "latest_stable_review": {
+        "checked_on": "2026-12-11",
+        "scope": "Pinned source inspection of model, MXFP4 MoE, attention-sink, Harmony parser, loader and argument definitions for vLLM v0.35.0 and SGLang v1.0.0; official recipes (vLLM in-tree recipe at the tag, recipes.vllm.ai B300 render, SGLang cookbook and command generator at the tag). No B300 execution.",
+        "deployment_layer": "KServe (mandatory; installed version and runtime integration unknown)",
+        "engines": {
+          "vllm": {
+            "engine_release": "v0.35.0",
+            "source_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+            "assessment": "Supported in stable v0.35.0: GptOssForCausalLM registered (registry.py line 124) with SupportsEagle3. On the SM100 family (SM103 included via is_device_capability_family(100)) the MXFP4 oracle auto-selects FLASHINFER_TRTLLM_MXFP4_BF16; --quantization-config.moe.activation mxfp8 selects FLASHINFER_TRTLLM_MXFP4_MXFP8. Attention priority FLASHINFER > FLASH_ATTN > TRITON_ATTN; FlashInfer serves sinks only when TRT-LLM attention cubins are present or downloadable. Harmony output requires --tool-call-parser openai and --reasoning-parser openai_gptoss (analysis text is dropped without the reasoning parser). B300 TP1 candidate per recipes.vllm.ai render; B300 absent from the recipe's verified hardware.",
+            "mxfp4_assessment": "Native MXFP4 experts consumed directly by FlashInfer TRT-LLM MoE (W4A16 default, W4A8 with MXFP8 activations); TRT-LLM padding (hidden 2880->3072, intermediate to multiple of 128) gives ~70.84 GB resident weights at TP1 (derived), with expert biases cast to FP32 on the TRT-LLM path (oracle/mxfp4.py lines 1055-1056). At an assumed 0.90 memory fraction (conservative; unset, v0.35.0 resolves 1.0 with the extensible KV cache, the CUDA default, and 0.92 otherwise) about 188.4 GB remains for KV and activations. Unmeasured on B300.",
+            "source_ids": [
+              "D09-VLLM-V035-REL",
+              "D09-VLLM-V035-REG",
+              "D09-VLLM-V035-IMG",
+              "gpt-oss-120b-VLLM-MODEL",
+              "gpt-oss-120b-VLLM-MXFP4",
+              "gpt-oss-120b-VLLM-ATTN-SINK",
+              "gpt-oss-120b-VLLM-HARMONY",
+              "gpt-oss-120b-VLLM-KV",
+              "gpt-oss-120b-VLLM-LOADER",
+              "gpt-oss-120b-VLLM-STOP",
+              "gpt-oss-120b-VLLM-EVAL-CONFIGS",
+              "gpt-oss-120b-VLLM-RECIPE",
+              "gpt-oss-120b-VLLM-RECIPE-MAIN",
+              "gpt-oss-120b-VLLM-RECIPE-SITE"
+            ],
+            "detailed_review": "companies/openai/gpt-oss-120b/serving.md"
+          },
+          "sglang": {
+            "engine_release": "v1.0.0",
+            "source_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+            "assessment": "Supported in stable v1.0.0: srt/models/gpt_oss.py (EntryClass GptOssForCausalLM); hybrid SWA memory pool (SWA_SINK_ARCHS). With unset flags on is_sm100 the override selects attention_backend trtllm_mha and moe_runner_backend flashinfer_mxfp4 (trtllm_sm100 kernel, MXFP8 activations by default). The cookbook B300 command instead uses TP8 with --attention-backend triton --moe-runner-backend triton --enforce-disable-flashinfer-allreduce-fusion (PR #28697, no gpt-oss-specific rationale). Parsers: --reasoning-parser gpt-oss --tool-call-parser gpt-oss.",
+            "mxfp4_assessment": "flashinfer_mxfp4 keeps MXFP4 experts (W4A8 by default; --flashinfer-mxfp4-moe-precision bf16 for W4A16). fused_moe_triton/layer.py pads hidden 2880 to 3072 for flashinfer_mxfp4 (lines 497-505), so its MXFP4 expert shapes equal vLLM's TRT-LLM shapes. The Triton MoE runner dequantizes experts to BF16 at load (~30.58 GB of BF16 expert bytes per rank at TP8, derived; non-expert weights not added). Unmeasured on B300.",
+            "source_ids": [
+              "D09-SGLANG-V100-REL",
+              "D09-SGLANG-V100-MODELS",
+              "D09-SGLANG-V100-IMG",
+              "gpt-oss-120b-SGLANG-MODEL",
+              "gpt-oss-120b-SGLANG-OVERRIDE",
+              "gpt-oss-120b-SGLANG-MXFP4",
+              "gpt-oss-120b-SGLANG-ATTN",
+              "gpt-oss-120b-SGLANG-LOADER",
+              "gpt-oss-120b-SGLANG-COOKBOOK",
+              "gpt-oss-120b-SGLANG-DEPLOY-SNIPPET",
+              "gpt-oss-120b-SGLANG-PR28697"
+            ],
+            "detailed_review": "companies/openai/gpt-oss-120b/serving.md"
+          }
+        },
+        "hardware_scope": "One 8xNVIDIA B300 reference node (compute capability 10.3, 288 GB nominal HBM per GPU)",
+        "model_identity_status": "Checked pinned README, config.json, original/config.json, generation_config.json, chat template, both indexes, all 22 safetensors headers and the recursive tree at b5c939de8f75 (equal to the live Hub head at 2026-12-11T10:18:58Z); Red Hat redistribution 252afde33cb4 identical except README.",
+        "source_ids": [
+          "D09-VLLM-V035-REL",
+          "D09-SGLANG-V100-REL",
+          "D09-KSERVE-REL",
+          "gpt-oss-120b-TREE",
+          "gpt-oss-120b-HEADERS"
+        ],
+        "tested_on_target": false
+      },
+      "source_ids": [
+        "gpt-oss-120b-CARD",
+        "gpt-oss-120b-CFG",
+        "gpt-oss-120b-ORIG-CFG",
+        "gpt-oss-120b-INDEX",
+        "gpt-oss-120b-HEADERS",
+        "gpt-oss-120b-TREE",
+        "gpt-oss-120b-HUB-API",
+        "gpt-oss-120b-CHAT-TEMPLATE",
+        "gpt-oss-120b-GENCFG",
+        "gpt-oss-120b-LICENSE",
+        "gpt-oss-120b-PAPER",
+        "gpt-oss-120b-GITHUB",
+        "gpt-oss-120b-RH-CARD",
+        "gpt-oss-120b-RH-TREE",
+        "gpt-oss-120b-VLLM-RECIPE",
+        "gpt-oss-120b-VLLM-RECIPE-SITE",
+        "gpt-oss-120b-SGLANG-COOKBOOK",
+        "D09-VLLM-V035-REG",
+        "D09-SGLANG-V100-MODELS",
+        "gpt-oss-120b-EAGLE3-V3-CARD",
+        "gpt-oss-120b-EAGLE3-LMSYS-CARD",
+        "gpt-oss-120b-EAGLE3-LONGCTX-CARD"
+      ],
+      "aa_intelligence_index": {
+        "checked_on": "2026-12-11",
+        "record": "catalog/aa-intelligence-index.json",
+        "canonical": "catalog/aa-intelligence-index.json is the canonical AA record; this field is a per-model summary generated from it.",
+        "release_key": "gpt-oss-120b",
+        "aa_release_slug": "gpt-oss-120b",
+        "evidence_label": "Third-party benchmark (Artificial Analysis); not reproduced; not tied to this catalog revision or any export variant",
+        "identity_scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint; its performance data source is recorded as type 'median' without a provider name. AA's High and Low entries are reasoning-effort settings of one checkpoint, not separate artifacts. The catalog revision and any re-quantized export variants are not established as the artifacts AA evaluated.",
+        "aa_deprecated_to": null,
+        "headline": {
+          "score": 3.82,
+          "index_version": "v5.0.2",
+          "aa_variant": "gpt-oss-120b (High)",
+          "effort": "high",
+          "basis": "Highest published v5.0.2 variant, computed from the variant records in catalog/aa-intelligence-index.json; not an AA-published release figure.",
+          "status": "published",
+          "note": "Headline reflects gpt-oss-120b (High). gpt-oss-120b (Low) has no v5 component scores in any version (null composite). The High variant was unscored in the 2026-11-03 v5.0 capture (FrontierCode-AA 2.0, CritPt v2 (Hard Subset) and both AA-Omniscience v1.1 terms missing) and is published at 3.82 in the 2026-11-20 v5.0.1 capture; its v5.0.1 and v5.0.2 composites are identical.",
+          "source_ids": [
+            "gpt-oss-120b-AA-V502"
+          ]
+        },
+        "v5_0": {
+          "highest_published": null,
+          "variants": [
+            {
+              "aa_slug": "gpt-oss-120b",
+              "effort": "high",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+            },
+            {
+              "aa_slug": "gpt-oss-120b-low",
+              "effort": "low",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+            }
+          ]
+        },
+        "v5_0_1": {
+          "highest_published": {
+            "aa_slug": "gpt-oss-120b",
+            "index": 3.82
+          },
+          "variants": [
+            {
+              "aa_slug": "gpt-oss-120b",
+              "effort": "high",
+              "index": 3.82,
+              "status": "published",
+              "source_id": "AA-WB-MODEL-GPT-OSS-120B-20261120191509"
+            },
+            {
+              "aa_slug": "gpt-oss-120b-low",
+              "effort": "low",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "AA-WB-MODEL-GPT-OSS-120B-20261120191509"
+            }
+          ]
+        },
+        "v5_0_2": {
+          "highest_published": {
+            "aa_slug": "gpt-oss-120b",
+            "index": 3.82
+          },
+          "variants": [
+            {
+              "aa_slug": "gpt-oss-120b",
+              "effort": "high",
+              "index": 3.82,
+              "status": "published",
+              "source_id": "gpt-oss-120b-AA-V502"
+            },
+            {
+              "aa_slug": "gpt-oss-120b-low",
+              "effort": "low",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "gpt-oss-120b-AA-V502"
+            }
+          ]
+        },
+        "source_ids": [
+          "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023",
+          "D11-AA-METHOD",
+          "gpt-oss-120b-AA-V502",
+          "AA-WB-MODEL-GPT-OSS-120B-20261120191509",
+          "AA-WB-MODEL-GPT-OSS-120B-20261124010048"
+        ]
+      }
+    },
+    {
+      "key": "nemotron-3-super-120b-a12b",
+      "company": "nvidia",
+      "name": "Nemotron 3 Super 120B A12B",
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "headline": "Hybrid Mamba-2 / LatentMoE / attention MoE (123.61B serialized incl. 2.94B MTP head; 12B active per card); 88 layers = 40 Mamba-2 + 40 LatentMoE + 8 GQA attention (2 KV heads, no rotary embedding in engine code); 512 routed experts top-22 at latent width 1,024 + 1 shared expert; NVIDIA BF16, ModelOpt FP8 and ModelOpt mixed-NVFP4 exports; separate BF16 MTPv2 head",
+      "config_projection": {
+        "architecture_class": "NemotronHForCausalLM",
+        "model_type": "nemotron_h",
+        "layers": 88,
+        "hybrid_override_pattern": "MEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEMEM*EMEMEMEM*EMEMEMEME",
+        "mamba2_layers": 40,
+        "latent_moe_layers": 40,
+        "attention_layers": 8,
+        "attention_layer_ids": [
+          7,
+          16,
+          25,
+          36,
+          47,
+          58,
+          69,
+          78
+        ],
+        "hidden_size": 4096,
+        "attention_heads": 32,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "sliding_window": null,
+        "rope_theta_config_field": 10000,
+        "partial_rotary_factor_config_field": 1.0,
+        "positional_encoding_in_inspected_code": "none (no rotary embedding in vLLM NemotronHAttention, SGLang nemotron_h.py or the repository modeling_nemotron_h.py)",
+        "mamba_num_heads": 128,
+        "mamba_head_dim": 64,
+        "mamba_n_groups": 8,
+        "ssm_state_size": 128,
+        "conv_kernel": 4,
+        "mamba_expand": 2,
+        "chunk_size": 128,
+        "mamba_ssm_cache_dtype": "float32",
+        "routed_experts": 512,
+        "experts_per_token": 22,
+        "moe_latent_size": 1024,
+        "moe_intermediate_size": 2688,
+        "shared_experts": 1,
+        "moe_shared_expert_intermediate_size": 5376,
+        "mlp_hidden_act": "relu2",
+        "routed_scaling_factor": 5.0,
+        "norm_topk_prob": true,
+        "n_group": 1,
+        "topk_group": 1,
+        "router_scoring_in_engine_code": "sigmoid with e_score_correction_bias (vLLM FusedMoE scoring_func)",
+        "mtp_layers": 1,
+        "mtp_hybrid_override_pattern": "*E",
+        "max_position_embeddings": 262144,
+        "vocab_size": 131072,
+        "tie_word_embeddings": false,
+        "dtype": "bfloat16",
+        "transformers_version": "4.57.6",
+        "custom_code_files": [
+          "configuration_nemotron_h.py",
+          "modeling_nemotron_h.py",
+          "super_v3_reasoning_parser.py"
+        ],
+        "kv_cache_bytes_per_token_fp8_tp1": 4096,
+        "kv_cache_bytes_per_token_bf16_tp1": 8192,
+        "mamba_state_bytes_per_request_fp32_ssm_tp1": 170229760,
+        "mamba_state_bytes_per_request_fp16_ssm_tp1": 86343680
+      },
+      "total_b": 123.61,
+      "active_b": 12,
+      "parameter_count_note": "Safetensors headers of the BF16 export hold 123,611,033,088 parameters: 123,611,012,096 BF16 + 20,992 F32 router-bias elements (the Hub API total and the index total_parameters, 123,611,012,096, exclude the F32 biases). Backbone 120,668,707,840 (routed experts 112,742,891,520); MTP head 2,942,325,248. Active per token (derived): 12,233,366,528 = routed 40 x 22 x 5,505,024 (4,844,421,120) + non-routed backbone excluding embeddings and lm_head (6,852,074,496) + lm_head (536,870,912); the card states 12B active without defining its convention. The NVFP4 Hub API total (67,228,556,288) counts packed U8 bytes, not FP4 values.",
+      "context": 262144,
+      "layout": "hybrid-mamba2-latentmoe-attention",
+      "license": "NVIDIA Nemotron Open Model License (card front matter license: other, license_name: nvidia-nemotron-open-model-license; all five repositories ungated)",
+      "recommended": "KServe vLLM v0.35.0 TP1 replicas (up to 8 per 8xB300 node) of the FP8 or NVFP4 export with --kv-cache-dtype fp8, --mamba-ssm-cache-dtype float32 and parsers nemotron_v3 / qwen3_coder, target-only first, then built-in MTP and the separate MTPv2 head (num_speculative_tokens 3). SGLang v1.0.0 TP1 (auto-detected modelopt_fp8 / modelopt_mixed, parsers nemotron_3 / qwen3_coder) as challenger. BF16 TP2 as quality anchor.",
+      "baseline_tp": 1,
+      "variants": [
+        {
+          "key": "bf16",
+          "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+          "precision": "BF16 weights (123,611,012,096 elements) plus 41 F32 e_score_correction_bias tensors (20,992 elements); no quantization_config; no KV-cache scales",
+          "status": "Publisher card, config.json, index, file tree and all 50 safetensors headers verified at the pinned revision; not loaded on B300",
+          "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+          "listed_weight_file_bytes": 247227650480,
+          "weight_file_bytes_source_id": "nemotron-3-super-TREE",
+          "huggingface_readme": {
+            "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+            "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+            "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/README.md",
+            "source_id": "nemotron-3-super-CARD",
+            "sha256": "cade76c064eda90d4f53e12614f45816ae6cfe43dacc8a9410abcc2fc7a17e59",
+            "retrieved_at": "2026-12-11T09:22:17+00:00"
+          },
+          "source_ids": [
+            "nemotron-3-super-CARD",
+            "nemotron-3-super-CFG",
+            "nemotron-3-super-INDEX",
+            "nemotron-3-super-TREE",
+            "nemotron-3-super-HEADERS"
+          ]
+        },
+        {
+          "key": "fp8",
+          "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "precision": "ModelOpt 0.41.0 FP8 (quant_algo FP8): per-tensor static W8A8 E4M3 for all routed experts, all Mamba in_proj/out_proj and all shared-expert projections (41,120 FP8 weight tensors, each with F32 scalar weight_scale and input_scale); BF16 attention, latent projections, router, conv1d, embeddings, lm_head and MTP head (exclude list of 130 entries); FP8 KV cache with k_scale/v_scale for the 8 backbone attention layers and mtp.layers.0",
+          "status": "Publisher card, config.json quantization_config, hf_quant_config.json, index, file tree and all 26 safetensors headers verified at the pinned revision; not loaded on B300",
+          "revision": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+          "listed_weight_file_bytes": 128350001680,
+          "weight_file_bytes_source_id": "nemotron-3-super-FP8-TREE",
+          "huggingface_readme": {
+            "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "revision": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+            "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/fp8/README.md",
+            "source_id": "nemotron-3-super-FP8-CARD",
+            "sha256": "7d8cf610376dc7668b788b082b53c4b39229b3b0df5478f5504ba07e6a960228",
+            "retrieved_at": "2026-12-11T09:22:06+00:00"
+          },
+          "source_ids": [
+            "nemotron-3-super-FP8-CARD",
+            "nemotron-3-super-FP8-CFG",
+            "nemotron-3-super-FP8-QCFG",
+            "nemotron-3-super-FP8-INDEX",
+            "nemotron-3-super-FP8-TREE",
+            "nemotron-3-super-FP8-HEADERS"
+          ]
+        },
+        {
+          "key": "nvfp4",
+          "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+          "precision": "ModelOpt 0.43.0.dev63+g449e700f9 MIXED_PRECISION: NVFP4 (E2M1 packed in U8, group 16, E4M3 block scales, F32 weight_scale_2, static input_scale) for all 40,960 routed-expert projections and layer-1 shared down_proj; per-tensor FP8 for 139 dense layers; BF16 for the remaining Mamba in_proj (12 layers) and out_proj (11 layers), attention q/k/v, most latent projections and o_proj, router, conv1d, embeddings, lm_head and the MTP head; FP8 KV cache with k_scale/v_scale for the 8 backbone attention layers only",
+          "status": "Publisher card, config.json quantization_config (41,100 quantized_layers), hf_quant_config.json, index, file tree and all 17 safetensors headers verified at the pinned revision; not loaded on B300",
+          "revision": "ff433f5493e25d631c9f12b5d55c674229923d02",
+          "listed_weight_file_bytes": 80317948856,
+          "weight_file_bytes_source_id": "nemotron-3-super-NVFP4-TREE",
+          "huggingface_readme": {
+            "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+            "revision": "ff433f5493e25d631c9f12b5d55c674229923d02",
+            "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/nvfp4/README.md",
+            "source_id": "nemotron-3-super-NVFP4-CARD",
+            "sha256": "75a09249ef13176b32cc198bae54d83c234d4bf3f75ec996b59ad81f902b68cd",
+            "retrieved_at": "2026-12-11T09:22:12+00:00"
+          },
+          "source_ids": [
+            "nemotron-3-super-NVFP4-CARD",
+            "nemotron-3-super-NVFP4-CFG",
+            "nemotron-3-super-NVFP4-QCFG",
+            "nemotron-3-super-NVFP4-INDEX",
+            "nemotron-3-super-NVFP4-TREE",
+            "nemotron-3-super-NVFP4-HEADERS"
+          ]
+        }
+      ],
+      "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+      "evidence_status": "Cards, configs, quantization configs, indexes, file trees and all safetensors headers verified for the BF16, FP8, NVFP4 and MTPv2 repositories on 2026-12-11; engine source inspected at vLLM v0.35.0 and SGLang v1.0.0; no weight load or B300 execution",
+      "path": "companies/nvidia/nemotron-3-super-120b-a12b",
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+        "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+        "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/README.md",
+        "source_id": "nemotron-3-super-CARD",
+        "sha256": "cade76c064eda90d4f53e12614f45816ae6cfe43dacc8a9410abcc2fc7a17e59",
+        "retrieved_at": "2026-12-11T09:22:17+00:00"
+      },
+      "additional_huggingface_readmes": [
+        {
+          "hf_id": "nvidia/Nemotron-3-Super-120B-A12B-BF16-MTPv2",
+          "revision": "c929f8a55d0527fea9f58b4cedc9e0c855cfc421",
+          "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/additional/nvidia--Nemotron-3-Super-120B-A12B-BF16-MTPv2/README.md",
+          "source_id": "nemotron-3-super-MTPV2-CARD",
+          "sha256": "505b2b8d7626f14865e70de71d5c49025e9137af23082ce531108ad7c5fe49e7",
+          "retrieved_at": "2026-12-11T09:33:11+00:00"
+        },
+        {
+          "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16",
+          "revision": "b4cc202094ea3644bc4461c9fe58ec8b6a3695eb",
+          "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/additional/nvidia--NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16/README.md",
+          "source_id": "nemotron-3-super-BASE-CARD",
+          "sha256": "d7796da5b6a9ab61439a18024a2b3a070d3b5624fcd163eb52278e84ecc0141b",
+          "retrieved_at": "2026-12-11T09:33:12+00:00"
+        }
+      ],
+      "latest_stable_review": {
+        "checked_on": "2026-12-11",
+        "scope": "Pinned model cards, configs, quantization configs, indexes, trees and safetensors headers; vLLM v0.35.0 and SGLang v1.0.0 source at the tag commits (model, MTP, ModelOpt, Mamba cache, speculative and argument files); vLLM recipe pages (including B300 renderings) and SGLang cookbook retrieved 2026-12-11. No B300 execution.",
+        "deployment_layer": "KServe (mandatory; installed version and runtime integration unknown)",
+        "engines": {
+          "vllm": {
+            "engine_release": "v0.35.0",
+            "source_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+            "assessment": "Supported in stable v0.35.0: registry.py maps NemotronHForCausalLM (and NemotronHPuzzleForCausalLM) to nemotron_h and NemotronHMTPModel to nemotron_h_mtp. Built-in MTP and the separate MTPv2 head use --speculative-config method mtp (one MTP layer asserted; draft quantization taken from the draft config, so MTPv2 is BF16). Prefix caching is on by default and aligns the attention block to the Mamba page (about 8,312-8,320 tokens at TP1, FP8 KV, float32 SSM; derived). Card flag --swap-space is not defined at this tag.",
+            "nvfp4_assessment": "The NVFP4 export is ModelOpt MIXED_PRECISION; vLLM resolves it through ModelOptMixedPrecisionConfig (modelopt_mixed) with per-prefix NVFP4/FP8 dispatch and unquantized BF16 for unlisted linears. FP8 export uses ModelOptFp8Config with ModelOptFp8MoEMethod. Kernel selection on SM103 not verified; unmeasured on B300.",
+            "source_ids": [
+              "D09-VLLM-V035-REL",
+              "D09-VLLM-V035-REG",
+              "nemotron-3-super-VLLM-MODEL",
+              "nemotron-3-super-VLLM-MTP",
+              "nemotron-3-super-VLLM-MODELOPT",
+              "nemotron-3-super-VLLM-HYBRID-CFG",
+              "nemotron-3-super-VLLM-CONFIG",
+              "nemotron-3-super-VLLM-CACHE",
+              "nemotron-3-super-VLLM-BLOCK-ALIGN",
+              "nemotron-3-super-VLLM-SPEC",
+              "nemotron-3-super-VLLM-UTILS",
+              "nemotron-3-super-VLLM-ARGS",
+              "nemotron-3-super-VLLM-RECIPE",
+              "nemotron-3-super-VLLM-RECIPE-B300"
+            ],
+            "detailed_review": "companies/nvidia/nemotron-3-super-120b-a12b/serving.md"
+          },
+          "sglang": {
+            "engine_release": "v1.0.0",
+            "source_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+            "assessment": "Supported in stable v1.0.0: srt/models contains nemotron_h.py (EntryClass NemotronHForCausalLM, NemotronHPuzzleForCausalLM), nemotron_h_mtp.py (NemotronHForCausalLMMTP) and nemotron_h_nvfp4_layout.py (opt-in SM120 layout). NemotronHForCausalLM is in the Mamba radix-cache and extra-buffer architecture lists. The draft path is not defaulted to the target for this architecture, so --speculative-draft-model-path is required. Card flag --disable-piecewise-cuda-graph is not defined at this tag; the cookbook says SGLang main is required, which the tag contents do not confirm or refute by execution.",
+            "nvfp4_assessment": "MIXED_PRECISION with NVFP4 layers is parsed to modelopt_mixed (ModelOptMixedPrecisionConfig); the card passes --quantization modelopt_fp4, which is omitted in the candidates. The FP8 export is parsed to modelopt_fp8. Unmeasured on B300.",
+            "source_ids": [
+              "D09-SGLANG-V100-REL",
+              "D09-SGLANG-V100-MODELS",
+              "nemotron-3-super-SGLANG-MODEL",
+              "nemotron-3-super-SGLANG-MTP",
+              "nemotron-3-super-SGLANG-MODELOPT",
+              "nemotron-3-super-SGLANG-MODEL-CONFIG",
+              "nemotron-3-super-SGLANG-MAMBA-UTILS",
+              "nemotron-3-super-SGLANG-OVERRIDES",
+              "nemotron-3-super-SGLANG-SPEC-HOOK",
+              "nemotron-3-super-SGLANG-SERVER-ARGS",
+              "nemotron-3-super-SGLANG-COOKBOOK"
+            ],
+            "detailed_review": "companies/nvidia/nemotron-3-super-120b-a12b/serving.md"
+          }
+        },
+        "hardware_scope": "One 8xNVIDIA B300 reference node",
+        "model_identity_status": "Pinned revisions equal the Hub API head sha of each repository at retrieval on 2026-12-11 (BF16 2dc98e2afe4f, FP8 744b1880a379, NVFP4 ff433f5493e2, MTPv2 c929f8a55d05, Base-BF16 b4cc202094ea); README snapshots byte-identical; every safetensors shard satisfies 8 + header_length + tensor bytes = tree size.",
+        "source_ids": [
+          "D09-VLLM-V035-REL",
+          "D09-SGLANG-V100-REL",
+          "D09-KSERVE-REL",
+          "nemotron-3-super-API",
+          "nemotron-3-super-FP8-API",
+          "nemotron-3-super-NVFP4-API",
+          "nemotron-3-super-MTPV2-API",
+          "nemotron-3-super-BASE-API"
+        ],
+        "tested_on_target": false
+      },
+      "source_ids": [
+        "nemotron-3-super-CARD",
+        "nemotron-3-super-CFG",
+        "nemotron-3-super-TREE",
+        "nemotron-3-super-HEADERS",
+        "nemotron-3-super-FP8-CARD",
+        "nemotron-3-super-FP8-QCFG",
+        "nemotron-3-super-FP8-TREE",
+        "nemotron-3-super-NVFP4-CARD",
+        "nemotron-3-super-NVFP4-QCFG",
+        "nemotron-3-super-NVFP4-TREE",
+        "nemotron-3-super-MTPV2-CARD",
+        "nemotron-3-super-MTPV2-TREE",
+        "nemotron-3-super-BASE-CARD",
+        "nemotron-3-super-BASE-TREE",
+        "nemotron-3-super-VLLM-RECIPE",
+        "nemotron-3-super-VLLM-RECIPE-B300",
+        "nemotron-3-super-SGLANG-COOKBOOK",
+        "nemotron-3-super-GENCFG",
+        "nemotron-3-super-CHAT-TEMPLATE",
+        "nemotron-3-super-CODE",
+        "nemotron-3-super-CFG-CODE",
+        "nemotron-3-super-PARSER",
+        "nemotron-3-super-NVFP4-PARSER",
+        "nemotron-3-super-TF-AUTOCONFIG",
+        "nemotron-3-super-TF-NATIVE-CFG",
+        "nemotron-3-super-TF-AUTO-MAPPINGS",
+        "nemotron-3-super-VLLM-MAMBA-UTILS",
+        "nemotron-3-super-VLLM-MODEL-CONFIG",
+        "nemotron-3-super-VLLM-TF-CONFIGS",
+        "nemotron-3-super-SGLANG-NH-CONFIG",
+        "nemotron-3-super-SGLANG-NVFP4-LAYOUT",
+        "nemotron-3-super-SGLANG-MAMBA-HOOK",
+        "nemotron-3-super-SGLANG-RUNTIME-CTX",
+        "nemotron-3-super-SGLANG-ENV",
+        "nemotron-3-super-SGLANG-HF-CONFIG",
+        "nemotron-3-super-SGLANG-HF-COMMON",
+        "D09-VLLM-V035-REG",
+        "D09-SGLANG-V100-MODELS"
+      ],
+      "aa_intelligence_index": {
+        "checked_on": "2026-12-11",
+        "record": "catalog/aa-intelligence-index.json",
+        "canonical": "catalog/aa-intelligence-index.json is the canonical AA record; this field is a per-model summary generated from it.",
+        "release_key": "nemotron-3-super-120b-a12b",
+        "aa_release_slug": "nvidia-nemotron-3-super-120b-a12b",
+        "evidence_label": "Third-party benchmark (Artificial Analysis); not reproduced; not tied to this catalog revision or any export variant",
+        "identity_scope": "AA links the publisher's BF16 repository (the same repository as the catalog hf_id) but records no revision, serving precision or evaluation endpoint; its performance data source is recorded as type 'median' without a provider name. The catalog revision and the publisher's FP8 and NVFP4 repositories are not established as the artifacts AA evaluated.",
+        "aa_deprecated_to": "nemotron-3-5-super-vl",
+        "headline": {
+          "score": null,
+          "index_version": "v5.0.2",
+          "aa_variant": "Nemotron 3 Super 120B A12B (Reasoning)",
+          "effort": "reasoning, no effort setting",
+          "basis": "Highest published v5.0.2 variant, computed from the variant records in catalog/aa-intelligence-index.json; not an AA-published release figure.",
+          "status": "not_published_incomplete_components",
+          "note": "No published composite in v5.0, v5.0.1 or v5.0.2: FrontierCode-AA 2.0, Terminal-Bench-Science 0.1, CritPt v2 (Hard Subset) and both AA-Omniscience v1.1 terms are missing. AA marks the release deprecated with successor release nemotron-3-5-super-vl (Nemotron 3.5 Super VL), which is not a catalog family.",
+          "source_ids": [
+            "nemotron-3-super-120b-a12b-AA-V502"
+          ]
+        },
+        "v5_0": {
+          "highest_published": null,
+          "variants": [
+            {
+              "aa_slug": "nvidia-nemotron-3-super-120b-a12b",
+              "effort": "reasoning, no effort setting",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+            }
+          ]
+        },
+        "v5_0_1": {
+          "highest_published": null,
+          "variants": [
+            {
+              "aa_slug": "nvidia-nemotron-3-super-120b-a12b",
+              "effort": "reasoning, no effort setting",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "AA-WB-MODEL-NVIDIA-NEMOTRON-3-SUPER-120B-A12B-20261120191448"
+            }
+          ]
+        },
+        "v5_0_2": {
+          "highest_published": null,
+          "variants": [
+            {
+              "aa_slug": "nvidia-nemotron-3-super-120b-a12b",
+              "effort": "reasoning, no effort setting",
+              "index": null,
+              "status": "not_published_incomplete_components",
+              "source_id": "nemotron-3-super-120b-a12b-AA-V502"
+            }
+          ]
+        },
+        "source_ids": [
+          "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023",
+          "D11-AA-METHOD",
+          "nemotron-3-super-120b-a12b-AA-V502",
+          "AA-WB-MODEL-NVIDIA-NEMOTRON-3-SUPER-120B-A12B-20261120191448",
+          "AA-WB-MODEL-NVIDIA-NEMOTRON-3-SUPER-120B-A12B-20261124010031"
+        ]
+      }
+    },
+    {
+      "key": "nemotron-3-ultra-550b-a55b",
+      "company": "nvidia",
+      "name": "Nemotron 3 Ultra 550B A55B",
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+      "headline": "Hybrid Mamba-2 / LatentMoE / GQA (549.3B backbone + 11.2B bundled MTP, 560.5B stored; 54.99B active); 108 single-mixer blocks = 48 Mamba-2 + 48 LatentMoE (512 experts top-22 in a 2,048-wide latent, 1 shared expert) + 12 global attention (64 Q / 2 KV); 12 KiB/token BF16 KV; BF16 and ModelOpt MIXED_PRECISION NVFP4 exports",
+      "config_projection": {
+        "architecture_class": "NemotronHForCausalLM",
+        "model_type": "nemotron_h",
+        "layers": 108,
+        "mamba_layers": 48,
+        "moe_layers": 48,
+        "attention_layers": 12,
+        "attention_layer_ids": [
+          7,
+          14,
+          23,
+          32,
+          39,
+          48,
+          57,
+          64,
+          73,
+          82,
+          89,
+          98
+        ],
+        "hidden_size": 8192,
+        "attention_heads": 64,
+        "num_key_value_heads": 2,
+        "head_dim": 128,
+        "sliding_window": null,
+        "mamba_num_heads": 256,
+        "mamba_head_dim": 64,
+        "mamba_n_groups": 8,
+        "ssm_state_size": 128,
+        "mamba_conv_kernel": 4,
+        "mamba_expand": 2,
+        "mamba_chunk_size": 128,
+        "mamba_ssm_cache_dtype": "float32",
+        "routed_experts": 512,
+        "experts_per_token": 22,
+        "shared_experts": 1,
+        "moe_intermediate_size": 5120,
+        "shared_expert_intermediate_size": 10240,
+        "moe_latent_size": 2048,
+        "mlp_hidden_act": "relu2",
+        "n_group": 1,
+        "topk_group": 1,
+        "norm_topk_prob": true,
+        "routed_scaling_factor": 5.0,
+        "mtp_layers": 1,
+        "mtp_layers_block_type": [
+          "attention",
+          "moe"
+        ],
+        "max_position_embeddings": 262144,
+        "vocab_size": 131072,
+        "tie_word_embeddings": false,
+        "dtype": "bfloat16"
+      },
+      "total_b": 560.52,
+      "active_b": 54.99,
+      "parameter_count_note": "BF16 header census: 560,524,603,904 elements (560,524,578,816 BF16 + 25,088 F32 router biases) in 225 shards, 1,121,055,890,600 B; the Hub API per-dtype breakdown lists BF16 560,524,578,816 and F32 25,088, while its total field and the index total_parameters (560,524,578,816) omit the F32 biases. Backbone without the bundled MTP module 549,308,993,536 (card '550B'); MTP 11,215,610,368. Active per token excluding the input embedding lookup 54,985,101,312 (card '55B'; routed 22,145,925,120); 56,058,843,136 including it. NVFP4 export 352,308,689,576 B (113 shards): routed experts FP4 E2M1 + FP8 E4M3 block-16 scales (4.5 bits/weight), Mamba projections and shared experts per-tensor FP8, rest BF16, router F32.",
+      "context": 262144,
+      "layout": "hybrid-mamba2-latentmoe-attention",
+      "license": "OpenMDW-1.1 (card front matter license_name openmdw-1.1, both NVIDIA repositories)",
+      "recommended": "KServe vLLM v0.35.0 with the NVFP4 export at TP4 + expert parallelism (2 replicas on 8xB300), FP8 KV, FP32 Mamba SSM state (triton), then bundled MTP (method mtp, k=5); TP8 NVFP4 as latency comparator; BF16 only at TP8 as accuracy reference. SGLang v1.0.0 challenger with translated flags (--mamba-radix-cache-strategy extra_buffer, --attention-backend trtllm_mha, --reasoning-parser nemotron_3, EAGLE 5/1/6).",
+      "baseline_tp": 4,
+      "variants": [
+        {
+          "key": "bf16",
+          "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+          "precision": "BF16 weights throughout (router gate BF16, e_score_correction_bias F32); bundled BF16 MTP module; no KV-cache scales",
+          "status": "Publisher card, config.json, index, file tree and all 225 safetensors headers verified at the pinned revision; not loaded on B300",
+          "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+          "listed_weight_file_bytes": 1121055890600,
+          "weight_file_bytes_source_id": "nemotron-3-ultra-TREE",
+          "huggingface_readme": {
+            "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+            "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+            "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/README.md",
+            "source_id": "nemotron-3-ultra-CARD",
+            "sha256": "8ac2780e2662ac579b68f2a228f566839f8b1608ac39ee6bde29f2580a08dcec",
+            "retrieved_at": "2026-12-11T09:22:58+00:00"
+          },
+          "source_ids": [
+            "nemotron-3-ultra-CARD",
+            "nemotron-3-ultra-CFG",
+            "nemotron-3-ultra-TREE",
+            "nemotron-3-ultra-INDEX",
+            "nemotron-3-ultra-HEADERS"
+          ]
+        },
+        {
+          "key": "nvfp4",
+          "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+          "precision": "ModelOpt 1.0.0 MIXED_PRECISION: NVFP4 W4A4 (FP4 E2M1, group 16, FP8 E4M3 block scales, F32 weight_scale_2/input_scale) for 49,152 routed-expert projections; static per-tensor FP8 W8A8 for 192 Mamba in/out and shared-expert projections; BF16 attention, latent projections, conv, embeddings, lm_head and MTP; F32 router gate; FP8 KV scales (k_scale/v_scale)",
+          "status": "Publisher card, config.json, hf_quant_config.json, global and per-shard indexes, file tree and all 113 safetensors headers verified at the pinned revision; primary B300 target; not loaded on B300",
+          "revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+          "listed_weight_file_bytes": 352308689576,
+          "weight_file_bytes_source_id": "nemotron-3-ultra-NVFP4-TREE",
+          "huggingface_readme": {
+            "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+            "revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+            "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/nvfp4/README.md",
+            "source_id": "nemotron-3-ultra-NVFP4-CARD",
+            "sha256": "2e751d64dc5cc49f9fe2ab3ba675721c9e4934b0c255ec9a0a39c75e3ca10e4c",
+            "retrieved_at": "2026-12-11T09:22:23+00:00"
+          },
+          "source_ids": [
+            "nemotron-3-ultra-NVFP4-CARD",
+            "nemotron-3-ultra-NVFP4-CFG",
+            "nemotron-3-ultra-NVFP4-QCFG",
+            "nemotron-3-ultra-NVFP4-TREE",
+            "nemotron-3-ultra-NVFP4-INDEX",
+            "nemotron-3-ultra-NVFP4-SHARD-INDEXES",
+            "nemotron-3-ultra-NVFP4-HEADERS"
+          ]
+        }
+      ],
+      "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+      "evidence_status": "Verified metadata, complete header census and engine sources at pinned commits on 2026-12-11; no B300 execution",
+      "path": "companies/nvidia/nemotron-3-ultra-550b-a55b",
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/README.md",
+        "source_id": "nemotron-3-ultra-CARD",
+        "sha256": "8ac2780e2662ac579b68f2a228f566839f8b1608ac39ee6bde29f2580a08dcec",
+        "retrieved_at": "2026-12-11T09:22:58+00:00"
+      },
+      "additional_huggingface_readmes": [
+        {
+          "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-speculator.dflash",
+          "revision": "f9e73643a2dc14d8879be5a55d8426deb12a2904",
+          "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/additional/RedHatAI--NVIDIA-Nemotron-3-Ultra-550B-A55B-speculator.dflash/README.md",
+          "source_id": "nemotron-3-ultra-RH-DFLASH-CARD",
+          "sha256": "ea23d4142cd7e81c9496b64d2cd3e1f81165a8baaa4548492a57baa7570ace59",
+          "retrieved_at": "2026-12-11T09:39:45Z"
+        },
+        {
+          "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-dynamic",
+          "revision": "0d08e59f6a3b4512f4694cb9780bdf667c2078e8",
+          "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/additional/RedHatAI--NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-dynamic/README.md",
+          "source_id": "nemotron-3-ultra-RH-FP8DYN-CARD",
+          "sha256": "f0f8b66ab91501b62a728f03fc6fb9ea559f6ffc632f4fbb603f6609738dc15c",
+          "retrieved_at": "2026-12-11T09:39:46Z"
+        },
+        {
+          "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-block",
+          "revision": "75b691c14f99b51a8018e62ffff43b2c36a4582e",
+          "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/additional/RedHatAI--NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-block/README.md",
+          "source_id": "nemotron-3-ultra-RH-FP8BLOCK-CARD",
+          "sha256": "c424e77a227e38429661377c338afb48aef431cf312578a0fece3fda439eef24",
+          "retrieved_at": "2026-12-11T09:39:46Z"
+        }
+      ],
+      "latest_stable_review": {
+        "checked_on": "2026-12-11",
+        "scope": "Release recheck, engine model/loader/argument sources at the pinned tags, vLLM recipe and SGLang cookbook; no B300 execution.",
+        "deployment_layer": "KServe (mandatory; installed version and runtime integration unknown)",
+        "engines": {
+          "vllm": {
+            "engine_release": "v0.35.0",
+            "source_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+            "assessment": "Supported in stable v0.35.0: NemotronHForCausalLM and NemotronHMTPModel are registered (registry.py:184, 762). Card/recipe flags exist; the card's speculative method nemotron_h_mtp is deprecated and normalized to mtp. Candidates use recipe settings (FP8 KV, triton Mamba, FP32 SSM) at TP4+EP and TP8.",
+            "nvfp4_assessment": "ModelOptMixedPrecisionConfig (modelopt_mixed) dispatches NVFP4 experts to ModelOptNvFp4FusedMoE, FP8 per-tensor linears, FP8 KV via ModelOptKVCacheMethod; router stored F32 is loaded into BF16 GateLinear parameters on SM100-family devices; unmeasured on B300.",
+            "source_ids": [
+              "D09-VLLM-V035-REL",
+              "D09-VLLM-V035-REG",
+              "nemotron-3-ultra-VLLM-NEMOTRON-H",
+              "nemotron-3-ultra-VLLM-NEMOTRON-H-MTP",
+              "nemotron-3-ultra-VLLM-MODELOPT",
+              "nemotron-3-ultra-VLLM-SPEC-CONFIG",
+              "nemotron-3-ultra-VLLM-RECIPE"
+            ],
+            "detailed_review": "companies/nvidia/nemotron-3-ultra-550b-a55b/serving.md"
+          },
+          "sglang": {
+            "engine_release": "v1.0.0",
+            "source_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+            "assessment": "Supported in stable v1.0.0: nemotron_h.py, nemotron_h_mtp.py and the cookbook at the tag (verified tuples bf16 b300 tp8, nvfp4 b300 tp4/tp8). Card flags --mamba-scheduler-strategy and --disable-piecewise-cuda-graph and reasoning parser nemotron_v3 are not defined in v1.0.0; use --mamba-radix-cache-strategy extra_buffer and --reasoning-parser nemotron_3.",
+            "nvfp4_assessment": "quant_method modelopt with MIXED_PRECISION and NVFP4 layers resolves to modelopt_mixed (configs/model_config.py:1913-1927, 2024-2050), the name of ModelOptMixedPrecisionConfig; EP must be 1 or equal to TP (cookbook); unmeasured on B300.",
+            "source_ids": [
+              "D09-SGLANG-V100-REL",
+              "D09-SGLANG-V100-MODELS",
+              "nemotron-3-ultra-SGLANG-NEMOTRON-H",
+              "nemotron-3-ultra-SGLANG-MODELOPT",
+              "nemotron-3-ultra-SGLANG-COOKBOOK",
+              "nemotron-3-ultra-SGLANG-COOKBOOK-SNIPPET",
+              "nemotron-3-ultra-SGLANG-SERVER-ARGS",
+              "nemotron-3-ultra-SGLANG-MODEL-CONFIG"
+            ],
+            "detailed_review": "companies/nvidia/nemotron-3-ultra-550b-a55b/serving.md"
+          }
+        },
+        "hardware_scope": "One 8xNVIDIA B300 reference node",
+        "model_identity_status": "Pinned BF16 (77df655d5e) and NVFP4 (02462641f1) revisions equal the live Hub heads at 2026-12-11T09:46:45Z; README snapshots byte-identical (Git blob IDs match the pinned trees).",
+        "source_ids": [
+          "D09-VLLM-V035-REL",
+          "D09-SGLANG-V100-REL",
+          "D09-KSERVE-REL",
+          "nemotron-3-ultra-TREE",
+          "nemotron-3-ultra-NVFP4-TREE",
+          "nemotron-3-ultra-VLLM-RELEASE-RECHECK",
+          "nemotron-3-ultra-SGLANG-RELEASE-RECHECK",
+          "nemotron-3-ultra-KSERVE-RELEASE-RECHECK"
+        ],
+        "tested_on_target": false
+      },
+      "source_ids": [
+        "nemotron-3-ultra-CARD",
+        "nemotron-3-ultra-CFG",
+        "nemotron-3-ultra-TREE",
+        "nemotron-3-ultra-HEADERS",
+        "nemotron-3-ultra-NVFP4-CARD",
+        "nemotron-3-ultra-NVFP4-CFG",
+        "nemotron-3-ultra-NVFP4-QCFG",
+        "nemotron-3-ultra-NVFP4-TREE",
+        "nemotron-3-ultra-NVFP4-HEADERS",
+        "nemotron-3-ultra-VLLM-RECIPE",
+        "nemotron-3-ultra-SGLANG-COOKBOOK",
+        "D09-VLLM-V035-REG",
+        "D09-SGLANG-V100-MODELS",
+        "nemotron-3-ultra-FP8-401",
+        "nemotron-3-ultra-HUB-SEARCH"
+      ],
+      "aa_intelligence_index": {
+        "checked_on": "2026-12-11",
+        "record": "catalog/aa-intelligence-index.json",
+        "canonical": "catalog/aa-intelligence-index.json is the canonical AA record; this field is a per-model summary generated from it.",
+        "release_key": "nemotron-3-ultra-550b-a55b",
+        "aa_release_slug": "nemotron-3-ultra-550b-a55b",
+        "evidence_label": "Third-party benchmark (Artificial Analysis); not reproduced; not tied to this catalog revision or any export variant",
+        "identity_scope": "AA links the publisher's BF16 repository (the same repository as the catalog hf_id) but records no revision, serving precision or evaluation endpoint; its performance data source is recorded as type 'median' without a provider name. The catalog revision, the publisher's NVFP4 repository and the third-party Red Hat FP8 repositories are not established as the artifacts AA evaluated.",
+        "aa_deprecated_to": null,
+        "headline": {
+          "score": 11.759,
+          "index_version": "v5.0.2",
+          "aa_variant": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+          "effort": "reasoning, no effort setting",
+          "basis": "Highest published v5.0.2 variant, computed from the variant records in catalog/aa-intelligence-index.json; not an AA-published release figure.",
+          "status": "published",
+          "note": "Single AA variant (reasoning, no effort setting). The composite is identical in v5.0, v5.0.1 and v5.0.2 (11.759).",
+          "source_ids": [
+            "nemotron-3-ultra-550b-a55b-AA-V502"
+          ]
+        },
+        "v5_0": {
+          "highest_published": {
+            "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+            "index": 11.759
+          },
+          "variants": [
+            {
+              "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+              "effort": "reasoning, no effort setting",
+              "index": 11.759,
+              "status": "published",
+              "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+            }
+          ]
+        },
+        "v5_0_1": {
+          "highest_published": {
+            "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+            "index": 11.759
+          },
+          "variants": [
+            {
+              "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+              "effort": "reasoning, no effort setting",
+              "index": 11.759,
+              "status": "published",
+              "source_id": "AA-WB-MODEL-NEMOTRON-3-ULTRA-550B-A55B-20261120191513"
+            }
+          ]
+        },
+        "v5_0_2": {
+          "highest_published": {
+            "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+            "index": 11.759
+          },
+          "variants": [
+            {
+              "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+              "effort": "reasoning, no effort setting",
+              "index": 11.759,
+              "status": "published",
+              "source_id": "nemotron-3-ultra-550b-a55b-AA-V502"
+            }
+          ]
+        },
+        "source_ids": [
+          "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023",
+          "D11-AA-METHOD",
+          "nemotron-3-ultra-550b-a55b-AA-V502",
+          "AA-WB-MODEL-NEMOTRON-3-ULTRA-550B-A55B-20261120191513",
+          "AA-WB-MODEL-NEMOTRON-3-ULTRA-550B-A55B-20261124010051"
         ]
       }
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately)."
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately). December 11, 2026 UTC expands the catalog to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4, each reviewed against vLLM v0.35.0 and SGLang v1.0.0 by source inspection only), adds the Gemma 4 31B IT fp8-dynamic and Inkling 2 Mini redhat variants, records Artificial Analysis v5.0.2 summaries for the four new families, refreshes the Qwen4 35B A3B AA summary with three new v5.0.2 variants, and records identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 variants and the Red Hat Kimi K3.1 Pro DSpark draft."
 }

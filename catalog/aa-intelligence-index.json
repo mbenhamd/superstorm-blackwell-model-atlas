@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-09",
-  "date_basis": "UTC. The December 9 captures cover AA's live v5.0.2 methodology, leaderboard, changelog and all 26 tracked model release pages (14 catalog families and 12 frontier reference releases, 76 effort variants). Historical November 20 v5.0.1 and archived v5.0 values are preserved separately without mixing denominators. Each source ID resolves to retrieval metadata in evidence/sources.json.",
+  "as_of": "2026-12-11",
+  "date_basis": "UTC. The December 9 captures cover AA's live v5.0.2 methodology, leaderboard, changelog and the 26 release pages tracked then. December 11 captures add the methodology, leaderboard and changelog, the four release pages added to the catalog (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b, Mistral Small 4) and the Qwen4 35B A3B page, for 30 releases (18 catalog families and 12 frontier reference releases, 85 effort variants). Historical November 20 v5.0.1 and archived v5.0 values are preserved separately without mixing denominators. Each source ID resolves to retrieval metadata in evidence/sources.json.",
   "evidence_label": "Third-party task-suite results published by Artificial Analysis. The atlas records AA endpoint scores and does not reproduce the evaluation on a B300 deployment.",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -83,7 +83,7 @@
         ]
       },
       "v5.0.2": {
-        "effective": "2026-11-24 per AA changelog through current December 9 live capture.",
+        "effective": "2026-11-24 per AA changelog through the current December 11 live capture. Model-page labels switched between the archived captures of 2026-11-24T16:45Z (still v5.0.1) and 2026-11-25T05:09:32Z (first v5.0.2-labelled capture of the Nemotron 3 Super page).",
         "changes_from_v5_0_1": [
           "Terminal-Bench 4.1 replaces Terminal-Bench 4.0 (same 66 tasks with updated verifiers; 10% weight unchanged)",
           "FrontierCode-AA 2.0 regraded with Cognition's updated trajectory scanner and LLM judge review (15% weight unchanged)"
@@ -91,7 +91,10 @@
         "source_ids": [
           "D09-AA-METHOD",
           "D09-AA-CHANGELOG",
-          "D09-AA-LEADERBOARD"
+          "D09-AA-LEADERBOARD",
+          "D11-AA-METHOD",
+          "D11-AA-CHANGELOG",
+          "D11-AA-LEADERBOARD"
         ]
       }
     },
@@ -167,7 +170,7 @@
         "scoring": "Equality-checker LLM, pass@1, 1,000 questions"
       }
     ],
-    "composite_rule": "Index = 100 x sum(weight x normalized component). In the December 9 v5.0.2 selection across 26 releases (76 variants), 73 published composites have all ten components and the 3 incomplete variants (Kimi K3 Max, DeepSeek V4 Flash 0731 Max, Gemma 4 31B non-reasoning) have a null composite.",
+    "composite_rule": "Index = 100 x sum(weight x normalized component). In the December 11 v5.0.2 selection across 30 releases (85 variants), 79 published composites have all ten components and the 6 variants without a published composite (Kimi K3 Max, DeepSeek V4 Flash 0731 Max, Gemma 4 31B non-reasoning, Nemotron 3 Super 120B A12B, gpt-oss-120b Low and Mistral Small 4 non-reasoning) have a null composite.",
     "testing_parameters": "AA defaults to temperature 0 for non-reasoning and 0.6 for reasoning models, with lab-specific exceptions. The non-reasoning output limit is 16,384 tokens or the model's lower cap. Reasoning models use the creator's output cap. Where pass@1 applies, AA averages the attempts. Each effort has its own entry.",
     "source_ids": [
       "AA-II-METHOD",
@@ -177,8 +180,8 @@
     ]
   },
   "verification": {
-    "v5_0_to_v5_0_1_delta": "Across 44 variants scored in both versions, the published index delta equals ten times the CritPt v2 Hard delta to the recorded precision.",
-    "reconstruction": "Across 73 published v5.0.2 variants (December 9, 2026 live capture), the largest absolute difference between the published composite and a reconstruction using unrounded page components and current Briefcase Elo is 0.241 points (+0.2406 on qwen3-8-flash-next: published 28.474 vs reconstructed 28.233); inkling-2-mini reconstructs to -0.002 (20.132 vs 20.133) and qwen4-35b-a3b to +0.005 (24.715 vs 24.709). AA uses the Briefcase Elo frozen at model addition.",
+    "v5_0_to_v5_0_1_delta": "Across 46 variants scored in both versions, the published index delta equals ten times the CritPt v2 Hard delta to the recorded precision.",
+    "reconstruction": "Across 79 published v5.0.2 variants (December 9 captures for unchanged releases; December 11 captures for the four added releases and Qwen4 35B A3B), the largest absolute difference between the published composite and a reconstruction using unrounded page components and current Briefcase Elo is 0.241 points (+0.2406 on qwen3-8-flash-next: published 28.474 vs reconstructed 28.233); inkling-2-mini reconstructs to -0.002 (20.132 vs 20.133), qwen4-35b-a3b Xhigh to +0.008 (24.715 vs 24.707, live Elo 1484.71) and its High, Low and Non-reasoning variants exactly; nemotron-3-ultra-550b-a55b to -0.051 (11.759 vs 11.810, live Elo 880.45; the residuals of all its captures imply the same Briefcase Elo of 873.67, consistent with AA freezing the Elo at model addition, which AA does not publish); gpt-oss-120b High (Briefcase Elo 0) and mistral-small-4 (Elo 250.4) reconstruct exactly because an Elo at or below 500 gives a Briefcase term of 0. AA uses the Briefcase Elo frozen at model addition.",
     "archived_consistency": "On November 6 the prior review checked the following historical scope. Across 19 archived model-page captures (2026-10-29T02:51:14Z to 2026-11-03T19:33:41Z) and 4 leaderboard captures (2026-10-29T01:01:15Z to 2026-11-01T01:04:03Z) labelled v5.0, no target variant record shows two different non-null values under the same AA record name. The only slug carrying two record names is mistral-large-4 (Mistral Large 4 Preview, then Mistral Large 4 (High)); see that release's aa_slug_history. glm-5-3-flash, kimi-k3-low, qwen3-8-27b-low and qwen3-8-27b-medium were null at 2026-10-29T14:59:06Z and had scores by 2026-10-29T22:52:11Z in the newly retrieved capture; qwen3-8-27b-non-reasoning first appears with a value at 2026-11-01T18:03:13Z. On November 20, ten additional v5.0-labelled pages were inspected. Two captures each contain Gemini 4 Carbon Medium (57.709), Gemini 4 Carbon Low (53.721) and DeepSeek V4.1 Flash 1017 Max (32.490). Neither DeepSeek release-page capture contains the High score. Four other model pages captured November 2–3 embed the full High record at 28.544. The latest of these embeds 723 variant records and agrees with all historical scores and composite nulls from the 50 variants present in the November 6 catalog, including the three previously missing values now recovered. A separate replay check matched the registered response hashes for 32 of the 34 earlier v4.3.2/v5.0 URLs. The October 29 02:51:14Z request now redirects to 07:59:48Z on that day, and the October 30 00:20:19Z request now redirects to October 29 22:52:11Z. The exact replay timestamps identify the evidence available on November 20.",
     "archived_consistency_source_ids": [
       "AA-WB-II-20261029",
@@ -239,12 +242,12 @@
       "qwen3-8-27b"
     ],
     "coverage": {
-      "catalog_releases": 14,
+      "catalog_releases": 18,
       "frontier_reference_releases": 12,
-      "total_releases": 26,
-      "current_variants": 76,
-      "current_scored": 73,
-      "current_unscored": 3,
+      "total_releases": 30,
+      "current_variants": 85,
+      "current_scored": 79,
+      "current_unscored": 6,
       "index_version": "v5.0.2",
       "prior_nov20_v5_0_1_coverage": {
         "catalog_releases": 12,
@@ -252,10 +255,25 @@
         "variants": 74,
         "scored": 71,
         "unscored": 3
+      },
+      "prior_dec9_v5_0_2_coverage": {
+        "catalog_releases": 14,
+        "frontier_reference_releases": 12,
+        "variants": 76,
+        "scored": 73,
+        "unscored": 3
       }
     },
     "reconstruction_v5_0_1_historical": "Across 71 published v5.0.1 variants the largest absolute difference between the published composite and a reconstruction using unrounded page components and current Briefcase Elo is 0.202 points. AA uses the Elo frozen at model addition.",
-    "december_9_leaderboard_crosscheck": "Live December 9 captures of methodology (D09-AA-METHOD), changelog (D09-AA-CHANGELOG), leaderboard (D09-AA-LEADERBOARD), and all 26 release pages confirm v5.0.2 rollout on 2026-11-24 and single-variant coverage for inkling-2-mini and qwen4-35b-a3b (probed effort suffixes returned HTTP 404)."
+    "december_9_leaderboard_crosscheck": "Live December 9 captures of methodology (D09-AA-METHOD), changelog (D09-AA-CHANGELOG), leaderboard (D09-AA-LEADERBOARD), and all 26 release pages confirm v5.0.2 rollout on 2026-11-24 and single-variant coverage for inkling-2-mini and qwen4-35b-a3b on that date (probed effort suffixes returned HTTP 404). Superseded for qwen4-35b-a3b by december_11_crosscheck.",
+    "december_11_crosscheck": "Live December 11 captures of methodology (D11-AA-METHOD), changelog (D11-AA-CHANGELOG), leaderboard (D11-AA-LEADERBOARD) and the five changed release pages confirm v5.0.2 is unchanged. The release navigation omits variants whose name equals the release name, so single-variant releases are confirmed from their model pages. On 2026-12-10 AA added Qwen4 35B A3B High (22.938), Low (22.826) and Non-reasoning (13.695); /models/qwen4-35b-a3b-high, -low and -non-reasoning now return HTTP 308 to the release page (404 on December 9). AA marks Nemotron 3 Super 120B A12B deprecated to nemotron-3-5-super-vl, which is not a catalog family and whose score is not attributed.",
+    "december_11_crosscheck_source_ids": [
+      "D11-AA-METHOD",
+      "D11-AA-CHANGELOG",
+      "D11-AA-LEADERBOARD",
+      "D11-AA-MODEL-QWEN4-35B-A3B",
+      "nemotron-3-super-120b-a12b-AA-V502"
+    ]
   },
   "applicability": [
     "Scores describe AA runs of each lab or provider endpoint at the stated effort setting. They do not identify the catalog revision, the NVFP4/MXFP4/FP8 export, the engine, KServe path or B300 node.",
@@ -2285,10 +2303,10 @@
           "video"
         ],
         "creator_country": "CN",
-        "scope": "AA classifications from the live December 9 model page.",
+        "scope": "AA classifications from the live December 11 model page.",
         "source_ids": [
-          "qwen4-35b-a3b-AA-V502",
-          "D09-AA-LEADERBOARD"
+          "D11-AA-MODEL-QWEN4-35B-A3B",
+          "D11-AA-LEADERBOARD"
         ]
       },
       "highest_published_variant": {
@@ -2313,7 +2331,7 @@
             "status": "published",
             "missing_components": [],
             "components": {
-              "AA-Briefcase v1.1": 1485.08,
+              "AA-Briefcase v1.1": 1484.71,
               "AutomationBench-AA": 0.5789,
               "GDP.pdf": 0.156,
               "FrontierCode-AA 2.0": 0.1606,
@@ -2324,9 +2342,96 @@
               "AA-Omniscience v1.1 non-hallucination": 0.7956,
               "HLE-Diamond": 0.111
             },
-            "reconstructed_index": 24.709,
-            "reconstruction_residual": 0.005,
-            "source_id": "qwen4-35b-a3b-AA-V502"
+            "reconstructed_index": 24.707,
+            "reconstruction_residual": 0.008,
+            "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
+          }
+        },
+        {
+          "aa_slug": "qwen4-35b-a3b-high",
+          "aa_name": "Qwen4 35B A3B (High)",
+          "effort": "high",
+          "is_reasoning": true,
+          "v5_0": null,
+          "v5_0_1": null,
+          "v5_0_2": {
+            "index": 22.938,
+            "index_exact": 22.9378512379603,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1491.31,
+              "AutomationBench-AA": 0.5637,
+              "GDP.pdf": 0.132,
+              "FrontierCode-AA 2.0": 0.1591,
+              "Terminal-Bench 4.1": 0.1111,
+              "Terminal-Bench-Science 0.1": 0.0238,
+              "CritPt v2 (Hard Subset)": 0.125,
+              "AA-Omniscience v1.1 accuracy": 0.1927,
+              "AA-Omniscience v1.1 non-hallucination": 0.8006,
+              "HLE-Diamond": 0.099
+            },
+            "reconstructed_index": 22.938,
+            "reconstruction_residual": 0.0,
+            "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
+          }
+        },
+        {
+          "aa_slug": "qwen4-35b-a3b-low",
+          "aa_name": "Qwen4 35B A3B (Low)",
+          "effort": "low",
+          "is_reasoning": true,
+          "v5_0": null,
+          "v5_0_1": null,
+          "v5_0_2": {
+            "index": 22.826,
+            "index_exact": 22.8259662233738,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1462.82,
+              "AutomationBench-AA": 0.5753,
+              "GDP.pdf": 0.11,
+              "FrontierCode-AA 2.0": 0.1694,
+              "Terminal-Bench 4.1": 0.1162,
+              "Terminal-Bench-Science 0.1": 0.019,
+              "CritPt v2 (Hard Subset)": 0.135,
+              "AA-Omniscience v1.1 accuracy": 0.185,
+              "AA-Omniscience v1.1 non-hallucination": 0.7939,
+              "HLE-Diamond": 0.102
+            },
+            "reconstructed_index": 22.826,
+            "reconstruction_residual": 0.0,
+            "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
+          }
+        },
+        {
+          "aa_slug": "qwen4-35b-a3b-non-reasoning",
+          "aa_name": "Qwen4 35B A3B (Non-reasoning)",
+          "effort": "non-reasoning",
+          "is_reasoning": false,
+          "v5_0": null,
+          "v5_0_1": null,
+          "v5_0_2": {
+            "index": 13.695,
+            "index_exact": 13.6945690761147,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 1348.98,
+              "AutomationBench-AA": 0.1446,
+              "GDP.pdf": 0.042,
+              "FrontierCode-AA 2.0": 0.074,
+              "Terminal-Bench 4.1": 0.0051,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.045,
+              "AA-Omniscience v1.1 accuracy": 0.1723,
+              "AA-Omniscience v1.1 non-hallucination": 0.4942,
+              "HLE-Diamond": 0.059
+            },
+            "reconstructed_index": 13.695,
+            "reconstruction_residual": 0.0,
+            "source_id": "D11-AA-MODEL-QWEN4-35B-A3B"
           }
         }
       ],
@@ -2336,6 +2441,636 @@
         "repository_match": true,
         "catalog_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
         "scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint. The catalog revision and any quantized export variants are not established as the artifacts AA evaluated."
+      }
+    },
+    {
+      "key": "nemotron-3-super-120b-a12b",
+      "role": "catalog",
+      "catalog_key": "nemotron-3-super-120b-a12b",
+      "successor_of_catalog_key": null,
+      "successor_basis": null,
+      "aa_slug_history": null,
+      "aa_slug_history_source_ids": null,
+      "aa_release_slug": "nvidia-nemotron-3-super-120b-a12b",
+      "aa_release_name": "Nemotron 3 Super 120B A12B",
+      "creator": "NVIDIA",
+      "aa_release_date": "2026-03-11",
+      "open_weights": true,
+      "aa_weights_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "aa_deprecated": true,
+      "aa_deprecated_to": "nemotron-3-5-super-vl",
+      "aa_performance_data_source": {
+        "type": "median"
+      },
+      "aa_category_classification": {
+        "open_weights_category": "Open Weights",
+        "aa_license_name": "Nvidia Nemotron Open Model License",
+        "input_modalities": [
+          "text"
+        ],
+        "creator_country": "US",
+        "scope": "AA classifications from the live December 11 model page.",
+        "source_ids": [
+          "nemotron-3-super-120b-a12b-AA-V502",
+          "D11-AA-LEADERBOARD"
+        ]
+      },
+      "highest_published_variant": {
+        "v5_0": null,
+        "v5_0_1": null,
+        "v5_0_2": null
+      },
+      "variants": [
+        {
+          "aa_slug": "nvidia-nemotron-3-super-120b-a12b",
+          "aa_name": "Nemotron 3 Super 120B A12B (Reasoning)",
+          "effort": "reasoning, no effort setting",
+          "is_reasoning": true,
+          "v5_0": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination"
+            ],
+            "critpt_v2_hard": null,
+            "snapshot_utc": "2026-11-03T18:40:23Z",
+            "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+          },
+          "v5_0_1": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": 0,
+              "AutomationBench-AA": 0.0378,
+              "GDP.pdf": 0.026,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.0": 0,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": 0.049
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "AA-WB-MODEL-NVIDIA-NEMOTRON-3-SUPER-120B-A12B-20261120191448"
+          },
+          "v5_0_2": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": 0,
+              "AutomationBench-AA": 0.0378,
+              "GDP.pdf": 0.026,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.1": 0,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": 0.049
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "nemotron-3-super-120b-a12b-AA-V502"
+          }
+        }
+      ],
+      "identity_check": {
+        "catalog_hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+        "aa_weights_repository": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+        "repository_match": true,
+        "catalog_revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+        "scope": "AA links the publisher's BF16 repository (the same repository as the catalog hf_id) but records no revision, serving precision or evaluation endpoint; its performance data source is recorded as type 'median' without a provider name. The catalog revision and the publisher's FP8 and NVFP4 repositories are not established as the artifacts AA evaluated."
+      }
+    },
+    {
+      "key": "nemotron-3-ultra-550b-a55b",
+      "role": "catalog",
+      "catalog_key": "nemotron-3-ultra-550b-a55b",
+      "successor_of_catalog_key": null,
+      "successor_basis": null,
+      "aa_slug_history": null,
+      "aa_slug_history_source_ids": null,
+      "aa_release_slug": "nemotron-3-ultra-550b-a55b",
+      "aa_release_name": "Nemotron 3 Ultra 550B A55B",
+      "creator": "NVIDIA",
+      "aa_release_date": "2026-06-04",
+      "open_weights": true,
+      "aa_weights_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+      "aa_deprecated": false,
+      "aa_deprecated_to": null,
+      "aa_performance_data_source": {
+        "type": "median"
+      },
+      "aa_category_classification": {
+        "open_weights_category": "Open Weights",
+        "aa_license_name": "OpenMDW",
+        "input_modalities": [
+          "text"
+        ],
+        "creator_country": "US",
+        "scope": "AA classifications from the live December 11 model page.",
+        "source_ids": [
+          "nemotron-3-ultra-550b-a55b-AA-V502",
+          "D11-AA-LEADERBOARD"
+        ]
+      },
+      "highest_published_variant": {
+        "v5_0": {
+          "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+          "index": 11.759
+        },
+        "v5_0_1": {
+          "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+          "index": 11.759
+        },
+        "v5_0_2": {
+          "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+          "index": 11.759
+        }
+      },
+      "variants": [
+        {
+          "aa_slug": "nvidia-nemotron-3-ultra-550b-a55b",
+          "aa_name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+          "effort": "reasoning, no effort setting",
+          "is_reasoning": true,
+          "v5_0": {
+            "index": 11.759,
+            "status": "published",
+            "missing_components": [],
+            "critpt_v2_hard": 0.15,
+            "snapshot_utc": "2026-11-03T18:40:23Z",
+            "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+          },
+          "v5_0_1": {
+            "index": 11.759,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 877.51,
+              "AutomationBench-AA": 0.0299,
+              "GDP.pdf": 0.05,
+              "FrontierCode-AA 2.0": 0.0109,
+              "Terminal-Bench 4.0": 0.0051,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.15,
+              "AA-Omniscience v1.1 accuracy": 0.2123,
+              "AA-Omniscience v1.1 non-hallucination": 0.774,
+              "HLE-Diamond": 0.085
+            },
+            "reconstructed_index": 11.788,
+            "reconstruction_residual": -0.029,
+            "source_id": "AA-WB-MODEL-NEMOTRON-3-ULTRA-550B-A55B-20261120191513"
+          },
+          "v5_0_2": {
+            "index": 11.759,
+            "index_exact": 11.7592726308177,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 880.45,
+              "AutomationBench-AA": 0.0299,
+              "GDP.pdf": 0.05,
+              "FrontierCode-AA 2.0": 0.0109,
+              "Terminal-Bench 4.1": 0.0051,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.15,
+              "AA-Omniscience v1.1 accuracy": 0.2123,
+              "AA-Omniscience v1.1 non-hallucination": 0.774,
+              "HLE-Diamond": 0.085
+            },
+            "reconstructed_index": 11.81,
+            "reconstruction_residual": -0.051,
+            "source_id": "nemotron-3-ultra-550b-a55b-AA-V502"
+          }
+        }
+      ],
+      "identity_check": {
+        "catalog_hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "aa_weights_repository": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "repository_match": true,
+        "catalog_revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "scope": "AA links the publisher's BF16 repository (the same repository as the catalog hf_id) but records no revision, serving precision or evaluation endpoint; its performance data source is recorded as type 'median' without a provider name. The catalog revision, the publisher's NVFP4 repository and the third-party Red Hat FP8 repositories are not established as the artifacts AA evaluated."
+      }
+    },
+    {
+      "key": "gpt-oss-120b",
+      "role": "catalog",
+      "catalog_key": "gpt-oss-120b",
+      "successor_of_catalog_key": null,
+      "successor_basis": null,
+      "aa_slug_history": null,
+      "aa_slug_history_source_ids": null,
+      "aa_release_slug": "gpt-oss-120b",
+      "aa_release_name": "gpt-oss-120b",
+      "creator": "OpenAI",
+      "aa_release_date": "2025-08-05",
+      "open_weights": true,
+      "aa_weights_url": "https://huggingface.co/openai/gpt-oss-120b",
+      "aa_deprecated": false,
+      "aa_deprecated_to": null,
+      "aa_performance_data_source": {
+        "type": "median"
+      },
+      "aa_category_classification": {
+        "open_weights_category": "Open Weights",
+        "aa_license_name": "Apache 2.0",
+        "input_modalities": [
+          "text"
+        ],
+        "creator_country": "US",
+        "scope": "AA classifications from the live December 11 model page.",
+        "source_ids": [
+          "gpt-oss-120b-AA-V502",
+          "D11-AA-LEADERBOARD"
+        ]
+      },
+      "highest_published_variant": {
+        "v5_0": null,
+        "v5_0_1": {
+          "aa_slug": "gpt-oss-120b",
+          "index": 3.82
+        },
+        "v5_0_2": {
+          "aa_slug": "gpt-oss-120b",
+          "index": 3.82
+        }
+      },
+      "variants": [
+        {
+          "aa_slug": "gpt-oss-120b",
+          "aa_name": "gpt-oss-120b (High)",
+          "effort": "high",
+          "is_reasoning": true,
+          "v5_0": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "FrontierCode-AA 2.0",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination"
+            ],
+            "critpt_v2_hard": null,
+            "snapshot_utc": "2026-11-03T18:40:23Z",
+            "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+          },
+          "v5_0_1": {
+            "index": 3.82,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 0,
+              "AutomationBench-AA": 0.002,
+              "GDP.pdf": 0.042,
+              "FrontierCode-AA 2.0": 0,
+              "Terminal-Bench 4.0": 0,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.04,
+              "AA-Omniscience v1.1 accuracy": 0.2167,
+              "AA-Omniscience v1.1 non-hallucination": 0.1306,
+              "HLE-Diamond": 0.038
+            },
+            "reconstructed_index": 3.82,
+            "reconstruction_residual": 0.0,
+            "source_id": "AA-WB-MODEL-GPT-OSS-120B-20261120191509"
+          },
+          "v5_0_2": {
+            "index": 3.82,
+            "index_exact": 3.81981165137417,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 0,
+              "AutomationBench-AA": 0.002,
+              "GDP.pdf": 0.042,
+              "FrontierCode-AA 2.0": 0,
+              "Terminal-Bench 4.1": 0,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0.04,
+              "AA-Omniscience v1.1 accuracy": 0.2167,
+              "AA-Omniscience v1.1 non-hallucination": 0.1306,
+              "HLE-Diamond": 0.038
+            },
+            "reconstructed_index": 3.82,
+            "reconstruction_residual": 0.0,
+            "source_id": "gpt-oss-120b-AA-V502"
+          }
+        },
+        {
+          "aa_slug": "gpt-oss-120b-low",
+          "aa_name": "gpt-oss-120b (Low)",
+          "effort": "low",
+          "is_reasoning": true,
+          "v5_0": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "AA-Briefcase v1.1",
+              "AutomationBench-AA",
+              "GDP.pdf",
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench 4.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "critpt_v2_hard": null,
+            "snapshot_utc": "2026-11-03T18:40:23Z",
+            "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+          },
+          "v5_0_1": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "AA-Briefcase v1.1",
+              "AutomationBench-AA",
+              "GDP.pdf",
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench 4.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.0": null,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": null
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "AA-WB-MODEL-GPT-OSS-120B-20261120191509"
+          },
+          "v5_0_2": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "AA-Briefcase v1.1",
+              "AutomationBench-AA",
+              "GDP.pdf",
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench 4.1",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.1": null,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": null
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "gpt-oss-120b-AA-V502"
+          }
+        }
+      ],
+      "identity_check": {
+        "catalog_hf_id": "openai/gpt-oss-120b",
+        "aa_weights_repository": "openai/gpt-oss-120b",
+        "repository_match": true,
+        "catalog_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint; its performance data source is recorded as type 'median' without a provider name. AA's High and Low entries are reasoning-effort settings of one checkpoint, not separate artifacts. The catalog revision and any re-quantized export variants are not established as the artifacts AA evaluated."
+      }
+    },
+    {
+      "key": "mistral-small-4",
+      "role": "catalog",
+      "catalog_key": "mistral-small-4",
+      "successor_of_catalog_key": null,
+      "successor_basis": null,
+      "aa_slug_history": null,
+      "aa_slug_history_source_ids": null,
+      "aa_release_slug": "mistral-small-4",
+      "aa_release_name": "Mistral Small 4",
+      "creator": "Mistral",
+      "aa_release_date": "2026-03-16",
+      "open_weights": true,
+      "aa_weights_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+      "aa_deprecated": false,
+      "aa_deprecated_to": null,
+      "aa_performance_data_source": {
+        "type": "firstParty",
+        "providerName": "Mistral"
+      },
+      "aa_category_classification": {
+        "open_weights_category": "Open Weights",
+        "aa_license_name": "Apache 2.0",
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "creator_country": "FR",
+        "scope": "AA classifications from the live December 11 model page.",
+        "source_ids": [
+          "mistral-small-4-AA-V502",
+          "D11-AA-LEADERBOARD"
+        ]
+      },
+      "highest_published_variant": {
+        "v5_0": {
+          "aa_slug": "mistral-small-4",
+          "index": 4.297
+        },
+        "v5_0_1": {
+          "aa_slug": "mistral-small-4",
+          "index": 4.297
+        },
+        "v5_0_2": {
+          "aa_slug": "mistral-small-4",
+          "index": 4.297
+        }
+      },
+      "variants": [
+        {
+          "aa_slug": "mistral-small-4",
+          "aa_name": "Mistral Small 4 (Reasoning)",
+          "effort": "reasoning, no effort setting",
+          "is_reasoning": true,
+          "v5_0": {
+            "index": 4.297,
+            "status": "published",
+            "missing_components": [],
+            "critpt_v2_hard": 0,
+            "snapshot_utc": "2026-11-03T18:40:23Z",
+            "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+          },
+          "v5_0_1": {
+            "index": 4.297,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 241.58,
+              "AutomationBench-AA": 0.0096,
+              "GDP.pdf": 0,
+              "FrontierCode-AA 2.0": 0,
+              "Terminal-Bench 4.0": 0,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0,
+              "AA-Omniscience v1.1 accuracy": 0.2137,
+              "AA-Omniscience v1.1 non-hallucination": 0.3345,
+              "HLE-Diamond": 0.044
+            },
+            "reconstructed_index": 4.297,
+            "reconstruction_residual": 0.0,
+            "source_id": "AA-WB-MODEL-MISTRAL-SMALL-4-20261120191443"
+          },
+          "v5_0_2": {
+            "index": 4.297,
+            "index_exact": 4.29716249600478,
+            "status": "published",
+            "missing_components": [],
+            "components": {
+              "AA-Briefcase v1.1": 250.4,
+              "AutomationBench-AA": 0.0096,
+              "GDP.pdf": 0,
+              "FrontierCode-AA 2.0": 0,
+              "Terminal-Bench 4.1": 0,
+              "Terminal-Bench-Science 0.1": 0,
+              "CritPt v2 (Hard Subset)": 0,
+              "AA-Omniscience v1.1 accuracy": 0.2137,
+              "AA-Omniscience v1.1 non-hallucination": 0.3345,
+              "HLE-Diamond": 0.044
+            },
+            "reconstructed_index": 4.297,
+            "reconstruction_residual": 0.0,
+            "source_id": "mistral-small-4-AA-V502"
+          }
+        },
+        {
+          "aa_slug": "mistral-small-4-non-reasoning",
+          "aa_name": "Mistral Small 4 (Non-reasoning)",
+          "effort": "non-reasoning",
+          "is_reasoning": false,
+          "v5_0": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "AA-Briefcase v1.1",
+              "AutomationBench-AA",
+              "GDP.pdf",
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench 4.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "critpt_v2_hard": null,
+            "snapshot_utc": "2026-11-03T18:40:23Z",
+            "source_id": "AA-WB-MODEL-NANBEIGE4-3-33B-20261103184023"
+          },
+          "v5_0_1": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "AA-Briefcase v1.1",
+              "AutomationBench-AA",
+              "GDP.pdf",
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench 4.0",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.0": null,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": null
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "AA-WB-MODEL-MISTRAL-SMALL-4-20261120191443"
+          },
+          "v5_0_2": {
+            "index": null,
+            "status": "not_published_incomplete_components",
+            "missing_components": [
+              "AA-Briefcase v1.1",
+              "AutomationBench-AA",
+              "GDP.pdf",
+              "FrontierCode-AA 2.0",
+              "Terminal-Bench 4.1",
+              "Terminal-Bench-Science 0.1",
+              "CritPt v2 (Hard Subset)",
+              "AA-Omniscience v1.1 accuracy",
+              "AA-Omniscience v1.1 non-hallucination",
+              "HLE-Diamond"
+            ],
+            "components": {
+              "AA-Briefcase v1.1": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode-AA 2.0": null,
+              "Terminal-Bench 4.1": null,
+              "Terminal-Bench-Science 0.1": null,
+              "CritPt v2 (Hard Subset)": null,
+              "AA-Omniscience v1.1 accuracy": null,
+              "AA-Omniscience v1.1 non-hallucination": null,
+              "HLE-Diamond": null
+            },
+            "reconstructed_index": null,
+            "reconstruction_residual": null,
+            "source_id": "mistral-small-4-AA-V502"
+          }
+        }
+      ],
+      "identity_check": {
+        "catalog_hf_id": "mistralai/Mistral-Small-4-119B-2603",
+        "aa_weights_repository": "mistralai/Mistral-Small-4-119B-2603",
+        "repository_match": true,
+        "catalog_revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "scope": "AA links the publisher repository but records no revision, serving precision or evaluation endpoint. AA's Reasoning and Non-reasoning entries are reasoning-mode settings of one checkpoint, not separate artifacts. The catalog revision and any quantized export variants are not established as the artifacts AA evaluated."
       }
     },
     {

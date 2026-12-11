@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "upstreams": [
     {
       "key": "vllm",
@@ -3829,16 +3829,17 @@
       ],
       "verification": "Pinned metadata reviewed; weight payload and runtime behavior untested",
       "latest_identity_recheck": {
-        "checked_on": "2026-11-20",
+        "checked_on": "2026-12-11",
         "revision": "d7242548c457ab4b45bd3adb8937f2659af4739d",
-        "matches_retained_pin": true,
-        "current_head": "d7242548c457ab4b45bd3adb8937f2659af4739d",
-        "source_ids": [
-          "N20-HF-REDHATAI-GEMMA-4-31B-IT-FP8-BLOCK",
-          "gemma-4-31b-it-FP8",
-          "gemma-4-31b-it-FP8-CFG"
+        "matches_retained_pin": false,
+        "current_head": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+        "changed_paths": [
+          "chat_template.jinja"
         ],
-        "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
+        "source_ids": [
+          "D11-GEMMA-REDHAT-HUB-RECHECK"
+        ],
+        "scope": "Complete Hub tree compared by Git/LFS identity; chat_template.jinja gained its final newline only (rendered prompt unchanged); weights and config.json unchanged."
       },
       "prior_identity_rechecks": [
         {
@@ -3874,6 +3875,18 @@
             "O06-HF-HEADS"
           ],
           "scope": "Hub head identity only (revision/main API); README/configuration not re-downloaded; no weight-payload identity or runtime qualification."
+        },
+        {
+          "checked_on": "2026-11-20",
+          "revision": "d7242548c457ab4b45bd3adb8937f2659af4739d",
+          "matches_retained_pin": true,
+          "current_head": "d7242548c457ab4b45bd3adb8937f2659af4739d",
+          "source_ids": [
+            "N20-HF-REDHATAI-GEMMA-4-31B-IT-FP8-BLOCK",
+            "gemma-4-31b-it-FP8",
+            "gemma-4-31b-it-FP8-CFG"
+          ],
+          "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
         }
       ],
       "huggingface_readme": {
@@ -3901,16 +3914,18 @@
       ],
       "verification": "Pinned metadata reviewed; weight payload and runtime behavior untested",
       "latest_identity_recheck": {
-        "checked_on": "2026-11-20",
+        "checked_on": "2026-12-11",
         "revision": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
-        "matches_retained_pin": true,
-        "current_head": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
-        "source_ids": [
-          "N20-HF-REDHATAI-GEMMA-4-31B-IT-NVFP4",
-          "gemma-4-31b-it-NV",
-          "gemma-4-31b-it-NV-CFG"
+        "matches_retained_pin": false,
+        "current_head": "254f13461ffbfd296c7bcf1e4d8e46abbde7ec80",
+        "changed_paths": [
+          "chat_template.jinja",
+          "tokenizer.json"
         ],
-        "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
+        "source_ids": [
+          "D11-GEMMA-REDHAT-HUB-RECHECK"
+        ],
+        "scope": "Complete Hub tree compared by Git/LFS identity; chat_template.jinja gained its final newline only and tokenizer.json lost its padding block (vocabulary unchanged); weights and config.json unchanged."
       },
       "prior_identity_rechecks": [
         {
@@ -3946,6 +3961,18 @@
             "O06-HF-HEADS"
           ],
           "scope": "Hub head identity only (revision/main API); README/configuration not re-downloaded; no weight-payload identity or runtime qualification."
+        },
+        {
+          "checked_on": "2026-11-20",
+          "revision": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
+          "matches_retained_pin": true,
+          "current_head": "5df75ccad9b74546f5be758a2a68acc2e16bbc9b",
+          "source_ids": [
+            "N20-HF-REDHATAI-GEMMA-4-31B-IT-NVFP4",
+            "gemma-4-31b-it-NV",
+            "gemma-4-31b-it-NV-CFG"
+          ],
+          "scope": "Hub head plus immutable README and model configuration checked. Snapshot SHA-256 matches. No weight payload or inference run."
         }
       ],
       "huggingface_readme": {
@@ -6143,9 +6170,471 @@
         "qwen4-35b-a3b-RADIXARK-DFLASH2-CFG",
         "qwen4-35b-a3b-RADIXARK-DFLASH2-TREE"
       ]
+    },
+    {
+      "hf_id": "RedHatAI/gemma-4-31B-it-FP8-dynamic",
+      "model_key": "gemma-4-31b-it",
+      "model_keys": [
+        "gemma-4-31b-it"
+      ],
+      "variant": "fp8-dynamic",
+      "roles": [
+        "fp8-dynamic"
+      ],
+      "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+      "listed_weight_file_bytes": 33268122536,
+      "checked_at": "2026-12-11T09:23:02+00:00",
+      "source_ids": [
+        "gemma-4-31b-it-FP8DYN",
+        "gemma-4-31b-it-FP8DYN-CFG",
+        "gemma-4-31b-it-FP8DYN-TREE",
+        "gemma-4-31b-it-FP8DYN-HEADERS"
+      ],
+      "verification": "Pinned card, configuration, tree and safetensors headers reviewed; weight payload and runtime behavior untested",
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/gemma-4-31B-it-FP8-dynamic",
+        "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+        "path": "companies/google/gemma-4-31b-it/huggingface/fp8-dynamic/README.md",
+        "source_id": "gemma-4-31b-it-FP8DYN",
+        "sha256": "61792c089e54f8ff500567b0ce1a6bafb499546319ef3c3d176c4db091aee6c9",
+        "retrieved_at": "2026-12-11T09:23:02+00:00"
+      },
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+        "matches_retained_pin": true,
+        "current_head": "260f2143947c491ee6c2885706df5564d80473b7",
+        "source_ids": [
+          "gemma-4-31b-it-FP8DYN-TREE",
+          "gemma-4-31b-it-FP8DYN",
+          "gemma-4-31b-it-FP8DYN-CFG"
+        ],
+        "scope": "Initial pin at the live head. Complete tree, README, configuration, index and safetensors headers checked. No weight payload or inference run."
+      }
+    },
+    {
+      "hf_id": "RedHatAI/Inkling-2-Mini",
+      "model_key": "inkling-2-mini",
+      "model_keys": [
+        "inkling-2-mini"
+      ],
+      "variant": "redhat",
+      "roles": [
+        "redhat"
+      ],
+      "revision": "f98b94b6845acc56d7070b2f0536de90d035affa",
+      "listed_weight_file_bytes": 20161820584,
+      "checked_at": "2026-12-11T09:23:15+00:00",
+      "source_ids": [
+        "inkling-2-mini-REDHAT-CARD",
+        "inkling-2-mini-REDHAT-TREE"
+      ],
+      "verification": "Hub duplicate; all non-README objects identical to thinkingmachines/Inkling-2-Mini@fcd43a4241; runtime untested",
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/Inkling-2-Mini",
+        "revision": "f98b94b6845acc56d7070b2f0536de90d035affa",
+        "path": "companies/thinking-machines/inkling-2-mini/huggingface/redhat/README.md",
+        "source_id": "inkling-2-mini-REDHAT-CARD",
+        "sha256": "ab4fbc79a26f57a4160eae83ff33f7ec5442f4a6cae21478fdda36b4a0c13592",
+        "retrieved_at": "2026-12-11T09:23:15+00:00"
+      },
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "f98b94b6845acc56d7070b2f0536de90d035affa",
+        "matches_retained_pin": true,
+        "current_head": "f98b94b6845acc56d7070b2f0536de90d035affa",
+        "source_ids": [
+          "inkling-2-mini-REDHAT-TREE",
+          "inkling-2-mini-REDHAT-CARD"
+        ],
+        "scope": "Initial pin at the live head; complete Git/LFS tree compared with the native pin. No weight payload or inference run."
+      }
+    },
+    {
+      "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+      "model_key": "mistral-small-4",
+      "variant": "fp8",
+      "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+      "listed_weight_file_bytes": 120927211096,
+      "weight_file_bytes_note": "Mistral-native consolidated-* set; Transformers model-* set 120,922,973,936 B; repository safetensors 241,850,185,032 B",
+      "checked_at": "2026-12-11T09:23:11+00:00",
+      "source_ids": [
+        "mistral-small-4-CARD",
+        "mistral-small-4-CFG",
+        "mistral-small-4-PARAMS",
+        "mistral-small-4-TREE",
+        "mistral-small-4-HEADERS"
+      ],
+      "model_keys": [
+        "mistral-small-4"
+      ],
+      "roles": [
+        "fp8"
+      ],
+      "huggingface_readme": {
+        "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+        "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/README.md",
+        "source_id": "mistral-small-4-CARD",
+        "sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+        "retrieved_at": "2026-12-11T09:23:11+00:00"
+      }
+    },
+    {
+      "hf_id": "mistralai/Mistral-Small-4-119B-2603-NVFP4",
+      "model_key": "mistral-small-4",
+      "variant": "nvfp4",
+      "revision": "084d6258f872f17ebb2e0cd77bed0f1d5c1c1a73",
+      "listed_weight_file_bytes": 70808028368,
+      "checked_at": "2026-12-11T09:42:53+00:00",
+      "source_ids": [
+        "mistral-small-4-NVFP4-CARD",
+        "mistral-small-4-NVFP4-PARAMS",
+        "mistral-small-4-NVFP4-TREE",
+        "mistral-small-4-NVFP4-HEADERS"
+      ],
+      "model_keys": [
+        "mistral-small-4"
+      ],
+      "roles": [
+        "nvfp4"
+      ],
+      "huggingface_readme": {
+        "hf_id": "mistralai/Mistral-Small-4-119B-2603-NVFP4",
+        "revision": "084d6258f872f17ebb2e0cd77bed0f1d5c1c1a73",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/nvfp4/README.md",
+        "source_id": "mistral-small-4-NVFP4-CARD",
+        "sha256": "4ac7da1b14ee8461ab1d9f25610744bcf15d89fb1fc637d42694ccd10bc70182",
+        "retrieved_at": "2026-12-11T09:42:53+00:00"
+      }
+    },
+    {
+      "hf_id": "RedHatAI/Mistral-Small-4-119B-2603",
+      "model_key": "mistral-small-4",
+      "model_keys": [
+        "mistral-small-4"
+      ],
+      "variant": "redhat",
+      "roles": [
+        "redhat"
+      ],
+      "revision": "c40904333af866e11f410f729d83e1035f248222",
+      "listed_weight_file_bytes": 120927211096,
+      "checked_at": "2026-12-11T09:43:00+00:00",
+      "source_ids": [
+        "mistral-small-4-REDHAT-CARD",
+        "mistral-small-4-REDHAT-TREE"
+      ],
+      "verification": "Hub duplicate; all non-README objects identical to mistralai/Mistral-Small-4-119B-2603@7ecb947bde; runtime untested",
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/Mistral-Small-4-119B-2603",
+        "revision": "c40904333af866e11f410f729d83e1035f248222",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/redhat/README.md",
+        "source_id": "mistral-small-4-REDHAT-CARD",
+        "sha256": "9640dee5c43f13122c37bcfd40798e7b3a997ca593960bb5c3f5051274d206ec",
+        "retrieved_at": "2026-12-11T09:43:00+00:00"
+      },
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "c40904333af866e11f410f729d83e1035f248222",
+        "matches_retained_pin": true,
+        "current_head": "c40904333af866e11f410f729d83e1035f248222",
+        "source_ids": [
+          "mistral-small-4-REDHAT-TREE",
+          "mistral-small-4-REDHAT-CARD"
+        ],
+        "scope": "Initial pin at the live head; complete Git/LFS tree compared with the publisher pin. No weight payload or inference run."
+      }
+    },
+    {
+      "hf_id": "RedHatAI/Mistral-Small-4-119B-2603-NVFP4",
+      "model_key": "mistral-small-4",
+      "model_keys": [
+        "mistral-small-4"
+      ],
+      "variant": "redhat-nvfp4",
+      "roles": [
+        "redhat"
+      ],
+      "revision": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+      "listed_weight_file_bytes": 70808028368,
+      "checked_at": "2026-12-11T09:42:55+00:00",
+      "source_ids": [
+        "mistral-small-4-REDHAT-NVFP4-CARD",
+        "mistral-small-4-REDHAT-NVFP4-TREE"
+      ],
+      "verification": "Hub duplicate; weights, index, params.json, tokenizer and chat template identical to mistralai/Mistral-Small-4-119B-2603-NVFP4@084d6258f8; README differs; generation_config.json added; runtime untested",
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/Mistral-Small-4-119B-2603-NVFP4",
+        "revision": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/redhat-nvfp4/README.md",
+        "source_id": "mistral-small-4-REDHAT-NVFP4-CARD",
+        "sha256": "4354c86d8db24e3915fa03f6d59afda15f8d0a1a7efe1a66c5c6dd0e0e9373a7",
+        "retrieved_at": "2026-12-11T09:42:55+00:00"
+      },
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+        "matches_retained_pin": true,
+        "current_head": "6b0ef4c746c5672817e6ac6f6a56cceae9af7195",
+        "source_ids": [
+          "mistral-small-4-REDHAT-NVFP4-TREE",
+          "mistral-small-4-REDHAT-NVFP4-CARD"
+        ],
+        "scope": "Initial pin at the live head; complete Git/LFS tree compared with the publisher NVFP4 pin. No weight payload or inference run."
+      }
+    },
+    {
+      "hf_id": "openai/gpt-oss-120b",
+      "model_key": "gpt-oss-120b",
+      "variant": "native",
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "listed_weight_file_bytes": 65248893184,
+      "checked_at": "2026-12-11T10:02:27Z",
+      "source_ids": [
+        "gpt-oss-120b-CARD",
+        "gpt-oss-120b-CFG",
+        "gpt-oss-120b-INDEX",
+        "gpt-oss-120b-TREE",
+        "gpt-oss-120b-HEADERS"
+      ],
+      "verification": "15 root shards (served weight set); original/ and metal/ duplicates excluded from listed_weight_file_bytes; headers read for all 22 safetensors files; runtime untested",
+      "model_keys": [
+        "gpt-oss-120b"
+      ],
+      "roles": [
+        "native"
+      ],
+      "huggingface_readme": {
+        "hf_id": "openai/gpt-oss-120b",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "path": "companies/openai/gpt-oss-120b/huggingface/README.md",
+        "source_id": "gpt-oss-120b-CARD",
+        "sha256": "92b0408cf5dce04e4c5e4e5f2be0361da710d3650baefd7d7519badd1c687919",
+        "retrieved_at": "2026-12-11T09:23:05+00:00"
+      }
+    },
+    {
+      "hf_id": "RedHatAI/gpt-oss-120b",
+      "model_key": "gpt-oss-120b",
+      "model_keys": [
+        "gpt-oss-120b"
+      ],
+      "variant": "redhat",
+      "roles": [
+        "redhat"
+      ],
+      "revision": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+      "listed_weight_file_bytes": 65248893184,
+      "checked_at": "2026-12-11T10:02:27Z",
+      "source_ids": [
+        "gpt-oss-120b-RH-CARD",
+        "gpt-oss-120b-RH-TREE"
+      ],
+      "verification": "Redistribution; all non-README objects identical to openai/gpt-oss-120b@b5c939de8f75; runtime untested",
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/gpt-oss-120b",
+        "revision": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+        "path": "companies/openai/gpt-oss-120b/huggingface/redhat/README.md",
+        "source_id": "gpt-oss-120b-RH-CARD",
+        "sha256": "4170319fda1089f109f9d88d7af9b7095a8c41f5c1f2a99defd4f1089d8d9906",
+        "retrieved_at": "2026-12-11T09:23:08+00:00"
+      },
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+        "matches_retained_pin": true,
+        "current_head": "252afde33cb4282bb9b6db1a1a05a8be9bd0a0ae",
+        "head_checked_at": "2026-12-11T10:18:58Z",
+        "source_ids": [
+          "gpt-oss-120b-RH-TREE",
+          "gpt-oss-120b-RH-CARD"
+        ],
+        "scope": "Initial pin at the live head; complete Git/LFS tree compared with the native pin. No weight payload or inference run."
+      }
+    },
+    {
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "model_key": "nemotron-3-super-120b-a12b",
+      "variant": "bf16",
+      "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+      "listed_weight_file_bytes": 247227650480,
+      "checked_at": "2026-12-11T09:22:17+00:00",
+      "source_ids": [
+        "nemotron-3-super-CARD",
+        "nemotron-3-super-CFG",
+        "nemotron-3-super-INDEX",
+        "nemotron-3-super-TREE",
+        "nemotron-3-super-HEADERS"
+      ],
+      "verification": "Hub API head equals pin at retrieval; README byte-identical; all safetensors headers read with HTTP Range requests (tensor values not read); header + data sizes equal tree sizes.",
+      "model_keys": [
+        "nemotron-3-super-120b-a12b"
+      ],
+      "roles": [
+        "bf16"
+      ],
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+        "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+        "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/README.md",
+        "source_id": "nemotron-3-super-CARD",
+        "sha256": "cade76c064eda90d4f53e12614f45816ae6cfe43dacc8a9410abcc2fc7a17e59",
+        "retrieved_at": "2026-12-11T09:22:17+00:00"
+      }
+    },
+    {
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_key": "nemotron-3-super-120b-a12b",
+      "variant": "fp8",
+      "revision": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+      "listed_weight_file_bytes": 128350001680,
+      "checked_at": "2026-12-11T09:22:06+00:00",
+      "source_ids": [
+        "nemotron-3-super-FP8-CARD",
+        "nemotron-3-super-FP8-CFG",
+        "nemotron-3-super-FP8-QCFG",
+        "nemotron-3-super-FP8-INDEX",
+        "nemotron-3-super-FP8-TREE",
+        "nemotron-3-super-FP8-HEADERS"
+      ],
+      "verification": "Hub API head equals pin at retrieval; README byte-identical; all safetensors headers read with HTTP Range requests (tensor values not read); header + data sizes equal tree sizes.",
+      "model_keys": [
+        "nemotron-3-super-120b-a12b"
+      ],
+      "roles": [
+        "fp8"
+      ],
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "revision": "744b1880a37996c5d56bf454ae164dfd74d77c4e",
+        "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/fp8/README.md",
+        "source_id": "nemotron-3-super-FP8-CARD",
+        "sha256": "7d8cf610376dc7668b788b082b53c4b39229b3b0df5478f5504ba07e6a960228",
+        "retrieved_at": "2026-12-11T09:22:06+00:00"
+      }
+    },
+    {
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+      "model_key": "nemotron-3-super-120b-a12b",
+      "variant": "nvfp4",
+      "revision": "ff433f5493e25d631c9f12b5d55c674229923d02",
+      "listed_weight_file_bytes": 80317948856,
+      "checked_at": "2026-12-11T09:22:12+00:00",
+      "source_ids": [
+        "nemotron-3-super-NVFP4-CARD",
+        "nemotron-3-super-NVFP4-CFG",
+        "nemotron-3-super-NVFP4-QCFG",
+        "nemotron-3-super-NVFP4-INDEX",
+        "nemotron-3-super-NVFP4-TREE",
+        "nemotron-3-super-NVFP4-HEADERS"
+      ],
+      "verification": "Hub API head equals pin at retrieval; README byte-identical; all safetensors headers read with HTTP Range requests (tensor values not read); header + data sizes equal tree sizes.",
+      "model_keys": [
+        "nemotron-3-super-120b-a12b"
+      ],
+      "roles": [
+        "nvfp4"
+      ],
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+        "revision": "ff433f5493e25d631c9f12b5d55c674229923d02",
+        "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/nvfp4/README.md",
+        "source_id": "nemotron-3-super-NVFP4-CARD",
+        "sha256": "75a09249ef13176b32cc198bae54d83c234d4bf3f75ec996b59ad81f902b68cd",
+        "retrieved_at": "2026-12-11T09:22:12+00:00"
+      }
+    },
+    {
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+      "model_key": "nemotron-3-ultra-550b-a55b",
+      "model_keys": [
+        "nemotron-3-ultra-550b-a55b"
+      ],
+      "variant": "bf16",
+      "roles": [
+        "bf16"
+      ],
+      "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+      "listed_weight_file_bytes": 1121055890600,
+      "checked_at": "2026-12-11T09:22:58+00:00",
+      "source_ids": [
+        "nemotron-3-ultra-CARD",
+        "nemotron-3-ultra-CFG",
+        "nemotron-3-ultra-TREE",
+        "nemotron-3-ultra-INDEX",
+        "nemotron-3-ultra-HEADERS",
+        "nemotron-3-ultra-API"
+      ],
+      "verification": "Pinned card, configuration, index, tree and all safetensors headers reviewed; weight payload and runtime behavior untested",
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/README.md",
+        "source_id": "nemotron-3-ultra-CARD",
+        "sha256": "8ac2780e2662ac579b68f2a228f566839f8b1608ac39ee6bde29f2580a08dcec",
+        "retrieved_at": "2026-12-11T09:22:58+00:00"
+      },
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "matches_retained_pin": true,
+        "current_head": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "source_ids": [
+          "nemotron-3-ultra-API",
+          "nemotron-3-ultra-TREE",
+          "nemotron-3-ultra-CARD"
+        ],
+        "scope": "Initial pin at the live head (2026-12-11T09:46:45Z). Tree, README, configuration, index and headers checked. No weight payload or inference run."
+      }
+    },
+    {
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+      "model_key": "nemotron-3-ultra-550b-a55b",
+      "model_keys": [
+        "nemotron-3-ultra-550b-a55b"
+      ],
+      "variant": "nvfp4",
+      "roles": [
+        "nvfp4"
+      ],
+      "revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+      "listed_weight_file_bytes": 352308689576,
+      "checked_at": "2026-12-11T09:22:23+00:00",
+      "source_ids": [
+        "nemotron-3-ultra-NVFP4-CARD",
+        "nemotron-3-ultra-NVFP4-CFG",
+        "nemotron-3-ultra-NVFP4-QCFG",
+        "nemotron-3-ultra-NVFP4-TREE",
+        "nemotron-3-ultra-NVFP4-INDEX",
+        "nemotron-3-ultra-NVFP4-SHARD-INDEXES",
+        "nemotron-3-ultra-NVFP4-HEADERS",
+        "nemotron-3-ultra-NVFP4-API"
+      ],
+      "verification": "Pinned card, configuration, quantization configuration, indexes, tree and all safetensors headers reviewed; weight payload and runtime behavior untested",
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+        "revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+        "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/nvfp4/README.md",
+        "source_id": "nemotron-3-ultra-NVFP4-CARD",
+        "sha256": "2e751d64dc5cc49f9fe2ab3ba675721c9e4934b0c255ec9a0a39c75e3ca10e4c",
+        "retrieved_at": "2026-12-11T09:22:23+00:00"
+      },
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+        "matches_retained_pin": true,
+        "current_head": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+        "source_ids": [
+          "nemotron-3-ultra-NVFP4-API",
+          "nemotron-3-ultra-NVFP4-TREE",
+          "nemotron-3-ultra-NVFP4-CARD"
+        ],
+        "scope": "Initial pin at the live head (2026-12-11T09:46:45Z). Tree, README, configuration, quantization maps, indexes and headers checked. No weight payload or inference run."
+      }
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2.",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2. December 11, 2026 UTC expands the lockfile to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4 with their exporter and draft artifacts) and records the Red Hat Gemma 4 31B IT FP8-dynamic and Inkling 2 Mini artifacts plus identity rechecks of the Gemma FP8-block, Gemma NVFP4 and Red Hat Kimi K3.1 Pro DSpark pins.",
   "development_controller_metadata_observations": [
     {
       "id": "KEXP-DEVIMAGE",
@@ -7323,14 +7812,17 @@
       "hf_id": "RedHatAI/Kimi-K3.1-Pro-DSpark",
       "revision": "fdb8bdea778a5260a9d9fbc7811044de46433959",
       "latest_identity_recheck": {
-        "checked_on": "2026-11-20",
+        "checked_on": "2026-12-11",
         "revision": "fdb8bdea778a5260a9d9fbc7811044de46433959",
-        "matches_retained_pin": true,
-        "source_ids": [
-          "N20-MOE-HUB"
+        "matches_retained_pin": false,
+        "current_head": "85e6bc6c2db3cbece1c2ab093c285f00c2fc4b70",
+        "changed_paths": [
+          "README.md"
         ],
-        "scope": "Live head and immutable README/configuration retrieval. Weight payloads were not inspected.",
-        "current_head": "fdb8bdea778a5260a9d9fbc7811044de46433959"
+        "source_ids": [
+          "D11-REDHATAI-KIMI-K31-PRO-DSPARK-RECHECK"
+        ],
+        "scope": "Complete Hub tree compared by Git/LFS identity; README-only change (Training section added); weights and configuration unchanged and identical to the Inferact publication."
       },
       "role": "additional draft redhat checkpoint",
       "roles": [
@@ -7355,7 +7847,403 @@
       },
       "verification": "Co-published K3.1 DSpark. The config and model.safetensors LFS object ID match the non-preview Inferact publication at these pins. Its README has a different Git object ID.",
       "qualification_status": "Publisher and immutable metadata reviewed. No serving execution.",
-      "tested_on_target": false
+      "tested_on_target": false,
+      "prior_identity_rechecks": [
+        {
+          "checked_on": "2026-11-20",
+          "revision": "fdb8bdea778a5260a9d9fbc7811044de46433959",
+          "matches_retained_pin": true,
+          "source_ids": [
+            "N20-MOE-HUB"
+          ],
+          "scope": "Live head and immutable README/configuration retrieval. Weight payloads were not inspected.",
+          "current_head": "fdb8bdea778a5260a9d9fbc7811044de46433959"
+        }
+      ]
+    },
+    {
+      "model_key": "mistral-small-4",
+      "hf_id": "mistralai/Mistral-Small-4-119B-2603-eagle",
+      "revision": "452014facb0bf9f50076ac85507694cb11b38edf",
+      "role": "candidate speculative drafter",
+      "publisher": "mistralai (official)",
+      "source_ids": [
+        "mistral-small-4-EAGLE-CARD",
+        "mistral-small-4-EAGLE-PARAMS",
+        "mistral-small-4-EAGLE-TREE",
+        "mistral-small-4-EAGLE-HEADERS",
+        "mistral-small-4-VLLM-SPEC",
+        "mistral-small-4-SGLANG-MISTRAL-UTILS"
+      ],
+      "qualification_status": "Pairing checked from metadata: vocab 131072, dim 4096, same MLA ranks (q_lora 1024, kv_lora 256, qk_nope 64, qk_rope 64, v 128), same YaRN and llama_4_scaling, same tekken.json LFS object; eagle_linear [4096, 8192] FP8 (2H->H); 2 dense MLA layers (FFN 12288); no embedding or output head (shared with the target). Engine mapping in source: vLLM v0.35.0 EagleMistralLarge3ForCausalLM, SGLang v1.0.0 MistralLarge3ForCausalLMEagle (path must contain 'eagle'). Publisher num_speculative_tokens 3, draft max_model_len 65536. Runtime pairing not qualified.",
+      "listed_weight_file_bytes": 391695220,
+      "weight_tensors_inspected": true,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "452014facb0bf9f50076ac85507694cb11b38edf",
+        "matches_retained_pin": true,
+        "current_head": "452014facb0bf9f50076ac85507694cb11b38edf",
+        "source_ids": [
+          "mistral-small-4-EAGLE-TREE",
+          "mistral-small-4-EAGLE-CARD",
+          "mistral-small-4-EAGLE-PARAMS"
+        ],
+        "scope": "Initial pin at the live head; README, params.json and safetensors header checked. No inference run."
+      },
+      "huggingface_readme": {
+        "hf_id": "mistralai/Mistral-Small-4-119B-2603-eagle",
+        "revision": "452014facb0bf9f50076ac85507694cb11b38edf",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/additional/mistralai--Mistral-Small-4-119B-2603-eagle/README.md",
+        "source_id": "mistral-small-4-EAGLE-CARD",
+        "sha256": "320248f2d312481711c37c87ee8b90d0a7546e8a753b93e78d6b20624a15b5ba",
+        "retrieved_at": "2026-12-11T09:23:14+00:00"
+      }
+    },
+    {
+      "model_key": "mistral-small-4",
+      "hf_id": "RedHatAI/Mistral-Small-4-119B-2603-speculator.dspark",
+      "revision": "1dcfc8a0c2cef296881de0b0752f383ae6d2a07f",
+      "role": "candidate speculative drafter (third-party)",
+      "publisher": "RedHatAI",
+      "source_ids": [
+        "mistral-small-4-REDHAT-DSPARK-CARD",
+        "mistral-small-4-REDHAT-DSPARK-CFG",
+        "mistral-small-4-REDHAT-DSPARK-TREE",
+        "mistral-small-4-VLLM-RECIPE",
+        "mistral-small-4-VLLM-SPEC"
+      ],
+      "qualification_status": "Metadata observed: speculators DSparkDraftModel, 5 qwen3 sliding-window (2048) layers, aux hidden layers [2, 18, 33], block 8, 7 speculative tokens, verifier mistralai/Mistral-Small-4-119B-2603. vLLM v0.35.0 rewrites DSparkDraftModel+qwen3 to Qwen3DSparkModel; full loading path (Pixtral aux hidden states) not traced. Card names validation hardware B200; its deployment command uses --tensor-parallel-size 4. Repository also holds training-state .pt files that must not be loaded.",
+      "listed_weight_file_bytes": 4563519194,
+      "weight_tensors_inspected": false,
+      "tested_on_target": false,
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/Mistral-Small-4-119B-2603-speculator.dspark",
+        "revision": "1dcfc8a0c2cef296881de0b0752f383ae6d2a07f",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/additional/RedHatAI--Mistral-Small-4-119B-2603-speculator.dspark/README.md",
+        "source_id": "mistral-small-4-REDHAT-DSPARK-CARD",
+        "sha256": "9cd883919804e90279cebfe19bbe3d94f05f0a0933e1f9f8abbf0a1e17a6a35b",
+        "retrieved_at": "2026-12-11T09:42:58+00:00"
+      }
+    },
+    {
+      "model_key": "mistral-small-4",
+      "hf_id": "RedHatAI/Mistral-Small-4-119B-2603.dflash",
+      "revision": "71650b5580abdc97a5e0bf0b02e93a9a4105d5de",
+      "role": "candidate speculative drafter (third-party)",
+      "publisher": "RedHatAI",
+      "source_ids": [
+        "mistral-small-4-REDHAT-DFLASH-CARD",
+        "mistral-small-4-REDHAT-DFLASH-CFG",
+        "mistral-small-4-REDHAT-DFLASH-TREE",
+        "mistral-small-4-VLLM-RECIPE"
+      ],
+      "qualification_status": "Metadata observed: speculators DFlashDraftModel, same layer shape as the DSpark draft, 7 speculative tokens. The card installs vLLM from refs/pull/41880/head; v0.35.0 support for this artifact not traced beyond the DFlashDraftModel registry entry. Card names validation hardware H100; its deployment command uses --tensor-parallel-size 4.",
+      "listed_weight_file_bytes": 4429292376,
+      "weight_tensors_inspected": false,
+      "tested_on_target": false,
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/Mistral-Small-4-119B-2603.dflash",
+        "revision": "71650b5580abdc97a5e0bf0b02e93a9a4105d5de",
+        "path": "companies/mistral-ai/mistral-small-4/huggingface/additional/RedHatAI--Mistral-Small-4-119B-2603.dflash/README.md",
+        "source_id": "mistral-small-4-REDHAT-DFLASH-CARD",
+        "sha256": "6c8e9a1c55b6a0aa901e11844377ff914dce8f9bf1b9eb99940e492e6d71eb8f",
+        "retrieved_at": "2026-12-11T09:42:59+00:00"
+      }
+    },
+    {
+      "model_key": "gpt-oss-120b",
+      "hf_id": "nvidia/gpt-oss-120b-Eagle3-v3",
+      "revision": "975baaffe27cc031ba21ae370602735d8e3df052",
+      "role": "candidate speculative drafter",
+      "source_ids": [
+        "gpt-oss-120b-EAGLE3-V3-CARD",
+        "gpt-oss-120b-EAGLE3-V3-FILES",
+        "gpt-oss-120b-VLLM-RECIPE",
+        "gpt-oss-120b-VLLM-RECIPE-SITE"
+      ],
+      "qualification_status": "Engine-recommended (vLLM in-tree recipe and recipes.vllm.ai, k=7, draft TP1); publisher acceptance from B200/TRT-LLM; not qualified with vLLM v0.35.0 or on B300",
+      "weight_tensors_inspected": true,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "975baaffe27cc031ba21ae370602735d8e3df052",
+        "matches_retained_pin": true,
+        "current_head": "975baaffe27cc031ba21ae370602735d8e3df052",
+        "head_checked_at": "2026-12-11T10:18:58Z",
+        "source_ids": [
+          "gpt-oss-120b-EAGLE3-V3-CARD",
+          "gpt-oss-120b-EAGLE3-V3-FILES",
+          "gpt-oss-120b-VLLM-RECIPE",
+          "gpt-oss-120b-VLLM-RECIPE-SITE"
+        ],
+        "scope": "Initial pin at the live head; README byte-identical; config, tree and safetensors header (tensor names, shapes, dtypes) inspected. No weight payload or inference run."
+      },
+      "huggingface_readme": {
+        "hf_id": "nvidia/gpt-oss-120b-Eagle3-v3",
+        "revision": "975baaffe27cc031ba21ae370602735d8e3df052",
+        "path": "companies/openai/gpt-oss-120b/huggingface/additional/nvidia--gpt-oss-120b-Eagle3-v3/README.md",
+        "source_id": "gpt-oss-120b-EAGLE3-V3-CARD",
+        "sha256": "1beb5efdd7e6a9e45bbe8fe4a08f1bf191e2addc17462e05d36d6ade50db92ec",
+        "retrieved_at": "2026-12-11T09:38:45+00:00"
+      }
+    },
+    {
+      "model_key": "gpt-oss-120b",
+      "hf_id": "lmsys/EAGLE3-gpt-oss-120b-bf16",
+      "revision": "21e624039fdac60defaaa74344e03da5627a8678",
+      "role": "candidate speculative drafter",
+      "source_ids": [
+        "gpt-oss-120b-EAGLE3-LMSYS-CARD",
+        "gpt-oss-120b-EAGLE3-LMSYS-FILES",
+        "gpt-oss-120b-SGLANG-COOKBOOK"
+      ],
+      "qualification_status": "Engine-recommended (SGLang cookbook text, EAGLE3, TP2); no license declared in card data; no publisher acceptance figures; not qualified on B300",
+      "weight_tensors_inspected": true,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "21e624039fdac60defaaa74344e03da5627a8678",
+        "matches_retained_pin": true,
+        "current_head": "21e624039fdac60defaaa74344e03da5627a8678",
+        "head_checked_at": "2026-12-11T10:18:59Z",
+        "source_ids": [
+          "gpt-oss-120b-EAGLE3-LMSYS-CARD",
+          "gpt-oss-120b-EAGLE3-LMSYS-FILES",
+          "gpt-oss-120b-SGLANG-COOKBOOK"
+        ],
+        "scope": "Initial pin at the live head; README byte-identical; config, tree and safetensors header inspected. No weight payload or inference run."
+      },
+      "huggingface_readme": {
+        "hf_id": "lmsys/EAGLE3-gpt-oss-120b-bf16",
+        "revision": "21e624039fdac60defaaa74344e03da5627a8678",
+        "path": "companies/openai/gpt-oss-120b/huggingface/additional/lmsys--EAGLE3-gpt-oss-120b-bf16/README.md",
+        "source_id": "gpt-oss-120b-EAGLE3-LMSYS-CARD",
+        "sha256": "a65d6f351a62c776075f7285b906892a5cfabc4ca5471285cd9ce8f667bd2203",
+        "retrieved_at": "2026-12-11T09:38:46+00:00"
+      }
+    },
+    {
+      "model_key": "gpt-oss-120b",
+      "hf_id": "nvidia/gpt-oss-120b-Eagle3-long-context",
+      "revision": "633caf45f31288cbb70ee237f7c939db707ecc94",
+      "role": "candidate speculative drafter",
+      "source_ids": [
+        "gpt-oss-120b-EAGLE3-LONGCTX-CARD",
+        "gpt-oss-120b-EAGLE3-LONGCTX-FILES",
+        "gpt-oss-120b-SGLANG-DEPLOY-SNIPPET"
+      ],
+      "qualification_status": "Referenced indirectly by the SGLang command generator (nvidia/gpt-oss-120b-Eagle3 redirects here); superseded by Eagle3-v3 per NVIDIA's v3 card; not qualified on B300",
+      "weight_tensors_inspected": true,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "633caf45f31288cbb70ee237f7c939db707ecc94",
+        "matches_retained_pin": true,
+        "current_head": "633caf45f31288cbb70ee237f7c939db707ecc94",
+        "head_checked_at": "2026-12-11T10:18:59Z",
+        "source_ids": [
+          "gpt-oss-120b-EAGLE3-LONGCTX-CARD",
+          "gpt-oss-120b-EAGLE3-LONGCTX-FILES",
+          "gpt-oss-120b-SGLANG-DEPLOY-SNIPPET"
+        ],
+        "scope": "Initial pin at the live head; README byte-identical; config, tree and safetensors header (12 BF16 tensors, 215,481,600 parameters) inspected. No weight payload or inference run."
+      },
+      "huggingface_readme": {
+        "hf_id": "nvidia/gpt-oss-120b-Eagle3-long-context",
+        "revision": "633caf45f31288cbb70ee237f7c939db707ecc94",
+        "path": "companies/openai/gpt-oss-120b/huggingface/additional/nvidia--gpt-oss-120b-Eagle3-long-context/README.md",
+        "source_id": "gpt-oss-120b-EAGLE3-LONGCTX-CARD",
+        "sha256": "d68f8d7ad37ad23cf424447dc5bae029f4217fe4b262fdc54ff30adb0a466fd5",
+        "retrieved_at": "2026-12-11T09:38:46+00:00"
+      }
+    },
+    {
+      "model_key": "nemotron-3-super-120b-a12b",
+      "hf_id": "nvidia/Nemotron-3-Super-120B-A12B-BF16-MTPv2",
+      "revision": "c929f8a55d0527fea9f58b4cedc9e0c855cfc421",
+      "role": "candidate speculative drafter",
+      "roles": [
+        "candidate speculative drafter (MTPv2 head for the BF16, FP8 and NVFP4 targets per its card)"
+      ],
+      "model_keys": [
+        "nemotron-3-super-120b-a12b"
+      ],
+      "listed_weight_file_bytes": 5884780728,
+      "source_ids": [
+        "nemotron-3-super-MTPV2-CARD",
+        "nemotron-3-super-MTPV2-CFG",
+        "nemotron-3-super-MTPV2-CFG-CODE",
+        "nemotron-3-super-MTPV2-INDEX",
+        "nemotron-3-super-MTPV2-API",
+        "nemotron-3-super-MTPV2-TREE",
+        "nemotron-3-super-MTPV2-HEADERS"
+      ],
+      "huggingface_readme": {
+        "hf_id": "nvidia/Nemotron-3-Super-120B-A12B-BF16-MTPv2",
+        "revision": "c929f8a55d0527fea9f58b4cedc9e0c855cfc421",
+        "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/additional/nvidia--Nemotron-3-Super-120B-A12B-BF16-MTPv2/README.md",
+        "source_id": "nemotron-3-super-MTPV2-CARD",
+        "sha256": "505b2b8d7626f14865e70de71d5c49025e9137af23082ce531108ad7c5fe49e7",
+        "retrieved_at": "2026-12-11T09:33:11+00:00"
+      },
+      "verification": "Hub API head equals pin; README byte-identical; config.json byte-identical to the BF16 target config; safetensors header read (1,040 tensors, names/shapes/dtypes equal the BF16 export mtp.* tensors); tensor values not compared.",
+      "qualification_status": "metadata and header identity observed; acceptance with FP8/NVFP4 targets and on B300 not qualified",
+      "weight_tensors_inspected": false,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "c929f8a55d0527fea9f58b4cedc9e0c855cfc421",
+        "matches_retained_pin": true,
+        "current_head": "c929f8a55d0527fea9f58b4cedc9e0c855cfc421",
+        "source_ids": [
+          "nemotron-3-super-MTPV2-API",
+          "nemotron-3-super-MTPV2-CARD"
+        ],
+        "scope": "Hub head, immutable README, config, index and safetensors header; no tensor-value comparison or inference run."
+      }
+    },
+    {
+      "model_key": "nemotron-3-super-120b-a12b",
+      "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16",
+      "revision": "b4cc202094ea3644bc4461c9fe58ec8b6a3695eb",
+      "role": "lineage",
+      "roles": [
+        "lineage (pre-trained base checkpoint; not a serving candidate)"
+      ],
+      "model_keys": [
+        "nemotron-3-super-120b-a12b"
+      ],
+      "listed_weight_file_bytes": 247227652064,
+      "source_ids": [
+        "nemotron-3-super-BASE-CARD",
+        "nemotron-3-super-BASE-CFG",
+        "nemotron-3-super-BASE-API",
+        "nemotron-3-super-BASE-TREE"
+      ],
+      "huggingface_readme": {
+        "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16",
+        "revision": "b4cc202094ea3644bc4461c9fe58ec8b6a3695eb",
+        "path": "companies/nvidia/nemotron-3-super-120b-a12b/huggingface/additional/nvidia--NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16/README.md",
+        "source_id": "nemotron-3-super-BASE-CARD",
+        "sha256": "d7796da5b6a9ab61439a18024a2b3a070d3b5624fcd163eb52278e84ecc0141b",
+        "retrieved_at": "2026-12-11T09:33:12+00:00"
+      },
+      "verification": "Hub API head equals pin; README byte-identical; config.json differs from the post-trained BF16 config only in max_position_embeddings (1,048,576) and transformers_version (4.57.1); no shard shares an LFS object id with the post-trained BF16 export; safetensors headers not read.",
+      "qualification_status": "lineage only",
+      "weight_tensors_inspected": false,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "b4cc202094ea3644bc4461c9fe58ec8b6a3695eb",
+        "matches_retained_pin": true,
+        "current_head": "b4cc202094ea3644bc4461c9fe58ec8b6a3695eb",
+        "source_ids": [
+          "nemotron-3-super-BASE-API",
+          "nemotron-3-super-BASE-CARD"
+        ],
+        "scope": "Hub head, immutable README, config and tree; no weight payload or inference run."
+      }
+    },
+    {
+      "model_key": "nemotron-3-ultra-550b-a55b",
+      "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-speculator.dflash",
+      "revision": "f9e73643a2dc14d8879be5a55d8426deb12a2904",
+      "role": "candidate speculative drafter",
+      "source_ids": [
+        "nemotron-3-ultra-RH-DFLASH-CARD",
+        "nemotron-3-ultra-RH-DFLASH-CFG",
+        "nemotron-3-ultra-RH-DFLASH-TREE"
+      ],
+      "qualification_status": "metadata observed; trained for the RedHat FP8-dynamic verifier; pairing with the NVIDIA NVFP4 or BF16 target, the vLLM v0.35.0 DFlash path for NemotronH and B300 behavior not qualified",
+      "weight_tensors_inspected": false,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "f9e73643a2dc14d8879be5a55d8426deb12a2904",
+        "matches_retained_pin": true,
+        "current_head": "f9e73643a2dc14d8879be5a55d8426deb12a2904",
+        "source_ids": [
+          "nemotron-3-ultra-RH-DFLASH-TREE",
+          "nemotron-3-ultra-RH-DFLASH-CARD",
+          "nemotron-3-ultra-RH-DFLASH-CFG"
+        ],
+        "scope": "Hub head, README, config.json and tree checked; README snapshot byte-identical. No weight payload or inference run."
+      },
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-speculator.dflash",
+        "revision": "f9e73643a2dc14d8879be5a55d8426deb12a2904",
+        "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/additional/RedHatAI--NVIDIA-Nemotron-3-Ultra-550B-A55B-speculator.dflash/README.md",
+        "source_id": "nemotron-3-ultra-RH-DFLASH-CARD",
+        "sha256": "ea23d4142cd7e81c9496b64d2cd3e1f81165a8baaa4548492a57baa7570ace59",
+        "retrieved_at": "2026-12-11T09:39:45Z"
+      }
+    },
+    {
+      "model_key": "nemotron-3-ultra-550b-a55b",
+      "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-dynamic",
+      "revision": "0d08e59f6a3b4512f4694cb9780bdf667c2078e8",
+      "role": "third-party FP8 export (compressed-tensors, per-channel static weights, dynamic per-token activations)",
+      "source_ids": [
+        "nemotron-3-ultra-RH-FP8DYN-CARD",
+        "nemotron-3-ultra-RH-FP8DYN-CFG",
+        "nemotron-3-ultra-RH-FP8DYN-TREE",
+        "nemotron-3-ultra-RH-FP8DYN-HEADERS"
+      ],
+      "qualification_status": "configuration and all 225 headers inspected; not an NVIDIA artifact; not loaded on B300",
+      "weight_tensors_inspected": false,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "0d08e59f6a3b4512f4694cb9780bdf667c2078e8",
+        "matches_retained_pin": true,
+        "current_head": "0d08e59f6a3b4512f4694cb9780bdf667c2078e8",
+        "source_ids": [
+          "nemotron-3-ultra-RH-FP8DYN-TREE",
+          "nemotron-3-ultra-RH-FP8DYN-CARD"
+        ],
+        "scope": "Hub head, README, config.json, tree and headers checked. No weight payload or inference run."
+      },
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-dynamic",
+        "revision": "0d08e59f6a3b4512f4694cb9780bdf667c2078e8",
+        "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/additional/RedHatAI--NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-dynamic/README.md",
+        "source_id": "nemotron-3-ultra-RH-FP8DYN-CARD",
+        "sha256": "f0f8b66ab91501b62a728f03fc6fb9ea559f6ffc632f4fbb603f6609738dc15c",
+        "retrieved_at": "2026-12-11T09:39:46Z"
+      }
+    },
+    {
+      "model_key": "nemotron-3-ultra-550b-a55b",
+      "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-block",
+      "revision": "75b691c14f99b51a8018e62ffff43b2c36a4582e",
+      "role": "third-party FP8 repository whose weights, index and config.json are identical to FP8-dynamic (README claims per-block quantization)",
+      "source_ids": [
+        "nemotron-3-ultra-RH-FP8BLOCK-CARD",
+        "nemotron-3-ultra-RH-FP8BLOCK-TREE"
+      ],
+      "qualification_status": "tree compared object by object with FP8-dynamic; README contradicts the stored per-channel scales; not loaded on B300",
+      "weight_tensors_inspected": false,
+      "tested_on_target": false,
+      "latest_identity_recheck": {
+        "checked_on": "2026-12-11",
+        "revision": "75b691c14f99b51a8018e62ffff43b2c36a4582e",
+        "matches_retained_pin": true,
+        "current_head": "75b691c14f99b51a8018e62ffff43b2c36a4582e",
+        "source_ids": [
+          "nemotron-3-ultra-RH-FP8BLOCK-TREE",
+          "nemotron-3-ultra-RH-FP8BLOCK-CARD"
+        ],
+        "scope": "Hub head, README and tree checked. No weight payload or inference run."
+      },
+      "huggingface_readme": {
+        "hf_id": "RedHatAI/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-block",
+        "revision": "75b691c14f99b51a8018e62ffff43b2c36a4582e",
+        "path": "companies/nvidia/nemotron-3-ultra-550b-a55b/huggingface/additional/RedHatAI--NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8-block/README.md",
+        "source_id": "nemotron-3-ultra-RH-FP8BLOCK-CARD",
+        "sha256": "c424e77a227e38429661377c338afb48aef431cf312578a0fece3fda439eef24",
+        "retrieved_at": "2026-12-11T09:39:46Z"
+      }
     }
   ],
   "attention_library_observations": [
@@ -7936,5 +8824,751 @@
       "changes": "Terminal-Bench 4.1 replaces Terminal-Bench 4.0 (updated verifiers) and FrontierCode-AA 2.0 regraded with Cognition's updated trajectory scanner and LLM judge review."
     },
     "hf_new_model_heads_unchanged_at_reverify": true
+  },
+  "academy_vision_and_graph_inference": {
+    "observed_at": "2026-12-10T23:32:17+00:00",
+    "scope": "Identities for the French lessons on vision pretraining and graph inference. The paper ablations are author-reported. The interactive labs use constructed inputs and graph assignments. Only the educational ONNX graph was executed with the CPU provider on macOS arm64.",
+    "vision_references": [
+      {
+        "paper_source": "ACA-SSL-MAE",
+        "implementation_source": "ACA-SSL-MAE-CODE",
+        "implementation_revision": "efb2a8062c206524e35e47d04501ed4f544c0ae8",
+        "example_checkpoint": "facebook/vit-mae-base",
+        "revision": "25b184bea5538bf5c4c852c79d221195fdd2778d",
+        "model_card_url": "https://huggingface.co/facebook/vit-mae-base/blob/25b184bea5538bf5c4c852c79d221195fdd2778d/README.md"
+      },
+      {
+        "paper_source": "ACA-SSL-DINOV2",
+        "implementation_source": "ACA-SSL-DINOV2-CODE",
+        "implementation_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "example_checkpoint": "facebook/dinov2-base",
+        "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+        "model_card_url": "https://huggingface.co/facebook/dinov2-base/blob/f9e44c814b77203eaa57a6bdbbd535f21ede1415/README.md"
+      },
+      {
+        "paper_source": "ACA-SSL-DINOV3",
+        "implementation_source": "ACA-SSL-DINOV3-CODE",
+        "implementation_revision": "6876159a11b4df116f30f667f8c9888617df0751",
+        "example_checkpoint": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "revision": "5931719e67bbdb9737e363e781fb0c67687896bc",
+        "model_card_url": "https://huggingface.co/facebook/dinov3-vitb16-pretrain-lvd1689m/blob/5931719e67bbdb9737e363e781fb0c67687896bc/README.md"
+      }
+    ],
+    "execution_references": {
+      "onnx_ir": "ACA-ONNX-IR",
+      "onnxruntime_documentation_revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "nvidia_tensorrt_documentation": "11.5.0",
+      "intel_openvino_documentation": "2026",
+      "cpu_example": {
+        "model": "Constructed MatMul, Add, Relu graph; ONNX IR 8, default domain opset 17",
+        "input": "FP32 x = [[2, -1]]",
+        "output": "FP32 y = [[0, 4]]",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxruntime_source_tag_commit": "fab30a46491a40f5e4c968b80e8a59acbbb91b53",
+        "python": "3.12.13",
+        "platform": "macOS arm64",
+        "provider": "CPUExecutionProvider",
+        "profile_node_events": {
+          "ORT_DISABLE_ALL": [
+            "MatMul",
+            "Add",
+            "Relu"
+          ],
+          "ORT_ENABLE_ALL": [
+            "FusedGemm"
+          ]
+        }
+      },
+      "openvino_plugin": {
+        "source_id": "ACA-ORT-OPENVINO-PLUGIN",
+        "release": "v1.8.1",
+        "commit": "73acd09bd2ae2bb778d94dae447479546db8abdf"
+      }
+    }
+  },
+  "mi355x_serving_references": {
+    "reviewed_on": "2026-12-11",
+    "scope": "Public metadata, configuration and source inspection. No local GPU qualification.",
+    "engines": {
+      "v": {
+        "stable": "v0.35.0",
+        "default_branch_head": "61fffbc9c81d802c8c0b61cc647f5291e6f59f5f",
+        "latest_release_list_entry": "v0.35.0",
+        "source_ids": [
+          "V034-LATEST",
+          "V034-MAIN",
+          "MI355-V-RELEASES"
+        ]
+      },
+      "s": {
+        "stable": "v1.0.0",
+        "default_branch_head": "349b33f8eb4e7c6f72157fb9fee7124bc6f6b419",
+        "latest_release_list_entry": "v1.0.0",
+        "source_ids": [
+          "muse-glimmer-30b-S-LATEST",
+          "TOPR-S-HEAD",
+          "MI355-S-RELEASES"
+        ]
+      },
+      "ks": {
+        "stable": "v0.21.0",
+        "default_branch_head": "28dda6440bb3c3a0ae1ebd474d92a5067507a578",
+        "latest_release_list_entry": "v0.22.0-rc1",
+        "source_ids": [
+          "KS20-RELEASE",
+          "KS20-MASTER-REF",
+          "MI355-KS-RELEASES"
+        ]
+      }
+    },
+    "images": {
+      "v": {
+        "tag": "vllm/vllm-openai-rocm:v0.35.0",
+        "linux_amd64_digest": "sha256:f31ea27127652b73551196363a2f25b6622f4415b63a9f004e23da0063c1ee5c",
+        "source_id": "MI355-OCI-V"
+      },
+      "s": {
+        "tag": "lmsysorg/sglang:v1.0.0-rocm10-mi35x",
+        "linux_amd64_digest": "sha256:d7a39c6a632637e2a058ee96125deda3bc2972596bb2639cc0d101f68f3b366e",
+        "source_id": "MI355-OCI-S"
+      },
+      "s-ds": {
+        "tag": "lmsysorg/sglang-rocm:v0.5.23-rocm10-mi35x-20261111",
+        "linux_amd64_digest": "sha256:190c60d49255f084121606f63728265c27dfd98acbfa3eb4996928c128b57a1c",
+        "source_id": "MI355-OCI-S-DS"
+      },
+      "s-kimi": {
+        "tag": "lmsysorg/sglang:dev-kimi-k31-pro-mi35x",
+        "linux_amd64_digest": "sha256:661746c203216c47834f9fde19ba6b95a05432f002a4f89128b6b5581e00aaec",
+        "source_id": "MI355-OCI-S-KIMI"
+      },
+      "v-q4": {
+        "tag": "vllm/vllm-openai-rocm:qwen4",
+        "linux_amd64_digest": "sha256:f0b1907a237ba8c7b62e537297ed8944944cb94c97496500107182318c57ad5a",
+        "source_id": "MI355-OCI-V-Q4"
+      },
+      "s-q4": {
+        "tag": "lmsysorg/sglang-rocm:v0.5.23-rocm10-mi35x-Qwen4",
+        "linux_amd64_digest": "sha256:13d190d037b72a0e85e65f80b2b2ae81c0d54419338900186432be0bb85c7642",
+        "source_id": "MI355-OCI-S-Q4"
+      },
+      "atom": {
+        "tag": "rocm/atom-dev:latest",
+        "linux_amd64_digest": "sha256:b1dba76e168983ee538bb6aecd7275efdc020dc33638750b3f577c64321bd788",
+        "source_id": "MI355-OCI-ATOM"
+      },
+      "v-atom": {
+        "tag": "rocm/atom-dev:vllm-latest",
+        "linux_amd64_digest": "sha256:367c0076d0f468616e4faf3bc10dc2ccee85534d34349ebc9aa51f407b30027d",
+        "source_id": "MI355-OCI-V-ATOM"
+      },
+      "atom-q4": {
+        "tag": "rocm/atom-dev:qwen4-35b-a3b-20261204",
+        "linux_amd64_digest": "sha256:40baf55ee017d2b291544297db1044982df94066142c093596f62d91fc0c25ea",
+        "source_id": "MI355-OCI-ATOM-Q4"
+      },
+      "v-ml4": {
+        "tag": "vllm/vllm-openai-rocm:mistral-large-4",
+        "linux_amd64_digest": "sha256:4a898441e2b59c38be9c88e4f20bfc1320ac7bb53e5df093bea45ecfefa01326",
+        "source_id": "MI355-OCI-V-ML4"
+      },
+      "max": {
+        "tag": "modular/max-amd:26.8.0.dev2026121017",
+        "linux_amd64_digest": "sha256:88cabf6d16021fe88ac5427ac297c860cc613672133c495b2ede09e9ef6a8125",
+        "source_id": "MI355-OCI-MAX"
+      }
+    },
+    "models": {
+      "q27": {
+        "hf_id": "Qwen/Qwen3.8-27B-FP8",
+        "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+        "observed_head": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+        "full_repo_bytes": 30890041705,
+        "architecture": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "config_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc",
+        "card_sha256": "a247d876f5398eed9ae898f32a984083552de57237b5e20714657e1675e26d2e",
+        "source_ids": [
+          "MI355-HUB-Q27",
+          "MI355-CARD-Q27",
+          "MI355-CONFIG-Q27"
+        ]
+      },
+      "q27-rh": {
+        "hf_id": "RedHatAI/Qwen3.8-27B-MXFP4",
+        "revision": "827157c687e48f7b7e69002465cad08a7ad6b7e9",
+        "observed_head": "827157c687e48f7b7e69002465cad08a7ad6b7e9",
+        "full_repo_bytes": 19855910133,
+        "architecture": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "config_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c",
+        "card_sha256": "0a7db21def54fcab85b1d33daaf9b9bb4dfa8066f9db35072b8ab00c2bde6fed",
+        "source_ids": [
+          "MI355-HUB-Q27-RH",
+          "MI355-CARD-Q27-RH",
+          "MI355-CONFIG-Q27-RH"
+        ]
+      },
+      "gem": {
+        "hf_id": "google/gemma-4-31B-it",
+        "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "observed_head": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "full_repo_bytes": 62578686256,
+        "architecture": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "card_sha256": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b",
+        "source_ids": [
+          "MI355-HUB-GEM",
+          "gemma-4-31b-it-CARD",
+          "TOPM-GEMMA-BASE-CFG"
+        ]
+      },
+      "gem-red": {
+        "hf_id": "RedHatAI/gemma-4-31B-it",
+        "revision": "5c938b552ab24cfe30e4247108fcb407a781b9a6",
+        "observed_head": "5c938b552ab24cfe30e4247108fcb407a781b9a6",
+        "full_repo_bytes": 62578684841,
+        "architecture": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "card_sha256": "b608cd4c8b4de4c1f069242e08f803846f84afbaef0cc627e38eda4ada7af870",
+        "source_ids": [
+          "MI355-HUB-GEM-RED",
+          "MI355-CARD-GEM-RED",
+          "MI355-CONFIG-GEM-RED"
+        ]
+      },
+      "gem-rh": {
+        "hf_id": "RedHatAI/gemma-4-31B-it-FP8-block",
+        "revision": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+        "observed_head": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+        "full_repo_bytes": 33295638004,
+        "architecture": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "config_sha256": "f83680dca1680f7dcc507bc801549a99f5b4346aa3fdf2a48b549b782a8ca999",
+        "card_sha256": "4c9e4e3440cd22cb702d5f638bb595ffe6437fbe4bd84cd7208390bb51c17c99",
+        "source_ids": [
+          "MI355-HUB-GEM-RH",
+          "MI355-CARD-GEM-RH",
+          "MI355-CONFIG-GEM-RH"
+        ]
+      },
+      "gem-dyn": {
+        "hf_id": "RedHatAI/gemma-4-31B-it-FP8-dynamic",
+        "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+        "observed_head": "260f2143947c491ee6c2885706df5564d80473b7",
+        "full_repo_bytes": 33300479336,
+        "architecture": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "config_sha256": "ffc8a810f1d2e11dfd90756582ca5dee820e4f535ddf4423ec6d2c03256fc321",
+        "card_sha256": "61792c089e54f8ff500567b0ce1a6bafb499546319ef3c3d176c4db091aee6c9",
+        "source_ids": [
+          "MI355-HUB-GEM-DYN",
+          "gemma-4-31b-it-FP8DYN",
+          "gemma-4-31b-it-FP8DYN-CFG"
+        ]
+      },
+      "ds": {
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "observed_head": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "full_repo_bytes": 510311062017,
+        "architecture": [
+          "DeepseekV41ForCausalLM"
+        ],
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "card_sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a",
+        "source_ids": [
+          "MI355-HUB-DS",
+          "MI355-CARD-DS",
+          "MI355-CONFIG-DS"
+        ]
+      },
+      "flash": {
+        "hf_id": "RedHatAI/GLM-5.3-Flash",
+        "revision": "bfdaec046373aa7ef8056fd44d9206da8fe5cd09",
+        "observed_head": "bfdaec046373aa7ef8056fd44d9206da8fe5cd09",
+        "full_repo_bytes": 328366173528,
+        "architecture": [
+          "Glm5NextForConditionalGeneration"
+        ],
+        "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "card_sha256": "7d6163aa9c0511235c53d058204eab322729bafefb409c2dea4ff70a7ffb9975",
+        "source_ids": [
+          "MI355-HUB-FLASH",
+          "MI355-CARD-FLASH",
+          "MI355-CONFIG-FLASH"
+        ]
+      },
+      "flash-z": {
+        "hf_id": "zai-org/GLM-5.3-Flash",
+        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "observed_head": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "full_repo_bytes": 328366173639,
+        "architecture": [
+          "Glm5NextForConditionalGeneration"
+        ],
+        "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "card_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
+        "source_ids": [
+          "MI355-HUB-FLASH-Z",
+          "glm-5.3-flash-CARD",
+          "glm-5.3-flash-CFG"
+        ]
+      },
+      "flash-amd": {
+        "hf_id": "amd/GLM-5.3-Flash-Quark-MXFP4",
+        "revision": "fc676278b68ba33f6b4724be286af9d7f6c814c2",
+        "observed_head": "b5688f25491202978c19c4d036eef579f61bbe07",
+        "full_repo_bytes": 185107694648,
+        "architecture": [
+          "Glm5NextForConditionalGeneration"
+        ],
+        "config_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
+        "card_sha256": "19cf6dbdaecf39730f63cfa96fb3d8cb95091757879ead45c06e89447263de9c",
+        "source_ids": [
+          "MI355-HUB-FLASH-AMD",
+          "MI355-CARD-FLASH-AMD",
+          "MI355-CONFIG-FLASH-AMD"
+        ],
+        "head_difference": "README.md only by relative file name, size and Hub object ID."
+      },
+      "glm": {
+        "hf_id": "RedHatAI/GLM-5.3",
+        "revision": "221286e748713369a22e6ce847d7453bc68a12be",
+        "observed_head": "221286e748713369a22e6ce847d7453bc68a12be",
+        "full_repo_bytes": 755663689340,
+        "architecture": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "card_sha256": "aae553be847cdec1135d5f086f9ed98b2fcf4842c60594eee7c57718cb51eece",
+        "source_ids": [
+          "MI355-HUB-GLM",
+          "MI355-CARD-GLM",
+          "MI355-CONFIG-GLM"
+        ]
+      },
+      "glm-z": {
+        "hf_id": "zai-org/GLM-5.3",
+        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "observed_head": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "full_repo_bytes": 755663689302,
+        "architecture": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "card_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
+        "source_ids": [
+          "MI355-HUB-GLM-Z",
+          "TOPG-GLM-CARD",
+          "glm-5.3-CFG"
+        ]
+      },
+      "glm-amd": {
+        "hf_id": "amd/GLM-5.3-Quark-MXFP4-AttnFP8",
+        "revision": "3710dfe1d0df5f6f001f2fa173db57ab7b8755aa",
+        "observed_head": "3710dfe1d0df5f6f001f2fa173db57ab7b8755aa",
+        "full_repo_bytes": 409552741216,
+        "architecture": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "config_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
+        "card_sha256": "0668f6d6da3583561e05bd5a220732b1cb84b96c26eed2aa954206471ff3d821",
+        "source_ids": [
+          "MI355-HUB-GLM-AMD",
+          "MI355-CARD-GLM-AMD",
+          "MI355-CONFIG-GLM-AMD"
+        ]
+      },
+      "next": {
+        "hf_id": "Qwen/Qwen3.8-Flash-Next-FP8",
+        "revision": "7fb48d708ca6cd8eeed8f4db0433be18af96984f",
+        "observed_head": "7fb48d708ca6cd8eeed8f4db0433be18af96984f",
+        "full_repo_bytes": 185563775685,
+        "architecture": [
+          "Qwen4ExpForConditionalGeneration"
+        ],
+        "config_sha256": "c22eb0a053eed62e18f0184d3ca62d3798f208c3e00b9feee939fc3dbacdc8ca",
+        "card_sha256": "3c5fcfaf37c4415dbabdbd25eaa7a17ed42f8e63fead97b8644053b1d60ea43f",
+        "source_ids": [
+          "MI355-HUB-NEXT",
+          "MI355-CARD-NEXT",
+          "MI355-CONFIG-NEXT"
+        ]
+      },
+      "next-amd": {
+        "hf_id": "amd/Qwen3.8-Flash-Next-Quark-MXFP4",
+        "revision": "71ba1321dbf6330448e8b05851186d01e0c70c77",
+        "observed_head": "71ba1321dbf6330448e8b05851186d01e0c70c77",
+        "full_repo_bytes": 182295195606,
+        "architecture": [
+          "Qwen4ExpForConditionalGeneration"
+        ],
+        "config_sha256": "575c1cfc93affb7d77ff56208b68320672bf7d39b2fd35a60e0084cae701336c",
+        "card_sha256": "a8d1e0bf2742345855a928c16a95061f63a33529cf13f64534faecd255011345",
+        "source_ids": [
+          "MI355-HUB-NEXT-AMD",
+          "MI355-CARD-NEXT-AMD",
+          "MI355-CONFIG-NEXT-AMD"
+        ]
+      },
+      "q4": {
+        "hf_id": "Qwen/Qwen4-35B-A3B-FP8",
+        "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+        "observed_head": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+        "full_repo_bytes": 60201793218,
+        "architecture": [
+          "Qwen4MoeForConditionalGeneration"
+        ],
+        "config_sha256": "fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f",
+        "card_sha256": "0d324de58a8376448b1c65e13dc3a8032e1e1a31b45180d284053f6fb99b7727",
+        "source_ids": [
+          "MI355-HUB-Q4",
+          "qwen4-35b-a3b-FP8-CARD",
+          "qwen4-35b-a3b-FP8-CFG"
+        ]
+      },
+      "kimi": {
+        "hf_id": "moonshotai/Kimi-K3.1-Pro",
+        "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+        "observed_head": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+        "full_repo_bytes": 1561355967331,
+        "architecture": [
+          "KimiK31ForConditionalGeneration"
+        ],
+        "config_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+        "card_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
+        "source_ids": [
+          "MI355-HUB-KIMI",
+          "MI355-CARD-KIMI",
+          "MI355-CONFIG-KIMI"
+        ]
+      },
+      "mini": {
+        "hf_id": "RedHatAI/Inkling-2-Mini",
+        "revision": "f98b94b6845acc56d7070b2f0536de90d035affa",
+        "observed_head": "f98b94b6845acc56d7070b2f0536de90d035affa",
+        "full_repo_bytes": 20191643361,
+        "architecture": [
+          "Inkling2LoopForConditionalGeneration"
+        ],
+        "config_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+        "card_sha256": "ab4fbc79a26f57a4160eae83ff33f7ec5442f4a6cae21478fdda36b4a0c13592",
+        "source_ids": [
+          "MI355-HUB-MINI",
+          "inkling-2-mini-REDHAT-CARD",
+          "MI355-CONFIG-MINI"
+        ]
+      },
+      "mini-t": {
+        "hf_id": "thinkingmachines/Inkling-2-Mini",
+        "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "observed_head": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "full_repo_bytes": 20191645904,
+        "architecture": [
+          "Inkling2LoopForConditionalGeneration"
+        ],
+        "config_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+        "card_sha256": "275cf5967a1633d7dfd1d0891fb117999870ec6e7ac4e08cafbd65f022d7c610",
+        "source_ids": [
+          "MI355-HUB-MINI-T",
+          "inkling-2-mini-CARD",
+          "inkling-2-mini-CFG"
+        ]
+      },
+      "glm-rh": {
+        "hf_id": "RedHatAI/GLM-5.3-MXFP4",
+        "revision": "e99d41ff15d589966729a52556e53670e902a5d1",
+        "observed_head": "e99d41ff15d589966729a52556e53670e902a5d1",
+        "full_repo_bytes": 403368910456,
+        "architecture": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "config_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d",
+        "card_sha256": "4d5330a46b3834ff665f7d8af694ea255370a808b9c3e101b6ca6f3e79499d8f",
+        "source_ids": [
+          "MI355-HUB-GLM-RH",
+          "MI355-CARD-GLM-RH",
+          "MI355-CONFIG-GLM-RH"
+        ]
+      },
+      "q27-amd": {
+        "hf_id": "amd/Qwen3.8-27B-Quark-AWQ-MXFP4",
+        "revision": "93245f7c00f1a8964b66a97c6e02e2fd09080be4",
+        "observed_head": "93245f7c00f1a8964b66a97c6e02e2fd09080be4",
+        "full_repo_bytes": 19821150219,
+        "architecture": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "config_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e",
+        "card_sha256": "acfbd8c9a14c5b69fee7cedc38c05c509b9db9b9e4dc52ea508929edb17ddaaa",
+        "source_ids": [
+          "MI355-HUB-Q27-AMD",
+          "MI355-CARD-Q27-AMD",
+          "MI355-CONFIG-Q27-AMD"
+        ]
+      },
+      "ds-0909": {
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "observed_head": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "full_repo_bytes": 510313372827,
+        "architecture": [
+          "DeepseekV41ForCausalLM"
+        ],
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "card_sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
+        "source_ids": [
+          "MI355-HUB-DS-0909",
+          "MI355-CARD-DS-0909",
+          "deepseek-v4.1-flash-1017-V41-CFG"
+        ]
+      },
+      "ds-quark": {
+        "hf_id": "amd/DeepSeek-V4.1-Flash-Quark-MXFP4",
+        "revision": "49d59dac4847146bb83631950e3a30faf1fa4387",
+        "observed_head": "49d59dac4847146bb83631950e3a30faf1fa4387",
+        "full_repo_bytes": 509599895845,
+        "architecture": [
+          "DeepseekV41ForCausalLM"
+        ],
+        "config_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7",
+        "card_sha256": "ca67140b09eaf5f9c4f168dd09cb81b1bfbb770fc034b25a684c00616e575546",
+        "source_ids": [
+          "MI355-HUB-DS-QUARK",
+          "MI355-CARD-DS-QUARK",
+          "MI355-CONFIG-DS-QUARK"
+        ]
+      },
+      "gpt": {
+        "hf_id": "openai/gpt-oss-120b",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "observed_head": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "full_repo_bytes": 195764040609,
+        "architecture": [
+          "GptOssForCausalLM"
+        ],
+        "config_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+        "card_sha256": "92b0408cf5dce04e4c5e4e5f2be0361da710d3650baefd7d7519badd1c687919",
+        "source_ids": [
+          "MI355-HUB-GPT",
+          "MI355-CARD-GPT",
+          "MI355-CONFIG-GPT"
+        ]
+      },
+      "ms4": {
+        "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+        "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "observed_head": "7ecb947bde3885a67436a956c76681660eb32456",
+        "full_repo_bytes": 241889514561,
+        "architecture": [
+          "Mistral3ForConditionalGeneration"
+        ],
+        "config_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+        "card_sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+        "source_ids": [
+          "MI355-TREE-MS4",
+          "MI355-MS4-CONFIG",
+          "MI355-MS4-CARD"
+        ]
+      },
+      "mm35": {
+        "hf_id": "mistralai/Mistral-Medium-3.5-128B",
+        "revision": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "observed_head": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "full_repo_bytes": 267248067564,
+        "architecture": [
+          "Mistral3ForConditionalGeneration"
+        ],
+        "config_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
+        "card_sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465",
+        "source_ids": [
+          "MI355-TREE-MM35",
+          "MI355-MM35-CONFIG",
+          "MI355-MM35-CARD"
+        ]
+      },
+      "ml4": {
+        "hf_id": "mistralai/Mistral-Large-4-1T-A52B",
+        "revision": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "observed_head": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "full_repo_bytes": 1060618653435,
+        "architecture": [
+          "MistralLarge4ForConditionalGeneration"
+        ],
+        "config_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+        "card_sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c",
+        "source_ids": [
+          "MI355-TREE-ML4",
+          "MI355-ML4-CONFIG",
+          "MI355-ML4-CARD"
+        ]
+      },
+      "ml4-quark": {
+        "hf_id": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4",
+        "revision": "793c850b6b8104a5c65ae86a28fb8e7fb877b975",
+        "observed_head": "793c850b6b8104a5c65ae86a28fb8e7fb877b975",
+        "full_repo_bytes": 577934674898,
+        "architecture": null,
+        "config_sha256": "76c389e073353bc40718d3e23b92a2d3c24c04841d9147fa1dea6d319d0a87e0",
+        "card_sha256": "dec6af3ffef3e5eca4c676aadfeb2169612108ab8fa7888a13f5d4b1000fa2f4",
+        "source_ids": [
+          "MI355-TREE-ML4-QUARK",
+          "MI355-ML4-QUARK-CONFIG",
+          "MI355-ML4-QUARK-CARD"
+        ]
+      },
+      "ms31": {
+        "hf_id": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+        "revision": "6422280d08bb8453a133c022ef110d6fdef41559",
+        "observed_head": "6422280d08bb8453a133c022ef110d6fdef41559",
+        "full_repo_bytes": 96077790239,
+        "architecture": [
+          "Mistral3ForConditionalGeneration"
+        ],
+        "config_sha256": "ce3ec410cac74da358f786c574b73b6624c50c8bb876bcb628f06500fe07adcc",
+        "card_sha256": "68effd5695d7053fa8153feedaaae529ce10bd6481f86dad76374a59de3592e6",
+        "source_ids": [
+          "MI355-TREE-MS31",
+          "MI355-MS31-CONFIG",
+          "MI355-MS31-CARD"
+        ]
+      }
+    },
+    "development_channels": {
+      "vllm_rocm101_wheel_commit": "b94097132064dde40977bb3fd8d4dc211c30f623",
+      "sglang_sampled_mi35x_builds": [
+        "v1.0.0-rocm724-mi35x-20261210",
+        "v1.0.0-rocm720-mi35x-20261210"
+      ],
+      "source_ids": [
+        "MI355-NIGHTLY-V",
+        "MI355-NIGHTLY-S"
+      ]
+    },
+    "hardware_source_id": "AAC-MI355X",
+    "checkpoint_comparisons": [
+      {
+        "keys": [
+          "gem",
+          "gem-red"
+        ],
+        "difference": [
+          "README.md",
+          "chat_template.jinja",
+          "tokenizer_config.json"
+        ]
+      },
+      {
+        "keys": [
+          "glm",
+          "glm-z"
+        ],
+        "difference": [
+          "README.md",
+          ".eval_results/agents-last-exam.yaml"
+        ]
+      },
+      {
+        "keys": [
+          "flash",
+          "flash-z"
+        ],
+        "difference": [
+          "README.md",
+          ".eval_results/agents-last-exam.yaml"
+        ]
+      }
+    ],
+    "comparison_method": "Compare path, byte count and Hub LFS SHA-256 or Git blob ID for every file. No local weight hash or GPU load.",
+    "recipe_source_ids": [
+      "MI355-RECIPE-S-Q27",
+      "MI355-RECIPE-V-Q27",
+      "MI355-RECIPE-S-DS",
+      "MI355-RECIPE-V-DS",
+      "MI355-RECIPE-V-GEM",
+      "MI355-RECIPE-S-GEM",
+      "MI355-RECIPE-V-FLASH",
+      "MI355-RECIPE-S-FLASH",
+      "MI355-RECIPE-V-GLM",
+      "MI355-RECIPE-S-GLM",
+      "MI355-RECIPE-S-NEXT",
+      "MI355-RECIPE-V-NEXT",
+      "MI355-RECIPE-V-Q4",
+      "D09-SGLANG-COOK-QWEN4-BENCH",
+      "MI355-RECIPE-V-KIMI",
+      "MI355-RECIPE-S-KIMI",
+      "MI355-RECIPE-V-MINI",
+      "MI355-RECIPE-KS-GPT",
+      "MI355-IX-RUN",
+      "MI355-V-SUPPORTED",
+      "MI355-FLASH-AMD-NOW",
+      "MI355-KERNEL-STABLE",
+      "MI355-IX-LANE",
+      "MI355-BACKLOG-MUSE-GLIMMER-30B",
+      "MI355-BACKLOG-MISTRAL-LARGE-4-1T-A52B",
+      "MI355-BACKLOG-MISTRAL-MEDIUM-3-5-128B",
+      "MI355-BACKLOG-MISTRAL-SMALL-4-119B-2603",
+      "MI355-BACKLOG-DEEPSEEK-V4-FLASH-VISION-EXP",
+      "MI355-BACKLOG-DEEPSEEK-V4-FLASH",
+      "MI355-BACKLOG-KIMI-K3",
+      "MI355-BACKLOG-NVIDIA-NEMOTRON-3-SUPER-120B-A12B-BF16",
+      "MI355-BACKLOG-NVIDIA-NEMOTRON-3-ULTRA-550B-A55B-BF16"
+    ],
+    "runtime_extensions": {
+      "atom_source_revision": "7ef49c05b8b2bfd5bdbc8bf6754c5a32dd536139",
+      "sglang_cookbook_revision": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+      "max_architecture_revision": "0f0d62da9d2f3c75bf7e7841d7909cdb281eb62d",
+      "model_source_ids": [
+        "MI355-ATOM-MODELS",
+        "MI355-ATOM-PLUGIN",
+        "MI355-ATOM-DS",
+        "MI355-ATOM-DS-PLUGIN",
+        "MI355-ATOM-DS-REPLAY",
+        "MI355-ATOM-NEXT",
+        "MI355-ATOM-FLASH",
+        "MI355-ATOM-KIMI",
+        "MI355-ATOM-KIMI-PLUGIN",
+        "MI355-ATOM-GLM-PLUGIN",
+        "MI355-ATOM-MINISTRAL",
+        "MI355-AMD-Q4-ATOM",
+        "MI355-AMD-Q27-MEGAKERNEL",
+        "MI355-Q27-MEGAKERNEL-BUILD",
+        "MI355-SG-MS4",
+        "MI355-SG-MM35",
+        "MI355-SG-ML4",
+        "MI355-MAX-MISTRAL31",
+        "MI355-MAX-GPU",
+        "MI355-LARGE4-TP4-PRESET"
+      ],
+      "scope": "Static identities and published model-specific recipes. Native ATOM and MAX are lab tracks. Plugin dispatch, full HBM residency, server behavior, accuracy and latency require target verification.",
+      "q27_megakernel_reproduction": {
+        "target": {
+          "repo": "Qwen/Qwen3.8-27B",
+          "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+          "source_id": "MI355-Q27-BLOG-TARGET"
+        },
+        "draft": {
+          "repo": "incoai/Qwen3.8-27B-DFlash2",
+          "revision": "015e795645c74b1a0eeef3b570031fb62e769bc5",
+          "source_id": "MI355-Q27-BLOG-DRAFT"
+        },
+        "script_revision": "352229d6d4a756cf58146bc5cb37519dd5d5aefd",
+        "source_ids": [
+          "MI355-Q27-BLOG-BUILD",
+          "MI355-Q27-BLOG-SCRIPT"
+        ],
+        "base_image": "rocm/pytorch@sha256:bbdaba66029f905321be3bbc95206a2d9a56a2bc5300877d146ad24d40db9a12"
+      }
+    }
   }
 }

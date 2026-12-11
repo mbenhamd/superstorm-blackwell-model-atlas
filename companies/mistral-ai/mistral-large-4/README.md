@@ -1,5 +1,7 @@
 # Mistral Large 4
 
+For MI355X, the TP4 vLLM controls distinguish publisher FP8 converted at load and the pre-quantized AMD Quark export. The specialized path also constrains activation format. [MI355X runtime evidence](../../../amd/inference/mi355x.md#mistral-sur-gfx950)
+
 **December 9, 2026 update.** **vLLM v0.35.0** (`4cc0dd4cb9`) remains the stable KServe path for Mistral Large 4 (FP8/NVFP4 target + embedded DSpark). Stable **SGLang v1.0.0** (`168f85b3a1`) still omits `mistral_large_4.py`, but SGLang **`main`** merged `MistralLarge4ForCausalLM` on December 7 via **PR `#47271`** (`1a44597600`, verified in `f0707d2d2e`). Under live **Artificial Analysis Intelligence Index v5.0.2**, Mistral Large 4 scores **26.125** (High, unchanged from v5.0.1) and **23.077** (Medium, v5.0.1 `23.128`). B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
 
 **November 20, 2026 review (prior baseline).** The official FP8 revision af26e786 and NVFP4 revision bb6d00fe are unchanged. The NVFP4 release recipe continues to attribute its GB300 comparison tables to 4359ec6, which still returned HTTP 404 from the public revision API on November 20. [November 20 engine and benchmark analysis](serving.md#november-20-release-and-benchmark-controls).

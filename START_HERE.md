@@ -1,8 +1,10 @@
 # Technical scope and repository navigation
 
-This atlas documents fourteen model families on an 8×NVIDIA B300 reference node, with vLLM or SGLang executing inference inside the required KServe platform. Analysis separates architecture, checkpoint representation, runtime implementation, hardware constraints and workload objectives. Recommendations require an explicit connection between those layers and supporting evidence.
+This atlas documents eighteen model families on an 8×NVIDIA B300 reference node, with vLLM or SGLang executing inference inside the required KServe platform. Analysis separates architecture, checkpoint representation, runtime implementation, hardware constraints and workload objectives. Recommendations require an explicit connection between those layers and supporting evidence.
 
 ## Retrieval map
+
+For AMD, start with the [MI355X model and recipe assessment](amd/inference/mi355x.md) and filter the configuration catalog on `hardware_platform == "amd-mi355x"`.
 
 For a guided reading in French, open [Superstorm Académie](frontend-academie/README.md). Its figures, layer maps, worked examples and paper notes refer to the same evidence registry as the technical reports.
 
@@ -12,7 +14,7 @@ For a guided reading in French, open [Superstorm Académie](frontend-academie/RE
 | Hardware | [B300 reference](hardware/B300-8GPU.md) | Capacity units, compute capability, interconnect and software compatibility |
 | AMD Accelerator Cloud | [MI355X platform guide](amd/README.md) | SSH and compute access, ROCm device visibility, AIM and vLLM profiles, and comparable inference measurements |
 | Model identity | [Model catalog](catalog/models.json), [family index](README.md#model-families) | Exact target/export/draft, architecture, revision and source IDs |
-| Model mechanisms | [Illustrated architectures for all fourteen models](reports/comparison.md#follow-one-more-token-through-two-models), then each family's `precision.md` and `serving.md` | Trace a query, identify its history or recurrent state, and distinguish the weights selected for its feed-forward computation. |
+| Model mechanisms | [Illustrated architectures for the fourteen December 9 models](reports/comparison.md#follow-one-more-token-through-two-models), then each family's `precision.md` and `serving.md` | Trace a query, identify its history or recurrent state, and distinguish the weights selected for its feed-forward computation. |
 | Cross-model analysis | [Comparison](reports/comparison.md), [memory accounting](reports/memory-math.md) | Component counts, cache/state scaling and placement assumptions |
 | GPU execution | [Precision and kernels](reports/precision-and-kernels.md), [attention and FA4](reports/attention-and-fa4.md) | Storage versus arithmetic precision, kernel dispatch and shape restrictions |
 | Routing and scheduling | [Follow one request to the GPU](frameworks/DECISION.md#from-the-service-endpoint-to-the-next-gpu-operation), [NVIDIA Dynamo](frameworks/dynamo/ARCHITECTURE.md) | Worker selection, per-iteration scheduling budgets, prefix reuse and the KV transfer required by a separate decode worker |
@@ -26,6 +28,8 @@ For a guided reading in French, open [Superstorm Académie](frontend-academie/RE
 | Definitions and corrections | [Glossary](GLOSSARY.md), [report review](reports/report-review.md) | Terminology, corrected claims and remaining discrepancies |
 
 Resolve each cited source ID through `sources[ID]` in `evidence/sources.json`. Catalogs support discovery; the cited primary artifact establishes what a claim actually supports. A historical configuration can retain an older source identity after a family report gains newer findings. For B300/vLLM v0.31, read `vllm_v031_b300_review` first, then filter configurations by `reference_scope`; [catalog interpretation and lookup examples](reports/configuration-reference.md#choosing-a-record-for-analysis) explain the distinction.
+
+**December 11, 2026 entry points.** Four families were added: [Nemotron 3 Super 120B A12B](companies/nvidia/nemotron-3-super-120b-a12b/README.md), [Nemotron 3 Ultra 550B A55B](companies/nvidia/nemotron-3-ultra-550b-a55b/README.md), [gpt-oss-120b](companies/openai/gpt-oss-120b/README.md) and [Mistral Small 4](companies/mistral-ai/mistral-small-4/README.md). Their records carry `latest_stable_review` against vLLM v0.35.0 and SGLang v1.0.0 like the other families. Each family's `sources.md` lists its pinned artifacts, and the [limits page](LIMITATIONS.md) lists what remains unverified.
 
 **December 9, 2026 entry points.** Read each model's `latest_stable_review` (and each configuration's `latest_release_recheck`) for the current **vLLM v0.35.0** (`4cc0dd4cb9`) and **SGLang v1.0.0** (`168f85b3a1`) assessments, and read the [December 9 engine and model refresh](reports/dec-2026-engine-and-model-refresh.md) for **KServe v0.21.0** (`v0.22.0-rc0` prerelease), **NVIDIA Dynamo v1.7.1**, **[Inkling 2 Mini](companies/thinking-machines/inkling-2-mini/README.md)**, **[Qwen4 35B A3B](companies/alibaba-qwen/qwen4-35b-a3b/README.md)**, and AA **v5.0.2** across all 26 tracked releases. That report distinguishes stable release tags from `main` commits, open PRs (`#55182`) and day-0 images, and flags SGLang v1.0.0's strict rejection of deprecated `0.5.x` CLI flags/env vars and vLLM v0.35.0's CUDA 13.2.1 baseline.
 

@@ -1,0 +1,56 @@
+# Mistral Small 4
+
+MI355X FP8 loader probes are available for vLLM and SGLang. Small 3.1 BF16 in MAX is a separate text-generation control. [MI355X runtime evidence](../../../amd/inference/mi355x.md#mistral-sur-gfx950)
+
+**December 11, 2026 addition.** Mistral AI published `mistralai/Mistral-Small-4-119B-2603` (Hub repository created 2026-01-23; pinned revision `7ecb947bde3885a67436a956c76681660eb32456`, last modified 2026-11-24) under Apache-2.0. Its text model (`text_config.model_type: "mistral4"`) is a 36-layer Mixture-of-Experts decoder with Multi-head Latent Attention (MLA): 128 routed experts with top-4 routing plus one shared expert in every layer. A 24-layer Pixtral vision encoder handles image input. The repository ships one static-FP8 checkpoint in two alternative serializations: Mistral-native `params.json` with `consolidated-*.safetensors` (`120,927,211,096` B) and Transformers `config.json` with `model-*.safetensors` (`120,922,973,936` B). The two sets total `241,850,185,032` B on disk, but only one set is loaded. Stable **vLLM v0.35.0** (`4cc0dd4cb9`) has no `mistral4` class. It auto-selects the Mistral-native files and rewrites the configuration to `PixtralForConditionalGeneration` around `MistralLarge3ForCausalLM`, a subclass of vLLM's `DeepseekV3ForCausalLM`. Stable **SGLang v1.0.0** (`168f85b3a1`) includes the Mistral Small 4 support merged in PR `#20708` and selects the Mistral path from the model path name. Official artifacts: an EAGLE draft (`mistralai/Mistral-Small-4-119B-2603-eagle`, `452014facb0b`) and an NVFP4 export (`mistralai/Mistral-Small-4-119B-2603-NVFP4`, `084d6258f872`). Red Hat redistributes both checkpoints with identical weight objects and publishes DSpark and DFlash drafters. Every deployment candidate assumes the mandatory KServe platform. No B300 execution exists. [Serving analysis](serving.md) · [Precision and variants](precision.md)
+
+**As of 2026-12-11.** 119.40B serialized parameters (118.97B text, 0.43B vision encoder and projector). Active per text token: about 6.10B derived from tensor shapes (6.63B if the input-embedding matrix is counted), against the publisher's "6.5B activated" and title "A6B". MLA latent cache: 320 elements per layer, 23,040 B per token at BF16. Context: the publisher states 256k (262,144); `config.json`, `params.json` and `generation_config.json` set 1,048,576.
+
+[Architecture](architecture.md) · [Precision and variants](precision.md) · [Serving decisions](serving.md) · [Sources](sources.md) · [Model catalog](../../../catalog/models.json)
+
+## Architecture and serving implications
+
+Mistral Small 4 differs from Mistral Small 3.2 in kind, not only in size. [`mistralai/Mistral-Small-3.2-24B-Instruct-2506`](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/tree/95a6d26c4bfb886c58daf9d3f7332c857cb27b43) (`95a6d26c4bfb`) is a dense 24B BF16 model with grouped-query attention (`text_config.model_type: "mistral"`, 40 layers, 32 query and 8 KV heads). It is the predecessor in the Small line, not a variant of this family. [mistral-small-4-SMALL32-CFG](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/raw/95a6d26c4bfb886c58daf9d3f7332c857cb27b43/config.json)
+
+In Mistral Small 4, routed-expert weights account for 115.96B of the 119.40B parameters (97.1 %). A decode step for one token reads attention, router, shared-expert and four routed-expert weights in each of 36 layers, plus the output head: about 6.65 GB of FP8/BF16 weight bytes. At large batch sizes nearly every expert is touched, and a step reads nearly all 120.9 GB. The MLA cache stores one 256-element compressed KV latent plus one 64-element decoupled RoPE key per layer and token. That cache is 25.6× smaller than a 32-head key/value cache of the same head sizes, and about 7.1× smaller than the 163,840 B per token of the dense predecessor Small 3.2 (40 layers × 8 KV heads × 128 × 2 × 2 B at BF16; derived from [mistral-small-4-SMALL32-CFG](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/raw/95a6d26c4bfb886c58daf9d3f7332c857cb27b43/config.json)). vLLM v0.35.0's MLA layer declares its cache as one KV head of 320 elements with `max_tp_shards=1` (`mla_attention.py` lines 505, 1728-1736). Unless decode context parallelism is enabled, every tensor-parallel rank therefore allocates the full latent cache (source inspection, not a measured allocation). The latent projection is also unsharded (`disable_tp=True`). [mistral-small-4-VLLM-MLA-COMMON](https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/model_executor/layers/attention/mla_attention.py) TP divides weights but not KV-cache bytes. On 8×B300 this favours many TP1 or TP2 replicas over TP8. Engine selection, precision and topology arithmetic: [architecture](architecture.md), [precision](precision.md), [serving](serving.md).
+
+## Practical identity
+
+| Property | Value |
+| --- | --- |
+| Exact base repository | `mistralai/Mistral-Small-4-119B-2603` |
+| Base revision pin | `7ecb947bde3885a67436a956c76681660eb32456` |
+| Architecture | `Mistral3ForConditionalGeneration` (HF files) / Mistral-native `params.json`; text `mistral4`: 36 MLA + MoE layers, 128 routed experts top-4 + 1 shared, Pixtral vision encoder |
+| Parameters | 119,401,327,168 serialized elements in the native set (Hub API: 119,401,317,376); active per token: publisher 6.5B, derived about 6.10B (6.63B with input embedding) |
+| Native precision | Static per-tensor FP8 E4M3 for text linear layers (weights and activations); BF16 router, norms, embedding, output head, vision encoder and projector |
+| Publisher context / positional limit | 262,144 tokens (card, vLLM recipe, SGLang cookbook) / 1,048,576 (`max_position_embeddings`, YaRN factor 128 × 8,192) |
+| Initial TP candidates | KServe vLLM v0.35.0 TP2 (publisher and vLLM recipe control) and TP1 (SGLang cookbook B300 row), both FP8; official NVFP4 TP1; EAGLE `k=3` after a target-only control |
+| License scope | Apache-2.0 (card front matter and body; Hub API `license: apache-2.0`; the repository has no LICENSE file) |
+| Verification level | Card, `config.json`, `params.json`, both safetensors indexes, every safetensors header and selected scale values checked at the pin on 2026-12-11 UTC. vLLM v0.35.0 and SGLang v1.0.0 sources inspected. No weight load or B300 execution |
+| AA Intelligence Index | v5.0.2, captured 2026-12-11: Mistral Small 4 (Reasoning) 4.297; Mistral Small 4 (Non-reasoning) not scored (no non-null v5 component values). AA endpoint results, not tied to this revision, precision or engine. [AA record](../../../catalog/aa-intelligence-index.json) (source ID `mistral-small-4-AA-V502`) |
+
+## The most important unresolved checks
+
+- **Attention backend on B300 (SM103).** The publisher's FP8 command passes `--attention-backend FLASH_ATTN_MLA`. vLLM v0.35.0 limits that backend to compute capability 9.x (Hopper), so the flag is invalid on B300. Without it, the SM10x priority list starts with `FLASHINFER_MLA`, whose FlashInfer 0.7.6.post1 shape table includes this model's smaller MLA dimensions (`kv_lora_rank 256`, `qk_rope 64`, `qk_nope 64`). Confirm the selected backend, decode correctness and CUDA-graph capture from engine logs on the target image.
+- **SGLang name-dependent configuration.** SGLang v1.0.0 detects Mistral-native format from the model path string (`mistral-small-4`) and detects the MLA EAGLE draft only if its path contains `eagle`. A KServe model mount path that lacks these substrings matches neither. Pass `--model-config-parser mistral --load-format mistral` explicitly: an explicit `--load-format mistral` selects `consolidated*.safetensors` regardless of the path name. Stage the draft under a directory name containing `eagle`. Without `--dtype`, a `params.json`-derived configuration has no dtype, and SGLang's `auto` rule then resolves to FP16. Pass `--dtype bfloat16`.
+- **Context above 262,144 tokens.** The configuration allows 1,048,576 positions, but the publisher states 256k. Serving beyond 262,144 is outside publisher-stated support and needs separate long-context quality evidence.
+- **EAGLE coverage.** The publisher and vLLM recipe cap the draft at `max_model_len 65536`. vLLM documents the draft `max_model_len` as "Used when testing the ability to skip speculation for some sequences". What happens above the cap was not traced. Measure acceptance and latency on target workloads and at contexts above 65,536 tokens before enabling it.
+- **NVFP4 accuracy and kernels.** The official NVFP4 export quantizes expert weights and activations to NVFP4 (W4A4), keeps attention in BF16 and publishes no accuracy table on its card. Verify kernel selection and task accuracy against the FP8 control.
+
+[Return to repository index](../../../README.md)
+
+## Hugging Face README snapshot
+
+The snapshots below were fetched on 2026-12-11 UTC at the listed immutable revisions. Original relative links, publisher benchmarks and launch commands retain their upstream scope.
+
+| Artifact | Local README | Pinned upstream README |
+| --- | --- | --- |
+| Publisher FP8 checkpoint: `mistralai/Mistral-Small-4-119B-2603` | [README](huggingface/README.md) | [7ecb947bde38](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/7ecb947bde3885a67436a956c76681660eb32456/README.md) |
+| Publisher NVFP4 export: `mistralai/Mistral-Small-4-119B-2603-NVFP4` | [README](huggingface/nvfp4/README.md) | [084d6258f872](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603-NVFP4/blob/084d6258f872f17ebb2e0cd77bed0f1d5c1c1a73/README.md) |
+| Redistribution with identical files except README: `RedHatAI/Mistral-Small-4-119B-2603` | [README](huggingface/redhat/README.md) | [c40904333af8](https://huggingface.co/RedHatAI/Mistral-Small-4-119B-2603/blob/c40904333af866e11f410f729d83e1035f248222/README.md) |
+| Redistribution with identical weights (README differs, `generation_config.json` added): `RedHatAI/Mistral-Small-4-119B-2603-NVFP4` | [README](huggingface/redhat-nvfp4/README.md) | [6b0ef4c746c5](https://huggingface.co/RedHatAI/Mistral-Small-4-119B-2603-NVFP4/blob/6b0ef4c746c5672817e6ac6f6a56cceae9af7195/README.md) |
+| Publisher EAGLE draft: `mistralai/Mistral-Small-4-119B-2603-eagle` | [README](huggingface/additional/mistralai--Mistral-Small-4-119B-2603-eagle/README.md) | [452014facb0b](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603-eagle/blob/452014facb0bf9f50076ac85507694cb11b38edf/README.md) |
+| Red Hat DSpark drafter: `RedHatAI/Mistral-Small-4-119B-2603-speculator.dspark` | [README](huggingface/additional/RedHatAI--Mistral-Small-4-119B-2603-speculator.dspark/README.md) | [1dcfc8a0c2ce](https://huggingface.co/RedHatAI/Mistral-Small-4-119B-2603-speculator.dspark/blob/1dcfc8a0c2cef296881de0b0752f383ae6d2a07f/README.md) |
+| Red Hat DFlash drafter: `RedHatAI/Mistral-Small-4-119B-2603.dflash` | [README](huggingface/additional/RedHatAI--Mistral-Small-4-119B-2603.dflash/README.md) | [71650b5580ab](https://huggingface.co/RedHatAI/Mistral-Small-4-119B-2603.dflash/blob/71650b5580abdc97a5e0bf0b02e93a9a4105d5de/README.md) |
+
+Revisions, retrieval times and SHA-256 values (base README `243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996`) are recorded in [sources.json](../../../evidence/sources.json) and the [model catalog](../../../catalog/models.json).

@@ -46,7 +46,7 @@ DSA adds an indexer forward pass, top-2048 selection and sparse MLA kernels. The
 
 ## vLLM elements to use on 8×B300
 
-The table records the November 6 development recipes. The [November 20 review](#november-20-engine-and-benchmark-review) updates release eligibility, main integration and the default vLLM draft.
+The table records the November 6 development recipes. The [November 20 review](#november-20-engine-and-benchmark-review-historical-superseded-by-december-9-graduation-into-vllm-v0350-and-sglang-v100) updates release eligibility, main integration and the default vLLM draft.
 
 All rows require the K3.1 development build; none is in v0.32.0 or v0.33.0. Commands come from the vLLM project recipe (source `recipes/models/moonshotai/Kimi-K3.1-Pro.yaml` in vllm-project/vllm at `e740bad`; Moonshot's card links it) rendered for `hardware=b300` (page updated 2026-11-05).
 
@@ -67,7 +67,7 @@ The recipe's MI355X AgentX preset uses `rejection_sample_method: synthetic` with
 
 ## SGLang elements to use on 8×B300
 
-The table records the November 6 development recipes. The [November 20 review](#november-20-engine-and-benchmark-review) updates release eligibility, main integration and the default vLLM draft.
+The table records the November 6 development recipes. The [November 20 review](#november-20-engine-and-benchmark-review-historical-superseded-by-december-9-graduation-into-vllm-v0350-and-sglang-v100) updates release eligibility, main integration and the default vLLM draft.
 
 The cookbook generator marks both B300 Unified cells "Final Verification In Progress". Only the B300 Decode cells used in PD disaggregation are "Verified". Basic TP8 needs main at or after `61a3c7f2`. Plain DCP (no speculative decoding, PD or HiCache) needs main at or after `188cf7da`. DFLASH and PD, with or without DCP, need the day-0 branch or image. None of these commits is in v0.5.23.
 

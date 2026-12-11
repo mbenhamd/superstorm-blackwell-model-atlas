@@ -1,6 +1,6 @@
 # Kimi K3.1 Pro: sources
 
-The [November 20 precision review](precision.md#november-20-export-contracts) links each newly scoped export’s immutable card, configuration and tensor index. The [serving review](serving.md#november-20-engine-and-benchmark-review) links the inspected recipe sources. Full hashes and retrieval times are recorded in the [source registry](../../../evidence/sources.json).
+The [November 20 precision review](precision.md#november-20-export-contracts) links each newly scoped export’s immutable card, configuration and tensor index. The [serving review](serving.md#november-20-engine-and-benchmark-review-historical-superseded-by-december-9-graduation-into-vllm-v0350-and-sglang-v100) links the inspected recipe sources. Full hashes and retrieval times are recorded in the [source registry](../../../evidence/sources.json).
 
 **November 6, 2026 initial review.** All model artifacts are pinned to immutable Hugging Face revisions. Mutable recipe, cookbook, blog, PR and registry observations carry retrieval timestamps and response hashes in the single [source registry](../../../evidence/sources.json). [Local README snapshots](README.md#hugging-face-readme-snapshots) are byte-identical to the pinned upstream cards.
 
@@ -29,6 +29,7 @@ The [November 20 precision review](precision.md#november-20-export-contracts) li
 | `kimi-k3.1-pro-DRAFT`, `kimi-k3.1-pro-DRAFT-CFG` | [Inferact DSpark preview card](https://huggingface.co/Inferact/Kimi-K3.1-Pro-DSpark-preview/blob/6a2ef20a05efe88aabbf9ecaa12d020c3b0edf94/README.md), [config](https://huggingface.co/Inferact/Kimi-K3.1-Pro-DSpark-preview/raw/6a2ef20a05efe88aabbf9ecaa12d020c3b0edf94/config.json) | vLLM recipe draft; author acceptance only. |
 | `kimi-k3.1-pro-DFLASH2`, `kimi-k3.1-pro-DFLASH2-CFG` | [RadixArk DFlash2 preview card](https://huggingface.co/RadixArk/Kimi-K3.1-Dflash2-Preview/blob/ea257b38a8ee755b65287bb8ccd0938b519ce26b/README.md), [config](https://huggingface.co/RadixArk/Kimi-K3.1-Dflash2-Preview/raw/ea257b38a8ee755b65287bb8ccd0938b519ce26b/config.json) | SGLang cookbook draft; author 8×B300 acceptance; unpublished base revision. |
 | `kimi-k3.1-pro-DRAFT-LITHOS`, `kimi-k3.1-pro-DRAFT-LITHOS-CFG` | [LithosAI DSpark card](https://huggingface.co/LithosAI/Kimi-K3.1-Pro-DSpark/blob/d791d217d1cc679e07877721761bfcc09d70d514/README.md), [config](https://huggingface.co/LithosAI/Kimi-K3.1-Pro-DSpark/raw/d791d217d1cc679e07877721761bfcc09d70d514/config.json) | Third-party; internally inconsistent block size. |
+| `D11-REDHATAI-KIMI-K31-PRO-DSPARK-RECHECK` | [Red Hat DSpark tree at `85e6bc6c2db3`](https://huggingface.co/api/models/RedHatAI/Kimi-K3.1-Pro-DSpark/tree/85e6bc6c2db3cbece1c2ab093c285f00c2fc4b70?recursive=true&expand=false) | December 11 head recheck: README-only change; weights and configuration identical to the retained pin and to the Inferact publication. |
 
 ## Engine evidence
 
