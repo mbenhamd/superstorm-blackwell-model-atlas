@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "upstreams": [
     {
       "key": "vllm",
@@ -7936,5 +7936,67 @@
       "changes": "Terminal-Bench 4.1 replaces Terminal-Bench 4.0 (updated verifiers) and FrontierCode-AA 2.0 regraded with Cognition's updated trajectory scanner and LLM judge review."
     },
     "hf_new_model_heads_unchanged_at_reverify": true
+  },
+  "academy_vision_and_graph_inference": {
+    "observed_at": "2026-12-10T23:32:17+00:00",
+    "scope": "Identities for the French lessons on vision pretraining and graph inference. The paper ablations are author-reported. The interactive labs use constructed inputs and graph assignments. Only the educational ONNX graph was executed with the CPU provider on macOS arm64.",
+    "vision_references": [
+      {
+        "paper_source": "ACA-SSL-MAE",
+        "implementation_source": "ACA-SSL-MAE-CODE",
+        "implementation_revision": "efb2a8062c206524e35e47d04501ed4f544c0ae8",
+        "example_checkpoint": "facebook/vit-mae-base",
+        "revision": "25b184bea5538bf5c4c852c79d221195fdd2778d",
+        "model_card_url": "https://huggingface.co/facebook/vit-mae-base/blob/25b184bea5538bf5c4c852c79d221195fdd2778d/README.md"
+      },
+      {
+        "paper_source": "ACA-SSL-DINOV2",
+        "implementation_source": "ACA-SSL-DINOV2-CODE",
+        "implementation_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "example_checkpoint": "facebook/dinov2-base",
+        "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+        "model_card_url": "https://huggingface.co/facebook/dinov2-base/blob/f9e44c814b77203eaa57a6bdbbd535f21ede1415/README.md"
+      },
+      {
+        "paper_source": "ACA-SSL-DINOV3",
+        "implementation_source": "ACA-SSL-DINOV3-CODE",
+        "implementation_revision": "6876159a11b4df116f30f667f8c9888617df0751",
+        "example_checkpoint": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "revision": "5931719e67bbdb9737e363e781fb0c67687896bc",
+        "model_card_url": "https://huggingface.co/facebook/dinov3-vitb16-pretrain-lvd1689m/blob/5931719e67bbdb9737e363e781fb0c67687896bc/README.md"
+      }
+    ],
+    "execution_references": {
+      "onnx_ir": "ACA-ONNX-IR",
+      "onnxruntime_documentation_revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "nvidia_tensorrt_documentation": "11.5.0",
+      "intel_openvino_documentation": "2026",
+      "cpu_example": {
+        "model": "Constructed MatMul, Add, Relu graph; ONNX IR 8, default domain opset 17",
+        "input": "FP32 x = [[2, -1]]",
+        "output": "FP32 y = [[0, 4]]",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxruntime_source_tag_commit": "fab30a46491a40f5e4c968b80e8a59acbbb91b53",
+        "python": "3.12.13",
+        "platform": "macOS arm64",
+        "provider": "CPUExecutionProvider",
+        "profile_node_events": {
+          "ORT_DISABLE_ALL": [
+            "MatMul",
+            "Add",
+            "Relu"
+          ],
+          "ORT_ENABLE_ALL": [
+            "FusedGemm"
+          ]
+        }
+      },
+      "openvino_plugin": {
+        "source_id": "ACA-ORT-OPENVINO-PLUGIN",
+        "release": "v1.8.1",
+        "commit": "73acd09bd2ae2bb778d94dae447479546db8abdf"
+      }
+    }
   }
 }

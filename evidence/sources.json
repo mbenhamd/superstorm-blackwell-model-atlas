@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-10",
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources.",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO.",
   "sources": {
     "HW": {
       "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
@@ -36509,6 +36509,262 @@
       "accessed_on": "2026-12-10",
       "claim": "Pending and Running states, Service Terminal and workload-specific interactive endpoints.",
       "scope": "Published Plexus user workflow; queue and budget availability are account-specific."
+    },
+    "ACA-SSL-MAE": {
+      "url": "https://arxiv.org/abs/2111.06377v3",
+      "title": "Masked Autoencoders Are Scalable Vision Learners",
+      "kind": "research paper",
+      "revision": "arXiv:2111.06377v3",
+      "revision_date": "2021-12-19",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "5c53bd0d994437e8b9eb924d06fdbab96d1847925e60d0a72399bcd302055b8b",
+      "response_bytes": 42443,
+      "scope": "11 November 2021 initial deposit. Sections 3–4, Fig. 1/5 and Table 1 (physical pp. 1, 3–6). Masked-pixel objective, asymmetric encoder, ablations with fine-tuning and linear probing.",
+      "academy_dossier_pdf": {
+        "url": "https://arxiv.org/pdf/2111.06377v3",
+        "pages": 14,
+        "retrieved_at": "2026-12-10T23:30:05+00:00",
+        "response_bytes": 7445748,
+        "response_sha256": "1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b"
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "Sections 3–4 and Table 1d. Baseline uses raw pixel targets. Per-patch normalization is a separate ablation. The loss is masked."
+      }
+    },
+    "ACA-SSL-MAE-CODE": {
+      "url": "https://github.com/facebookresearch/mae/blob/efb2a8062c206524e35e47d04501ed4f544c0ae8/models_mae.py",
+      "title": "Masked Autoencoders Are Scalable Vision Learners · implementation by the authors",
+      "kind": "source code",
+      "revision": "efb2a8062c206524e35e47d04501ed4f544c0ae8",
+      "scope": "Random masking, restoration order in the decoder and mean squared error over removed patches.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "973c01f31fdf15febb5976baecd639b83a5cc011161af852e54ca68c6c2bafb4",
+      "response_bytes": 9742,
+      "capture": "Raw file at the linked commit.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "forward_encoder embeds before masking and appends the class token. forward_decoder predicts all patch positions, then forward_loss selects masked positions."
+      }
+    },
+    "ACA-SSL-DINOV2": {
+      "url": "https://arxiv.org/abs/2304.07193v2",
+      "title": "DINOv2: Learning Robust Visual Features without Supervision",
+      "kind": "research paper",
+      "revision": "arXiv:2304.07193v2",
+      "revision_date": "2024-02-02",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "e117c874b6cab31183ad0f6219412fd13964f8cb4445a0a5fe44ca32e22679e2",
+      "response_bytes": 45852,
+      "scope": "14 April 2023 initial deposit. Sections 3–4, 6.4 and Table 3 (physical pp. 4–6, 9). Curated data, image- and masked-patch-level targets, and ablations on ADE20K and image-level tasks.",
+      "academy_dossier_pdf": {
+        "url": "https://arxiv.org/pdf/2304.07193v2",
+        "pages": 32,
+        "retrieved_at": "2026-12-10T23:30:05+00:00",
+        "response_bytes": 8049044,
+        "response_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "Sections 4–5 and Table 3a/b (pp. 5–9). Separate global and same-view masked-patch objectives, Sinkhorn-Knopp batch balancing, versus fixed-teacher distillation for smaller models."
+      }
+    },
+    "ACA-SSL-DINOV2-CODE": {
+      "url": "https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/train/ssl_meta_arch.py",
+      "title": "DINOv2 · implementation by the authors",
+      "kind": "source code",
+      "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "scope": "Teacher global crops, masked student patch outputs, separate heads and exponential moving average.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "a97cdcc721e9312f5e088f78257dbbeb98cb3af40e3e3b975aefbd6bfd1996c4",
+      "response_bytes": 18616,
+      "capture": "Raw file at the linked commit.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "Student global/local crops and masks, teacher global unmasked crops and update_teacher for training from scratch."
+      }
+    },
+    "ACA-SSL-DINOV3": {
+      "url": "https://arxiv.org/abs/2508.10104v1",
+      "title": "DINOv3",
+      "kind": "research paper",
+      "revision": "arXiv:2508.10104v1",
+      "revision_date": "2025-08-13",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "cf14bd3dd597909ee11da2fbc6aa94a77902c292d45eecc10a00b53f2e338cdf",
+      "response_bytes": 44800,
+      "scope": "Sections 4.1–4.3, equations 2–3 and Fig. 9b (physical pp. 10–14). Long training, normalized patch Gram matrices, teacher refresh and resolution ablation.",
+      "academy_dossier_pdf": {
+        "url": "https://arxiv.org/pdf/2508.10104v1",
+        "pages": 67,
+        "retrieved_at": "2026-12-10T23:30:07+00:00",
+        "response_bytes": 15823906,
+        "response_sha256": "c68dc50b1f73e1641a592f777984fc360759e84b7fe65ac4f6e1377927f20b2e"
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "Equation 2 on global crops, Fig. 9b (200k teacher, ADE20K 53.6 vs 55.7), Appendix C p. 58 (ViT-7B schedule with at most three Gram teacher updates)."
+      }
+    },
+    "ACA-SSL-DINOV3-CODE": {
+      "url": "https://github.com/facebookresearch/dinov3/blob/6876159a11b4df116f30f667f8c9888617df0751/dinov3/loss/gram_loss.py",
+      "title": "DINOv3 · implementation by the authors",
+      "kind": "source code",
+      "revision": "6876159a11b4df116f30f667f8c9888617df0751",
+      "scope": "Implementation options for normalization, patch-feature products and mean squared error. The paper states the squared Frobenius objective; reductions depend on implementation.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "d4ec062c53cc40f039878fb90f88844ceb15c3685e695640038c6f56988a2256",
+      "response_bytes": 2788,
+      "capture": "Raw file at the linked commit.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "GramLoss.forward uses MSELoss and optional negative-similarity handling, unlike the unaveraged squared Frobenius sum shown in equation 2."
+      }
+    },
+    "ACA-ORT-EP": {
+      "title": "ONNX Runtime · Execution Providers",
+      "url": "https://github.com/microsoft/onnxruntime/blob/e3d000e3fe1b113c4153e6250dd605c2d03da3f0/docs/execution-providers/index.md",
+      "reader_url": "https://onnxruntime.ai/docs/execution-providers/",
+      "revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "kind": "official documentation",
+      "scope": "Capabilities, provider priority and assignment of nodes or subgraphs.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "a1fe9c6b59b55379ff733a338de094eb49d69a21473208c097394cbbbb816560",
+      "response_bytes": 6159,
+      "capture": "Raw Markdown at the linked documentation commit.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "Partitioning at the level of nodes or subgraphs before inference, with EP priority and unsupported nodes assigned to eligible providers."
+      }
+    },
+    "ACA-ORT-CUDA": {
+      "title": "ONNX Runtime · CUDA Execution Provider",
+      "url": "https://github.com/microsoft/onnxruntime/blob/e3d000e3fe1b113c4153e6250dd605c2d03da3f0/docs/execution-providers/CUDA-ExecutionProvider.md",
+      "reader_url": "https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html",
+      "revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "kind": "official documentation",
+      "scope": "NVIDIA runtime dependencies and device, stream and memory options.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "4027785d83a228d5cd1f402573de01d40d6f0ee4fa798a0b65d30055731315c5",
+      "response_bytes": 34808,
+      "capture": "Raw Markdown at the linked documentation commit."
+    },
+    "ACA-ORT-TRT": {
+      "title": "ONNX Runtime · TensorRT Execution Provider",
+      "url": "https://github.com/microsoft/onnxruntime/blob/e3d000e3fe1b113c4153e6250dd605c2d03da3f0/docs/execution-providers/TensorRT-ExecutionProvider.md",
+      "reader_url": "https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html",
+      "revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "kind": "official documentation",
+      "scope": "Ordering with CUDA EP, partitioning, timing and engine caches, and dynamic shapes.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "d40176a441027a108631c694884939e46839a4b9bf7a913e7afeed4993426e8c",
+      "response_bytes": 49231,
+      "capture": "Raw Markdown at the linked documentation commit.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "Checked explicit min/opt/max shape option syntax, provider priority, and implicit profile expansion/engine rebuilding when incoming shapes exceed a cached range."
+      }
+    },
+    "ACA-ORT-OPENVINO": {
+      "title": "ONNX Runtime · OpenVINO Execution Provider",
+      "url": "https://github.com/microsoft/onnxruntime/blob/e3d000e3fe1b113c4153e6250dd605c2d03da3f0/docs/execution-providers/OpenVINO-ExecutionProvider.md",
+      "reader_url": "https://onnxruntime.ai/docs/execution-providers/OpenVINO-ExecutionProvider.html",
+      "revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "kind": "official documentation",
+      "scope": "Intel device selection and options. Distinguishes the default CPU EP, OpenVINO CPU/GPU/NPU and automatic device selection.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "917f2f5967e4772560cc95b043c80749a5f2e71252d6f35c0198b9acd7fd9164",
+      "response_bytes": 29661,
+      "capture": "Raw Markdown at the linked documentation commit."
+    },
+    "ACA-ORT-PROFILE": {
+      "title": "ONNX Runtime · Profiling tools",
+      "url": "https://github.com/microsoft/onnxruntime/blob/e3d000e3fe1b113c4153e6250dd605c2d03da3f0/docs/performance/tune-performance/profiling-tools.md",
+      "reader_url": "https://onnxruntime.ai/docs/performance/tune-performance/profiling-tools.html",
+      "revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "kind": "official documentation",
+      "scope": "Profiling session events, JSON trace and requirements for GPU kernel profiling.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "a38d666c806a811d2bbf4a300e0db509138ddfa65ab0542232ee7b7c08cb7aa8",
+      "response_bytes": 4287,
+      "capture": "Raw Markdown at the linked documentation commit."
+    },
+    "ACA-ORT-IO": {
+      "title": "ONNX Runtime · I/O Binding",
+      "url": "https://github.com/microsoft/onnxruntime/blob/e3d000e3fe1b113c4153e6250dd605c2d03da3f0/docs/performance/tune-performance/iobinding.md",
+      "reader_url": "https://onnxruntime.ai/docs/performance/tune-performance/iobinding.html",
+      "revision": "e3d000e3fe1b113c4153e6250dd605c2d03da3f0",
+      "kind": "official documentation",
+      "scope": "Locations of input and output buffers and copies performed around Run.",
+      "retrieved_at": "2026-12-10T23:32:17+00:00",
+      "response_sha256": "8259c21c17dcd893e2b738d271b23f83ef2c3f7b8009cc2fbda494a3b1936946",
+      "response_bytes": 3169,
+      "capture": "Raw Markdown at the linked documentation commit."
+    },
+    "ACA-TRT-ENGINE": {
+      "title": "NVIDIA TensorRT · How TensorRT Works",
+      "url": "https://docs.nvidia.com/deeplearning/tensorrt/11.5.0/architecture/how-trt-works.html",
+      "revision": "TensorRT 11.5.0",
+      "kind": "official documentation",
+      "scope": "Build phase, tactics, serialized engine, device compatibility and per-inference execution context.",
+      "retrieved_at": "2026-12-10T23:32:18+00:00",
+      "response_sha256": "bbdc0a3b9dc07ca0fbdbc351f3ba9d8fbf203bf0e82f337e40880786d420d21a",
+      "response_bytes": 99854
+    },
+    "ACA-TRT-SHAPES": {
+      "title": "NVIDIA TensorRT · Working with Dynamic Shapes",
+      "url": "https://docs.nvidia.com/deeplearning/tensorrt/11.5.0/inference-library/work-with-dynamic-shapes.html",
+      "revision": "TensorRT 11.5.0",
+      "kind": "official documentation",
+      "scope": "Network runtime dimensions, optimization profiles and setting input dimensions at inference.",
+      "retrieved_at": "2026-12-10T23:32:18+00:00",
+      "response_sha256": "17bb297fd892400827c7c012738d16c8e83b3dc864d7f17b86cee549582e9e75",
+      "response_bytes": 39363
+    },
+    "ACA-OPENVINO-DEVICES": {
+      "title": "Intel OpenVINO · Inference Devices and Modes",
+      "url": "https://docs.openvino.ai/2026/openvino-workflow/running-inference/inference-devices-and-modes.html",
+      "revision": "OpenVINO 2026 documentation",
+      "kind": "official documentation",
+      "scope": "Explicit CPU, GPU and NPU targets and multi-device modes. Hardware and driver requirements depend on the target.",
+      "retrieved_at": "2026-12-10T23:32:18+00:00",
+      "response_sha256": "9df3d94822a669fe4a492689cee5b3ca7c05888481d02b5621237a2d16f496fd",
+      "response_bytes": 172376
+    },
+    "ACA-ONNX-IR": {
+      "title": "ONNX · Intermediate Representation specification",
+      "url": "https://github.com/onnx/onnx/blob/e1ac8e74b620bbdc7ba07f0440806bd93f651a28/docs/IR.md",
+      "revision": "ONNX v1.23.2 · e1ac8e74b620bbdc7ba07f0440806bd93f651a28",
+      "kind": "official documentation",
+      "scope": "Model, opset imports, graph inputs and outputs, initializers, tensors and nodes.",
+      "retrieved_at": "2026-12-10T23:32:18+00:00",
+      "response_sha256": "e474f1aa3cb23df1a1c1d5a8cdbe7d33aef84be4c57f5671fb04b0826782ffb4",
+      "response_bytes": 48465
+    },
+    "ACA-ORT-OPENVINO-PLUGIN": {
+      "url": "https://github.com/onnxruntime/onnxruntime-ep-openvino/blob/73acd09bd2ae2bb778d94dae447479546db8abdf/docs/QuickStart.md",
+      "title": "Intel OpenVINO Plugin EP · Quick Start",
+      "revision": "v1.8.1 · 73acd09bd2ae2bb778d94dae447479546db8abdf",
+      "kind": "official documentation",
+      "retrieved_at": "2026-12-10T23:38:49+00:00",
+      "response_sha256": "ecab3cd0e1109b291498bab566cd880e56d21e7c1912814388e129c80f5e5449",
+      "response_bytes": 18732,
+      "capture": "Raw Markdown at the linked release commit.",
+      "scope": "Standalone plugin registration, physical device enumeration via ov_device, session selection and migration from the built-in EP. Windows x64 and Linux x86_64 prebuilt wheel availability.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-10T23:53:55+00:00",
+        "scope": "Separate .AUTO EP and candidate devices, NPU reshape_input for dynamic inputs, ORT node vs OpenVINO KERNEL profiling."
+      }
+    },
+    "ACA-OPENVINO-AUTO": {
+      "title": "OpenVINO · Automatic Device Selection",
+      "url": "https://docs.openvino.ai/2026/openvino-workflow/running-inference/inference-devices-and-modes/auto-device-selection.html",
+      "revision": "OpenVINO 2026 documentation",
+      "kind": "official documentation",
+      "retrieved_at": "2026-12-10T23:53:56+00:00",
+      "response_bytes": 236850,
+      "response_sha256": "19c4248f865eb1b83dcb9cf3cbb461dd44c3d432f99d68ddd8dbf3babf91f491",
+      "scope": "Default AUTO priorities exclude NPU. Explicit candidate lists, CPU startup fallback and the execution_devices property for the compiled model."
     }
   }
 }

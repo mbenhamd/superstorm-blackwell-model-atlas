@@ -1,6 +1,6 @@
 # Superstorm Académie
 
-Application de lecture en français du dépôt Superstorm. Les six parcours suivent une image jusqu’à la détection, un texte jusqu’au prochain token, un commit Git jusqu’au service KServe, une image de conteneur jusqu’au pod OpenShift, une requête à travers les serveurs d’inférence et une opération du modèle jusqu’au noyau GPU. Les 284 notions et les 22 publications disposent chacune d’un atelier illustré.
+L’Académie propose huit parcours illustrés en français. Deux d’entre eux suivent un modèle de vision de l’apprentissage à l’inférence. Les autres couvrent la détection, la génération de texte, le déploiement KServe et OpenShift, le traitement des requêtes et l’exécution des noyaux GPU. Les 290 notions et les 25 dossiers de publications comportent chacun un atelier illustré.
 
 ## Ouvrir l’application
 
@@ -29,8 +29,10 @@ Le bouton de menu en haut à gauche ouvre la bibliothèque. Dans une fiche, touc
 
 ## Explorer
 
+Dans le [laboratoire de convolution](http://127.0.0.1:4174/#/notion/convolution?section=laboratoire), déplacer la fenêtre pour relier les pixels lus, les coefficients du noyau et la case de sortie. Dans le [laboratoire DINOv3](http://127.0.0.1:4174/#/notion/dinov3?section=laboratoire), faire tourner les vecteurs ensemble, puis un seul, et comparer les matrices. Les graphiques des [résultats de DINOv2](http://127.0.0.1:4174/#/article/article-dinov2?section=resultat) reprennent les chiffres du tableau publié.
+
 - Chaque notion et chaque article commence par le problème auquel il répond, puis montre un cas où cette idée permet de calculer, choisir ou diagnostiquer quelque chose. « Source du mécanisme » donne le passage de référence. Le lien voisin ouvre directement la figure ou l’atelier. La recherche « à quoi sert le cache KV » mène à la rubrique correspondante.
-- La barre latérale classe les 284 notions en 12 chapitres et 61 sous-thèmes, et les 22 articles en 9 thèmes. Ouvrir un lien direct déplie sa branche. Les flèches du clavier permettent de parcourir les éléments et de développer ou replier les branches. La recherche inclut les termes français et anglais des fiches, les exemples et les tableaux des articles. Une expression trouvée dans un passage permet d’ouvrir directement la section correspondante. Le raccourci est `⌘K` sur macOS ou `Ctrl+K` sur les autres plateformes.
+- La barre latérale classe les 290 notions en 12 chapitres et 63 sous-thèmes, et les 25 articles en 10 thèmes. Ouvrir un lien direct déplie sa branche. Les flèches du clavier permettent de parcourir les éléments et de développer ou replier les branches. La recherche inclut les termes français et anglais des fiches, les exemples et les tableaux des articles. Une expression trouvée dans un passage permet d’ouvrir directement la section correspondante. Le raccourci est `⌘K` sur macOS ou `Ctrl+K` sur les autres plateformes.
 - Ouvrir `#/parcours/moteurs-et-dynamo` pour suivre le routage, la formation d’un lot et le déplacement du cache KV. Dans `#/notion/requete-jusqu-au-gpu?section=trace`, modifier le préfixe en cache sur A puis placer le décodage sur B. Les deux quantités à comparer sont le nombre de positions à calculer et le volume à copier. Le parcours `#/parcours/du-modele-au-kernel` poursuit la lecture avec les formes de tenseurs, le choix du backend, la fusion et la lecture d’une trace GPU.
 - Le chapitre `#/chapitre/these` rassemble 19 notions du manuscrit du 12 novembre 2026. Pour retrouver un passage, ouvrir « Sources et passages » sur la fiche. La notice donne la page physique de `main.pdf`, la rubrique et le fichier Typst. Dix fiches de vision déjà présentes ont aussi un renvoi au manuscrit. Les liens vers les publications publiques s’ouvrent directement.
 - Sur chacune des quatorze fiches de modèles, l’explication de son utilité mène au schéma d’architecture. Par exemple, `#/notion/modele-gemma-4-31b-it?section=architecture` montre les chemins local et global de Gemma, `#/notion/modele-inkling-2-mini?section=architecture` déplie le cœur bouclé d’Inkling 2 Mini et `#/notion/modele-qwen4-35b-a3b?section=architecture` sépare la table PLE, GDN/QSA et le cache KV NVFP4 de Qwen4 35B A3B. Choisir un repère explique ce qui est lu ou conservé. Agrandir le détail isole la zone correspondante. Un calcul guidé et une question permettent ensuite de vérifier sa prédiction. La carte des couches (`?section=carte`) conserve l’ordre et la révision de la configuration. Chaque cellule mène à la notion associée.
@@ -39,6 +41,14 @@ Le bouton de menu en haut à gauche ouvre la bibliothèque. Dans une fiche, touc
 - La section « Code et commandes » fournit l’extrait, le résultat attendu et son interprétation. Un exemple Python peut se copier ou se télécharger avec ses données associées lorsqu’il en faut. Les scripts des quatorze cartes de modèles se lancent depuis la racine du dépôt. Les commandes d’observation de plateforme précisent l’outil, l’accès nécessaire et les champs à examiner. Pour partager une section précise, utiliser par exemple `#/notion/kserve?section=code` ou `#/notion/scalaire?section=atelier`.
 - Le lecteur peut agrandir les figures du guide iCTrainer et consulter leurs annotations. Les illustrations pédagogiques du guide fourni conservent leur attribution. Deux figures reproduites dans le guide portent le crédit de leur publication d’origine. La licence générale du dépôt ne confère aucun droit supplémentaire sur ces éléments tiers.
 - Chaque dossier d’article propose un schéma original avec des zones à examiner et à agrandir. Il explicite les termes, déroule le mécanisme et un exemple construit, puis détaille le protocole et les limites d’une comparaison publiée. Les renvois ouvrent le passage cité dans la révision du PDF. Une question avec réponse dépliable permet de tester sa compréhension. Les versions et le routage de l’installation KServe réelle restent à établir.
+
+### Préentraînement visuel et inférence ONNX
+
+| Question | Où la travailler dans l’application |
+| --- | --- |
+| Que doit prédire un modèle sans étiquettes ? | Ouvrir `#/parcours/preentrainement-visuel`. Les laboratoires de MAE, DINOv2 et DINOv3 montrent les pixels à reconstruire, les distributions de l’enseignant et les ressemblances entre paires de régions. |
+| Comment lire les résultats des articles ? | Dans la bibliothèque d’articles, ouvrir MAE, DINOv2 ou DINOv3. Chaque dossier relie une comparaison chiffrée à la page correspondante du PDF. |
+| Quel processeur exécute une opération ONNX ? | Ouvrir `#/parcours/inference-onnx`. Suivre une projection numérique sur CPU, puis examiner le placement avec CUDA, TensorRT et OpenVINO. Le premier atelier fournit le code Python qui crée le fichier ONNX et vérifie sa sortie de référence sur CPU. |
 
 ### Explorer les tables, les moteurs locaux et les interconnexions
 

@@ -9,6 +9,7 @@ import { traceSection } from "./content/runtime-trace"
 import { engramSection } from "./content/engram-example"
 import { loraLabSection } from "./content/lora-deep"
 import { harnessLabSection } from "./content/harnais"
+import { interactiveLabSections } from "./lab-sections"
 import { purposes, purposeNavTitle } from "./purposes"
 
 export const lessonLink = (id: string) => "#/notion/" + encodeURIComponent(id)
@@ -138,10 +139,12 @@ function casePassages(id: string) {
   return passages
 }
 
+const searchableLabs = [traceSection, engramSection, loraLabSection, harnessLabSection, ...interactiveLabSections]
+
 export const searchEntries: SearchEntry[] = [
   ...lessons.map((item) => {
     const passages = casePassages(item.id)
-    const lab = [traceSection, engramSection, loraLabSection, harnessLabSection].find(section => section.lesson === item.id)
+    const lab = searchableLabs.find(section => section.lesson === item.id)
     if (lab) {
       passages.unshift({ section: lab.section, title: lab.title, text: normalize(lab.title + " " + lab.description) })
     }

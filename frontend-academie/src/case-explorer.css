@@ -185,6 +185,116 @@
 .case-states.comparing {
   align-items: start;
 }
+.case-comparison {
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent-solid);
+  background: color-mix(in srgb, var(--accent-soft) 54%, var(--panel));
+  padding: 11px 14px 12px;
+  margin: 4px 0 2px;
+  display: grid;
+  gap: 8px;
+}
+.case-comparison-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.case-comparison-head .case-eyebrow {
+  color: var(--accent-strong);
+}
+.case-comparison-head strong {
+  font: 600 13px/1.3 var(--mono);
+  color: var(--ink);
+}
+.case-comparison-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.case-comparison-figures > span:not([aria-hidden]) {
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 5px;
+}
+.case-comparison-figures b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font: 600 10px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.case-comparison-figures > span[aria-hidden] {
+  color: var(--accent-strong);
+  font: 650 16px/1 var(--mono);
+}
+.case-diff-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 6px 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.case-diff-list li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: baseline;
+  gap: 5px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 5px;
+  font: 12px/1.35 var(--mono);
+  color: var(--text);
+}
+.case-diff-list li > span:first-child {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font: 600 10px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.case-diff-list li b {
+  color: var(--ink);
+  font-weight: 650;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.case-diff-list li > span[aria-hidden] {
+  color: var(--accent-strong);
+}
+.case-diff-list li small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11px;
+}
+.case-diff-list li[data-diff="up"] {
+  border-bottom: 3px solid var(--viz-green);
+}
+.case-diff-list li[data-diff="down"] {
+  border-bottom: 3px solid var(--viz-amber);
+}
+.case-diff-list li[data-diff="change"] {
+  border-bottom: 3px solid var(--accent-solid);
+}
+.case-comparison > p {
+  margin: 0;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
 .case-figure {
   border: 1px solid var(--line-strong);
   border-radius: 9px;
@@ -416,6 +526,28 @@
 .case-matrix td.heat-cell {
   background: color-mix(in srgb, var(--viz-accent) var(--cell-strength), var(--panel));
   border-color: color-mix(in srgb, var(--viz-accent) var(--cell-strength), var(--line));
+}
+.case-matrix td.case-cell-changed,
+.case-tokens li.case-cell-changed {
+  position: relative;
+  box-shadow: inset 0 0 0 2px var(--viz-amber), 0 0 0 2px color-mix(in srgb, var(--viz-amber) 30%, transparent);
+  background-image: linear-gradient(135deg, transparent 0 68%, color-mix(in srgb, var(--viz-amber) 35%, transparent) 68% 76%, transparent 76%);
+}
+.case-matrix td.case-cell-changed::after,
+.case-tokens li.case-cell-changed::after {
+  content: "Δ";
+  position: absolute;
+  top: -8px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--viz-amber);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--viz-amber);
+  font: 700 10px/1 var(--mono);
 }
 .case-heat-key {
   display: flex;

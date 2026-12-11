@@ -33,7 +33,7 @@ function ScrollPlot({ title, children }: { title: string; children: ReactNode })
   )
 }
 
-function Matrix({ visual }: { visual: VisualOf<"matrix"> }) {
+function Matrix({ visual, highlight }: { visual: VisualOf<"matrix">; highlight?: Set<string> }) {
   const scale = visual.scale
   return (
     <div className="case-matrix">
@@ -62,7 +62,7 @@ function Matrix({ visual }: { visual: VisualOf<"matrix"> }) {
                   return (
                     <td
                       key={j}
-                      className={scale ? "heat-cell" : undefined}
+                      className={[scale ? "heat-cell" : "", highlight?.has(`${row.label} · ${visual.columns[j]}`) ? "case-cell-changed" : ""].filter(Boolean).join(" ") || undefined}
                       data-tone={cellTone(cell)}
                       style={style}
                     >
@@ -84,7 +84,7 @@ function Matrix({ visual }: { visual: VisualOf<"matrix"> }) {
   )
 }
 
-function Tokens({ visual }: { visual: VisualOf<"tokens"> }) {
+function Tokens({ visual, highlight }: { visual: VisualOf<"tokens">; highlight?: Set<string> }) {
   const width = Math.max(...visual.lanes.map((lane) => lane.cells.length))
   return (
     <ScrollPlot title={visual.title}>
@@ -98,7 +98,7 @@ function Tokens({ visual }: { visual: VisualOf<"tokens"> }) {
             <dd>
               <ol aria-label={lane.label}>
                 {lane.cells.map((cell, j) => (
-                  <li data-tone={cellTone(cell)} key={j}>
+                  <li data-tone={cellTone(cell)} className={highlight?.has(`${lane.label} · position ${j + 1}`) ? "case-cell-changed" : undefined} key={j}>
                     {cellText(cell)}
                   </li>
                 ))}
@@ -382,12 +382,12 @@ function Graph({ visual }: { visual: VisualOf<"graph"> }) {
   )
 }
 
-export function CaseVisual({ visual }: { visual: Visual }) {
+export function CaseVisual({ visual, highlight }: { visual: Visual; highlight?: Set<string> }) {
   switch (visual.kind) {
     case "matrix":
-      return <Matrix visual={visual} />
+      return <Matrix visual={visual} highlight={highlight} />
     case "tokens":
-      return <Tokens visual={visual} />
+      return <Tokens visual={visual} highlight={highlight} />
     case "bars":
       return <Bars visual={visual} />
     case "timeline":

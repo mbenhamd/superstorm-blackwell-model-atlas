@@ -15,11 +15,12 @@ import type { VisualGuide } from "./types"
 import { runtimeModules } from "../content/runtime-curriculum"
 import { guides as engramPaper } from "../readings/engram"
 import { guides as freehandPaper } from "../readings/freehand"
+import { guides as selfSupervisedPapers } from "../readings/self-supervised"
 
 export const visualGuides: Record<string, VisualGuide> = {}
 for (const collection of [fondamentaux, vision, visionSuite, langage, architecture, materiel, plateforme, ibmCloud,
   thesisVision, thesisMethods, thesisFederated, thesisProtection, engramPaper, freehandPaper, ...runtimeModules.map(domain => domain.guides),
-  { [attenuation.id]: attenuationGuide }]) {
+  { [attenuation.id]: attenuationGuide }, selfSupervisedPapers]) {
   for (const [id, guide] of Object.entries(collection)) {
     if (Object.hasOwn(visualGuides, id)) throw new Error("Pas à pas en double : " + id)
     visualGuides[id] = guide

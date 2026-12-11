@@ -42,6 +42,10 @@ import { harnessLabSection } from "./content/harnais"
 import { EngramTable } from "./engram-table"
 import { LoRALab } from "./lora-lab"
 import { HarnessLab } from "./harness-lab"
+import { SslLab } from "./ssl-lab"
+import { InferenceRouteLab } from "./inference-route-lab"
+import { MechanismLab } from "./mechanism-lab"
+import { lessonLabSection } from "./lab-sections"
 import { ReadingCheck, RelatedPaperFigures, Terms, WorkedExample } from "./paper-reader"
 export { PaperPage } from "./paper-reader"
 import type { Citation, Figure, Lesson } from "./types"
@@ -423,6 +427,11 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
     sections.unshift({ id: loraLabSection.section, title: loraLabSection.title, content: <LoRALab /> })
   if (lesson.id === harnessLabSection.lesson)
     sections.unshift({ id: harnessLabSection.section, title: harnessLabSection.title, content: <HarnessLab /> })
+  const labSection = lessonLabSection(lesson.id)
+  if (labSection) {
+    const Lab = labSection.kind === "vision" ? SslLab : labSection.kind === "inference" ? InferenceRouteLab : MechanismLab
+    sections.unshift({ id: labSection.section, title: labSection.title, content: <Lab lessonId={lesson.id} /> })
+  }
   sections.unshift(purposeSection(lesson, href, sections[0]))
   const layerMap = { id: "carte", title: "Carte des couches", content: <ModelMap lesson={lesson} /> }
   if (reading && lesson.layers?.length) sections.push(layerMap)

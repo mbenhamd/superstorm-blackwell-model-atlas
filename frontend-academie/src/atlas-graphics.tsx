@@ -1,12 +1,14 @@
 import { useState } from "react"
 import { ArrowUpRight, CircleDot } from "lucide-react"
 
-export type JourneyTheme = "vision" | "langage" | "plateforme" | "registre" | "moteurs" | "noyaux"
+export type JourneyTheme = "vision" | "langage" | "plateforme" | "registre" | "moteurs" | "noyaux" | "apprentissage" | "inference"
 
 export function journeyTheme(id: string, title: string): JourneyTheme {
   if (id === "icr-openshift") return "registre"
   if (id === "moteurs-et-dynamo") return "moteurs"
   if (id === "du-modele-au-kernel") return "noyaux"
+  if (id === "preentrainement-visuel") return "apprentissage"
+  if (id === "inference-onnx") return "inference"
   const name = (id + " " + title).toLowerCase()
   if (/image|objet|vision|pixel/.test(name)) return "vision"
   if (/commit|service|infra|plateforme/.test(name)) return "plateforme"
@@ -397,6 +399,23 @@ export function JourneyArt({ theme }: { theme: JourneyTheme }) {
         </svg>
       )}
     </div>
+  if (theme === "apprentissage") return <div className="journey-art art-vision">
+    <svg viewBox="0 0 275 98" role="img" aria-label="Trois vues d’un même apprentissage visuel, avec patches masqués et grille de similarité.">
+      <g className="svg-caption" fill={tone}><text x="12" y="20">préentraînement</text><text x="195" y="88">Gram</text></g>
+      {Array.from({ length: 16 }, (_, i) => <rect key={i} x={12 + (i % 4) * 23} y={31 + Math.floor(i / 4) * 12} width="19" height="9" rx="1" fill={i % 5 === 0 ? wash : surface} stroke={i % 5 === 0 ? strong : line} />)}
+      <path d="M111 54h35m-6-5 6 5-6 5" fill="none" stroke={strong} />
+      {Array.from({ length: 9 }, (_, i) => <rect key={i} x={158 + (i % 3) * 15} y={36 + Math.floor(i / 3) * 15} width="12" height="12" fill={i % 2 ? wash : surface} stroke={line} />)}
+    </svg>
+  </div>
+  if (theme === "inference") return <div className="journey-art art-plateforme">
+    <svg viewBox="0 0 275 98" role="img" aria-label="Un graphe ONNX se partitionne vers CUDA, TensorRT ou OpenVINO selon le fournisseur.">
+      <g className="svg-caption" fill={tone}><text x="12" y="19">graphe ONNX</text><text x="191" y="19">fournisseurs</text></g>
+      <rect x="14" y="34" width="64" height="24" rx="3" fill={surface} stroke={tone}/><text x="46" y="50" textAnchor="middle" className="svg-caption">MatMul → Add</text>
+      <path d="M78 46h32m-6-5 6 5-6 5M110 46v-19h56M110 46v19h56" fill="none" stroke={strong}/>
+      <rect x="166" y="24" width="93" height="20" rx="3" fill={wash} stroke={strong}/><text x="212" y="38" textAnchor="middle" className="svg-caption">CUDA / TRT</text>
+      <rect x="166" y="54" width="93" height="20" rx="3" fill={surface} stroke={line}/><text x="212" y="68" textAnchor="middle" className="svg-caption">OpenVINO Intel</text>
+    </svg>
+  </div>
   return (
     <div className={"journey-art art-" + theme}>
       <svg
