@@ -1,0 +1,75 @@
+{
+  "diagram": {
+    "file": "figures/modeles/gpt-oss-120b.svg",
+    "title": "Pourquoi une fenêtre de 128 tokens ne raccourcit-elle pas le contexte ?",
+    "alt": "Les 36 couches alternent attention glissante sur 128 positions et attention globale. Chaque couche possède des sinks appris et route quatre experts parmi 128.",
+    "caption": "Les couches glissantes bornent une partie du cache KV. Les 18 couches globales conservent l’historique long. Le format Harmony reste une contrainte de sortie.",
+    "regions": [
+      {
+        "label": "Alterner les attentions",
+        "explanation": "Les indices pairs 0, 2, …, 34 utilisent la fenêtre de 128. Les indices impairs 1, 3, …, 35 utilisent l’attention causale globale. Chaque couche possède aussi 64 sinks appris.",
+        "box": [2, 13, 96, 25]
+      },
+      {
+        "label": "Borner le cache local",
+        "explanation": "Les 18 couches glissantes ne gardent que les 128 positions de leur bande. Les 18 couches globales restent responsables de la croissance avec la longueur du contexte.",
+        "box": [2, 39, 96, 24]
+      },
+      {
+        "label": "Router quatre experts",
+        "explanation": "Le routeur choisit quatre experts parmi 128. Chaque expert utilise une variante de SwiGLU. Le format MXFP4 concerne les poids des experts et ne fixe pas le format du cache KV.",
+        "box": [2, 64, 96, 23]
+      },
+      {
+        "label": "Respecter Harmony",
+        "explanation": "Le format Harmony structure la conversation en messages avec des rôles et des canaux. Le moteur doit interpréter la sortie selon ces conventions pour en extraire la réponse finale.",
+        "box": [2, 87, 96, 12]
+      }
+    ],
+    "source": {
+      "id": "gpt-oss-120b-CFG",
+      "at": "config.json : 36 couches, layer_types alternés, fenêtre 128, 64/8 têtes, 128 experts et top-4."
+    }
+  },
+  "worked": {
+    "title": "Comparer la croissance des deux groupes de cache",
+    "assumptions": "Clés et valeurs en BF16, 8 têtes KV de dimension 64. On conserve les 128 dernières positions pour chaque couche locale et tout le préfixe pour chaque couche globale, sans pagination ni duplication.",
+    "steps": [
+      {
+        "label": "Calculer une couche",
+        "detail": "K et V coûtent 2 × 8 × 64 × 2 = 2 048 octets par token et par couche en BF16."
+      },
+      {
+        "label": "Borner les couches glissantes",
+        "detail": "Les 18 couches glissantes plafonnent à 18 × 2 048 × 128 = 4 718 592 octets, soit 4,5 Mio par séquence, quelle que soit sa longueur au-delà de 128."
+      },
+      {
+        "label": "Laisser croître les couches globales",
+        "detail": "Les 18 couches globales ajoutent 18 × 2 048 = 36 864 octets par token. À 131 072 tokens, cela représente 4,50 Gio avant les autres allocations."
+      }
+    ],
+    "conclusion": "La fenêtre borne une moitié du cache, mais le contexte global reste porté par les 18 couches impaires. Une fenêtre locale ne rend donc pas le contexte entier local."
+  },
+  "check": {
+    "question": "Pourquoi un backend sans support des sinks ne reproduit-il pas exactement cette attention ?",
+    "answer": "Les sinks ajoutent un biais appris au dénominateur du softmax pour chaque tête. Les supprimer change la normalisation, même si les fenêtres et les poids experts restent identiques."
+  },
+  "sources": [
+    {
+      "id": "gpt-oss-120b-CFG",
+      "at": "Configuration épinglée : alternance, fenêtre, têtes, experts et RoPE YaRN."
+    },
+    {
+      "id": "gpt-oss-120b-PAPER",
+      "at": "arXiv 2508.10925v1 du 8 août 2025, §2.2 sur la fenêtre et les biais appris, §2.5.1 sur Harmony."
+    },
+    {
+      "id": "gpt-oss-120b-VLLM-MODEL",
+      "at": "vLLM v0.35.0 : fenêtre par indice de couche et implémentation du modèle."
+    },
+    {
+      "id": "gpt-oss-120b-SGLANG-MODEL",
+      "at": "SGLang v1.0.0 : modèle hybride SWA et gestion de la fenêtre."
+    }
+  ]
+}

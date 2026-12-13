@@ -70,7 +70,7 @@ export const chapters: { id: Chapter; title: string; description: string }[] = [
   {
     id: "modeles",
     title: "Modèles de l’atlas",
-    description: "Suivez un token dans chacun des quatorze modèles. Le schéma montre les opérations qui lisent ou conservent une information. La carte des couches indique où elles interviennent dans le réseau.",
+    description: "Suivez un token dans chaque modèle de l’atlas. Le schéma montre les opérations qui lisent ou conservent une information. La carte des couches indique où elles interviennent dans le réseau.",
   },
   {
     id: "these",

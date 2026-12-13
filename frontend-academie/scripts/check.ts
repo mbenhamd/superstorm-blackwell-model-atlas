@@ -11,6 +11,7 @@ import { checkAteliers } from "./check-ateliers"
 import { validateNavigationTaxonomy } from "../src/navigation-taxonomy"
 import type { Citation, Reference } from "../src/types"
 import { modelReadings, readingForLesson } from "../src/model-readings"
+import { modelExecution, defaultExecutionModel } from "../src/content/model-execution"
 import { modelFigures } from "./model-figures"
 import type { FigureRegion } from "../src/readings/types"
 
@@ -126,9 +127,23 @@ export function checkContent(): Record<string, Reference> {
   const modelKeys = new Set(modelFigures.map(({ key }) => key))
   for (const key of Object.keys(modelReadings))
     if (!modelKeys.has(key)) problems.push("Lecture sans modèle au catalogue : " + key)
+  const modelLessons = new Set(lessons.filter(lesson => lesson.chapter === "modeles").map(lesson => lesson.id))
+  if (!modelExecution[defaultExecutionModel]) problems.push("Modèle par défaut absent de la comparaison")
+  for (const id of Object.keys(modelExecution))
+    if (!modelLessons.has(id)) problems.push("Exécution sans modèle dans le catalogue · " + id)
   for (const { key, file, original, report } of modelFigures) {
     const lesson = "modele-" + key.replaceAll(".", "-")
-    link("Architecture", lesson)
+    if (!modelLessons.delete(lesson) || !lessons.find(item => item.id === lesson)?.layers?.length)
+      problems.push("Carte de couches absente du chapitre Modèles : " + lesson)
+    const execution = modelExecution[lesson]
+    if (!execution || ![execution.question, execution.prefill, execution.decode, execution.check].every(s => s.trim())) {
+      problems.push("Exécution du modèle incomplète · " + lesson)
+    } else {
+      link(lesson, execution.related)
+      source(lesson, execution.source)
+      if (!lessons.find(item => item.id === lesson)?.sources.some(ref => ref.id === execution.source.id))
+        problems.push("Source de l’exécution absente du modèle · " + lesson)
+    }
     const reading = readingForLesson(lesson)
     if (!reading) {
       problems.push("Lecture d’architecture manquante : " + key)
@@ -174,8 +189,7 @@ export function checkContent(): Record<string, Reference> {
     if (!lessons.some((l) => l.chapter === ch.id)) problems.push("Chapitre vide : " + ch.id)
   if (figures.size !== 17)
     problems.push("Le guide source compte 17 figures distinctes. Figures reliées : " + figures.size)
-  if (lessons.filter((l) => l.chapter === "modeles" && l.layers?.length).length !== 14)
-    problems.push("Quatorze cartes de modèles sont attendues.")
+  for (const id of modelLessons) problems.push("Carte sans modèle au catalogue : " + id)
   const explanations = new Set<string>()
   for (const page of [...lessons, ...papers]) {
     const purpose = purposes[page.id]
@@ -218,7 +232,7 @@ if (import.meta.main) {
       illustrations.size +
       " illustrations dont 17 figures du guide, " +
       demos.size +
-      " démonstrations et 14 cartes de modèles. " +
+      " démonstrations et " + modelFigures.length + " cartes de modèles. " +
       ateliers.length + " ateliers, " + ateliers.reduce((n, c) => n + c.states.length, 0) +
       " états illustrés et " + ateliers.reduce((n, c) => n + Number(!!c.code) + Number(!!c.terminal), 0) + " extraits de code ou de commandes. " +
       guides.length + " pas à pas et " + guides.reduce((count, guide) => count + guide.steps.length, 0) + " étapes.",

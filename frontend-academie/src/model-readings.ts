@@ -14,6 +14,10 @@ import mistralLarge4 from "../../companies/mistral-ai/mistral-large-4/architectu
 import museGlimmer30b from "../../companies/meta/muse-glimmer-30b/architecture-reading.json"
 import inkling2Mini from "../../companies/thinking-machines/inkling-2-mini/architecture-reading.json"
 import qwen435bA3b from "../../companies/alibaba-qwen/qwen4-35b-a3b/architecture-reading.json"
+import mistralSmall4 from "../../companies/mistral-ai/mistral-small-4/architecture-reading.json"
+import gptOss120b from "../../companies/openai/gpt-oss-120b/architecture-reading.json"
+import nemotron3Super from "../../companies/nvidia/nemotron-3-super-120b-a12b/architecture-reading.json"
+import nemotron3Ultra from "../../companies/nvidia/nemotron-3-ultra-550b-a55b/architecture-reading.json"
 
 export type ModelReading = Pick<PaperStudy, "diagram" | "worked" | "check"> & { sources: Citation[] }
 
@@ -32,6 +36,10 @@ const files = {
   "muse-glimmer-30b": museGlimmer30b,
   "inkling-2-mini": inkling2Mini,
   "qwen4-35b-a3b": qwen435bA3b,
+  "mistral-small-4": mistralSmall4,
+  "gpt-oss-120b": gptOss120b,
+  "nemotron-3-super-120b-a12b": nemotron3Super,
+  "nemotron-3-ultra-550b-a55b": nemotron3Ultra,
 }
 
 function rectangle(values: number[]): [number, number, number, number] {

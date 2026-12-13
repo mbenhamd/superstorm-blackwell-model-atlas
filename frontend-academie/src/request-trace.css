@@ -7,7 +7,19 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 12px;
+  min-width: 0;
 }
+.request-trace .trace-inputs > *,
+.request-trace .trace-inputs select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.request-trace .trace-model-note,
+.request-trace .trace-accounting { padding: 11px 12px; border: 1px solid var(--line); background: var(--subtle); }
+.request-trace .trace-model-note { margin: 0; font-size: 13px; line-height: 1.5; }
+.request-trace .trace-accounting { display: grid; gap: 8px; }
+.request-trace .trace-accounting h3 { margin: 0; }
+.trace-accounting-grid { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 5px 12px; align-items: baseline; }
+.trace-accounting-grid span { color: var(--muted); font-size: 12px; }
+.trace-accounting-grid strong { font: 600 13px var(--lab-mono); text-align: right; }
+.trace-accounting p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .request-trace select {
   width: 100%;
   min-width: 0;
@@ -17,6 +29,9 @@
   border-radius: 5px;
   background: var(--canvas);
   font: 500 14px/1.5 var(--lab-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .request-trace button, .request-trace summary { min-height: 44px; }
 .request-trace h3 { font-size: 16px; line-height: 1.4; }
@@ -76,6 +91,8 @@
 }
 .trace-assumptions p { font-size: 13px; }
 .trace-assumptions .lab-control { margin: 12px 0; }
+.trace-runtime-link { margin: 0; font-size: 13px; }
+.trace-runtime-link a { color: var(--accent-strong); text-decoration: underline; }
 @container request-trace (max-width: 425px) {
   .trace-route { grid-template-columns: 1fr; gap: 6px; }
   .trace-link {

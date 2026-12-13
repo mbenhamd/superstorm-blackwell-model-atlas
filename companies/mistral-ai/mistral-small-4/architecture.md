@@ -2,6 +2,8 @@
 
 ## Data flow
 
+![Mistral Small 4 combines Pixtral vision, MLA latent KV and a routed MoE target.](architecture-flow.svg)
+
 A request carries text, and optionally images. Text tokens pass through the Tekken tokenizer (`tekken.json`, vocabulary 131,072) and a 4,096-wide input embedding. Images enter a 24-layer Pixtral vision encoder: 1,024 hidden, 16 heads of 64, 14-pixel patches, images up to 1,540 pixels. A patch merger joins 2×2 spatial neighbours. A two-layer GELU adapter projects the merged features into the 4,096-wide text space at image-token positions (`image_token_index 10`). The text stack has 36 identical decoder layers. Each layer applies RMSNorm, MLA self-attention, RMSNorm and a Mixture-of-Experts feed-forward block. A final RMSNorm and an untied 131,072×4,096 output head produce logits. [mistral-small-4-CFG](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/7ecb947bde3885a67436a956c76681660eb32456/config.json) [mistral-small-4-PARAMS](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/7ecb947bde3885a67436a956c76681660eb32456/params.json)
 
 ## Multi-head Latent Attention with a 256-element latent

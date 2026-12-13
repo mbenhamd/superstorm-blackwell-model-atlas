@@ -27,7 +27,7 @@
 <path d="M26 52H854" class="rule"/>
 
 <!-- Band 1: Control Plane & YAML Kinds -->
-<text x="26" y="76" class="cap">1. PLAN DE CONTRÔLE KUBERNETES (nvidia.com/v1beta1 · frontière KServe explicite)</text>
+<text x="26" y="76" class="cap">1. OBJETS DYNAMO · Vérifier avec KServe qui pilote les réplicas</text>
 <rect x="26" y="88" width="188" height="62" rx="6" class="box-ctrl"/>
 <text x="120" y="113" text-anchor="middle" class="lbl">DGDR (Intention)</text>
 <text x="120" y="135" text-anchor="middle" class="note">SLA TTFT/ITL → Profiler</text>
@@ -70,7 +70,7 @@
 
 <rect x="656" y="204" width="198" height="72" rx="6" class="box-gpu"/>
 <text x="755" y="227" text-anchor="middle" class="lbl">Plan 4 · Données NIXL</text>
-<text x="755" y="247" text-anchor="middle" class="note">Point-à-point zéro-copie</text>
+<text x="755" y="247" text-anchor="middle" class="note">Tenseurs entre workers</text>
 <text x="755" y="264" text-anchor="middle" class="note">NVLink · IB/RoCE · EFA · GDS</text>
 
 <path d="M26 294H854" class="rule"/>
@@ -81,7 +81,7 @@
 <rect x="26" y="330" width="188" height="80" rx="6" class="box-gpu"/>
 <text x="120" y="354" text-anchor="middle" class="lbl">G1 · HBM GPU (VRAM)</text>
 <text x="120" y="375" text-anchor="middle" class="note">KV actif Paged / Radix</text>
-<text x="120" y="394" text-anchor="middle" class="note">288 Go nominal / B300</text>
+<text x="120" y="394" text-anchor="middle" class="note">288 Go par B300</text>
 
 <path d="M216 370H242" class="dash" marker-end="url(#arr-g)"/>
 
@@ -107,12 +107,12 @@
 <!-- Band 4: Transport Ladder & UCX Trap Callout -->
 <path d="M26 424H854" class="rule"/>
 <rect x="26" y="438" width="540" height="82" rx="6" class="box-net"/>
-<text x="40" y="460" class="lbl">Transport NIXL (P → D) · UCX auto vs opt-in AWS EFA</text>
-<text x="40" y="482" class="note">UCX (UCX_PROTO_INFO=y) : NVLink/IMEX → IB/RoCE → TCP (~98 s vs 200–500 ms)</text>
-<text x="40" y="502" class="note">AWS EFA (hors UCX) : opt-in LIBFABRIC + --make-efa + privileged: true</text>
+<text x="40" y="460" class="lbl">Transport NIXL du préremplissage au décodage</text>
+<text x="40" y="482" class="note">UCX_PROTO_INFO=y · Identifier le transport utilisé pour les blocs KV.</text>
+<text x="40" y="502" class="note">AWS EFA · Vérifier le backend LIBFABRIC et la télémétrie NIXL.</text>
 
 <rect x="578" y="438" width="276" height="82" rx="6" class="box-warn"/>
-<text x="592" y="460" class="lbl">Piège K8s (même nœud)</text>
-<text x="592" y="482" class="note">Sans IMEX ni hostPID+privileged,</text>
-<text x="592" y="502" class="note">repli TCP · sharedMemorySize: 16Gi</text>
+<text x="592" y="460" class="lbl">Deux pods sur le même nœud</text>
+<text x="592" y="482" class="note">CUDA IPC peut être bloqué.</text>
+<text x="592" y="502" class="note">Vérifier RDMA ou un repli TCP.</text>
 </svg>

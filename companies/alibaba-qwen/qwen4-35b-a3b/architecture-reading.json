@@ -1,7 +1,7 @@
 {
   "diagram": {
     "file": "figures/modeles/qwen4-35b-a3b.svg",
-    "title": "Comment PLE déporté, GDN/QSA 3:1 et KV NVFP4 font-ils tenir 1M de tokens sur un GPU ?",
+    "title": "Qwen4 35B A3B · quelle mémoire augmente avec le contexte ?",
     "alt": "Qwen4 35B A3B enchaîne dix groupes de trois couches Gated DeltaNet et une couche Qwen Sparse Attention (40 couches), déporte sa table lexicale PLE de 20 milliards de paramètres en RAM hôte pour ne garder que ~39,7 Go FP8 sur un GPU B300, et combine un état GDN fixe (60 Mio FP32) avec un cache KV QSA entraîné en NVFP4 (5,625 Kio/token).",
     "caption": "Les poids stockés (56,82 G paramètres, 56,03 Gio en FP8) se partagent entre RAM hôte (PLE) et HBM GPU (tronc + MTP), tandis que le cache KV natif NVFP4 divise par ~3,56 la croissance mémoire des dix couches QSA.",
     "regions": [
@@ -12,23 +12,23 @@
       },
       {
         "label": "Répartir les poids entre RAM hôte et GPU",
-        "explanation": "La table PLE (10 millions de base n-grammes, 16 hachages → 2 048 dimensions injectées à la 2e couche, soit index 0-based 1 / ple_layer_ids=[2] en 1-based) représente ~20,5 Go (19,1 Gio) en FP8 (~41 Go en BF16) et réside par défaut en RAM hôte. Le tronc de 35 G et la tête MTP (0,86 G paramètres uniques sérialisés ; ~2 G selon l’éditeur avec embed_tokens/lm_head partagés) ne demandent alors que ~39,7 Go (37,0 Gio) FP8 en HBM (TP1).",
+        "explanation": "Dans la recette vLLM du modèle FP8, la table PLE occupe environ 20,5 Go en RAM hôte. Elle fournit ses représentations au deuxième bloc, d’indice 1. Le tronc et le module MTP demandent environ 39,7 Go de poids sur le GPU. Les allocations du moteur viennent en plus.",
         "box": [2, 38, 96, 24]
       },
       {
         "label": "Séparer état GDN fixe et cache KV NVFP4",
-        "explanation": "Les 30 couches GDN occupent 60 Mio par slot en FP32 (30 Mio en BF16) quelle que soit la longueur. Les 10 couches QSA passent de 20 Kio/token en BF16 à 5,625 Kio/token en NVFP4 QAT (4,5 bits/élément), soit ~5,63 Gio à 1 million de tokens plus l’indexeur comprimé en FP8.",
+        "explanation": "Les matrices des 30 couches GDN occupent 60 Mio par état en FP32. Pour 1 048 576 positions, le KV des dix QSA occupe 20 Gio en BF16 ou 5,625 Gio théoriques en NVFP4. L’indexeur est compté séparément.",
         "box": [2, 65, 96, 20]
       },
       {
         "label": "Associer MTP/DFlash2 et le tokeniseur de référence",
-        "explanation": "Le checkpoint intègre 1 couche MTP hybride compatible IndexShare (3 tokens proposés), avec DFlash2 externe en alternative (bloc de 8). Le service requiert --trust-remote-code pour charger le tokeniseur tiktoken de référence et les parseurs qwen4.",
+        "explanation": "Le module MTP intégré peut proposer plusieurs tokens à faire vérifier par le modèle cible. DFlash2 est un autre brouillon, chargé séparément. Le gain éventuel dépend du nombre de propositions acceptées et du temps de vérification.",
         "box": [2, 87, 96, 12]
       }
     ],
     "source": {
       "id": "qwen4-35b-a3b-CFG",
-      "at": "text_config (40 couches, 30 GDN + 10 QSA, 256 experts top-8, ple_layer_ids=[2] en 1-based = couche index 1 en 0-based, max_position_embeddings=1048576) et recette vLLM Qwen4-35B-A3B."
+      "at": "text_config.layer_types, num_key_value_heads, head_dim, indexer_compress_ratio, ple_layer_ids et max_position_embeddings."
     }
   },
   "worked": {
@@ -41,14 +41,14 @@
       },
       {
         "label": "Calculer la croissance KV des 10 couches QSA en BF16 puis NVFP4",
-        "detail": "En BF16 (2 octets) : 10 × 2 (K,V) × 2 × 256 × 2 = 20 480 octets/token (20 Kio/token), soit 20,0 Gio à 1M de tokens. En NVFP4 (0,5625 octet idéal) : 10 × 2 × 2 × 256 × 0,5625 = 5 760 octets/token (5,625 Kio/token), soit ~5,625 Gio à 1M de tokens (rapport 3,56×)."
+        "detail": "Pour dix couches QSA, K et V, deux têtes KV et 256 composantes, chaque token apporte 10 × 2 × 2 × 256 = 10 240 scalaires. En BF16, cela représente 20 Kio par token et 20 Gio au total. En NVFP4, 10 240 × 0,5625 = 5 760 octets par token donnent 5,625 Gio."
       },
       {
         "label": "Ajouter l’indexeur QSA comprimé en FP8 (sans échelles) et l’effet MTP",
-        "detail": "L’indexeur vLLM stocke 1 tête clé de dimension 128 tous les 4 tokens (compress_ratio=4) en FP8 E4M3 brut sans facteur d’échelle : 10 × 128 / 4 = 320 octets/token, soit 320 Mio à 1M de tokens (5,94 Gio combinés pour 10 couches QSA). Avec la tête MTP intégrée active (11e couche QSA + indexeur), la charge brute passe à 6,53 Gio (+0,594 Gio)."
+        "detail": "Avec 128 octets d’index par groupe de quatre tokens et par couche, compter 10 × 128 ÷ 4 = 320 octets par token, soit 320 Mio. Le KV et l’index totalisent 5,9375 Gio. Si le MTP ajoute une onzième couche identique, ce sous-total passe à 6,53125 Gio."
       }
     ],
-    "conclusion": "Un contexte complet de 1M de tokens sur Qwen4 35B A3B représente 5,94 à 6,53 Gio de charge brute QSA + indexeur + état GDN en NVFP4/FP8 (le blog vLLM annonce ~8 Gio alloués en pratique pour 1M de tokens en incluant la 11e couche MTP, les tampons circulaires QSARawKeyCache, les points de contrôle de préfixe GDN et l’alignement des blocs hybrides), contre plus de 20 Gio en BF16."
+    "conclusion": "Ajouter les 60 Mio de matrices GDN donne environ 6,00 Gio sans MTP ou 6,59 Gio avec la couche supplémentaire. Les tampons de convolution, les copies de préfixes et l’alignement restent à compter. Le billet vLLM annonce 8 Gio de cache pour un contexte de 1M sans détailler la répartition exacte de l’écart."
   },
   "check": {
     "question": "Si l’on déploie 8 réplicas TP1 indépendants sur un nœud 8×B300 sans partage hôte de la table PLE, combien de RAM hôte consomment les tables PLE en FP8 ?",
@@ -70,6 +70,10 @@
     {
       "id": "qwen4-35b-a3b-SGLANG-COOKBOOK",
       "at": "Indexeur QSA FP8, backends GDN FlashInfer, NEXTN MTP et DFlash2."
+    },
+    {
+      "id": "D09-VLLM-BLOG-QWEN4",
+      "at": "Billet vLLM du 4 décembre 2026, annonce de 8 Gio pour un contexte de 1M. La ventilation des octets est un calcul séparé."
     }
   ]
 }

@@ -1,5 +1,6 @@
 import type { CaseStudy } from "./types"
 import { plate, bars, caseFrom, hi, lanes, matrix, ref, state } from "./architecture-schema"
+import { modelSourceKey } from "../content/model-source"
 
 type ModelWalk = Parameters<typeof caseFrom>[1] & {
   fields: string
@@ -11,7 +12,7 @@ type ModelWalk = Parameters<typeof caseFrom>[1] & {
 
 function model(id: string, pin: string, walk: ModelWalk): CaseStudy {
   const { fields, indices, inspection, expected, why, ...details } = walk
-  const source = ref(id + "-CFG", fields)
+  const source = ref(modelSourceKey(id) + "-CFG", fields)
   const code = {
     title: "Lire la carte et le catalogue locaux depuis la racine du dépôt",
     language: "Python 3",
@@ -239,31 +240,95 @@ export const modelCases: Record<string, CaseStudy> = {
     simple: "Stocker 24 couches ne signifie pas exécuter 24 couches. Si le cœur de 12 couches tourne trois fois avec des caches distincts, le volume des poids reste petit mais le nombre de visites et de caches KV double pour les couches globales.",
     application: ["Cœur bouclé d’Inkling 2 Mini", "Les 24 couches physiques (prélude 0–5, cœur 6–17, coda 18–23) ne contiennent que 4 couches globales (5, 11, 17, 23). Répéter le cœur trois fois porte la pile logique à 48 visites : 8 globales et 40 fenêtres glissantes de 1 024 tokens."],
     title: "Distinguer couches physiques et caches KV logiques",
-    setup: "Séquence de 1 048 576 tokens (1M), caches non partagés entre passes, KV en BF16 (2 octets), 8 têtes KV de dimension 128 (4 Kio par token et par couche). On compare le calcul naïf sur les 24 couches physiques au calcul réel sur les 48 visites logiques.",
+    setup: "Séquence de 1 048 576 tokens (1M), caches non partagés entre passes, KV en BF16 (2 octets), 8 têtes KV de dimension 128 (4 Kio par token et par couche). On compare le calcul naïf sur les 24 couches physiques au calcul théorique sur les 48 visites logiques.",
     states: [
-      state("Vue physique · 24 couches", lanes("Si l’on oubliait le bouclage 3×", [["Globales", "4 couches (#5, 11, 17, 23)", "16 Kio/tok → 16 Gio"], ["Glissantes", "20 couches (W=1 024)", "80 Mio"], ["Total naïf", hi("16,08 Gio", "amber")]]), "Multiplier 4 globales × 4 Kio × 1M tokens et 20 glissantes × 4 Kio × 1 024.", "Sous-estime de moitié le cache KV réellement alloué par vLLM ou SGLang."),
-      state("Vue logique · 48 visites", lanes("Avec 3 passes séparées du cœur 6–17", [["Globales", "1 + 3×2 + 1 = 8 couches", hi("32 Kio/tok → 32 Gio", "green")], ["Glissantes", "5 + 3×10 + 5 = 40 couches", "160 Mio"], ["Total logique", hi("32,16 Gio")]]), "Chaque passe du cœur alloue son propre cache KV et son état de convolution courte.", "Les poids tiennent dans 18,78 Gio, mais le cache KV et la latence suivent bien les 48 visites."),
+      state("Vue physique · 24 couches", lanes("Si l’on oubliait le bouclage 3×", [["Globales", "4 couches (#5, 11, 17, 23)", "16 Kio/tok → 16 Gio"], ["Glissantes", "20 couches (W=1 024)", "80 Mio"], ["Total naïf", hi("16,08 Gio", "amber")]]), "Multiplier 4 globales × 4 Kio × 1M tokens et 20 glissantes × 4 Kio × 1 024.", "Ce calcul pédagogique ignore les trois passes du cœur. Il sert de comparaison avec le dépliage logique."),
+      state("Vue logique · 48 visites", lanes("Avec 3 passes séparées du cœur 6–17", [["Globales", "1 + 3×2 + 1 = 8 couches", hi("32 Kio/tok → 32 Gio", "green")], ["Glissantes", "5 + 3×10 + 5 = 40 couches", "160 Mio"], ["Total logique", hi("32,16 Gio")]]), "Chaque passe du cœur alloue son propre cache KV et son état de convolution courte.", "La réutilisation des poids ne supprime aucune des 48 visites. La latence dépend aussi des noyaux et de la charge."),
     ],
-    insight: "Le bouclage économise de la HBM de poids, pas du temps de décodage séquentiel ni du cache KV par défaut. En multi-GPU sous SGLang, imposer EP = TP car les échelles NVFP4 des experts ne se découpent pas en TP.",
-    transfer: ["Pourquoi le brouillon DSpark intégré lit-il l’indice logique 48 alors que le modèle n’a que 24 couches physiques ?", "Parce que 6 (prélude) + 3 × 12 (trois passes du cœur) + 6 (coda) = 48 visites logiques ; DSpark prélève les sorties [5, 23, 41, 48] tout au long du dépliage."],
+    insight: "Le bouclage réduit les poids physiques, tandis que le dépliage logique augmente le nombre de visites et de caches décrits par la configuration. Pour une configuration SGLang multi-GPU, le rapport signale EP = TP comme contrainte à vérifier avec l'image et le moteur réellement installés, car les échelles NVFP4 des experts ne se découpent pas automatiquement en TP.",
+    transfer: ["Pourquoi le brouillon DSpark intégré lit-il l’indice logique 48 alors que le modèle n’a que 24 couches physiques ?", "Parce que 6 (prélude) + 3 × 12 (trois passes du cœur) + 6 (coda) = 48 visites logiques ; les indices 5, 23 et 41 marquent des entrées de visite et 48 désigne la sortie normalisée après la dernière visite, d’indice 47."],
     indices: [4, 5, 11, 17, 23], inspection: 'print(cfg["loop_passes"], cfg["logical_layer_visits"], cfg["routed_experts"], cfg["experts_per_token"])',
     expected: "4 sliding\n5 full\n11 full\n17 full\n23 full\n3 48 128 8",
     why: "Vérifier local_layer_ids et loop_config ensemble évite de confondre couches stockées et visites logiques.",
+  }),
+  "modele-gpt-oss-120b": model("gpt-oss-120b", "b5c939de8f754692c1647ca79fbf85e8c1e70f8a", {
+    fields: "layer_types, sliding_window, num_attention_heads, num_key_value_heads, head_dim, num_local_experts et num_experts_per_tok.",
+    simple: "GPT-oss alterne des fenêtres de 128 positions et des couches globales. Son routeur MoE et ses têtes KV répondent à deux questions différentes : quelles branches calculent, puis quelles positions sont relues.",
+    application: ["Fenêtre et routage de gpt-oss-120b", "Les indices pairs 0 à 34 sont sliding et les indices impairs full. Chaque token active quatre experts parmi 128 ; les 64 requêtes partagent huit têtes KV."],
+    title: "Comparer deux positions à la frontière de la fenêtre",
+    setup: "On place une requête en position 129. La couche 0 conserve une fenêtre causale de 128 positions ; la couche 1 lit l’historique causal complet.",
+    states: [
+      state("Bloc 0 · sliding", lanes("Fenêtre de 128 positions", [["Bord gauche", hi("2", "amber")], ["Positions visibles", "2…129"], ["Position 1", "exclue"]]), "Le bord vaut 129 − 128 + 1 = 2. La position 1 n’est plus directement admissible dans la couche locale.", "Le mécanisme local borne la lecture de cette couche."),
+      state("Bloc 1 · full", lanes("Même requête dans une couche globale", [["Bord gauche", hi("1", "green")], ["Positions visibles", "1…129"], ["Routeur", "4 experts / 128"]]), "La couche full peut relire la position 1. Le routeur sélectionne ensuite quatre experts du FFN, indépendamment de cette fenêtre.", "La portée d’attention et le routage d’experts sont deux dimensions de la configuration."),
+    ],
+    insight: "Une couche globale voisine peut relire un passage que la couche sliding vient d’écarter. Ce parcours décrit la configuration, sans mesure de latence.",
+    transfer: ["Le top-4 du routeur choisit-il les positions du contexte ?", "Non. Il choisit quatre experts du FFN parmi 128. Les positions sont sélectionnées par l’attention et son masque de fenêtre."],
+    indices: [0, 1, 2, 3], inspection: 'print(cfg["sliding_window"], cfg["routed_experts"], cfg["experts_per_token"])',
+    expected: "0 sliding\n1 full\n2 sliding\n3 full\n128 128 4",
+    why: "Le motif pair–impair et les trois champs de cardinalité rendent visibles les deux sélections distinctes.",
+  }),
+  "modele-mistral-small-4": model("mistral-small-4", "7ecb947bde3885a67436a956c76681660eb32456", {
+    fields: "vision_config.num_hidden_layers, spatial_merge_size, text_config.num_hidden_layers, kv_lora_rank, qk_rope_head_dim, n_routed_experts et num_experts_per_tok.",
+    simple: "Mistral Small 4 combine un chemin Pixtral pour les images avec 36 blocs texte MLA-MoE. La taille du cache latent et le routage sont des propriétés distinctes du passage vision.",
+    application: ["Passage image puis texte de Mistral Small 4", "Les 24 blocs visuels encodent les patches. Après regroupement 2 × 2 et projection, leurs représentations rejoignent la séquence des 36 couches texte. Chaque bloc active quatre experts routés et un expert partagé."],
+    title: "Compter les représentations avant le premier bloc texte",
+    setup: "On compare deux images carrées sans redimensionnement. Un patch mesure 14 × 14 pixels. Le regroupement spatial associe quatre patches voisins en un carré de 2 × 2. On exclut les éventuels marqueurs de format.",
+    states: [
+      state("Image de 224 × 224", lanes("Grille de 16 × 16 patches", [["Patches", "224 ÷ 14 = 16 par côté"], ["Groupes", "16 ÷ 2 = 8 par côté"], ["Représentations", hi("8 × 8 = 64")]]), "Compter les patches sur les deux axes puis grouper les représentations par carrés.", "Les 256 patches donnent 64 représentations à projeter."),
+      state("Image de 448 × 448", lanes("Grille de 32 × 32 patches", [["Patches", "448 ÷ 14 = 32 par côté"], ["Groupes", "32 ÷ 2 = 16 par côté"], ["Représentations", hi("16 × 16 = 256")]]), "Doubler la hauteur et la largeur, à taille de patch et facteur de regroupement constants.", "Les 1 024 patches donnent 256 représentations. Le nombre de positions visuelles a quadruplé."),
+    ],
+    insight: "Le nombre de positions dépend de la résolution traitée. Le nombre de couches du tronc et la largeur de chaque entrée MLA restent inchangés.",
+    transfer: ["Quelle charge KV brute représente la grille de 64 positions en BF16 ?", "Pour une entrée comprimée de 256 + 64 éléments par couche, on obtient 64 × 36 × 320 × 2 = 1 474 560 octets, soit 1 440 Kio. Les autres tokens et la pagination s’ajoutent."],
+    indices: [0, 1, 2, 35], inspection: 'print(cfg["vision_layers"], cfg["spatial_merge_size"], cfg["latent_cache_elements_per_layer"], cfg["n_routed_experts"], cfg["num_experts_per_tok"])',
+    expected: "0 full\n1 full\n2 full\n35 full\n24 2 320 128 4",
+    why: "La sortie vérifie séparément les chemins vision, cache latent et routage texte.",
+  }),
+  "modele-nemotron-3-super-120b-a12b": model("nemotron-3-super-120b-a12b", "2dc98e2afe4face0e4ce40972a915c45368bd34a", {
+    fields: "hybrid_override_pattern, mamba_num_heads, mamba_head_dim, ssm_state_size, mamba_ssm_cache_dtype, num_key_value_heads, head_dim et num_experts_per_tok.",
+    simple: "Nemotron 3 Super alterne Mamba-2, LatentMoE et huit attentions globales. La taille d’un état récurrent est fixe. Le cache KV augmente avec la longueur du contexte.",
+    application: ["Carte hybride de Nemotron 3 Super 120B", "La pile compte 88 blocs, dont 40 Mamba-2, 40 LatentMoE et 8 attentions. Le routeur active 22 experts parmi 512 dans les blocs LatentMoE."],
+    title: "Séparer un état fixe d’un cache croissant",
+    setup: "On suit un token aux indices 0, 1 et 7, puis compare la géométrie des huit couches attention au type de cache Mamba-2 déclaré.",
+    states: [
+      state("Extrait de la pile", lanes("Trois blocs choisis dans la pile", [["Bloc 0", hi("Mamba-2", "accent"), "état SSM"], ["Bloc 1", hi("LatentMoE", "amber"), "22 / 512"], ["Bloc 7", hi("Attention", "green"), "2 têtes KV"]]), "Les trois blocs manipulent des mémoires différentes. Un seul token met à jour les trois branches, mais seule l’attention écrit une entrée de KV proportionnelle au contexte.", "Le champ de dtype Mamba-2 s’applique à son état récurrent."),
+      state("Cache des attentions", lanes("Calcul BF16 de contrôle", [["Par couche", "2 × 2 × 128 × 2", hi("1 024 octets")], ["Huit couches", "8 × 1 024", hi("8 Kio / token")]]), "Ce calcul de référence porte sur les K et V des huit couches attention. L’indexeur, les pages et l’état Mamba-2 sont exclus.", "Une allocation de moteur demande les formats et buffers réellement utilisés."),
+    ],
+    insight: "Le nombre total de paramètres ne donne pas directement le nombre de couches qui écrivent du KV.",
+    transfer: ["Les blocs Mamba-2 ajoutent-ils 1 024 octets de KV par token ?", "Non. Ils mettent à jour un état récurrent de taille fixe. Le calcul de 1 024 octets concerne une couche attention en BF16."],
+    indices: [0, 1, 7, 16], inspection: 'print(cfg["attention_layer_ids"], cfg["routed_experts"], cfg["experts_per_token"])',
+    expected: "0 mamba\n1 moe\n7 full\n16 full\n[7, 16, 25, 36, 47, 58, 69, 78] 512 22",
+    why: "Les positions publiées et le routage rendent vérifiable le motif hybride sans extrapoler des positions voisines.",
+  }),
+  "modele-nemotron-3-ultra-550b-a55b": model("nemotron-3-ultra-550b-a55b", "77df655d5e9f8362164ed14dd8b48f8bce657498", {
+    fields: "layers_block_type, mamba_num_heads, mamba_head_dim, ssm_state_size, num_key_value_heads, head_dim, mamba_ssm_cache_dtype, n_routed_experts et num_experts_per_tok.",
+    simple: "Nemotron 3 Ultra compte 108 blocs, mais douze seulement sont des attentions globales. Les blocs Mamba-2 gardent un état récurrent, tandis que LatentMoE réduit les experts dans un espace latent.",
+    application: ["Douze producteurs de KV dans Nemotron 3 Ultra", "Les indices [7, 14, 23, 32, 39, 48, 57, 64, 73, 82, 89, 98] portent l’attention. Les 48 blocs Mamba-2 et les 48 LatentMoE ont d’autres états."],
+    title: "Vérifier le cache sans compter les 108 blocs",
+    setup: "On utilise les douze indices d’attention et la géométrie de deux têtes KV de dimension 128. La dernière zone de la pile ne contient plus d’attention.",
+    states: [
+      state("Producteurs de KV", matrix("Géométrie par couche attention", ["Calcul", "Résultat", "Périmètre"], [["K et V", "2 × 2 × 128", "512 éléments", "par couche"], ["BF16", "512 × 2 octets", "1 024 octets", "par couche"], ["12 couches", "12 × 1 024", hi("12 Kio / token"), "attention"]]), "Les 12 couches attention écrivent du KV. Les 96 autres blocs ne doivent pas être ajoutés à ce sous-total.", "Les états Mamba-2 et les structures MoE exigent un compte séparé."),
+      state("LatentMoE", lanes("Un token dans un bloc expert", [["Projection", "8 192 → 2 048"], ["Route", hi("22 / 512")], ["Expert partagé", "8 192 → 10 240 → 8 192"]]), "Le chemin latent réduit la largeur des experts routés. La branche partagée conserve la largeur complète.", "Ce chemin décrit des formes de tenseurs, pas un débit mesuré."),
+    ],
+    insight: "Le cache KV croît dans douze couches globales, alors que le nombre de paramètres inclut les experts qui ne sont pas tous actifs pour chaque token.",
+    transfer: ["Les 108 blocs écrivent-ils tous une entrée de KV ?", "Non. Les indices d’attention en listent douze. Les blocs Mamba-2 et LatentMoE utilisent respectivement un état récurrent et des experts."],
+    indices: [7, 14, 23, 98], inspection: 'print(cfg["attention_layer_ids"], cfg["num_key_value_heads"], cfg["head_dim"], cfg["routed_experts"], cfg["experts_per_token"])',
+    expected: "7 full\n14 full\n23 full\n98 full\n[7, 14, 23, 32, 39, 48, 57, 64, 73, 82, 89, 98] 2 128 512 22",
+    why: "L’extrait couvre les premières et dernières attentions afin de vérifier qu’aucune couche globale n’est ajoutée par voisinage.",
   }),
   "modele-qwen4-35b-a3b": model("qwen4-35b-a3b", "c93e56b88723044caa5fb44d752795e41f7a0cc8", {
     fields: "text_config.layer_types, full_attention_interval, num_key_value_heads, head_dim, indexer_budget et ple_layer_ids.",
     simple: "Pour loger un contexte d’un million de tokens sur un seul GPU, Qwen4 35B A3B combine trois leviers indépendants : 30 couches récurrentes à taille fixe, la déportation de la table PLE en RAM hôte et la quantification NVFP4 native du cache KV des 10 couches QSA.",
     application: ["Hybride GDN/QSA et KV NVFP4 de Qwen4 35B A3B", "Sur 40 couches, seuls les 10 indices 3, 7, …, 39 conservent un cache KV croissant (2 têtes KV, dimension 256). Les 30 couches GDN maintiennent un état matriciel fixe (60 Mio en FP32 ou 30 Mio en BF16)."],
-    title: "Mesurer l’effet du cache KV NVFP4 natif à 1M de tokens",
+    title: "Calculer le volume KV pour 1 048 576 positions",
     setup: "Une séquence complète de 1 048 576 tokens sur les 10 couches QSA (2 têtes KV, dimension 256). On compare le cache KV en BF16 (2 octets) au mode NVFP4 entraîné par QAT (4,5 bits idéaux = 0,5625 octet, hors indexeur FP8 et fragmentation).",
     states: [
-      state("Cache KV BF16", lanes("10 couches QSA · 2 octets par scalaire", [["Par token", "10 × 2 × 2 × 256 × 2", "20 Kio/tok"], ["À 1M tokens", hi("20,0 Gio", "amber")], ["GDN (30 couches)", "60 Mio FP32 fixes"]]), "Multiplier 10 couches par 2 (K,V), 2 têtes KV, 256 dimensions et 2 octets.", "Reste modeste pour 1M de tokens, mais limite encore la concurrence multi-requêtes."),
-      state("Cache KV NVFP4 (QAT)", lanes("Même géométrie · 4,5 bits idéaux par élément", [["Par token", "10 × 2 × 2 × 256 × 0,5625", hi("5,625 Kio/tok", "green")], ["À 1M tokens", hi("~5,63 Gio", "green"), "+ ~320 Mio indexeur FP8"], ["Rapport", "3,56× plus compact que BF16"]]), "La taille NVFP4 (4 bits E2M1 + 8/16 bits d’échelle E4M3) divise le cache QSA par ~3,56 tout en gardant l’indexeur en FP8.", "Avec ~39,7 Go de poids FP8 sur GPU, un seul B300 de 288 Go dispose d’une large réserve KV."),
+      state("Cache KV BF16", lanes("10 couches QSA · 2 octets par scalaire", [["Par token", "10 × 2 × 2 × 256 × 2", "20 Kio/tok"], ["À 1M tokens", hi("20,0 Gio", "amber")], ["GDN (30 couches)", "60 Mio FP32 fixes"]]), "Multiplier 10 couches par 2 (K,V), 2 têtes KV, 256 dimensions et 2 octets.", "Ces 20 Gio correspondent uniquement aux clés et valeurs des dix couches QSA."),
+      state("Cache KV NVFP4 (QAT)", lanes("Même géométrie · 4,5 bits idéaux par élément", [["Par token", "10 × 2 × 2 × 256 × 0,5625", hi("5,625 Kio/tok", "green")], ["À 1M tokens", hi("~5,63 Gio", "green"), "+ ~320 Mio indexeur FP8"], ["Rapport", "3,56× plus compact que BF16"]]), "La taille NVFP4 (4 bits E2M1 + 8/16 bits d’échelle E4M3) divise le cache QSA par ~3,56 tout en gardant l’indexeur en FP8.", "Le gain théorique sur le KV est de 20 − 5,625 = 14,375 Gio. La mémoire réellement disponible dépend aussi des poids, des états et du moteur."),
     ],
-    insight: "Le GPU n’est plus seul en jeu : déployer 8 réplicas TP1 indépendants multiplie la table PLE en RAM hôte (8 × 20,5 Go = ~164 Go en FP8 sans partage). De plus, Qwen4MoeForConditionalGeneration reste hors des tags stables vLLM v0.35.0 et SGLang v1.0.0.",
-    transfer: ["Passer en cache KV NVFP4 réduit-il la taille de l’état récurrent des 30 couches GDN ?", "Non. Le flag --kv-cache-dtype nvfp4 agit sur les 10 couches QSA ; l’état GDN dépend de son propre type (mamba_ssm_dtype, FP32 ou BF16)."],
+    insight: "Le GPU n’est plus seul en jeu : huit réplicas TP1 indépendants multiplieraient la table PLE en RAM hôte (8 × 20,5 Go = ~164 Go en FP8 sans partage), sous cette hypothèse de placement. Qwen4MoeForConditionalGeneration reste hors des tags stables vLLM v0.35.0 et SGLang v1.0.0 dans la vérification datée du catalogue.",
+    transfer: ["Passer en cache KV NVFP4 réduit-il la taille de l’état récurrent des 30 couches GDN ?", "Non d'après les champs séparés de cette configuration. Le flag --kv-cache-dtype nvfp4 concerne les 10 couches QSA ; l’état GDN dépend de son propre type (mamba_ssm_dtype, FP32 ou BF16)."],
     indices: [1, 2, 3, 7, 39], inspection: 'print(cfg["indexer_budget"] // cfg["indexer_compress_ratio"], cfg["routed_experts"], cfg["experts_per_token"], cfg["max_position_embeddings"])',
-    expected: "1 gdn\n2 gdn\n3 sparse\n7 sparse\n39 sparse\n512 256 8 1048576",
+    expected: "1 gdn\n2 gdn\n3 sparse sélection propre\n7 sparse sélection propre\n39 sparse sélection propre\n512 256 8 1048576",
     why: "Le rythme 3:1 place QSA aux indices multiples de 4 moins un, et le budget 2 048 correspond bien à 512 microblocs de 4 tokens.",
   }),
 }

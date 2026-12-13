@@ -1,5 +1,6 @@
 import type { Citation, DiagramStep, Lesson, Paper } from "../types"
 import maps from "./model-maps.json"
+import { modelSourceKey } from "./model-source"
 
 const cite = (id: string, at: string): Citation => ({ id, at })
 const step = (label: string, detail: string, lesson?: string): DiagramStep => ({ label, detail, lesson })
@@ -380,12 +381,16 @@ const cases: ModelCase[] = [
     id: "inkling-2-mini", pin: "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
     question: "Comment 24 couches physiques deviennent-elles 48 visites logiques et 48 caches dans Inkling 2 Mini ?",
     definition: "Inkling 2 Mini découpe ses 24 couches physiques (20 à fenêtre glissante de 1 024 tokens et 4 globales aux indices 5, 11, 17, 23) en prélude (0–5), cœur bouclé (6–17 exécuté trois fois avec poids partagés et portes de rang 64) et coda (18–23). Chaque passe conserve son propre cache KV et son état de convolution courte.",
-    steps: [step("Séparer poids et profondeur", "Les 12 couches du cœur sont stockées une fois (18,78 Gio en NVFP4/MXFP8), mais exécutées trois fois par token (6 + 3×12 + 6 = 48 visites).", "moe"), step("Allouer 48 caches distincts", "Chaque passe possède son cache KV et sa convolution de largeur 4 : 8 couches globales logiques et 40 fenêtres glissantes.", "fenetre-glissante"), step("Spéculer avec DSpark", "Le brouillon DSpark intégré (3 couches, bloc de 8) prélève les états aux couches logiques [5, 23, 41, 48].", "dspark")],
-    example: "En BF16 avec 8 têtes KV de dimension 128 (4 Kio/token/couche), les 8 couches globales logiques croissent à 32 Kio/token (32 Gio à 1M tokens) et les 40 glissantes plafonnent à 160 Mio, soit 32,16 Gio — le double d’un calcul qui compterait seulement les 4 globales physiques.",
-    caveat: "Supporté nativement dans vLLM v0.35.0 stable (cible + DSpark) ; absent du tag stable SGLang v1.0.0 (fusionné sur main via PR #51926, avec EP = TP obligatoire car les échelles NVFP4 des experts ne se découpent pas en TP).",
+    steps: [
+      step("Compter les visites", "Le cœur conserve un seul jeu de poids. Chaque token traverse 6 + 3 × 12 + 6 = 48 blocs dans le réseau déplié.", "moe"),
+      step("Distinguer les états", "Chaque passe possède son cache KV et son état de convolution de largeur 4. On compte 8 visites globales et 40 à fenêtre glissante.", "fenetre-glissante"),
+      step("Lire les points de prélèvement", "Le brouillon DSpark utilise les entrées des visites d’indices 5, 23 et 41. L’indice 48 désigne la sortie normalisée après la visite 47.", "dspark"),
+    ],
+    example: "Avec 8 têtes KV de dimension 128 en BF16, une position coûte 4 Kio par visite. Pour 1 048 576 positions, les 8 visites globales totalisent 32 Gio et les 40 fenêtres de 1 024 positions ajoutent 160 Mio. Le cache logique atteint donc environ 32,16 Gio, hors brouillon et états de convolution.",
+    caveat: "Le registre de vLLM 0.35.0 inclut la cible et DSpark. L’intégration SGLang a rejoint la branche principale après la révision du tag 1.0.0. La latence et la mémoire allouée sous KServe dépendent de l’image, du moteur et de la charge.",
     order: "Positions exactes relevées dans text_config.local_layer_ids (20 glissantes ; globales aux indices 5, 11, 17 et 23) et loop_config (core_start=6, core_end=18, num_passes=3).",
     fields: "text_config.num_hidden_layers, local_layer_ids, sliding_window_size, loop_config, n_routed_experts et mtp_config",
-    passage: "Section 3 Model Properties (26,4B total, 3,4B actifs, ~5,4B effectifs sur 3 passes) et hf_quant_config.json",
+    passage: "§3 Model Properties, paramètres actifs par token et effet des passes supplémentaires",
     further: [
       cite("inkling-2-mini-QCFG", "hf_quant_config.json · 40 tenseurs experts NVFP4 (0–19, fouroversix_mae) + 8 MXFP8 (20–23, UE8M0)"),
       cite("D09-VLLM-V035-REG", "vLLM v0.35.0 registry.py · enregistrement natif de Inkling2LoopForConditionalGeneration et Inkling2DSparkModel"),
@@ -395,20 +400,94 @@ const cases: ModelCase[] = [
   },
   {
     id: "qwen4-35b-a3b", pin: "c93e56b88723044caa5fb44d752795e41f7a0cc8",
-    question: "Comment PLE déporté en RAM hôte, GDN/QSA 3:1 et KV NVFP4 font-ils tenir 1M de tokens sur un seul GPU ?",
-    definition: "Qwen4 35B A3B enchaîne dix groupes de trois couches Gated DeltaNet et une couche Qwen Sparse Attention (40 couches, 256 experts top-8 + 1 partagé, 4 flux résiduels), injecte une table lexicale PLE de 20 G paramètres en couche 1 et supporte un cache KV natif NVFP4 entraîné par QAT sur 1 048 576 tokens.",
-    steps: [step("Déporter la table PLE", "En FP8 (56,03 Gio), la table PLE (~20,5 Go) réside en RAM hôte tandis que le tronc 35 G et la tête MTP 2 G (~39,7 Go) tiennent en TP1 sur un B300.", "ple"), step("Combiner GDN fixe et QSA", "30 couches GDN maintiennent un état fixe de 60 Mio en FP32 (30 Mio en BF16) ; 10 couches QSA sélectionnent 512 microblocs (2 048 tokens).", "qsa"), step("Comprimer le cache KV en NVFP4", "Le cache KV QAT en NVFP4 divise par ~3,56 la croissance des 10 couches QSA (5,625 Kio/token contre 20 Kio/token en BF16), avec indexeur en FP8.", "nvfp4")],
-    example: "À 1 048 576 tokens, les 10 couches QSA demandent 20 Gio en BF16 contre ~5,63 Gio en NVFP4 QAT (plus ~320 Mio d’indexeur FP8 et 60 Mio d’état GDN). Sur 8 réplicas TP1 indépendants sans partage hôte, les tables PLE FP8 totalisent ~164 Go de RAM hôte.",
-    caveat: "Qwen4MoeForConditionalGeneration est absent des tags stables vLLM v0.35.0 et SGLang v1.0.0 : support fusionné sur vLLM main (PR #71659, image qwen4) et en PR ouverte #55182 sur SGLang. Le tokeniseur tiktoken exige --trust-remote-code.",
+    question: "Comment la table PLE, les états GDN et le cache QSA se partagent-ils la mémoire ?",
+    definition: "Dix groupes de quatre couches alternent trois mises à jour récurrentes Gated DeltaNet et une attention éparse QSA. À la deuxième couche, une table PLE ajoute des représentations de groupes de tokens. Le cache de l’attention grandit avec la séquence.",
+    steps: [
+      step("Situer la table", "Dans la recette vLLM en FP8, la table PLE occupe environ 20,5 Go en RAM hôte. Les autres poids occupent environ 39,7 Go sur le GPU.", "ple"),
+      step("Séparer les mémoires", "Les 30 couches GDN utilisent 60 Mio par jeu de matrices en FP32. Les 10 couches QSA peuvent sélectionner jusqu’à 512 microblocs de 4 tokens sans supprimer les autres entrées du cache.", "qsa"),
+      step("Compter les octets", "À géométrie identique, la charge KV des dix QSA passe de 20 Kio par token en BF16 à 5,625 Kio en NVFP4, échelles de groupe incluses.", "nvfp4"),
+    ],
+    example: "Pour 1 048 576 positions, le KV seul passe de 20 Gio à 5,625 Gio. Ajouter 320 Mio pour un indexeur FP8 comprimé et 60 Mio pour un état GDN FP32 donne environ 6,00 Gio, hors brouillon, convolutions, copies de préfixes et allocation par pages.",
+    caveat: "Au 12 décembre 2026, la classe Qwen4MoeForConditionalGeneration est absente des tags vLLM 0.35.0 et SGLang 1.0.0. La modification vLLM a rejoint main. La proposition SGLang nº 55182 est encore ouverte. La capacité effective sous KServe reste à mesurer pour une image et une charge précises.",
     order: "Motif 3:1 observé dans text_config.layer_types (full_attention_interval = 4) : 30 couches GDN et 10 couches QSA aux indices 3, 7, …, 39.",
     fields: "text_config.layer_types, full_attention_interval, num_experts, ple_layer_ids, indexer_budget et max_position_embeddings",
     passage: "Model Overview (35B / 3B actifs + 20B n-grammes + 2B MTP, 1M natif) et Qwen4 Tokenizer",
     further: [
       cite("qwen4-35b-a3b-FP8-CFG", "Qwen4-35B-A3B-FP8 config.json · blocs 128×128 FP8, conversion PLE explicite et 809 modules exclus"),
       cite("D09-VLLM-PR71659", "vLLM PR #71659 · ajout de Qwen4MoeForConditionalGeneration sur main (hors v0.35.0)"),
-      cite("D09-SGLANG-PR55182", "SGLang PR #55182 (ouverte) · support jour-0 Qwen4 et image lmsysorg/sglang:qwen4"),
+      cite("ACA12-SGLANG-PR55182", "SGLang nº 55182, état au 12 décembre 2026 et révision a790f5cd1c"),
+      cite("qwen4-35b-a3b-VLLM-RECIPE", "Native NVFP4 KV cache et Prerequisites, placement PLE et formats de cache"),
+      cite("D09-VLLM-V035-REG", "Registre du tag 0.35.0, distinction entre Qwen4Exp et Qwen4Moe"),
+      cite("D09-SGLANG-V100-MODELS", "Répertoire des modèles au tag 1.0.0"),
     ],
     sparse: { label: "QSA", lesson: "qsa" },
+  },
+  {
+    id: "gpt-oss-120b", pin: "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    question: "Pourquoi une couche sur deux ne conserve-t-elle que 128 positions ?",
+    definition: "gpt-oss-120b alterne 18 couches à fenêtre glissante de 128 positions et 18 couches globales. Chaque tête d’attention possède aussi un biais appris dans le dénominateur du softmax, appelé sink.",
+    steps: [
+      step("Limiter la lecture", "Aux indices pairs, le masque autorise jusqu’à 128 positions récentes, position courante comprise dans cet exemple.", "fenetre-glissante"),
+      step("Relire le début", "Aux indices impairs, les 64 têtes de requêtes se partagent 8 têtes KV et peuvent consulter tout le contexte causal.", "gqa"),
+      step("Choisir les experts", "Dans chaque bloc, le routeur sélectionne quatre experts parmi 128 pour le token en cours.", "moe"),
+    ],
+    example: "À la position 2 000, la couche d’indice 0 peut lire les positions 1 873 à 2 000 incluses, soit 128 positions. La couche d’indice 1 peut aussi relire la position 1.",
+    caveat: "Un sink est un paramètre appris de la tête. Il peut réduire la somme des poids attribués aux tokens visibles sans ajouter une position physique au cache KV. La mémoire allouée dépend du moteur.",
+    order: "Le tableau layer_types commence par sliding_attention à l’indice 0 puis full_attention à l’indice 1. Cette alternance se poursuit jusqu’à l’indice 35.",
+    fields: "layer_types, sliding_window, num_attention_heads, num_key_value_heads, head_dim, num_local_experts et num_experts_per_tok",
+    passage: "Highlights, format des experts et conventions Harmony",
+    further: [cite("gpt-oss-120b-PAPER", "Section architecture et attention sinks")],
+    full: { label: "Attention globale", lesson: "gqa" },
+  },
+  {
+    id: "mistral-small-4", pin: "7ecb947bde3885a67436a956c76681660eb32456",
+    question: "Comment séparer les 36 blocs MoE du chemin visuel Pixtral ?",
+    definition: "Mistral Small 4 combine un tronc de 36 blocs texte avec une tour visuelle Pixtral de 24 blocs. Chaque bloc texte applique une attention latente (MLA), puis combine quatre experts choisis parmi 128 et un expert partagé.",
+    steps: [
+      step("Projeter l’image", "Pixtral traite des patches de 14 × 14 pixels. Les représentations sont regroupées par carrés de 2 × 2 puis projetées dans l’espace du texte.", "embedding"),
+      step("Conserver le latent", "Dans la représentation comprimée, chaque entrée associe un latent de 256 composantes à 64 composantes positionnelles.", "mla"),
+      step("Router le token", "Le routeur choisit quatre branches par token. La branche partagée s’ajoute à leur résultat.", "expert-partage"),
+    ],
+    example: "Pour une grille complète de 1 540 × 1 540 pixels sans redimensionnement, on obtient 110 × 110 patches. Les groupes de 2 × 2 donnent 55 × 55 = 3 025 représentations visuelles avant les éventuels marqueurs de mise en forme.",
+    caveat: "La carte de couches décrit la cible texte. La tour visuelle, le projecteur et le brouillon EAGLE possèdent leurs propres poids et ne sont pas inclus dans le décompte des 36 blocs.",
+    order: "Les 36 couches texte sont homogènes dans params.json et config.json. La séparation vision/texte vient de Mistral3ForConditionalGeneration.",
+    fields: "text_config.num_hidden_layers, kv_lora_rank, qk_rope_head_dim, n_routed_experts, n_shared_experts, vision_config.num_hidden_layers, vision_config.patch_size et spatial_merge_size",
+    passage: "Key Features, experts routés et entrées multimodales. Le brouillon EAGLE est fourni séparément.",
+    full: { label: "MLA-MoE", lesson: "mla" },
+  },
+  {
+    id: "nemotron-3-super-120b-a12b", pin: "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+    question: "Pourquoi 88 blocs mélangent-ils Mamba-2, LatentMoE et seulement huit attentions ?",
+    definition: "Sur 88 blocs, 40 mettent à jour un état Mamba-2, 40 transforment le token avec LatentMoE et 8 appliquent une attention globale. Seuls ces huit derniers ajoutent des clés et valeurs à chaque position.",
+    steps: [
+      step("Mettre à jour l’état", "Mamba-2 maintient un état récurrent de taille fixe et une courte mémoire de convolution.", "etat-recurrent"),
+      step("Distinguer routage et calcul", "Le routeur lit les 4 096 composantes du token pour sélectionner 22 experts parmi 512. Les experts routés travaillent sur une projection de largeur 1 024.", "moe"),
+      step("Relire le contexte", "Chaque attention globale conserve deux têtes KV de dimension 128. En BF16, les huit blocs ajoutent ensemble 8 Kio par position.", "gqa"),
+    ],
+    example: "Aux indices 6, 7 et 8, le motif M*E indique successivement une mise à jour Mamba-2, une attention globale puis une transformation par les experts. Une seule de ces trois opérations ajoute une entrée KV.",
+    caveat: "Le champ mamba_ssm_cache_dtype indique FP32 pour l’état récurrent. Cette indication ne fixe ni le format du cache KV ni la mémoire totale réservée par le moteur.",
+    order: "Motif hybride épinglé de 88 caractères dans hybrid_override_pattern. Les huit astérisques marquent les attentions globales.",
+    fields: "hybrid_override_pattern, mamba_ssm_cache_dtype, num_key_value_heads, head_dim, n_routed_experts, num_experts_per_tok et moe_latent_size",
+    passage: "Model Summary et Model Architecture, composition hybride et module MTP",
+    further: [cite("nemotron-3-super-VLLM-MODEL", "vLLM 0.35.0, nemotron_h.py, lignes 198–269. Entrée du routeur et projection des experts routés.")],
+    full: { label: "Attention globale", lesson: "gqa" },
+  },
+  {
+    id: "nemotron-3-ultra-550b-a55b", pin: "77df655d5e9f8362164ed14dd8b48f8bce657498",
+    question: "Pourquoi seules douze des 108 couches de Nemotron 3 Ultra écrivent-elles dans le cache KV ?",
+    definition: "La cible enchaîne 48 blocs Mamba-2, 48 blocs LatentMoE et 12 attentions globales. Dans chaque attention, 64 têtes de requêtes se partagent deux têtes KV.",
+    steps: [
+      step("Mettre à jour Mamba-2", "Le bloc actualise un état récurrent et un tampon de convolution dont les dimensions sont fixes.", "etat-recurrent"),
+      step("Router le token", "Le routeur lit un vecteur de largeur 8 192. Il choisit 22 experts parmi 512. Les experts routés travaillent en largeur 2 048, tandis que l’expert partagé reçoit le vecteur complet.", "moe"),
+      step("Compter le KV", "Chaque tête conserve 128 clés scalaires et 128 valeurs scalaires par position. En BF16, les douze attentions ajoutent ensemble 12 Kio par token.", "gqa"),
+    ],
+    example: "Le même token franchit les deux premières attentions aux indices 7 et 14. Entre elles, trois blocs LatentMoE et trois blocs Mamba-2 transforment sa représentation.",
+    caveat: "Le calcul de 12 Kio par token suppose des clés et valeurs en BF16 sans duplication. Il exclut les états Mamba-2, le brouillon MTP, les pages partiellement remplies et les tampons de travail.",
+    order: "Motif exact de layers_block_type à 108 entrées. Les attentions sont aux indices 7, 14, 23, 32, 39, 48, 57, 64, 73, 82, 89 et 98.",
+    fields: "layers_block_type, num_key_value_heads, head_dim, mamba_ssm_cache_dtype, n_routed_experts, num_experts_per_tok et moe_latent_size",
+    passage: "Model Summary et Model Architecture, composition hybride et module MTP",
+    further: [cite("nemotron-3-ultra-VLLM-NEMOTRON-H", "vLLM 0.35.0, nemotron_h.py, lignes 198–269. Entrée du routeur et projection des experts routés.")],
+    full: { label: "Attention globale", lesson: "gqa" },
   },
 ]
 
@@ -417,6 +496,8 @@ const commonKinds: Record<string, { label: string; lesson: string }> = {
   gdn: { label: "Gated DeltaNet", lesson: "gdn" },
   compressed: { label: "Historique comprimé", lesson: "cache-compresse" },
   sliding: { label: "Fenêtre glissante", lesson: "fenetre-glissante" },
+  mamba: { label: "Mamba-2", lesson: "etat-recurrent" },
+  moe: { label: "LatentMoE", lesson: "moe" },
 }
 
 const models: Lesson[] = cases.map((entry) => {
@@ -431,7 +512,7 @@ const models: Lesson[] = cases.map((entry) => {
   return {
     id: "modele-" + entry.id.replaceAll(".", "-"), chapter: "modeles", stepLayout: "facets", title: map.name,
     question: entry.question, definition: entry.definition, steps: entry.steps, example: entry.example, caveat: entry.caveat,
-    sources: [cite(entry.id + "-CFG", entry.fields), cite(entry.id + "-CARD", entry.passage), ...(entry.further ?? [])],
+    sources: [cite(modelSourceKey(entry.id) + "-CFG", entry.fields), cite(modelSourceKey(entry.id) + "-CARD", entry.passage), ...(entry.further ?? [])],
     aliases: [map.repo], related: [...new Set(entry.steps.flatMap((item) => item.lesson ? [item.lesson] : []))],
     layers, layerNote: `${entry.order} Artefact étudié · ${map.repo} @ ${map.revision}.`,
   }

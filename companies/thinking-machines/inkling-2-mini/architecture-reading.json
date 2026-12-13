@@ -32,7 +32,7 @@
     }
   },
   "worked": {
-    "title": "Calculer les visites et le cache KV d’une requête à 1 million de tokens",
+    "title": "Calculer les visites et le cache KV pour 1 048 576 tokens",
     "assumptions": "Trois passes par défaut (is_varloop=false), caches non partagés entre passes, KV en BF16 (2 octets par scalaire), 8 têtes KV de dimension 128, fenêtre glissante de 1 024 tokens. Calcul d’ordre de grandeur avant fragmentation et états de convolution.",
     "steps": [
       {
@@ -48,7 +48,7 @@
         "detail": "Les 8 couches globales consomment 8 × 4 Kio = 32 Kio/token, soit 32 Gio pour 1 048 576 tokens. Les 40 couches glissantes saturent à 1 024 tokens : 40 × 4 Kio × 1 024 = 160 Mio. Le KV brut vaut 32,16 Gio par requête, soit le double d’un calcul qui oublierait le bouclage."
       }
     ],
-    "conclusion": "Le bouclage réduit de moitié la taille des poids par rapport à un modèle de 48 couches distinctes, mais ne divise pas par trois le cache KV ni le nombre séquentiel de couches traversées par token en décodage."
+    "conclusion": "Les 24 couches physiques produisent 48 visites logiques. À chaque passe du cœur, les mêmes poids servent à nouveau mais les états sont distincts. La taille totale des poids et la latence ne se déduisent pas du seul nombre de visites."
   },
   "check": {
     "question": "Si l’on partageait expérimentalement un seul cache KV entre les 3 passes du cœur, combien de couches globales distinctes resteraient stockées ?",

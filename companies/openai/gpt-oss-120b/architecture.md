@@ -2,6 +2,8 @@
 
 ## Data flow
 
+![gpt-oss-120b alternates sliding and full attention, routes four experts, and preserves Harmony output.](architecture-flow.svg)
+
 Harmony-rendered token IDs (`o200k_harmony`, `vocab_size: 201,088`) → BF16 token embedding `[201088, 2880]` → 36 pre-norm decoder layers. In each layer: RMSNorm → grouped-query attention (64 query heads, 8 KV heads, `head_dim 64`, biased Q/K/V/O projections, YaRN RoPE, one learned sink logit per query head; banded window of 128 tokens on even layers, full causal on odd layers) → residual add → RMSNorm → router (`[128, 2880]` + bias) → top-4 experts, softmax over the 4 selected logits → per expert: MXFP4 `gate_up_proj` (`[5760, 2880]`, gate and up rows interleaved) + bias → clamped SwiGLU (`α = 1.702`, `swiglu_limit = 7.0`, up term `+1`) → MXFP4 `down_proj` (`[2880, 2880]`) + bias → routing-weighted sum → residual add. After the last layer: RMSNorm → untied BF16 unembedding `[201088, 2880]` → logits → Harmony token stream (`<|channel|>analysis|commentary|final`, terminated by `<|return|>` or `<|call|>`).
 
 ## Why does a 128-token window halve long-context KV without shortening context?

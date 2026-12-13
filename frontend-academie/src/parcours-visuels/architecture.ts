@@ -3,6 +3,7 @@ import type { Cell, Tone, Visual } from "../ateliers/types"
 import maps from "../content/model-maps.json"
 import type { Citation } from "../types"
 import type { VisualGuide } from "./types"
+import { modelSourceKey } from "../content/model-source"
 
 const frame = (label: string, visual: Visual, explanation: string) => ({ label, visual, explanation })
 const guide = (title: string, source: Citation, ...steps: VisualGuide["steps"]): VisualGuide => ({ title, source, steps })
@@ -413,14 +414,14 @@ const traces: Record<string, ModelTrace> = {
         ["Prélude (0–5)", "6 (1 globale)", "1×", "6"],
         ["Cœur bouclé (6–17)", "12 (2 globales)", hi("3×"), hi("36 (6 globales)")],
         ["Coda (18–23)", "6 (1 globale)", "1×", "6"],
-      ]), "Le cœur réutilise les mêmes poids d’experts et d’attention trois fois par token. Chaque passe reçoit un message à porte de rang 64 issu de la passe précédente."),
-      frame("Compter les caches KV et conv", bars("Nombre de banques KV allouées pour un token", "banques", 48, [
-        ["Couches physiques stockées", 24], ["Caches glissants logiques (W=1 024)", 40, "amber"], ["Total caches KV + conv logiques", 48, "green"],
+      ]), "Le cœur réutilise les mêmes poids d’experts et d’attention trois fois par token. À partir de la deuxième passe, une porte de rang 64 module un message issu de la passe précédente."),
+      frame("Compter les caches KV et conv", bars("Visites de couches pour un token", "visites", 48, [
+        ["Attention globale", 8], ["Fenêtre de 1 024 positions", 40, "amber"], ["Total des visites", 48, "green"],
       ]), "Chaque passe conserve son propre cache KV et son état de convolution courte : 8 couches globales logiques (32 Kio/token en BF16) et 40 fenêtres glissantes (160 Mio max)."),
       frame("Brancher le brouillon DSpark", lanes("Prélèvements du module mtp.safetensors (3 couches, bloc 8)", [
         ["Points de prélèvement", "5 (entrée prélude #5)", "23 (entrée passe 2 #11)", "41 (entrée passe 3 #17)", hi("48 (sortie norme finale)")],
         ["Précision des poids", "NVFP4 (0–19)", "MXFP8 (20–23)", "BF16 (DSpark)"],
-      ]), "Les indices [5, 23, 41] capturent les états partiels AttnRes juste avant trois couches globales dans la pile dépliée (plus la sentinelle 48 après la visite 47). Sous SGLang multi-GPU, les experts NVFP4 imposent EP = TP."),
+      ]), "Les indices [5, 23, 41] capturent les états partiels AttnRes juste avant trois couches globales dans la pile dépliée, avec la sentinelle 48 après la visite 47. Le cookbook SGLang documente EP = TP comme réglage à vérifier pour les experts NVFP4 en multi-GPU."),
     ],
   },
   "qwen4-35b-a3b": {
@@ -430,14 +431,101 @@ const traces: Record<string, ModelTrace> = {
     steps: [
       frame("Séparer RAM hôte et HBM GPU", bars("Répartition des 60,2 Go (56,03 Gio) du checkpoint FP8 en TP1", "Go", 65, [
         ["Tronc 35 G + MTP 0,86 G sur GPU", 39.7, "green"], ["Table PLE 20 G en RAM hôte", 20.5, "amber"], ["Total sérialisé FP8", 60.2],
-      ]), "La lecture PLE est éparse (16 adresses par token, injectée en couche 1 / ple_layer_ids=[2]). La déporter en RAM hôte libère la HBM pour le contexte de 1 million de tokens, mais 8 réplicas TP1 non partagés consomment ~164 Go de RAM hôte."),
-      frame("Comparer BF16 et NVFP4 KV à 1M", bars("Volume KV logique des 10 couches QSA à 1 048 576 tokens", "Gio", 22, [
+      ]), "La recette vLLM place la table PLE en RAM hôte. Huit copies indépendantes représenteraient environ 8 × 20,5 = 164 Go de RAM. Les tailles des poids ne donnent pas la mémoire totale du service."),
+      frame("Comparer le cache KV à nombre de positions égal", bars("Volume KV logique des 10 couches QSA à 1 048 576 tokens", "Gio", 22, [
         ["QSA KV en BF16 (20 Kio/tok)", 20.0, "amber"], ["QSA KV en NVFP4 QAT (5,625 Kio/tok)", 5.63, "green"], ["Indexeur FP8 + état GDN FP32", 0.37],
-      ]), "Le cache KV entraîné en NVFP4 réduit de ~3,56× la composante qui croît avec la longueur (5,63 Gio + 0,37 Gio = 6,00 Gio bruts pour 10 couches QSA + indexeur sans échelles + 60 Mio GDN FP32 ; 6,53 Gio avec la 11e couche MTP, et ~8 Gio alloués selon le blog vLLM)."),
-      frame("Vérifier le canal moteur", matrix("Disponibilité de Qwen4MoeForConditionalGeneration (9 déc. 2026)", ["Tag stable", "Développement / PR"], [
-        ["vLLM", "Absent de v0.35.0", hi("Fusionné sur main (PR #71659) · :qwen4")],
-        ["SGLang", "Absent de v1.0.0", hi("PR ouverte #55182 · :qwen4")],
-      ]), "Exige --trust-remote-code pour charger le tokeniseur tiktoken de référence (et prévoir le délai de compilation JIT FlashInfer dans la sonde de démarrage KServe)."),
+      ]), "La même quantité de scalaires occupe environ 3,56 fois moins d’octets en NVFP4. Chaque groupe de 16 valeurs utilise 64 bits de données et 8 bits d’échelle. L’indexeur FP8 et un jeu de matrices GDN ajoutent environ 0,37 Gio, hors brouillon et allocations du moteur."),
+      frame("Vérifier le canal moteur", matrix("Disponibilité de Qwen4MoeForConditionalGeneration (12 déc. 2026)", ["Tag stable", "Développement / PR"], [
+        ["vLLM", "Absent de v0.35.0", hi("Intégré à main (nº 71659)")],
+        ["SGLang", "Absent de v1.0.0", hi("Proposition nº 55182 encore ouverte")],
+      ]), "Le statut d’une proposition de code ne permet pas de déduire le contenu d’une image. Pour un service KServe, vérifier le moteur, la révision du modèle et l’image réellement utilisée."),
+    ],
+  },
+  "gpt-oss-120b": {
+    title: "Séparer la fenêtre locale, les couches globales et les experts",
+    indices: [0, 1, 2, 3, 35],
+    focus: "La configuration alterne 18 couches sliding (indices pairs, fenêtre 128) et 18 couches full (indices impairs). Chaque bloc route 4 experts parmi 128 et conserve des sinks appris par tête.",
+    fields: "layer_types, sliding_window, num_attention_heads, num_key_value_heads, head_dim, num_local_experts et num_experts_per_tok.",
+    steps: [
+      frame("Lire la fenêtre", lanes("Deux premiers blocs de la cible", [
+        ["Bloc 0", hi("sliding", "accent"), "W = 128"],
+        ["Bloc 1", hi("full", "green"), "historique causal"],
+        ["Position 129", "bloc 0 lit 2…129", "bloc 1 lit 1…129"],
+      ]), "Au bloc 0, la fenêtre causale de 128 positions commence à 2 quand la requête est en position 129. Le bloc 1 peut encore consulter toute la séquence précédente. Le type de bloc change l’ensemble admissible, pas le nombre de tokens déjà présents."),
+      frame("Router sans confondre les chemins", matrix("Sélections faites pour un token", ["Valeur", "Interprétation", "Portée"], [
+        ["Routeur", "128 scores", "un score par expert", "état caché complet"],
+        ["Top-k", hi("4 experts", "accent"), "branches actives", "réseau d’experts"],
+        ["Attention", "8 têtes KV", "partagées par 64 têtes Q", "positions visibles"],
+      ]), "Le routeur sélectionne des experts du FFN. Les têtes KV servent à l’attention et ne sont pas les experts. Ces deux sélections portent sur des objets différents."),
+      frame("Dépasser la fenêtre", matrix("Cache logique BF16 d’une couche sur une séquence", ["128 positions", "129 positions"], [
+        ["Fenêtre locale", "256 Kio", hi("256 Kio", "amber")],
+        ["Attention globale", "256 Kio", hi("258 Kio", "green")],
+      ]), "Une position vaut 2 × 8 × 64 × 2 = 2 048 octets, soit 2 Kio. À la position 129, la couche locale remplace l’entrée la plus ancienne. La couche globale ajoute 2 Kio. Les biais appris des têtes restent des poids fixes."),
+    ],
+  },
+  "mistral-small-4": {
+    title: "Lire la voie texte et la tour vision dans un même modèle",
+    indices: [0, 1, 2, 35],
+    focus: "Mistral Small 4 combine un encodeur Pixtral, un projecteur multimodal et 36 blocs texte MLA-MoE. Les blocs texte sont tous routés vers 4 experts parmi 128.",
+    fields: "vision_config.num_hidden_layers, spatial_merge_size, text_config.num_hidden_layers, kv_lora_rank, qk_rope_head_dim, n_routed_experts et num_experts_per_tok.",
+    steps: [
+      frame("Former les tokens image", graph("Une image traverse trois modules avant le texte", [
+        ["p", "Pixels", 0, 0, "accent"], ["v", "Pixtral · 24 blocs", 1, 0], ["m", "Merge 2×2", 2, 0, "amber"], ["x", "Projecteur", 3, 0, "green"],
+      ], [["p", "v"], ["v", "m"], ["m", "x"]]), "Le modèle vision produit des représentations de patches. Le spatial merge regroupe quatre patches avant le projecteur. Ce chemin précède l’insertion des embeddings image dans le flux texte."),
+      frame("Calculer une entrée MLA", matrix("Cache comprimé par position et par couche", ["Composantes", "Octets en BF16"], [
+        ["Latent partagé", "256", "512"],
+        ["Clé positionnelle", "64", "128"],
+        ["Ensemble", hi("320"), hi("640")],
+      ]), "On additionne kv_lora_rank et qk_rope_head_dim. Sur 36 couches, 36 × 640 = 23 040 octets, soit 22,5 Kio par position. Le moteur peut réserver davantage de mémoire."),
+      frame("Router le token", bars("Sélection parmi les experts routés", "experts", 128, [
+        ["Disponibles au routage", 128], ["Sélectionnés", 4, "green"], ["Non sélectionnés", 124, "amber"],
+      ]), "Quatre experts sur 128 contribuent au calcul pour ce token. Un autre expert, partagé, contribue systématiquement. Il est compté séparément."),
+    ],
+  },
+  "nemotron-3-super-120b-a12b": {
+    title: "Faire coexister Mamba-2, LatentMoE et attention globale",
+    indices: [0, 1, 7, 16, 87],
+    focus: "La cible compte 88 blocs, répartis en 40 Mamba-2, 40 LatentMoE et 8 attentions globales. Les états Mamba-2 sont récurrents et les couches MoE n’ajoutent pas de KV croissant.",
+    fields: "hybrid_override_pattern, mamba_num_heads, mamba_head_dim, ssm_state_size, mamba_ssm_cache_dtype, num_key_value_heads, head_dim et num_experts_per_tok.",
+    steps: [
+      frame("Suivre le motif hybride", lanes("Extrait de la pile cible, indices zéro", [
+        ["Bloc 0", hi("Mamba-2", "accent"), "état SSM"],
+        ["Bloc 1", hi("LatentMoE", "amber"), "route 22 / 512"],
+        ["Bloc 7", hi("Attention", "green"), "2 têtes KV"],
+        ["Bloc 16", hi("Attention", "green"), "2 têtes KV"],
+      ]), "Les caractères de hybrid_override_pattern transcrivent le type de mixer. Une couche d’attention écrit du KV avec la longueur de contexte, alors que Mamba-2 conserve un état de séquence de taille fixe et LatentMoE sélectionne des experts."),
+      frame("Calculer le KV global", matrix("Clés et valeurs par token en BF16", ["Calcul", "Résultat"], [
+        ["K + V", "2 × 2 têtes × 128", "512 éléments"],
+        ["BF16", "512 × 2 octets", "1 024 octets"],
+        ["8 couches", "8 × 1 024", hi("8 Kio / token", "green")],
+      ]), "Cette géométrie permet de vérifier l’ordre de grandeur du cache des huit couches d’attention en BF16. Le catalogue fournit aussi une projection FP8 TP1. Le format réel, les pages et les états Mamba doivent être comptés séparément."),
+      frame("Distinguer état et cache", matrix("Deux longueurs, une séquence, sans copie de préfixe", ["1 024 tokens", "2 048 tokens"], [
+        ["Matrices Mamba-2 en FP32", "160 Mio", "160 Mio"],
+        ["KV des huit attentions en BF16", "8 Mio", hi("16 Mio", "green")],
+      ]), "Chaque bloc Mamba-2 conserve 128 × 64 × 128 éléments de quatre octets, soit 4 Mio. Pour 40 blocs, les matrices occupent 160 Mio. Seul le KV double ici. Les tampons de convolution restent hors du calcul."),
+    ],
+  },
+  "nemotron-3-ultra-550b-a55b": {
+    title: "Comprendre pourquoi 550B ne signifie pas 108 caches KV",
+    indices: [7, 14, 23, 98, 107],
+    focus: "Le backbone compte 108 blocs, mais seulement 12 attentions globales. Les 48 blocs Mamba-2 portent un état récurrent fixe et les 48 LatentMoE routent 22 experts parmi 512.",
+    fields: "layers_block_type, mamba_num_heads, mamba_head_dim, ssm_state_size, num_key_value_heads, head_dim, mamba_ssm_cache_dtype, n_routed_experts et num_experts_per_tok.",
+    steps: [
+      frame("Repérer les douze attentions", lanes("Positions d’attention au milieu et à la fin de la pile", [
+        ["Indices", "7", "14", "23", "32", "39", "48", "57", "64", "73", "82", "89", hi("98", "green")],
+        ["KV par couche", "2 têtes × 128 × K/V", "= 512 éléments"],
+        ["Total", "12 × 512 × 2 octets", hi("12 Kio / token", "accent")],
+      ]), "Les entrées attention de layers_block_type donnent les producteurs du cache KV. Les 96 autres blocs sont Mamba-2 ou LatentMoE. La dernière zone 99–107 n’ajoute donc aucune couche d’attention."),
+      frame("Réduire le calcul latent", matrix("Un token dans un bloc LatentMoE", ["Calcul", "Rôle"], [
+        ["Routeur", "8 192 → 512 scores", hi("22 experts choisis", "amber")],
+        ["Projection latente", "8 192 → 2 048", "entrée des experts"],
+        ["Expert partagé", "8 192 → 10 240 → 8 192", "branche toujours active"],
+        ["Retour", "2 048 → 8 192", "sortie du bloc"],
+      ]), "Les experts routés opèrent dans l’espace latent de 2 048. Le routeur et l’expert partagé gardent la largeur 8 192. Cette réduction concerne les poids et opérations de l’expert, pas le nombre de blocs."),
+      frame("Séparer les mémoires", matrix("Une séquence, sans copie de préfixe", ["1 024 tokens", "2 048 tokens"], [
+        ["Matrices Mamba-2 en FP32", "384 Mio", "384 Mio"],
+        ["KV des douze attentions en BF16", "12 Mio", hi("24 Mio", "green")],
+      ]), "Une matrice par bloc occupe 256 × 64 × 128 × 4 octets, soit 8 Mio pour les 256 têtes. Les 48 blocs Mamba-2 demandent donc 384 Mio pour ces états. Le calcul exclut les convolutions et les allocations temporaires."),
     ],
   },
 }
@@ -448,7 +536,8 @@ for (const map of maps) {
   if (!trace) continue
   const names: Record<string, string> = {
     kda: "KDA", gdn: "GDN", sparse: (map.id === "qwen3.8-flash-next" || map.id === "qwen4-35b-a3b") ? "QSA" : "Attention indexée",
-    full: map.id === "kimi-k3" ? "MLA" : "Globale", sliding: "Locale", compressed: "Comprimée",
+    full: ["kimi-k3", "mistral-small-4"].includes(map.id) ? "MLA" : "Globale",
+    sliding: "Locale", compressed: "Comprimée", mamba: "Mamba-2", moe: "LatentMoE",
   }
   const styles = trace.indices.map(index => map.styles[map.positions[index]])
   const rows: [string, ...Cell[]][] = [
@@ -457,7 +546,7 @@ for (const map of maps) {
   ]
   if (styles.some(style => style.note)) rows.push(["Détail de couche", ...styles.map(style => style.note || "—")])
   const mapFrame = frame("Situer les couches", lanes(map.name + " · extrait de la pile cible", rows), trace.focus)
-  const source = trace.reading ?? ref(map.id + "-CFG", trace.fields)
+  const source = trace.reading ?? ref(modelSourceKey(map.id) + "-CFG", trace.fields)
   modelGuides["modele-" + map.id.replaceAll(".", "-")] = guide(trace.title, source, mapFrame, ...trace.steps)
 }
 

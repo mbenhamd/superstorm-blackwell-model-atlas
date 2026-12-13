@@ -2,7 +2,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test"
 import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { chromium, devices, webkit, type Browser, type Page } from "playwright"
-import { readingForLesson } from "../src/model-readings"
+import { modelReadings, readingForLesson } from "../src/model-readings"
 import { lookupBigram } from "../src/content/engram-example"
 
 const useWebKit = process.env.ACADEMIE_TEST_WEBKIT === "1"
@@ -193,7 +193,7 @@ test("les schémas de modèles se trouvent par chapitre et par recherche et se l
     const { diagram, worked } = readingForLesson(id)!
     const href = "#/notion/" + id + "?section=architecture"
     const models = page.locator('main a[href$="?section=architecture"]')
-    expect(await models.count()).toBe(14)
+    expect(await models.count()).toBe(Object.keys(modelReadings).length)
     await page.locator('main a[href="' + href + '"]').tap()
     const section = page.locator("#architecture:focus")
     await section.waitFor()

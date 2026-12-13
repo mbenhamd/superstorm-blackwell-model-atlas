@@ -18,7 +18,7 @@ Inkling 2 Mini decouples stored parameters from execution depth through a fixed 
 
 Each of the 24 physical layers pairs relative-bias gated GQA (`24` query heads, `8` KV heads, `head_dim: 128`, attention gate and sink) with depthwise short convolutions (`sconv_kernel_size: 4`), block attention residuals (`n_layers_per_attn_res_block: 6`), and a fine-grained MoE FFN (`128` routed experts, `top-8` active, `intermediate_size: 1,152`, `0` shared experts, `route_scale: 8.0`, `mlp_gate_softcap: 4.0`, `mlp_up_softcap: 25.0`).
 
-Because the 12 core layers execute three times, decode latency at batch size 1 resembles a 48-layer model (matching Inkling 2 Small's 48 visits) even though the resident weight footprint is only 24 physical layers (~18.78 GiB). This creates a sharp distinction between **capacity planning** (weights easily fit on one B300 GPU) and **per-token decode work** (48 sequential visits of MoE routing, attention, and residual gating).
+The core reuses weights across three passes. Count 24 physical layers when describing the backbone parameters and 48 sequential visits when tracing one token. The serialized files total about 18.78 GiB. Runtime residency and batch-one decode latency depend on the engine, precision, hardware and workload.
 
 The `config.json` sets `is_varloop: false`, meaning this checkpoint is trained for 3 passes. SGLang's cookbook documents `--inkling2-loop-num-passes` and `--inkling2-loop-share-cache` for variable-loop experiments, noting that altering pass count changes accuracy and disables DSpark at startup. Treat 3 passes with unshared per-pass KV caches as the canonical serving baseline.
 

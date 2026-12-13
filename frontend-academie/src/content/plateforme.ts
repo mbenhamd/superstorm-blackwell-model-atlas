@@ -45,7 +45,7 @@ export const lessons: Lesson[] = [
       ],
       [
         "Planifier",
-        "Le cœur du moteur choisit le travail admissible en fonction du budget de tokens et des ressources disponibles. Deux requêtes à des positions différentes peuvent partager une itération.",
+        "Le cœur du moteur choisit le travail admissible en fonction du budget de tokens et des ressources disponibles. Avec un budget de huit positions et assez de mémoire, deux décodages d’une position chacun laissent six positions pour un prompt découpé en morceaux.",
         "vllm-budget-iteration",
       ],
       [
@@ -63,6 +63,7 @@ export const lessons: Lesson[] = [
     "Le nombre de processus et la coexistence du prefill et du decode dans une itération dépendent de la topologie, de la version et des réglages. Le nombre de blocs de cet exemple ne mesure aucune performance B300.",
     [
       ["AC-VLLM-ARCH", "Architecture overview · API Server, Engine Core, GPU Worker et Scheduler"],
+      ["ACA-EXEC-VLLM-035-SCHED", "vLLM v0.35.0 · Scheduler.schedule, calcul des positions à traiter par requête"],
       [
         "ATTF-PAGEDATTENTION",
         "§3–4 · Block table et PagedAttention, notamment la figure de traduction des blocs",
@@ -99,7 +100,7 @@ export const lessons: Lesson[] = [
         "decode",
       ],
     ],
-    "Deux séquences pédagogiques [12, 4, 9, 8] et [12, 4, 9, 6] ont trois identifiants communs. Si ces trois positions sont disponibles et réutilisables à la granularité du moteur, la quatrième reste à traiter. Modifier le premier identifiant ramène le préfixe commun à zéro.",
+    "Deux séquences pédagogiques [12, 4, 9, 8] et [12, 4, 9, 6] ont trois identifiants communs. Si ces trois positions sont disponibles et réutilisables à la granularité du moteur, la quatrième reste à traiter. Avec un alignement sur des pages de deux tokens, seuls les deux premiers sont réutilisables et le moteur recalcule les deux derniers. Modifier le premier identifiant ramène le préfixe commun à zéro.",
     "Le partage réel dépend notamment de la granularité, de l’éviction et de la compatibilité des états. La correspondance des mots visibles ne suffit pas à déduire le nombre de positions effectivement réutilisées.",
     [
       [
@@ -107,6 +108,7 @@ export const lessons: Lesson[] = [
         "§3 · Efficient KV Cache Reuse with RadixAttention, figures de l’arbre et de l’ordonnancement",
       ],
       ["AC-SGL-DOC", "SGLang documentation · runtime de service et préfixes"],
+      ["ACA-EXEC-SGL-RADIX", "SGLang v1.0.0 · RadixCache.match_prefix, alignement sur page_size"],
       ["ACA-SGLANG-STREAM", "SGLang 1.0.0 · serving_chat.py, chunks de fin, statistiques facultatives et sentinelle [DONE]"],
     ],
     ["sglang-processus", "sglang-radixattention", "sglang-chevauchement", "nvidia-dynamo", "vllm", "cache-prefixe", "kserve", "prefill"],
@@ -147,7 +149,7 @@ export const lessons: Lesson[] = [
       ["AC-KS-CONTROL", "KServe Controller Manager · InferenceService reconciliation"],
       ["KSLLM", "LLMInferenceService · architecture et composants de routage"],
     ],
-    ["ressource-kserve", "reconciliation", "vllm", "sglang", "argocd"],
+    ["ressource-kserve", "reconciliation", "runtime", "vllm", "sglang", "argocd"],
     ["k serve", "serving", "InferenceService"],
     "platform",
   ),
@@ -320,21 +322,26 @@ export const lessons: Lesson[] = [
   fiche(
     "runtime",
     "Runtime de service",
-    "Quelle partie transforme la requête réseau en exécution du modèle ?",
-    "Dans un déploiement KServe, le runtime fournit le logiciel de service, son image et ses paramètres de lancement. Pour un LLM, il peut embarquer vLLM ou SGLang avec les bibliothèques nécessaires.",
+    "Que décide le modèle et que décide le moteur à chaque token ?",
+    "L’architecture décrit les opérations du modèle. Les poids en fixent les paramètres appris. Le runtime fournit le logiciel de service, ses bibliothèques et sa commande de démarrage. Dans le déploiement KServe étudié, il lance vLLM ou SGLang. Ce moteur forme les lots de requêtes, gère la mémoire et pilote les calculs sur GPU.",
     [
-      ["Spécifier", "Le contrat précise comment joindre le serveur et où il trouve le modèle."],
-      ["Démarrer", "Le processus charge les artefacts et initialise le matériel requis."],
-      ["Répondre", "Le moteur traite les requêtes à travers l’interface de service."],
+      ["Préparer le service", "Le contrôleur KServe rapproche le déploiement de la déclaration. Au démarrage, le moteur charge une révision du modèle et prépare la mémoire nécessaire aux poids et aux états de génération.", "kserve"],
+      ["Préparer le texte", "Pour une conversation, le serveur applique le format de dialogue puis le tokeniseur convertit le texte en identifiants. Deux messages semblables à l’écran peuvent donner des séquences différentes.", "tokeniseur"],
+      ["Calculer le premier token", "Le moteur repère les états réutilisables et regroupe le travail restant en lots. Sur le GPU, les couches du modèle traitent le prompt. Les scores de sa dernière position permettent de choisir le premier token de sortie, t₁.", "prefill"],
+      ["Poursuivre la génération", "Au pas suivant, le moteur fournit t₁ et les états conservés. Le modèle produit de nouveaux scores pour choisir t₂. Le serveur convertit les identifiants en texte et le transmet au client selon le mode de réponse.", "decode"],
     ],
-    "Changer de moteur peut modifier la commande, les options mémoire et l’API de santé même lorsque les poids et le nombre de GPU sont identiques.",
-    "Le support d’une architecture par une bibliothèque et le support de l’export précis dans l’image du runtime doivent être vérifiés séparément.",
+    "Pour un prompt de 13 tokens, supposons que le moteur retrouve deux blocs compatibles de 4 tokens. Il calcule les 5 positions restantes pour obtenir t₁. Avec une attention complète, le calcul suivant peut consulter les 13 positions du prompt et celle de t₁, soit 14 positions.",
+    "Avant de comparer deux moteurs, fixer la révision des poids, le format de dialogue, les identifiants d’entrée et les paramètres de génération. Relever le digest de l’image, la commande, le format du cache et le matériel. La version installée de KServe, la ressource et l’intégration du runtime restent à identifier.",
     [
       ["KSRT", "Generative inference overview · model serving runtimes"],
-      ["KS", "Pluggable runtimes"],
+      ["AC-KS-CONTROL", "KServe Controller Manager · réconciliation du service"],
+      ["AC-VLLM-ARCH", "Architecture overview · API Server, Engine Core et GPU Worker"],
+      ["ACA-EXEC-VLLM-035-KVM", "vLLM v0.35.0 · KVCacheManager.get_computed_blocks, blocs complets et dernière position"],
+      ["ACA-EXEC-SGL-ENGINE", "SGLang v1.0.0 · Engine et _launch_subprocesses"],
+      ["ACA-EXEC-SGL-TOKENIZER", "SGLang v1.0.0 · TokenizerManager et préparation des identifiants"],
     ],
-    ["vllm", "sglang", "digest-image"],
-    ["ServingRuntime", "moteur de service"],
+    ["requete-jusqu-au-gpu", "vllm", "sglang", "kserve", "digest-image", "revision-modele"],
+    ["ServingRuntime", "moteur de service", "Du modèle au moteur"],
   ),
   fiche(
     "digest-image",

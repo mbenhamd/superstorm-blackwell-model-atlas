@@ -283,9 +283,11 @@ export const chapterNotionGroups: Record<Chapter, NavigationGroup[]> = {
     group("deepseek", "DeepSeek", ["modele-deepseek-v4-flash-0731", "modele-deepseek-v4-1-flash-1017"]),
     group("qwen", "Alibaba · Qwen", ["modele-qwen3-8-27b", "modele-qwen3-8-flash-next", "modele-qwen4-35b-a3b"]),
     group("gemma", "Google · Gemma", ["modele-gemma-4-31b-it"]),
-    group("mistral", "Mistral AI", ["modele-mistral-medium-3-5", "modele-mistral-large-4"]),
+    group("mistral", "Mistral AI", ["modele-mistral-small-4", "modele-mistral-medium-3-5", "modele-mistral-large-4"]),
     group("muse", "Meta · Muse", ["modele-muse-glimmer-30b"]),
     group("inkling", "Thinking Machines · Inkling", ["modele-inkling-2-mini"]),
+    group("openai", "OpenAI", ["modele-gpt-oss-120b"]),
+    group("nemotron", "NVIDIA · Nemotron", ["modele-nemotron-3-super-120b-a12b", "modele-nemotron-3-ultra-550b-a55b"]),
   ],
 }
 

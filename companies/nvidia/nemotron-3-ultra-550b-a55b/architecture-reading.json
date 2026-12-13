@@ -1,0 +1,71 @@
+{
+  "diagram": {
+    "file": "figures/modeles/nemotron-3-ultra-550b-a55b.svg",
+    "title": "Nemotron 3 Ultra · où le token laisse-t-il une trace ?",
+    "alt": "La pile de Nemotron 3 Ultra alterne Mamba-2, LatentMoE et attention globale. Les 12 attentions ajoutent 12 Kio par token en BF16. Le routeur sélectionne 22 experts sur 512, auxquels s’ajoute un expert partagé.",
+    "caption": "Sur 108 blocs, 12 conservent les clés et valeurs des positions précédentes. Les 48 blocs Mamba-2 mettent à jour un état de taille fixe. Les 48 blocs LatentMoE transforment le token sans ajouter de KV.",
+    "regions": [
+      {
+        "label": "Séparer les trois familles",
+        "explanation": "La première attention est à l’indice 7, entre un bloc Mamba-2 et un bloc LatentMoE. Le champ layers_block_type donne l’ordre des 108 blocs de la cible. La carte ne compte pas les blocs du brouillon.",
+        "box": [2, 13, 96, 25]
+      },
+      {
+        "label": "Calculer le KV",
+        "explanation": "Une entrée de cache comprend deux têtes KV de dimension 128. Avec les clés et les valeurs en BF16, douze couches ajoutent 12 × 2 × 2 × 128 × 2 = 12 288 octets par position, soit 12 Kio.",
+        "box": [2, 39, 96, 24]
+      },
+      {
+        "label": "Suivre les deux branches des experts",
+        "explanation": "Le routeur lit les 8 192 composantes du token pour sélectionner 22 experts sur 512. Les experts choisis calculent dans un espace de largeur 2 048. Leur somme pondérée est reprojetée en largeur 8 192 et combinée avec la sortie de l’expert partagé.",
+        "box": [2, 64, 96, 23]
+      },
+      {
+        "label": "Isoler le brouillon MTP",
+        "explanation": "Le module MTP utilise une attention et un bloc d’experts pour proposer des tokens. Les activer ajoute du travail et des états en dehors des 108 blocs de la cible. Le nombre de propositions acceptées dépend des requêtes.",
+        "box": [2, 87, 96, 12]
+      }
+    ],
+    "source": {
+      "id": "nemotron-3-ultra-CFG",
+      "at": "config.json, layers_block_type, mamba_num_heads, mamba_head_dim, ssm_state_size, num_key_value_heads, head_dim et moe_latent_size."
+    }
+  },
+  "worked": {
+    "title": "Reproduire le calcul de 12 Kio par token",
+    "assumptions": "Une séquence sur la cible Nemotron 3 Ultra, sans duplication ni partitionnement. Clés et valeurs en BF16, matrices récurrentes en FP32. Le calcul exclut les convolutions, les copies de préfixes et le brouillon.",
+    "steps": [
+      {
+        "label": "Compter une entrée KV",
+        "detail": "Les deux têtes KV ont 128 composantes chacune. Pour les clés et les valeurs en BF16, compter 2 × 2 × 128 × 2 = 1 024 octets par couche et par position."
+      },
+      {
+        "label": "Faire varier la longueur",
+        "detail": "Les 12 attentions ajoutent 12 Kio par token. Pour 1 024 positions, le cache KV brut vaut 12 Mio. Pour 2 048 positions, il passe à 24 Mio."
+      },
+      {
+        "label": "Ajouter les matrices Mamba-2",
+        "detail": "Pour une séquence, les 48 blocs conservent chacun 256 × 64 × 128 éléments de 4 octets, soit 8 Mio par bloc et 384 Mio en tout. Ce volume reste identique pour les deux longueurs."
+      }
+    ],
+    "conclusion": "Passer de 1 024 à 2 048 tokens ajoute 12 Mio de KV. Les matrices récurrentes restent inchangées. Ce calcul ne prédit pas la mémoire réservée par le moteur."
+  },
+  "check": {
+    "question": "Que devient la croissance du cache si les clés et valeurs passent de deux octets à un octet par composante ?",
+    "answer": "Elle passe de 12 à 6 Kio par token, avant métadonnées et échelles. La précision des matrices Mamba-2 est un choix distinct."
+  },
+  "sources": [
+    {
+      "id": "nemotron-3-ultra-CFG",
+      "at": "config.json, layers_block_type, mamba_num_heads, mamba_head_dim, ssm_state_size, num_key_value_heads, head_dim et moe_latent_size."
+    },
+    {
+      "id": "nemotron-3-ultra-CARD",
+      "at": "Model Summary et Model Architecture, combinaison de Mamba-2, d’experts et d’attention avec MTP."
+    },
+    {
+      "id": "nemotron-3-ultra-VLLM-NEMOTRON-H",
+      "at": "vLLM 0.35.0, nemotron_h.py, lignes 198–269. Le routeur lit hidden_states avant la projection réservée aux experts routés."
+    }
+  ]
+}

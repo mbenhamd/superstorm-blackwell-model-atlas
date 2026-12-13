@@ -6,28 +6,28 @@ const engine = "vllm-engine-core"
 const budget = "vllm-budget-iteration"
 const blocks = "vllm-blocs-kv"
 
-const asyncLlm: Citation = { id: "ACA-EXEC-VLLM-ASYNC", at: "AsyncLLM._add_request, generate et _run_output_handler, enregistrement et lecture asynchrone." }
-const core: Citation = { id: "ACA-EXEC-VLLM-CORE", at: "EngineCore.step et step_with_batch_queue, du plan d’exécution au retour de l’ordonnanceur." }
-const mp: Citation = { id: "ACA-EXEC-VLLM-MP", at: "MultiprocExecutor.execute_model et collective_rpc, distribution du travail et rang de retour." }
-const worker: Citation = { id: "ACA-EXEC-VLLM-WORKER", at: "Worker.execute_model et sample_tokens, appels au model runner." }
-const output: Citation = { id: "ACA-EXEC-VLLM-OUTPUT", at: "RequestOutputCollector, RequestState.make_request_output et OutputProcessor.process_outputs, lecture par requête." }
-const sched: Citation = { id: "ACA-EXEC-VLLM-SCHED", at: "Scheduler.schedule, boucles RUNNING et WAITING, budgets et allocation du cache." }
-const limits: Citation = { id: "ACA-EXEC-VLLM-LIMITS", at: "SchedulerConfig, limites par itération, admission et contrôles de verify_max_model_len." }
-const cliHelp: Citation = { id: "ACA-EXEC-VLLM-CLIHELP", at: "Aide de la sous-commande serve, sélection d’un groupe au moyen de --help=<ConfigGroup>." }
-const cliFlags: Citation = { id: "V034-GPU-ARGS", at: "EngineArgs.add_cli_args, groupe SchedulerConfig et enregistrement des quatre options --max-num-…." }
-const manager: Citation = { id: "ACA-EXEC-VLLM-KVM", at: "KVCacheManager.get_computed_blocks, allocate_slots et get_block_ids, réutilisation et table par requête." }
-const pool: Citation = { id: "ACA-EXEC-VLLM-POOL", at: "BlockPool.touch, free_blocks, get_new_blocks et _maybe_evict_cached_block, des références à l’éviction." }
-const prefix: Citation = { id: "ACA-EXEC-VLLM-APC", at: "Section sur les empreintes des blocs, empreinte du parent, tokens du bloc et identités supplémentaires." }
+const asyncLlm: Citation = { id: "ACA-EXEC-VLLM-035-ASYNC", at: "vLLM v0.35.0 · AsyncLLM._add_request, generate et _run_output_handler, enregistrement et lecture asynchrone." }
+const core: Citation = { id: "ACA-EXEC-VLLM-035-CORE", at: "vLLM v0.35.0 · EngineCore.step et step_with_batch_queue, du plan d’exécution au retour de l’ordonnanceur." }
+const mp: Citation = { id: "ACA-EXEC-VLLM-035-MP", at: "MultiprocExecutor.execute_model et collective_rpc, distribution du travail et rang de retour." }
+const worker: Citation = { id: "ACA-EXEC-VLLM-035-WORKER", at: "vLLM v0.35.0 · Worker.execute_model et sample_tokens, appels au programme d’exécution du modèle." }
+const output: Citation = { id: "ACA-EXEC-VLLM-035-OUTPUT", at: "RequestOutputCollector, RequestState.make_request_output et OutputProcessor.process_outputs, lecture par requête." }
+const sched: Citation = { id: "ACA-EXEC-VLLM-035-SCHED", at: "vLLM v0.35.0 · Scheduler.schedule, progression des tokens, files RUNNING et WAITING, budgets et allocation du cache." }
+const limits: Citation = { id: "ACA-EXEC-VLLM-035-LIMITS", at: "vLLM v0.35.0 · SchedulerConfig, budgets configurés, limite par itération, admission et contrôles de verify_max_model_len." }
+const cliHelp: Citation = { id: "ACA-EXEC-VLLM-035-CLIHELP", at: "Aide de la sous-commande serve, sélection d’un groupe au moyen de --help=<ConfigGroup>." }
+const cliFlags: Citation = { id: "ACA-EXEC-VLLM-035-ARGS", at: "EngineArgs.add_cli_args, groupe SchedulerConfig et enregistrement des quatre options --max-num-…." }
+const manager: Citation = { id: "ACA-EXEC-VLLM-035-KVM", at: "vLLM v0.35.0 · KVCacheManager.get_computed_blocks, allocate_slots et get_block_ids, réutilisation et table par requête." }
+const pool: Citation = { id: "ACA-EXEC-VLLM-035-POOL", at: "BlockPool.touch, free_blocks, get_new_blocks et _maybe_evict_cached_block, des références à l’éviction." }
+const prefix: Citation = { id: "ACA-EXEC-VLLM-035-APC", at: "Section sur les empreintes des blocs, empreinte du parent, tokens du bloc et identités supplémentaires." }
 
 export const lessons: Lesson[] = [
   {
     id: engine, chapter: "plateforme", title: "vLLM · du serveur API au cœur du moteur",
     question: "Deux clients partagent un passage sur GPU. Comment chacun récupère-t-il sa propre réponse ?",
-    definition: "Dans le serveur vLLM V1, AsyncLLM maintient la conversation entre le serveur API et EngineCore, le processus qui fait progresser les requêtes. Le serveur peut attendre la prochaine sortie d’une requête pendant que le moteur en exécute plusieurs dans le même lot.",
+    definition: "Dans vLLM V1 v0.35.0, AsyncLLM maintient la conversation entre le serveur API et EngineCore, le processus qui fait progresser les requêtes. Le serveur peut attendre la prochaine sortie d’une requête pendant que le moteur en exécute plusieurs dans le même lot.",
     steps: [
       { label: "Associer une requête à son lecteur", detail: "Le serveur prépare les tokens d’entrée. Pour une génération simple, AsyncLLM enregistre la requête et son collecteur de sortie, puis l’envoie au cœur. Cet ordre permet d’aiguiller une réponse même si le moteur renvoie très vite un résultat." },
       { label: "Former le lot d’un tour", detail: "L’ordonnanceur décide combien de positions de chaque séquence sont prêtes à calculer. EngineCore transmet ce plan à l’exécuteur. Sur le chemin multiprocessus, celui-ci distribue le travail aux processus chargés des GPU. Chaque travailleur appelle le programme qui exécute sa partie du modèle.", lesson: budget },
-      { label: "Réconcilier plan et résultat", detail: "Sur le chemin EngineCore.step de v0.34.0, le cœur attend le résultat de l’exécuteur. Si l’exécution retourne None, il demande séparément l’échantillonnage des tokens. L’ordonnanceur rattache les résultats aux requêtes du plan et actualise leur état." },
+      { label: "Réconcilier plan et résultat", detail: "Sur le chemin EngineCore.step de v0.35.0, le cœur attend le résultat de l’exécuteur. Si l’exécution retourne None, il demande séparément l’échantillonnage des tokens. Avec une file de lots, step_with_batch_queue peut différer cet échantillonnage jusqu’à ce que les résultats nécessaires soient disponibles. L’ordonnanceur rattache ensuite les résultats aux requêtes du plan et actualise leur état." },
       { label: "Rendre les sorties", detail: "Du côté serveur, une tâche asynchrone reçoit les sorties du cœur. OutputProcessor retrouve l’état par identifiant, détokenise les sorties texte et alimente chaque collecteur. Le générateur du client lit ce collecteur jusqu’au signal de fin." },
     ],
     example: "Dans le premier lot de l’atelier, le modèle lit quatre tokens de la requête A et deux de B. Il produit un premier identifiant de sortie pour chacune. B se termine au deuxième tour, A au troisième. Un seul plan par tour suffit pour servir ces deux rythmes.",
@@ -40,13 +40,13 @@ export const lessons: Lesson[] = [
     question: "Pourquoi six positions restent-elles inutilisées alors qu’un prompt attend ?",
     definition: "Une itération est une décision de lot suivie de son exécution. Le budget de tokens compte les positions pouvant être traitées pendant ce tour. Le budget de séquences limite le nombre de requêtes qui peuvent y participer. Une requête en préremplissage peut consommer plusieurs positions en occupant une seule place.",
     steps: [
-      { label: "Fixer les deux plafonds", detail: "max_num_batched_tokens borne la taille en tokens de l’entrée du lot. max_num_seqs dimensionne la capacité en séquences du programme qui exécute le modèle. En v0.34.0, max_num_scheduled_tokens et max_num_active_seqs peuvent abaisser, respectivement, le travail planifié et le nombre de requêtes admises. Sans surcharge, les deux premiers plafonds gouvernent l’exercice." },
-      { label: "Servir les requêtes en cours", detail: "L’ordonnanceur parcourt d’abord les requêtes RUNNING. Pour un décodage ordinaire, chacune des deux séquences de l’exemple a un token précédent à traiter pour en produire un nouveau. Une requête RUNNING peut aussi être en plein préremplissage.", lesson: "decode" },
+      { label: "Distinguer tokens et séquences", detail: "max_num_batched_tokens borne la capacité du lot en tokens. max_num_scheduled_tokens limite le nombre de positions que l’ordonnanceur peut y placer. Le moteur réserve de la place pour max_num_seqs séquences. Un plafond inférieur, max_num_active_seqs, peut restreindre le nombre de requêtes admises simultanément." },
+      { label: "Servir les requêtes en cours", detail: "Dans vLLM v0.35.0, l’ordonnanceur fait avancer le nombre de positions calculées de chaque requête vers sa cible. Il parcourt d’abord les requêtes RUNNING. Pour un décodage ordinaire, chacune des deux séquences de l’exemple a un token précédent à traiter pour en produire un nouveau. Une requête RUNNING peut aussi être en plein préremplissage.", lesson: "decode" },
       { label: "Entamer ou reprendre le prompt", detail: "Une requête en attente doit obtenir une place et des blocs de cache. Si le préremplissage par morceaux est activé, elle peut traiter seulement les tokens qui tiennent dans le tour. Le nombre de positions déjà calculées et le cache KV lui permettent de reprendre au tour suivant.", lesson: "prefill-par-morceaux" },
       { label: "Identifier le plafond atteint", detail: "Inspecter ensemble les positions attribuées, le nombre de requêtes actives, les places disponibles et les blocs KV libres. Un grand budget de tokens n’ouvre aucune place de séquence supplémentaire. Une nouvelle place ne fournit aucun bloc si le cache est saturé.", lesson: blocks },
     ],
     example: "Deux séquences en décodage consomment deux positions. Avec huit tokens par tour et trois places, un nouveau prompt de onze tokens en traite six, puis cinq. Avec deux places, le nouveau prompt attend tant que les deux décodages restent actifs, même si six positions du tour restent libres.",
-    caveat: "Ces petits nombres isolent l’arithmétique. Le modèle autorise le contexte total, le cache suffit et les seuils de découpage ou de cadence n’interviennent pas. La configuration vérifie max_num_batched_tokens ≥ max_num_seqs. Sans découpage du prompt, elle exige également max_num_batched_tokens ≥ max_model_len. Les contraintes de modèle, d’encodeur, de cache et de spéculation peuvent encore réduire le lot.",
+    caveat: "Ces petits nombres isolent l’arithmétique du scheduler v0.35.0. Le modèle autorise le contexte total, le cache suffit et les seuils de découpage ou de cadence n’interviennent pas. La configuration vérifie max_num_batched_tokens ≥ max_num_seqs. Sans découpage du prompt, elle peut aussi refuser un max_model_len supérieur à ce budget. Les contraintes de modèle, d’encodeur, de cache et de spéculation peuvent encore réduire le lot.",
     aliases: ["max_num_batched_tokens", "max_num_seqs", "max_num_active_seqs", "max_num_scheduled_tokens", "chunked prefill vLLM"], related: ["vllm", engine, "ordonnancement-continu", "prefill-par-morceaux", blocks],
     sources: [sched, limits, cliHelp, cliFlags],
   },
@@ -61,7 +61,7 @@ export const lessons: Lesson[] = [
       { label: "Distinguer libération et éviction", detail: "La fin de A retire une référence. Tant que B lit une page partagée, celle-ci reste occupée. À zéro référence, une page complète indexée peut encore servir une requête ultérieure. Si le gestionnaire reprend cette page libre pour un autre contenu, il retire son ancienne entrée de l’index." },
     ],
     example: "A contient dix tokens et B onze, dont les huit premiers sont communs. Avec quatre positions par bloc, leurs tables occupent six entrées logiques. Deux blocs complets partagés ramènent le nombre de blocs physiques de six à quatre. Les deux pages finales laissent toujours deux places vides chez A et une chez B.",
-    caveat: "L’exercice suppose un groupe de cache à attention complète, un seul moteur, des pages de quatre pour le calcul et aucun connecteur externe. Une taille de page acceptée dépend du moteur et du noyau. Les états hybrides et les fenêtres glissantes ont leurs propres règles. Pour une génération ordinaire, même un prompt entièrement connu doit fournir les logits du dernier token.",
+    caveat: "L’exercice suppose un groupe de cache à attention complète, un seul moteur, des pages de quatre pour le calcul et aucun connecteur externe. Une taille de page acceptée dépend du moteur et du noyau. Les groupes hybrides, la rétention clairsemée et les fenêtres glissantes ont leurs propres règles. Pour une génération ordinaire, même un prompt entièrement connu doit fournir les logits du dernier token. L’alignement des blocs peut alors imposer de recalculer un bloc entier.",
     aliases: ["BlockPool", "KVCacheManager", "APC vLLM", "références d’un bloc", "fragmentation interne"], related: ["vllm", "cache-pagine", "cache-prefixe", "cache-kv", budget],
     sources: [manager, pool, prefix],
   },
@@ -114,7 +114,7 @@ export const cases: Record<string, CaseStudy> = {
   [engine]: {
     title: "Suivre deux réponses dans trois lots successifs",
     simple: "La requête A attend trois tokens de sortie et B en attend deux. On conserve les mêmes lots et les mêmes tokens générés, puis on change ce que chaque lecteur reçoit à la fin de chaque tour.",
-    real: { title: "Quel composant décide de publier ?", detail: "Dans v0.34.0, RequestState.make_request_output vérifie le mode de sortie et la fin de la requête. Le générateur AsyncLLM.generate lit le collecteur individuel associé à la requête.", source: output },
+    real: { title: "Quel composant décide de publier ?", detail: "Dans v0.35.0, RequestState.make_request_output vérifie le mode de sortie et la fin de la requête. Le générateur AsyncLLM.generate lit le collecteur individuel associé à la requête.", source: output },
     setup: "Chronologie construite. Un seul cœur, texte seul, une complétion par requête, six positions de prompt au premier tour. Les numéros 17, 24, 9, 31 et 5 sont des identifiants de tokens fictifs. L’intervalle de diffusion vaut un et le lecteur consomme chaque sortie dès sa publication.",
     states: [
       { label: "Recevoir les incréments", visual: deliveries(false), operation: "En mode DELTA, le lecteur reçoit les identifiants ajoutés depuis sa dernière lecture. Le premier tour fournit un premier token à chacun. Au deuxième, B reçoit son dernier token et son indication de fin.", result: "A lit trois sorties et B deux. Les identifiants de B ne figurent jamais dans la suite reconstruite de A." },
@@ -148,7 +148,7 @@ export const cases: Record<string, CaseStudy> = {
     source: sched,
     terminal: { navTitle: "Lire les options vLLM", title: "Consulter l’aide du binaire vLLM", language: "Shell",
       snippet: "vllm serve --help=SchedulerConfig",
-      expected: "Dans un environnement avec vLLM v0.34.0 installé, la rubrique SchedulerConfig affiche notamment --max-num-batched-tokens, --max-num-scheduled-tokens, --max-num-seqs et --max-num-active-seqs.",
+      expected: "Dans un environnement avec vLLM v0.35.0 installé, la rubrique SchedulerConfig affiche notamment --max-num-batched-tokens, --max-num-scheduled-tokens, --max-num-seqs et --max-num-active-seqs.",
       why: "Cette commande affiche les paramètres reconnus et quitte avant le chargement du modèle. Pour connaître les valeurs utilisées par le service, il faut aussi retrouver sa commande effective et la configuration résolue du moteur.", source: cliHelp },
     code: { title: "Recalculer les attributions du premier tour", language: "Python 3", snippet: [
       "longueur_prompt = 11", "decodages = 2", "for tokens, places in [(8, 3), (13, 3), (8, 2)]:",

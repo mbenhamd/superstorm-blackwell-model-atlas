@@ -5,6 +5,7 @@ import { caseStudies } from "./ateliers"
 import { visualGuides } from "./parcours-visuels"
 import { manuscriptSource } from "./curriculum"
 import { readingForLesson } from "./model-readings"
+import { modelExecution, executionSection, executionTitle } from "./content/model-execution"
 import { traceSection } from "./content/runtime-trace"
 import { engramSection } from "./content/engram-example"
 import { loraLabSection } from "./content/lora-deep"
@@ -155,6 +156,13 @@ export const searchEntries: SearchEntry[] = [
           ...worked.steps.flatMap(step => [step.label, step.detail]), worked.conclusion].join(" ")) },
         { section: "question", title: check.question, text: normalize([check.question, check.answer].join(" ")) },
       )
+    }
+    const execution = modelExecution[item.id]
+    if (execution || item.id === "runtime") {
+      const details = execution
+        ? [execution.question, execution.prefill, execution.decode, execution.check]
+        : ["Comparer les modèles pendant le prefill et le décodage", "Modèle à examiner"]
+      passages.push({ section: executionSection, title: executionTitle, text: normalize([executionTitle, ...details].join(" ")) })
     }
     const manuscript = item.sources.find(source => source.id === manuscriptSource)
     if (manuscript) passages.push({

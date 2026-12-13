@@ -4,6 +4,8 @@
 
 ## Data flow
 
+![Nemotron 3 Ultra combines Mamba-2, LatentMoE and twelve attention blocks.](architecture-flow.svg)
+
 1. `backbone.embeddings` maps a token from a 131,072-entry vocabulary to an 8,192-wide BF16 hidden state.
 2. The hidden state passes through **108 single-mixer blocks**. Each block is a pre-norm (`backbone.layers.N.norm`, RMSNorm, ε = 1e-5) followed by exactly one mixer and a residual add. The mixer type comes from `layers_block_type`: **48 Mamba-2**, **48 LatentMoE** and **12 GQA attention** blocks (configuration).
 3. A Mamba-2 block projects 8,192 → 35,072 (`in_proj`: gate `z` 16,384 + `xBC` 18,432 + `dt` 256), runs a width-4 causal depthwise convolution over `xBC` (18,432 channels), runs the selective state-space scan over 256 heads × 64 head-dim with 8 B/C groups and state size 128, applies a gated RMSNorm (16,384) and projects 16,384 → 8,192 (`out_proj`) (configuration + header shapes).

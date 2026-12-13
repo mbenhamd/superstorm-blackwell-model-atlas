@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-11",
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO. December 11, 2026 UTC adds four model families (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4), the Red Hat Gemma 4 31B IT FP8-dynamic export and Inkling 2 Mini redistribution with the vLLM v0.35.0 Gemma recipe, tool-template and parser sources, identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 pins and the Red Hat Kimi K3.1 Pro DSpark pin, Artificial Analysis v5.0.2 methodology, leaderboard and changelog captures, release records for the four new releases and the Qwen4 35B A3B page (30 tracked releases, 85 variants), and December 11 rechecks of the vLLM v0.35.0 registry and SGLang v1.0.0 model listing.",
+  "as_of": "2026-12-12",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO. December 11, 2026 UTC adds four model families (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4), the Red Hat Gemma 4 31B IT FP8-dynamic export and Inkling 2 Mini redistribution with the vLLM v0.35.0 Gemma recipe, tool-template and parser sources, identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 pins and the Red Hat Kimi K3.1 Pro DSpark pin, Artificial Analysis v5.0.2 methodology, leaderboard and changelog captures, release records for the four new releases and the Qwen4 35B A3B page (30 tracked releases, 85 variants), and December 11 rechecks of the vLLM v0.35.0 registry and SGLang v1.0.0 model listing. December 12 UTC adds Academy release, development and nightly metadata and the prefill argument check in the Dynamo 1.7.1 vLLM adapter.",
   "sources": {
     "HW": {
       "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
@@ -42364,6 +42364,256 @@
       "response_bytes": 1191442,
       "claim": "Live v5.0.2 capture embeds four variant records for release qwen4-35b-a3b, each with all ten components: qwen4-35b-a3b (Qwen4 35B A3B (Xhigh)) 24.714610711491 (live Briefcase Elo 1484.71; the other nine components equal the December 9 values), qwen4-35b-a3b-high (High) 22.9378512379603, qwen4-35b-a3b-low (Low) 22.8259662233738 and qwen4-35b-a3b-non-reasoning (Non-reasoning) 13.6945690761147. The three new records give performanceDataSource {type: median}; Xhigh keeps {type: firstParty, providerName: Alibaba}. release.defaultEffort is high. Licence Apache 2.0, weights https://huggingface.co/Qwen/Qwen4-35B-A3B, text/image/video input, not deprecated, for all four. /models/qwen4-35b-a3b-high, -low and -non-reasoning return HTTP 308 to the release page and -medium and -max return 404 (2026-12-11). The composites equal the 2026-12-10 modelAdded entries in D11-AA-CHANGELOG.",
       "scope": "Artificial Analysis benchmark publication. The atlas extracted published v5.0.2 values and performed arithmetic reconstruction checks."
+    },
+    "ACA12-VLLM-STABLE": {
+      "url": "https://api.github.com/repos/vllm-project/vllm/releases/latest",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "3a942698698dc48814245a303ab147541aacc1febc3c42e13b417f5eb496c760",
+      "title": "vLLM · latest release on December 12",
+      "kind": "official release metadata",
+      "revision": "v0.35.0",
+      "claim": "v0.35.0 was marked latest. Release identity only."
+    },
+    "ACA12-VLLM-HEAD": {
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/main",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "46bb84ddea8f98c2c55d265cd801bde5c07014d42162fbc942f1d9f7d7693419",
+      "title": "vLLM · main on December 12",
+      "kind": "official repository metadata",
+      "revision": "fa63c976dbd26d189f8bd0c94a77d83255439c8e",
+      "claim": "Development branch head, separate from release tags and nightly builds."
+    },
+    "ACA12-VLLM-DEV": {
+      "url": "https://wheels.vllm.ai/nightly/cu132/vllm/",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "c35dc2ac5a3eafba7aee2d362db58eb72469b1b3fbc9bfdfc5f8ef9e7a054096",
+      "title": "vLLM · cu132 nightly wheel index",
+      "kind": "official wheel listing",
+      "claim": "Index entry only. No wheel was installed."
+    },
+    "ACA12-SGLANG-STABLE": {
+      "url": "https://api.github.com/repos/sgl-project/sglang/releases/latest",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "1559293f3125a1386c6e69b4c8811a22f8ff7e5dda3fa7a8d04f7c75197ede5c",
+      "title": "SGLang · latest release on December 12",
+      "kind": "official release metadata",
+      "revision": "v1.0.0",
+      "claim": "v1.0.0 was marked latest. Release identity only."
+    },
+    "ACA12-SGLANG-HEAD": {
+      "url": "https://api.github.com/repos/sgl-project/sglang/commits/main",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "18af9593bafe006d5751605d75191369ba2d9dc0c59631da432972c677335fa5",
+      "title": "SGLang · main on December 12",
+      "kind": "official repository metadata",
+      "revision": "b9736a9efcceafeb3be75c9fc574c9015831c902",
+      "claim": "Development branch head, separate from release tags and nightly builds."
+    },
+    "ACA12-SGLANG-DEV": {
+      "url": "https://sgl-project.github.io/whl/cu130/sglang/",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "7eb3fb0eefcff0765d9d209011d7397ca7e9298366093bb8a6270c572e2fde85",
+      "title": "SGLang · cu130 nightly wheel index",
+      "kind": "official wheel listing",
+      "claim": "Index entry only. No wheel was installed."
+    },
+    "ACA12-KSERVE-STABLE": {
+      "url": "https://api.github.com/repos/kserve/kserve/releases/latest",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "66a5325c0ecd3b3c959982ac09ec4334356ec5525b1a801d927fde36f41cde97",
+      "title": "KServe · latest release on December 12",
+      "kind": "official release metadata",
+      "revision": "v0.21.0",
+      "claim": "v0.21.0 was marked latest. Release identity only."
+    },
+    "ACA12-KSERVE-HEAD": {
+      "url": "https://api.github.com/repos/kserve/kserve/commits/master",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "20a19ebb378b549953ff024c4ecc8ef1abee336ee5c8e5c2e306cf0b971dc608",
+      "title": "KServe · master on December 12",
+      "kind": "official repository metadata",
+      "revision": "3fe2d16592cd72a5f4db2905b5fbf1e95b821822",
+      "claim": "Development branch head, separate from release tags and nightly builds."
+    },
+    "ACA12-KSERVE-DEV": {
+      "url": "https://raw.githubusercontent.com/kserve/kserve/3fe2d16592cd72a5f4db2905b5fbf1e95b821822/.github/workflows/kserve-controller-docker-publish.yml",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "803d2b767c5deaae0587d3642628c45a7fad73a3d0381af9011dda8aca14dace",
+      "title": "KServe · development publishing workflow",
+      "kind": "pinned workflow",
+      "revision": "3fe2d16592cd72a5f4db2905b5fbf1e95b821822",
+      "claim": "Pushes to master publish the mutable latest controller tag."
+    },
+    "ACA12-DYNAMO-STABLE": {
+      "url": "https://api.github.com/repos/ai-dynamo/dynamo/releases/latest",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "a113462fa9e33736807e4a6e3b54a9a2c30140c8df716b74014dfef9fe062651",
+      "title": "NVIDIA Dynamo · latest release on December 12",
+      "kind": "official release metadata",
+      "revision": "v1.7.1",
+      "claim": "v1.7.1 was marked latest. Release identity only."
+    },
+    "ACA12-DYNAMO-HEAD": {
+      "url": "https://api.github.com/repos/ai-dynamo/dynamo/commits/main",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "6867d0aa1565304c8943e9308ce6dcd517fc0a8ef14089195ad2ba5924bf0834",
+      "title": "NVIDIA Dynamo · main on December 12",
+      "kind": "official repository metadata",
+      "revision": "3c21c8823dc1ce1040abe9194699160d165c3304",
+      "claim": "Development branch head, separate from release tags and nightly builds."
+    },
+    "ACA12-DYNAMO-DEV": {
+      "url": "https://raw.githubusercontent.com/ai-dynamo/dynamo/3c21c8823dc1ce1040abe9194699160d165c3304/.github/workflows/nightly-ci.yml",
+      "retrieved_at": "2026-12-12T13:08:53Z",
+      "response_sha256": "629fd3dcca22cc196df33883ed42178ae86238d7e13f00cd3ff8748a7c241604",
+      "title": "NVIDIA Dynamo · development publishing workflow",
+      "kind": "pinned workflow",
+      "revision": "3c21c8823dc1ce1040abe9194699160d165c3304",
+      "claim": "The nightly CI workflow schedules a run at 08:00 UTC."
+    },
+    "ACA12-KSERVE-RC": {
+      "url": "https://api.github.com/repos/kserve/kserve/releases/tags/v0.22.0-rc1",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "dbec5f7381b5c88c0100c04322089e87ae028fe1cc9f27f4a7d8a96e5fe2446d",
+      "title": "KServe v0.22.0-rc1",
+      "kind": "official release metadata",
+      "revision": "v0.22.0-rc1",
+      "claim": "Marked as a prerelease, distinct from v0.21.0."
+    },
+    "ACA12-SGLANG-PR55182": {
+      "url": "https://api.github.com/repos/sgl-project/sglang/pulls/55182",
+      "retrieved_at": "2026-12-12T13:02:44Z",
+      "response_sha256": "60d760be0acfa2323694ff162fb2af3eb3e8a5098afd2a7b09b0f2f4c4579375",
+      "title": "SGLang PR #55182 · Qwen4 on December 12",
+      "kind": "primary pull request",
+      "revision": "a790f5cd1cd386e7e5297197d3b1366f32b56762",
+      "claim": "Open and unmerged at retrieval. The PR head does not establish support in a release or image."
+    },
+    "ACA-EXEC-DYNAMO-VLLM-ARGS": {
+      "url": "https://raw.githubusercontent.com/ai-dynamo/dynamo/c3420db28514c60335e7bb1dc514f084bf2c51c3/components/src/dynamo/vllm/args.py",
+      "title": "Dynamo 1.7.1 · vLLM adapter argument validation",
+      "kind": "pinned source",
+      "revision": "c3420db28514c60335e7bb1dc514f084bf2c51c3",
+      "retrieved_at": "2026-12-12T12:09:31.824Z",
+      "response_sha256": "b92334ce3cf5730620f06bdb40f246881ce9d34c441072238677cbbe0504d1c6",
+      "claim": "Lines 314–332 reject --connector and require an explicit KV transfer configuration in prefill mode. The missing-config guard is scoped to prefill. Both roles need compatible transfer settings for the NIXL example."
+    },
+    "ACA-EXEC-VLLM-035-ASYNC": {
+      "title": "vLLM v0.35.0 · AsyncLLM et les files de sortie",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/engine/async_llm.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "2c81b76ef181fdd832fc7817cc90e65c0720b20e1f4add4ed943c48704f5ca04",
+      "claim": "generate, _add_request et _run_output_handler. Enregistrement de la requête avant envoi, attente asynchrone et retour par collecteur."
+    },
+    "ACA-EXEC-VLLM-035-CORE": {
+      "title": "vLLM v0.35.0 · Une itération du cœur du moteur",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/engine/core.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "975ba62a444245b1c81faa74fa587053b5694a8f7d0e4b0989dfee2d2b3beb0d",
+      "claim": "EngineCore.step, step_with_batch_queue et sélection de step_fn. Ordonnancement, exécution, échantillonnage conditionnel et mise à jour."
+    },
+    "ACA-EXEC-VLLM-035-MP": {
+      "title": "vLLM v0.35.0 · Exécuteur multiprocessus",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/executor/multiproc_executor.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "db7a098805c586c9f1c06c939bb919d1804010b501177997e9d74dba9a47bbf9",
+      "claim": "execute_model, sample_tokens et collective_rpc. Diffusion de la méthode aux travailleurs et sélection du rang de retour sur le chemin ordinaire."
+    },
+    "ACA-EXEC-VLLM-035-WORKER": {
+      "title": "vLLM v0.35.0 · Travailleur GPU et exécution du modèle",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/worker/gpu_worker.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "9dd2f01600643b2d2fbde827113539787998082c7981b2c5aef32fc0a96c159a",
+      "claim": "Worker.execute_model et sample_tokens délèguent au model runner. Le chemin avec parallélisme de pipeline peut échanger des tenseurs intermédiaires."
+    },
+    "ACA-EXEC-VLLM-035-OUTPUT": {
+      "title": "vLLM v0.35.0 · Recomposition des sorties par requête",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/engine/output_processor.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "a36ad2f1521750fc3a99f6b6f7308c07f7a8aae5c610fb69572508857b399cef",
+      "claim": "RequestOutputCollector, RequestState.make_request_output, _new_completion_output et OutputProcessor.process_outputs. Identifiants, incréments, sortie finale et regroupement."
+    },
+    "ACA-EXEC-VLLM-035-SCHED": {
+      "title": "vLLM v0.35.0 · Ordonnancement des requêtes en cours et en attente",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/core/sched/scheduler.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "8a16b4f3f01c341efb5944aaf35dc62a7d97eb7394fa81e28cb52ddb69ef548b",
+      "claim": "Scheduler.schedule advances the computed token count toward the token target. Scheduling limits, queue order and the available KV pages constrain this iteration."
+    },
+    "ACA-EXEC-VLLM-035-LIMITS": {
+      "title": "vLLM v0.35.0 · Configuration des budgets et de l’admission",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/config/scheduler.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "02ce9d87637480e58250124dd2a3472fb68823d051c5a5083532926e5f416cd4",
+      "claim": "SchedulerConfig.max_num_batched_tokens, max_num_scheduled_tokens, max_num_seqs et max_num_active_seqs. Vérifications de verify_max_model_len."
+    },
+    "ACA-EXEC-VLLM-035-KVM": {
+      "title": "vLLM v0.35.0 · Correspondances du cache KV et allocation",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/core/kv_cache_manager.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "ff998bba692660098811f3ae9f84e0ee2233a67fe3822b6861e18e5f655edee3",
+      "claim": "KVCacheBlocks.get_block_ids, KVCacheManager.get_computed_blocks, allocate_slots et free. Blocs complets admissibles et limite sur le dernier token."
+    },
+    "ACA-EXEC-VLLM-035-POOL": {
+      "title": "vLLM v0.35.0 · Références et réaffectation des blocs physiques",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/core/block_pool.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "6717b51af568b2257dc9ab3e35ad7340d262d062f9a2f1d6a155bce967e0da15",
+      "claim": "BlockPool.touch, free_blocks, get_new_blocks et _maybe_evict_cached_block. Retrait de l’index à la réaffectation et priorités de la file des blocs libres."
+    },
+    "ACA-EXEC-VLLM-035-APC": {
+      "title": "vLLM v0.35.0 · Calcul des empreintes de préfixe et gestion des blocs",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/docs/design/prefix_caching.md",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "67ee4e2b7bc23d40e9b366e4a9053ae4ecd0925ddef51f412ac5c16b9dc83a61",
+      "claim": "Composants de l’empreinte chaînée, identités contextuelles et partage des blocs complets. La politique de la file est établie séparément dans block_pool.py."
+    },
+    "ACA-EXEC-VLLM-035-FI-DECODE": {
+      "title": "vLLM v0.35.0 — FlashInfer attention backend, decode paths",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/attention/backends/flashinfer.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "02aaa9dce36e676a2099e8f445f430e7d6b6e9e75b731b3b27af089ca3278855",
+      "claim": "The FIDecode branch passes a per-step query and the layer KV to decode_wrapper.run. Sibling branches implement different dispatch. This call alone does not identify a launched device kernel."
+    },
+    "ACA-EXEC-VLLM-035-CLIHELP": {
+      "title": "vLLM v0.35.0 · aide de la commande serve",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/entrypoints/cli/serve.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "22811fe5ee8719b7eb908fa95b5253d3321431d890bf5c052ed2148756038ad3",
+      "claim": "L’aide de serve documente la recherche par groupe --help=<ConfigGroup> et la commande enregistrée porte le nom serve. Le groupe SchedulerConfig et ses options sont déclarés dans EngineArgs.add_cli_args."
+    },
+    "ACA-EXEC-VLLM-035-ARGS": {
+      "title": "vLLM v0.35.0 vllm/engine/arg_utils.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/engine/arg_utils.py",
+      "revision": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+      "kind": "release source",
+      "retrieved_at": "2026-12-12T13:12:11Z",
+      "response_sha256": "256d5465d3d9d39f07b3d12fb98430a7887f3f1d15a49c3017df500a1962438f",
+      "claim": "EngineArgs.add_cli_args registers the four scheduling and admission limits under SchedulerConfig."
     }
   }
 }

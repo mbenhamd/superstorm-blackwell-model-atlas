@@ -222,13 +222,33 @@ export const purposes = {
     source: "muse-glimmer-30b-CFG",
   },
   "modele-inkling-2-mini": {
-    why: "Pourquoi un checkpoint de 18,78 Gio et 24 couches physiques se comporte-t-il en latence et en cache KV comme un modèle de 48 couches ? Parce que son cœur de 12 couches tourne trois fois par token avec un cache séparé par passe.",
-    use: "Pour dimensionner le cache KV à 1 million de tokens en BF16, compter les 8 couches globales logiques (32 Kio/token = 32 Gio) et les 40 fenêtres glissantes plafonnées à 1 024 tokens (160 Mio), pas seulement les 4 couches globales physiques.",
+    why: "Les poids du cœur sont partagés entre trois passes. Chaque passe garde pourtant son propre historique. Il faut donc distinguer les couches stockées des visites effectuées pour un token.",
+    use: "Pour 1 048 576 positions en BF16, compter huit visites globales (32 Gio) et quarante fenêtres de 1 024 positions (160 Mio). Une seule lecture du cœur donnerait la moitié du volume logique.",
     source: "inkling-2-mini-CFG",
   },
   "modele-qwen4-35b-a3b": {
-    why: "Comment faire tenir un MoE multimodal de 56,8 milliards de paramètres et 1 million de tokens sur un seul GPU B300 ? En déportant les 20 G paramètres de la table PLE en RAM hôte et en comprimant les 10 couches QSA avec un cache KV natif NVFP4.",
-    use: "Avant de lancer 8 réplicas TP1 sous KServe sur un nœud 8×B300, vérifier à la fois l’image moteur (hors vLLM v0.35.0 et SGLang v1.0.0 stables), le flag --trust-remote-code et la RAM hôte totale pour les tables PLE (~164 Go en FP8 sans partage).",
+    why: "La taille de la table PLE dépend du vocabulaire. Le cache QSA dépend de la longueur du texte. Les matrices GDN ont une taille fixe par état. Les séparer permet de repérer quelle mémoire augmente quand le contexte double.",
+    use: "À 1 048 576 positions, comparer le KV des dix couches QSA en BF16 (20 Gio) et en NVFP4 (5,625 Gio théoriques). Comptabiliser séparément l’indexeur, les états GDN et la RAM hôte.",
     source: "qwen4-35b-a3b-CFG",
+  },
+  "modele-gpt-oss-120b": {
+    why: "gpt-oss-120b combine une fenêtre courte et une voie globale afin de borner une partie du cache tout en gardant un accès causal complet.",
+    use: "À la couche 0, une position 2 000 lit au plus 128 positions récentes. À la couche 1, la voie globale peut relire les positions précédentes.",
+    source: "gpt-oss-120b-CFG",
+  },
+  "modele-mistral-small-4": {
+    why: "Une image passe par 24 blocs Pixtral avant de rejoindre les représentations du texte. La carte montre les 36 blocs de la cible qui traitent ensuite la séquence combinée.",
+    use: "Pour chaque position, compter 256 + 64 = 320 éléments par couche dans un cache MLA comprimé. Sur les 36 couches, cela représente 11 520 éléments, soit 22,5 Kio en BF16.",
+    source: "mistral-small-4-CFG",
+  },
+  "modele-nemotron-3-super-120b-a12b": {
+    why: "L’historique de Nemotron 3 Super se répartit entre les états récurrents Mamba-2 et les entrées KV de huit attentions globales. Les blocs LatentMoE calculent une transformation par token.",
+    use: "À l’indice 7, le token ajoute une entrée KV. À l’indice 8, les experts transforment sa représentation. À l’indice 9, Mamba-2 actualise un état existant.",
+    source: "nemotron-3-super-CFG",
+  },
+  "modele-nemotron-3-ultra-550b-a55b": {
+    why: "Les douze couches d’attention déterminent la croissance du cache KV. Les 48 blocs Mamba-2 ont leur propre état et les 48 blocs LatentMoE n’ajoutent aucune entrée KV.",
+    use: "Pour 1 024 positions avec deux têtes KV de largeur 128 en BF16, compter 12 Kio par token, soit 12 Mio pour la séquence, hors états Mamba et tampons du moteur.",
+    source: "nemotron-3-ultra-CFG",
   },
 } satisfies Record<string, Purpose>

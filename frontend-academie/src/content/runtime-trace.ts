@@ -5,7 +5,7 @@ import type { VisualGuide } from "../parcours-visuels/types"
 const id = "requete-jusqu-au-gpu"
 export const traceSection = {
   lesson: id, section: "trace", title: "Simuler une requête",
-  description: "Simulateur de requête. Longueur de l’entrée tokenisée, préfixe disponible sur A, placement du décodage, copie des KV, débit utile et transfert entre workers.",
+  description: "Simulateur de requête. Longueur de l’entrée tokenisée, préfixe disponible sur A, têtes KV, comparaison MHA et GQA, taille des pages, placement du décodage, débit utile et transfert entre workers.",
 }
 const dynamo = { id: "ACA-EXEC-DYNAMO-ARCH", at: "Dynamo 1.7.1, Request Flow et Communication Planes, de la requête HTTP à la réponse" }
 const transfer = { id: "ACA-EXEC-DYNAMO-PD", at: "Dynamo 1.7.1, Prefill Routing, KV Transfer et Backend-Specific Transfer Metadata" }
@@ -24,12 +24,14 @@ export const lessons: Lesson[] = [{
     { label: "Passer des tenseurs au texte", detail: "Dans un bloc d’attention classique, des projections produisent les requêtes, clés et valeurs. Un backend exécute l’attention sur les états accessibles. Après les couches du modèle, la tête de sortie produit des logits, des scores pour les identifiants du vocabulaire. La politique de génération choisit le prochain identifiant. Le serveur peut alors transmettre le texte correspondant.", lesson: "backend-attention" },
   ],
   example: "Un prompt de 13 positions arrive sur un worker qui conserve exactement les huit premières en deux blocs complets de quatre. Il reste cinq positions à calculer au prefill. Si un autre worker doit poursuivre la génération et que son cache est vide, il lui faut aussi les KV des huit positions déjà calculées. Le simulateur permet de modifier ces deux conditions séparément.",
-  caveat: "Le simulateur utilise un décodeur causal dense fictif, deux buffers KV de même format et un débit de copie imposé. La couche qui émet le premier token, les transferts partiels et le recouvrement varient selon le connecteur et le moteur. La version installée de KServe, la présence de Dynamo et la disposition des workers dans le cluster restent à établir.",
+  caveat: "Le simulateur utilise deux architectures fictives à attention causale complète, des caches de même format sur A et B et un débit de copie imposé. Le processus qui émet le premier token, les transferts partiels et le recouvrement varient selon le connecteur et le moteur. La version installée de KServe, la présence de Dynamo et la disposition des workers dans le cluster restent à établir.",
   sources: [kserve, dynamo, transfer, prefix, distserve,
-    { id: "ACA-EXEC-VLLM-KVM", at: "vLLM v0.34.0 · KVCacheManager.get_computed_blocks, longueur maximale réutilisable et correspondance de blocs complets" },
-    { id: "ACA-EXEC-VLLM-FI-DECODE", at: "vLLM v0.34.0 · branche FIDecode de FlashInfer, choix des buffers KV et appels decode_wrapper.run aux lignes 2648 et 2666" }],
+    { id: "ACA-ARCH-GQA", at: "GQA v3 · §2, partage des clés et valeurs au sein de chaque groupe de têtes de requête" },
+    { id: "ATTF-PAGEDATTENTION", at: "PagedAttention v1 · §4, blocs logiques et physiques, fragmentation interne" },
+    { id: "ACA-EXEC-VLLM-035-KVM", at: "vLLM v0.35.0 · KVCacheManager.get_computed_blocks, longueur maximale réutilisable et correspondance de blocs complets" },
+    { id: "ACA-EXEC-VLLM-035-FI-DECODE", at: "vLLM v0.35.0 · branche FIDecode de FlashInfer, choix des buffers KV et appels decode_wrapper.run" }],
   aliases: ["NVIDIA Dynamo", "request lifecycle", "request flow", "worker", "scheduler", "runtime", "kernel", "GPU"],
-  related: ["vllm-engine-core", "sglang-processus", "nvidia-dynamo", "dynamo-transfert-kv", "backend-attention", "profilage-gpu", "ttft"],
+  related: ["runtime", "gqa", "vllm-engine-core", "sglang-processus", "nvidia-dynamo", "dynamo-transfert-kv", "backend-attention", "profilage-gpu", "ttft"],
 }]
 
 function timeline(queueEnd: number): Visual {

@@ -29,7 +29,7 @@ test("les parcours relient leurs notions et chaque source est attribuée", () =>
   expect(new Set(lessons.filter((l) => l.demo).map((l) => l.demo)).size).toBe(17)
 })
 
-test("le site hors ligne ouvre les parcours, les douze cartes et les articles", async () => {
+test("le site hors ligne ouvre les parcours, toutes les cartes et les articles", async () => {
   const page = await browser.newPage()
   const failures: string[] = []
   page.on("pageerror", (e) => failures.push(e.message))

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" role="img" aria-labelledby="figure-title figure-desc" xml:lang="en">
+  <title id="figure-title">Mistral Small 4 vision, latent attention and experts</title>
+  <desc id="figure-desc">Text embeddings and projected image features join a sequence. Each of the 36 text layers combines latent attention and a mixture of experts.</desc>
+  <style>
+    text{font-family:system-ui,sans-serif;fill:#182e39}
+    .title{font-size:29px;font-weight:720} .label{font-size:18px;font-weight:660}
+    .note{font-size:15px;fill:#344d5c} .legend{font-size:16px;font-weight:570}
+    .cap{font-size:14px;font-weight:700;letter-spacing:1px;fill:#455568}
+    .violet{fill:#edecfb;stroke:#7871b1} .teal{fill:#dff3ef;stroke:#428177}
+    .gold{fill:#fff0d4;stroke:#b4853b} .plain{fill:#ffffff;stroke:#b2bfc8}
+    .line{fill:none;stroke:#394b62;stroke-width:1.9;stroke-linejoin:round}
+  </style>
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#394b62"/>
+    </marker>
+  </defs>
+  <rect width="840" height="520" fill="#f8fafb"/>
+  <text x="28" y="44" text-anchor="start" class="title">Mistral Small 4</text>
+  <text x="812" y="41" text-anchor="end" class="cap" data-fr="36 COUCHES DE TEXTE">36 TEXT LAYERS</text>
+  <path d="M28 62H812M28 198H812M28 331H812M28 451H812" stroke="#c7d1d6"/>
+  <g id="region-1">
+    <title>Fuse image and text inputs</title>
+    <desc>The Pixtral vision tower encodes image patches and a multimodal projector inserts them into the text sequence.</desc>
+    <text x="28" y="89" text-anchor="start" class="cap" data-fr="01   DEUX VOIES D’ENTRÉE">01   TWO INPUT PATHS</text>
+    <rect x="28" y="102" width="180" height="36" rx="7" class="teal"/>
+    <text x="118" y="126" text-anchor="middle" class="label" data-fr="Texte">Text</text>
+    <rect x="28" y="148" width="180" height="36" rx="7" class="gold"/>
+    <text x="118" y="172" text-anchor="middle" class="label">Image</text>
+    <path d="M210 120H237" class="line" marker-end="url(#a)"/>
+    <path d="M210 166H237" class="line" marker-end="url(#a)"/>
+    <rect x="241" y="102" width="280" height="36" rx="7" class="teal"/>
+    <text x="381" y="126" text-anchor="middle" class="legend" data-fr="Tokens → plongements">Tokens → embeddings</text>
+    <rect x="241" y="148" width="280" height="36" rx="7" class="gold"/>
+    <text x="381" y="172" text-anchor="middle" class="legend" data-fr="Pixtral → projecteur">Pixtral → projector</text>
+    <path d="M523 120H554V143H585" class="line" marker-end="url(#a)"/>
+    <path d="M523 166H554V143" class="line"/>
+    <circle cx="554" cy="143" r="3" fill="#394b62"/>
+    <rect x="589" y="111" width="223" height="64" rx="7" class="violet"/>
+    <text x="700" y="137" text-anchor="middle" class="label" data-fr="Séquence commune">Joint sequence</text>
+    <text x="700" y="160" text-anchor="middle" class="note" data-fr="Texte + vecteurs image">Text + image features</text>
+  </g>
+  <g id="region-2">
+    <title>Read latent keys and values</title>
+    <desc>An MLA layer stores a 256-element KV latent and a 64-element rotary key per position. The separate query projection contributes no elements to this sum.</desc>
+    <text x="28" y="224" text-anchor="start" class="cap" data-fr="02   CACHE MLA · UNE POSITION DANS UNE COUCHE">02   MLA CACHE · ONE POSITION IN ONE LAYER</text>
+    <rect x="28" y="243" width="210" height="64" rx="7" class="teal"/>
+    <text x="133" y="269" text-anchor="middle" class="label">256</text>
+    <text x="133" y="292" text-anchor="middle" class="note">Latent KV</text>
+    <text x="267" y="281" text-anchor="middle" class="label">+</text>
+    <rect x="296" y="243" width="210" height="64" rx="7" class="gold"/>
+    <text x="401" y="269" text-anchor="middle" class="label">64</text>
+    <text x="401" y="292" text-anchor="middle" class="note" data-fr="Clé positionnelle">Rotary key</text>
+    <text x="535" y="281" text-anchor="middle" class="label">=</text>
+    <rect x="564" y="243" width="248" height="64" rx="7" class="violet"/>
+    <text x="688" y="269" text-anchor="middle" class="label">320</text>
+    <text x="688" y="292" text-anchor="middle" class="note" data-fr="Éléments en cache">Cached elements</text>
+  </g>
+  <g id="region-3">
+    <title>Route each token through four experts</title>
+    <desc>Every text layer routes a token to four of 128 experts plus one shared path, with the published FP8 target configuration.</desc>
+    <text x="28" y="357" text-anchor="start" class="cap" data-fr="03   ROUTAGE DANS CHAQUE COUCHE">03   ROUTING IN EACH LAYER</text>
+    <rect x="28" y="371" width="226" height="64" rx="7" class="gold"/>
+    <text x="141" y="397" text-anchor="middle" class="label" data-fr="4 sur 128">4 of 128</text>
+    <text x="141" y="420" text-anchor="middle" class="note" data-fr="Experts choisis">Routed experts</text>
+    <text x="275" y="409" text-anchor="middle" class="label">+</text>
+    <rect x="296" y="371" width="225" height="64" rx="7" class="teal"/>
+    <text x="408" y="397" text-anchor="middle" class="label" data-fr="1 expert partagé">1 shared expert</text>
+    <text x="408" y="420" text-anchor="middle" class="note" data-fr="Pour chaque token">For every token</text>
+    <path d="M525 403H562" class="line" marker-end="url(#a)"/>
+    <rect x="566" y="371" width="246" height="64" rx="7" class="violet"/>
+    <text x="689" y="397" text-anchor="middle" class="label" data-fr="Sortie MoE">MoE output</text>
+    <text x="689" y="420" text-anchor="middle" class="note" data-fr="Largeur 4 096">Width 4,096</text>
+  </g>
+  <g id="region-4">
+    <title>Produce logits and draft candidates</title>
+    <desc>The normalized hidden state reaches the output head. EAGLE drafting is an auxiliary artifact and is not part of the target layers.</desc>
+    <text x="28" y="482" text-anchor="start" class="cap" data-fr="04   BROUILLON EAGLE">04   EAGLE DRAFT</text>
+    <text x="811" y="483" text-anchor="end" class="note" data-fr="Séparé des 36 couches de la cible">Separate from the 36 target layers</text>
+  </g>
+</svg>

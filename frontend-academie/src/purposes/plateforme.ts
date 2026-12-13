@@ -52,7 +52,7 @@ export const purposes = {
     source: "AC-SAFETENSORS",
   },
   runtime: {
-    why: "Un service KServe a besoin d’un programme qui charge les poids et comprenne les appels du client. L’image et les arguments du runtime déterminent notamment le moteur lancé et le nom de modèle exposé.",
+    why: "Un même modèle peut être servi par des logiciels différents. Sous KServe, l’image et les arguments du runtime déterminent quel programme démarre, comment il trouve les poids et sous quel nom le client peut appeler le modèle.",
     use: "Dans le tutoriel, le dépôt se nomme Qwen/Qwen2.5-0.5B-Instruct, le service qwen-llm et le client demande qwen. Pour retrouver le dernier nom, lire la valeur de l’argument model_name.",
     source: "AC-KSERVE-QWEN-TUTORIAL",
   },
@@ -129,17 +129,17 @@ export const purposes = {
   "vllm-engine-core": {
     why: "Deux clients peuvent partager un lot GPU tout en attendant des réponses de longueurs différentes. vLLM conserve un état par requête pour remettre à chacun sa sortie selon le mode de publication choisi.",
     use: "Un client demande uniquement la réponse finale. Si la trace du moteur montre déjà des tokens pour sa requête, le silence côté client peut s’expliquer par ce mode de publication.",
-    source: "ACA-EXEC-VLLM-OUTPUT",
+    source: "ACA-EXEC-VLLM-035-OUTPUT",
   },
   "vllm-budget-iteration": {
     why: "Un prompt peut attendre alors qu’un tour de calcul semble avoir de la place. vLLM limite à la fois le nombre de positions traitées et le nombre de séquences admises.",
     use: "Avec huit positions par tour et deux places déjà prises par deux décodages, six positions restent libres. Augmenter seulement le budget de positions laisserait le nouveau prompt en attente d’une place.",
-    source: "ACA-EXEC-VLLM-SCHED",
+    source: "ACA-EXEC-VLLM-035-SCHED",
   },
   "vllm-blocs-kv": {
     why: "Quand deux conversations partagent un début déjà calculé, recopier ses clés et valeurs occuperait inutilement la mémoire. Leurs tables peuvent référencer les mêmes blocs complets du cache et garder des blocs distincts pour leurs suites.",
     use: "Quand la première conversation se termine, son bloc de fin peut être libéré. Un bloc commun garde encore une référence active et la seconde conversation continue à le lire.",
-    source: "ACA-EXEC-VLLM-POOL",
+    source: "ACA-EXEC-VLLM-035-POOL",
   },
   "sglang-processus": {
     why: "Les clients échangent du texte, tandis que le GPU traite des lots de tokens. SGLang sépare la conversion du texte, la composition des lots et la reconstruction des réponses pour faire avancer plusieurs conversations ensemble.",
@@ -187,8 +187,8 @@ export const purposes = {
     source: "D09-DYN-KV-OFFLOAD",
   },
   "dynamo-protocoles-reseau": {
-    why: "Dans une architecture désagrégée sur Kubernetes, le plan de contrôle (TCP/ZMQ/NATS) et le plan de données KV (NIXL) n’ont pas du tout les mêmes exigences : un repli silencieux vers tcp/eth0 multiplie le TTFT par 200 à 500 sans lever d’erreur.",
-    use: "Provisionner sharedMemorySize: 16Gi en v1beta1 (8Gi défaut opérateur ; emptyDir explicite sur pod KServe nu), les ressources RDMA (IPC_LOCK ou LimitMEMLOCK=infinity sur IB/RoCE ; opt-in LIBFABRIC et privileged: true sur AWS EFA), puis vérifier cuda_ipc / rc_mlx5 via UCX_PROTO_INFO=y ou la télémétrie LIBFABRIC.",
+    why: "Les messages de contrôle et les blocs KV peuvent suivre des chemins différents. Un transfert KV sur TCP peut retarder le premier token, même lorsque les appels de contrôle fonctionnent normalement.",
+    use: "Vérifier les ressources et la mémoire partagée des pods. Avec UCX, examiner le protocole de la lecture KV et la topologie GPU. Pour AWS EFA avec LIBFABRIC, consulter la télémétrie du backend. Mesurer ensuite les temps de copie et de réponse sous la charge visée.",
     source: "D09-DYN-DISAGG-K8S",
   },
   "ibm-cloud-containers": {

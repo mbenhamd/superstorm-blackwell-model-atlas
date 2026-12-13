@@ -24,6 +24,7 @@ const dgdRef = ref("D09-DYN-DGD-REF", "Spécification nvidia.com/v1beta1 DynamoG
 const dgdrRef = ref("D09-DYN-DGDR-REF", "Spécification DynamoGraphDeploymentRequest (déploiement par intention et profilage SLA).")
 const fullApi = ref("D09-DYN-FULL-API", "Référence API Kubernetes Dynamo (types v1beta1 : ComponentType, sharedMemorySize, injection 8Gi par défaut).")
 const crdBases = ref("D09-DYN-CRD-BASES", "10 CRDs Namespaced nvidia.com en v1.7.1 (dont DynamoWorkerMetadata et LPXGraphDeployment généré ; OperatorConfiguration est un fichier --config).")
+const vllmArgs = ref("ACA-EXEC-DYNAMO-VLLM-ARGS", "Validation de --kv-transfer-config pour le mode prefill dans l’adaptateur vLLM de Dynamo 1.7.1.")
 const disaggK8s = ref("D09-DYN-DISAGG-K8S", "Agrégé vs désagrégé, sharedMemorySize, piège PID/CUDA IPC même nœud (UCX 1.22/1.23), UCX_PROTO_INFO=y et opt-in hostPID+privileged.")
 const installDyn = ref("D09-DYN-INSTALL", "Installation Dynamo Kubernetes : erreur bloquante en multi-nœuds si ni Grove ni LWS n’est disponible.")
 const multinode = ref("D09-DYN-MULTINODE", "Orchestration multi-nœuds Grove + KAI Scheduler vs LeaderWorkerSet (LWS).")
@@ -32,7 +33,7 @@ const lmcacheMp = ref("D09-DYN-LMCACHE-MP", "LMCacheEngine (lmcache.lmcache.ai/v
 const sglHicache = ref("D09-DYN-SGL-HICACHE", "HiCache SGLang : worker isolé (--hicache-storage-backend nixl) vs pool partagé Mooncake (--hicache-storage-backend mooncake + DYN_SHARED_CACHE_TYPE=hicache + DYN_MOONCAKE_KV_EVENTS_ENDPOINT).")
 const nixlArch = ref("D09-DYN-NIXL-ARCH", "NIXL Transfer Agent : Memory Sections (VRAM, DRAM, File, NVMe-oF, Object) et plugins UCX / LIBFABRIC / GPUDirect Storage (GDS).")
 const storageRef = ref("D09-DYN-STORAGE", "Stockage partagé RWX (Lustre, EFS) pour poids/compilations vs NVMe local éphémère.")
-const rdmaRef = ref("D09-DYN-RDMA", "RDMA GPUDirect (InfiniBand, RoCE) et pénalité 200–500× du repli TCP.")
+const rdmaRef = ref("D09-DYN-RDMA", "RDMA GPUDirect (InfiniBand, RoCE) et exemple NVIDIA de latence en cas de repli TCP.")
 const efaAws = ref("D09-DYN-EFA-AWS", "AWS EFA sous Dynamo : opt-in explicite LIBFABRIC (image --make-efa) et privileged: true requis (UCX replie sur TCP).")
 const nixlConn = ref("D09-DYN-NIXL-CONNECT", "API Python dynamo.nixl_connect (transferts dynamiques inter-modèles/multimodaux, distincts de NixlConnector P→D).")
 const figPlans = {
@@ -110,16 +111,16 @@ export const lessons: Lesson[] = [
     definition: "L’opérateur Kubernetes de NVIDIA Dynamo définit une famille de ressources personnalisées (CRDs) sous nvidia.com/v1beta1 (courante) et v1alpha1/v1beta2. DynamoGraphDeployment (dgd) est le graphe vivant (agrégé : un pool worker ; désagrégé : deux pools prefill et decode). DynamoGraphDeploymentRequest (dgdr) génère un DGD depuis des objectifs TTFT/ITL. DynamoComponentDeployment (dcd) porte un composant, et DynamoGraphDeploymentScalingAdapter (dgdsa) expose /scale pour HPA, KEDA ou le Planner.",
     steps: [
       { label: "Distinguer les 10 CRDs YAML", detail: "En v1.7.1, 10 CRDs Namespaced sous nvidia.com : DGD (nvidia.com/v1beta1, spec.components + podTemplate, remplaçant v1alpha1 spec.services), DGDR (profilage/AIConfigurator), DCD (un rôle), DGDSA (/scale), DynamoWorkerMetadata (découverte avec EndpointSlice), DynamoModel, DynamoPoolRelay, Candidate/Run (v1beta2) et LPXGraphDeployment (généré par l’opérateur). OperatorConfiguration est un fichier --config/ConfigMap, pas une CRD." },
-      { label: "Choisir agrégé ou désagrégé", detail: "En agrégé (type: worker), un seul pool exécute préremplissage et décodage : zéro transfert KV, aucun RDMA requis. En désagrégé v1beta1, type: prefill et type: decode sont des types natifs (subComponentType était l’ancien contournement v1alpha1). Sous vLLM v1.7.1, --disaggregation-mode exige en plus --kv-transfer-config explicite (NixlConnector kv_producer / kv_consumer), sinon le démarrage lève ValueError." },
+      { label: "Choisir agrégé ou désagrégé", detail: "Dans un pool agrégé (type: worker), chaque requête reste sur le même worker pour les deux phases. En v1beta1, type: prefill et type: decode séparent les pools. Dans Dynamo 1.7.1, l’adaptateur vLLM refuse de démarrer en mode prefill sans --kv-transfer-config. Pour NixlConnector, configurer un producteur et un consommateur compatibles." },
       { label: "Ordonnancer le multi-nœuds", detail: "Si un worker dépasse un nœud, l’opérateur exige Grove (par défaut, générant des PodCliqueSet avec KAI Scheduler pour le gang scheduling et les stratégies RollingRecreate, Coherent ou OnDelete) ou LeaderWorkerSet (LWS). Sans l’un des deux, l’opérateur renvoie une erreur bloquante." },
       { label: "Respecter la frontière KServe", detail: "Dans notre infrastructure, KServe (InferenceService / LLMInferenceService) est obligatoire. Ne jamais laisser KServe et l’opérateur Dynamo réconcilier en parallèle les mêmes effectifs de pods : clarifier quel contrôleur possède le cycle de vie des workers.", lesson: "kserve" },
     ],
-    example: "Passer d’un DGD v1beta1 agrégé à un DGD désagrégé remplace type: worker par deux composants (type: prefill et type: decode) portant le même --model, le même dtype KV, --disaggregation-mode et — sous vLLM v1.7.1 — --kv-transfer-config explicite (kv_producer / kv_consumer). L’opérateur injecte déjà 8Gi de /dev/shm par défaut, relevables via sharedMemorySize: 16Gi.",
+    example: "Pour séparer les deux phases, conserver le même modèle et le même type de données KV. Déclarer --disaggregation-mode prefill avec kv_producer et --disaggregation-mode decode avec kv_consumer dans leurs configurations NixlConnector respectives. L’opérateur Dynamo réserve par défaut 8Gi de /dev/shm par composant, valeur modifiable via sharedMemorySize.",
     caveat: "Vérifier les versions CRD réellement installées (kubectl get crd dynamographdeployments.nvidia.com) : v1beta1 utilise spec.components[].type et sharedMemorySize (scalaire), alors que l’ancien v1alpha1 utilisait spec.services, subComponentType et sharedMemory.size (la forme sharedMemory: 16Gi est invalide dans les deux).",
     figures: [figPlans],
     aliases: ["DynamoGraphDeployment", "DGD", "DGDR", "DCD", "DGDSA", "Grove", "LeaderWorkerSet", "agrégé", "désagrégé"],
     related: ["nvidia-dynamo", "kserve", "ressource-kserve", "dynamo-planificateur", "dynamo-protocoles-reseau", "dynamo-memoire-stockage"],
-    sources: [k8sIntro, dgdRef, dgdrRef, fullApi, crdBases, disaggK8s, installDyn, multinode],
+    sources: [k8sIntro, dgdRef, dgdrRef, fullApi, crdBases, disaggK8s, vllmArgs, installDyn, multinode],
   },
   {
     id: "dynamo-memoire-stockage", chapter: "plateforme", title: "RAM directe, stockage direct (GDS) et KV offloading",
@@ -128,10 +129,10 @@ export const lessons: Lesson[] = [
     steps: [
       { label: "RAM directe (G2) : choisir un seul connecteur", detail: "LMCacheConnectorV1 (vLLM) décharge dans la RAM locale du pod (limits.memory). LMCacheMPConnector partage un pool RAM par nœud avec un DaemonSet LMCacheEngine via CUDA IPC inter-pods, mais impose hostIPC: true, securityContext.runAsUser: 0, sharedMemorySize: \"0\" et cert-manager. SGLang HiCache isolé utilise --hicache-storage-backend nixl ; FlexKV (expérimental) couvre RAM/SSD. Ces connecteurs sont mutuellement exclusifs par worker." },
       { label: "Stockage direct (G3) : GPUDirect Storage et io_uring", detail: "Avec GPUDirect Storage (GDS / cuFile), le contrôleur NVMe ou le système de fichiers parallèle (Lustre, WEKA) transfère les blocs directement vers la HBM GPU par DMA, sans passer par le cache de pages OS ni les tampons CPU. Dans NIXL, une paire VRAM ↔ fichier/PFS sélectionne le plugin GDS ; sans pilote nvidia-fs, le transfert repasse par POSIX/CPU ou io_uring (FlexKV)." },
-      { label: "Stockage partagé (G4) : Mooncake et poids RWX", detail: "Pour le routage sensible aux niveaux sur pool partagé Mooncake avec SGLang HiCache, les workers doivent utiliser --hicache-storage-backend mooncake (+ --hicache-storage-backend-extra-config) et la façade DYN_SHARED_CACHE_TYPE=hicache + DYN_MOONCAKE_KV_EVENTS_ENDPOINT (nixl ne sert qu’en mono-worker). Séparément, poids modèles et compilations reposent sur des PVC ReadWriteMany rapides (Lustre, EFS)." },
+      { label: "Stockage partagé (G4) : Mooncake et poids RWX", detail: "Pour exploiter un cache Mooncake partagé dans le scénario HiCache, configurer les workers SGLang avec --hicache-storage-backend mooncake et les paramètres du stockage. La façade doit connaître le type de cache et le point de réception des événements KV. Le partage des poids et des compilations peut utiliser un volume ReadWriteMany distinct." },
       { label: "Arbitrer lecture distante vs recalcul", detail: "Décharger un bloc n’est rentable que si le temps de lecture (G2 PCIe/C2C, G3 NVMe/GDS ou G4 réseau) reste nettement inférieur au temps de préremplissage évité sur GPU, compte tenu de la contention multi-réplicas.", lesson: "taille-cache-kv" },
     ],
-    example: "Sur un worker vLLM avec 20 Go de cache CPU LMCache (lmcache.max_local_cpu_size: 20), le pod Kubernetes doit réserver au moins 30 à 40 Gio de limits.memory pour héberger le pool KV hôte plus l’empreinte normale du moteur et de Python.",
+    example: "Pour un cache LMCache de 20 Gio, si le moteur, Python et les autres allocations consomment ensemble 10 Gio de RAM hôte, le total atteint 30 Gio avant marge. Mesurer le pic de mémoire du conteneur avant de fixer sa limite.",
     caveat: "Empiler deux connecteurs KV sur un même worker n’est pas supporté. Avec LMCache MP, le tag serveur LMCacheEngine doit correspondre exactement au protocole filaire de l’image vLLM, et les relâchements de sécurité (hostIPC: true, runAsUser: 0, sharedMemorySize: \"0\") doivent être approuvés par l’exploitant du cluster.",
     figures: [figPlans],
     aliases: ["Direct RAM", "Direct Storage", "GPUDirect Storage", "GDS", "KVBM", "LMCache", "LMCache MP", "HiCache", "FlexKV", "CUDA IPC"],
@@ -140,16 +141,16 @@ export const lessons: Lesson[] = [
   },
   {
     id: "dynamo-protocoles-reseau", chapter: "plateforme", title: "Plans de communication et protocoles réseau Dynamo",
-    question: "Pourquoi deux pods P et D sur le même nœud 8×GPU peuvent-ils chuter de 200 à 500× sur TCP sans aucune erreur NIXL ?",
-    definition: "NVIDIA Dynamo sépare quatre plans indépendants : Découverte (DynamoWorkerMetadata + EndpointSlice sur Kubernetes, ou etcd), Requêtes RPC (TCP direct par défaut ou NATS, encodage msgpack/json), Événements asynchrones (ZeroMQ par défaut ou NATS pour les blocs KV et métriques FPM) et Données KV haute vitesse via NIXL (UCX par défaut : NVLink/IMEX → InfiniBand/RoCE RDMA → TCP ; ou backend LIBFABRIC explicite pour AWS EFA).",
+    question: "Pourquoi deux pods sur un même nœud peuvent-ils transférer leurs blocs KV par TCP malgré la présence de NVLink ?",
+    definition: "Dynamo distingue quatre plans. La découverte recense les workers. Les requêtes transportent les appels et réponses. Les événements signalent notamment les changements de cache. Le plan de données transfère les tenseurs KV entre workers via NIXL. Chaque plan peut emprunter un chemin différent.",
     steps: [
       { label: "Séparer contrôle, événements et données", detail: "Les métadonnées de rendez-vous NIXL (descripteurs de blocs) circulent sur le plan Requêtes (DYN_REQUEST_PLANE=tcp|nats). Les mises à jour de cache KV et métriques FPM empruntent le plan Événements (DYN_EVENT_PLANE=zmq|nats). Les tenseurs KV volumineux circulent point-à-point sur le plan Données via les connecteurs moteur (NixlConnector, distinct de l’API Python dynamo.nixl_connect pour embeddings multimodaux)." },
-      { label: "Hiérarchie UCX vs opt-in AWS EFA", detail: "Sous le backend UCX par défaut, NIXL choisit NVLink/MNNVL (cuda_ipc ou handles IMEX), puis GPUDirect RDMA sur InfiniBand/RoCEv2 (rc_mlx5 + GDRCopy), puis TCP (tcp/eth0 : 200–500× plus lent, ~98 s contre 200–500 ms). AWS EFA n’est PAS auto-sélectionné par UCX (qui replierait sur TCP ~100 s) : il exige une image construite pour EFA (--make-efa), un opt-in explicite LIBFABRIC, FI_PROVIDER=efa et privileged: true (IPC_LOCK seul échoue en EFAULT)." },
-      { label: "Déjouer le piège Kubernetes intra-nœud", detail: "Par défaut, deux pods distincts sur le même nœud n’ont ni le même espace PID ni la visibilité sur le GPU pair : CUDA IPC échoue déjà sous UCX 1.22.0 (broché par Dynamo v1.7.1) et UCX 1.23 (openucx/ucx#11514) formalise ce blocage hors handles IMEX. Côté /dev/shm, un pod K8s/KServe nu est plafonné à 64 Mio (échec d’init NIXL sans emptyDir) ; l’opérateur Dynamo injecte 8Gi par défaut, relevables via sharedMemorySize: 16Gi." },
-      { label: "Vérifier le transport effectif", detail: "Sous UCX, activer temporairement UCX_PROTO_INFO=y sur decode : cuda_ipc confirme NVLink/PCIe, rc_mlx5 confirme IB/RoCE RDMA, tcp/eth0 trahit un repli TCP. En IB/RoCE multi-nœuds, prévoir la ressource RDMA, nvidia-peermem/dma-buf et IPC_LOCK (inutile si containerd/kubelet fixe LimitMEMLOCK=infinity). Sous AWS EFA, vérifier « Backend LIBFABRIC was instantiated » et la télémétrie NIXL plutôt que UCX_PROTO_INFO.", lesson: "rdma-gpudirect" },
+      { label: "Identifier le chemin des données", detail: "Avec UCX, les chemins possibles dépendent de la topologie, de la visibilité des GPU et des périphériques accessibles. Si CUDA IPC et RDMA sont indisponibles, un transfert peut emprunter TCP sans erreur NIXL. Le guide AWS EFA de NVIDIA décrit un autre chemin avec une image adaptée à EFA et le backend LIBFABRIC explicitement sélectionné." },
+      { label: "Vérifier l’isolation des pods", detail: "Des espaces de processus distincts et un GPU pair invisible peuvent empêcher CUDA IPC, même sur un seul nœud. Vérifier aussi la taille réelle de /dev/shm. Les 8Gi injectés par défaut pour les composants DGD ne sont pas garantis pour un pod géré par KServe." },
+      { label: "Lire les journaux du transfert", detail: "Avec UCX_PROTO_INFO=y, repérer la ligne concernant la lecture des blocs KV. cuda_ipc indique un échange entre GPU, par NVLink ou PCIe selon la topologie. rc_mlx5 indique un transport RDMA. Pour conclure à un transfert direct depuis la mémoire GPU, il faut aussi vérifier le protocole et les mémoires utilisés. Pour EFA, consulter les journaux LIBFABRIC et la télémétrie NIXL.", lesson: "rdma-gpudirect" },
     ],
-    example: "Sur deux pods par défaut placés sur un même nœud 8×GPU sans RDMA ni opt-in hostPID+privileged, le journal UCX_PROTO_INFO=y affiche « intra-node ... software emulation | tcp/eth0 » : le transfert KV passe par Ethernet logiciel malgré le NVLink physique.",
-    caveat: "L’opt-in NVLink inter-pods intra-nœud (et AWS EFA via LIBFABRIC) exige privileged: true (plus hostPID: true et un initContainer réépinglant CUDA_VISIBLE_DEVICES pour NVLink). Ce compromis de sécurité doit être validé par l’administrateur du cluster ; en multi-nœuds, seul RDMA, EFA/LIBFABRIC ou MNNVL/IMEX fonctionne.",
+    example: "Dans un exemple du guide RDMA de NVIDIA, le temps avant le premier token atteint environ 98 s sur TCP, contre 200 à 500 ms avec RDMA. Ces durées dépendent de la charge et du déploiement. L’atelier ci-dessous calcule uniquement un temps de copie à partir de débits hypothétiques.",
+    caveat: "La présence de NVLink sur le nœud ne prouve pas son utilisation. Les exemples NVIDIA qui étendent les privilèges des pods demandent une évaluation par l’administrateur du cluster. Vérifier la politique de sécurité et le rôle de KServe avant toute modification.",
     figures: [figPlans],
     aliases: ["NIXL", "UCX", "libfabric", "InfiniBand", "RoCE", "AWS EFA", "ZMQ", "NATS", "etcd", "UCX_PROTO_INFO", "sharedMemorySize"],
     related: ["nvidia-dynamo", "dynamo-transfert-kv", "dynamo-kubernetes-crd", "dynamo-memoire-stockage", "infiniband-nvidia", "rdma-gpudirect", "nvlink"],
@@ -265,10 +266,10 @@ for gib_par_s in (16, 8):
       ]), "Un même worker traite le prompt puis génère les tokens sur sa propre HBM.", "Topologie la plus simple : pas de copie KV inter-pods, aucun risque de repli TCP."),
       state("Désagrégé · pools P + D", matrix("DGD désagrégé · 3 P + 5 D", ["Composants", "Transfert KV inter-pods", "RDMA / hostPID", "sharedMemorySize"], [
         ["Frontend + prefill (×3) + decode (×5)", "type: prefill / decode + --kv-transfer-config", hi("Obligatoire (NIXL)", "amber"), hi("RDMA ou opt-in NVLink", "amber"), hi("8Gi défaut · 16Gi marge", "amber")],
-      ]), "Séparer P et D isole l’ITL des rafales de longs prompts, au prix d’un lien KV rapide.", "Sous vLLM v1.7.1, omettre --kv-transfer-config lève ValueError ; sans RDMA ni opt-in NVLink, le repli TCP détruit le gain."),
+      ]), "Deux pools peuvent réduire l’effet des longs prompts sur les intervalles entre tokens. Le passage de P à D ajoute un transfert KV.", "Dans Dynamo 1.7.1, la validation de l’adaptateur vLLM lève ValueError en mode prefill si --kv-transfer-config manque."),
     ],
     insight: "Ne désagréger que lorsque les longs prompts dégradent l’ITL de décodage et qu’un tissu RDMA (IB/RoCE/EFA) ou MNNVL/IMEX est vérifié. Sous KServe, clarifier quel contrôleur possède les effectifs.",
-    transfer: ["Pourquoi créer un DynamoGraphDeploymentScalingAdapter (DGDSA) au lieu de pointer HPA directement sur le DGD ?", "Parce qu’un DGD contient plusieurs pools (frontend, prefill, decode) : chaque DGDSA expose un sous-recours /scale ciblant un composant précis sans réécrire tout le graphe."],
+    transfer: ["Pourquoi créer un DynamoGraphDeploymentScalingAdapter (DGDSA) au lieu de pointer HPA directement sur le DGD ?", "Parce qu’un DGD contient plusieurs pools (frontend, prefill, decode) : chaque DGDSA expose une sous-ressource /scale ciblant un composant précis sans réécrire tout le graphe."],
     terminal: { navTitle: "Inspecter les CRDs Dynamo", title: "Vérifier les versions CRD et les graphes DGD actifs", language: "Shell",
       snippet: "kubectl get crd | grep nvidia.com\nkubectl get dgd,dgdr,dcd,dgdsa -A",
       expected: "Liste les CRDs installés (dynamographdeployments.nvidia.com, etc.) et l’état des graphes, requêtes d’intention, composants et adaptateurs de mise à l’échelle.",
@@ -283,10 +284,10 @@ for gib_par_s in (16, 8):
     states: [
       state("G2 · RAM hôte directe (PCIe / C2C)", bars("Durée de lecture de 512 Mio selon le débit effectif", "ms", 100, [
         ["G2 RAM épinglée (40 Gio/s)", 12.5, "green"], ["Recalcul prefill GPU (référence)", 80, "amber"],
-      ]), "Diviser 0,5 Gio par 40 Gio/s : 12,5 ms de DMA direct contre 80 ms de recalcul.", "Net gain de TTFT, à condition de provisionner limits.memory = moteur + cache hôte."),
+      ]), "Diviser 0,5 Gio par 40 Gio/s : 12,5 ms de DMA direct contre 80 ms de recalcul.", "Il reste 67,5 ms de marge avant de perdre le bénéfice théorique face au recalcul."),
       state("G3 NVMe/GDS vs G4 réseau lent", bars("Durée de lecture de 512 Mio depuis le stockage", "ms", 260, [
         ["G3 NVMe local via GDS (12 Gio/s)", 41.7, "green"], ["Recalcul prefill GPU (référence)", 80], ["G4 stockage saturé (2 Gio/s)", 250, "red"],
-      ]), "Comparer 0,5 / 12 = 41,7 ms (GDS direct) à 0,5 / 2 = 250 ms (stockage saturé).", "Sous un stockage partagé saturé à 2 Gio/s, recharger le KV est 3× plus lent que recalculer le prompt."),
+      ]), "0,5 Gio ÷ 12 Gio/s ≈ 0,0417 s, soit 41,7 ms. À 2 Gio/s, la lecture dure 250 ms.", "Dans cet exemple, la lecture à 2 Gio/s prend 170 ms de plus que le recalcul."),
     ],
     insight: "Un grand cache disque ne garantit jamais une baisse de TTFT : il faut que la bande passante par requête du niveau G2/G3/G4 dépasse le rapport (octets KV / temps de préremplissage économisé).",
     transfer: ["Peut-on activer LMCacheConnectorV1 et FlexKVConnectorV1 en même temps sur un worker vLLM pour cumuler RAM et SSD ?", "Non : la documentation Dynamo précise explicitement que LMCache, LMCache MP, FlexKV et SGLang HiCache sont des alternatives par worker, pas des couches à empiler."],
@@ -302,20 +303,20 @@ for nom, debit in [("G2 RAM (40)", 40.0), ("G3 GDS (12)", 12.0), ("G4 lent (2)",
   }),
   "dynamo-protocoles-reseau": caseFrom(rdmaRef, {
     title: "Diagnostiquer un repli TCP silencieux entre pods P et D",
-    simple: "NIXL ne renvoie pas d’erreur si l’isolation Kubernetes bloque CUDA IPC et qu’aucune ressource RDMA n’est demandée : il bascule silencieusement sur TCP, multipliant le TTFT par 200 à 500.",
-    application: ["Sélection de transport UCX / NIXL sur Kubernetes", "Activer UCX_PROTO_INFO=y dans les workers révèle immédiatement si la lecture KV utilise cuda_ipc (NVLink/PCIe), rc_mlx5 (IB/RoCE RDMA) ou tcp/eth0 (repli logiciel)."],
+    simple: "Un transfert KV peut emprunter TCP sans erreur si CUDA IPC et RDMA sont indisponibles. Identifier le transport choisi avant d’interpréter le temps avant le premier token.",
+    application: ["Sélection de transport UCX / NIXL sur Kubernetes", "Avec UCX_PROTO_INFO=y sur les workers, chercher le protocole retenu pour la taille et le type de mémoire de la lecture KV."],
     realSource: disaggK8s,
-    setup: "Transfert d’un préfixe long de 2 Gio de KV cache entre un pod prefill et un pod decode. On compare les trois transports observables dans les journaux UCX_PROTO_INFO=y.",
+    setup: "Un pod de préremplissage envoie 2 Gio de cache KV à un pod de décodage. On suppose trois débits effectifs pour calculer la durée de copie seule, sans attente ni recouvrement.",
     states: [
       state("Chemin nominal · NVLink ou RDMA", bars("Temps de copie pur de 2 Gio selon le transport NIXL", "ms", 100, [
         ["NVLink / MNNVL (cuda_ipc · 200 Gio/s)", 10, "green"], ["InfiniBand / RoCE (rc_mlx5 · 40 Gio/s)", 50, "green"],
-      ]), "2 Gio à 200 Gio/s prennent 10 ms ; sur un rail IB 400 Gb/s utile (~40 Gio/s), 50 ms sans copier par le CPU.", "La désagrégation P/D reste largement sous les budgets TTFT interactifs."),
-      state("Repli silencieux · tcp/eth0", bars("Même 2 Gio après repli TCP (sans RDMA ni hostPID)", "ms", 2200, [
+      ]), "2 Gio ÷ 200 Gio/s = 0,010 s, soit 10 ms. À 40 Gio/s, la même copie dure 50 ms.", "Ces valeurs excluent le calcul, la file d’attente et les autres étapes du service."),
+      state("Repli silencieux · tcp/eth0", bars("Copie de 2 Gio à deux débits hypothétiques", "ms", 2200, [
         ["RDMA rc_mlx5 (40 Gio/s)", 50, "green"], ["Repli tcp/eth0 (~1 Gio/s)", 2000, "red"],
-      ]), "Deux pods par défaut sur un même nœud sans IMEX ni RDMA basculent sur tcp/eth0 : la copie bondit à 2 000 ms (et dépasse souvent le timeout KV).", "Sans vérification UCX_PROTO_INFO=y, on croit mesurer NVLink alors qu’on mesure Ethernet TCP."),
+      ]), "À 1 Gio/s, la copie de 2 Gio prend 2 000 ms, soit 40 fois les 50 ms de l’exemple RDMA.", "Ce rapport compare deux temps de copie hypothétiques. Il ne prédit pas le rapport des temps avant le premier token."),
     ],
     insight: "En Kubernetes, la colocalisation sur le même nœud ne donne pas automatiquement NVLink entre pods (CUDA IPC échoue déjà sous UCX 1.22.0 entre espaces PID isolés et GPU masqués ; UCX 1.23 formalise ce contrôle hors IMEX). Vérifier le transport réel avant tout benchmark P/D.",
-    transfer: ["Si je fixe UCX_TLS=cuda_ipc sur deux pods par défaut sans hostPID ni IMEX, la copie passe-t-elle sur NVLink ?", "Non : la documentation Dynamo précise explicitement que forcer UCX_TLS ne contourne ni l’isolation PID ni la visibilité GPU ; il faut RDMA (avec IPC_LOCK), IMEX/MNNVL, ou l’opt-in hostPID+privileged."],
+    transfer: ["Si je fixe UCX_TLS=cuda_ipc sur deux pods par défaut sans hostPID ni IMEX, la copie passe-t-elle sur NVLink ?", "Non. Restreindre les transports autorisés ne change ni l’isolation des processus ni la visibilité des GPU. Si le seul transport autorisé est inutilisable, le transfert peut échouer."],
     terminal: { navTitle: "Diagnostiquer le transport UCX", title: "Vérifier cuda_ipc vs rc_mlx5 vs tcp/eth0 sur le pod decode", language: "Shell",
       snippet: "kubectl logs <decode-worker-pod> | grep -E \"intra-node|inter-node|cuda_ipc|tcp/|rc_mlx5\"",
       expected: "Avec UCX_PROTO_INFO=y temporairement activé, affiche le protocole effectivement retenu pour la lecture KV : cuda_ipc (NVLink/PCIe), rc_mlx5 (RDMA) ou tcp/eth0 (repli lent à corriger).",
@@ -409,13 +410,13 @@ export const guides: Record<string, VisualGuide> = {
         ["DynamoGraphDeployment", "Graphe complet (frontend + workers)", hi("dgd")],
         ["DynamoGraphDeploymentRequest", "Intention SLA → Profiler → DGD", "dgdr"],
         ["DynamoComponentDeployment", "Un composant réconcilié en pods", "dcd"],
-        ["DynamoGraphDeploymentScalingAdapter", "Pont /scale pour HPA, KEDA, Planner", "dgdsa"],
+        ["DGDSA", "Pont /scale pour HPA, KEDA, Planner", "dgdsa"],
         ["DynamoWorkerMetadata (v1alpha1)", "Découverte K8s avec EndpointSlice", "dwm"],
       ]), explanation: "Le DGD est la ressource vivante qui sert le trafic. En v1beta1, spec.components utilise un PodTemplateSpec Kubernetes standard." },
       { label: "Agrégé vs désagrégé", visual: lanes("Deux architectures dans le même kind DGD (v1beta1)", [
         ["Agrégé", "Frontend", hi("type: worker (P+D)", "green"), "zéro copie KV"],
         ["Désagrégé", "Frontend", hi("type: prefill", "amber"), "NIXL (--kv-transfer-config)", hi("type: decode", "green")],
-      ]), explanation: "En nvidia.com/v1beta1, type: prefill et type: decode sont des types de premier niveau (subComponentType était l’ancien v1alpha1) ; sous vLLM v1.7.1, --kv-transfer-config explicite est obligatoire en plus de --disaggregation-mode." },
+      ]), explanation: "En v1beta1, prefill et decode sont des types de composants. Dans Dynamo 1.7.1, le contrôle de --kv-transfer-config au démarrage de l’adaptateur vLLM vise le mode prefill. Pour transférer les blocs, les deux extrémités doivent être compatibles." },
       { label: "Multi-nœuds & KServe", visual: matrix("Orchestration multi-nœuds et propriété des répliques", ["Usage", "Point de vigilance"], [
         ["Grove + KAI Scheduler", "Gang scheduling par PodCliqueSet (défaut)", "Stratégies RollingRecreate / Coherent / OnDelete"],
         ["LeaderWorkerSet (LWS)", "Alternative multi-nœuds", "Erreur opérateur si ni Grove ni LWS"],
@@ -449,15 +450,15 @@ export const guides: Record<string, VisualGuide> = {
         ["1 · Découverte", "K8s (DWM+EndpointSlice) ou etcd", "Présence et santé des workers"],
         ["2 · Requêtes RPC", "TCP direct (défaut) ou NATS (msgpack/json)", "Tokens, disaggregated_params"],
         ["3 · Événements", "ZMQ (défaut) ou NATS", "Blocs KV (séquencés), métriques FPM"],
-        ["4 · Données NIXL", hi("NVLink / IB / RoCE / EFA", "green"), "Tenseurs KV point-à-point zéro-copie"],
+        ["4 · Données NIXL", hi("NVLink / IB / RoCE / EFA", "green"), "Tenseurs KV entre workers"],
       ]), explanation: "Le routeur relaie uniquement les descripteurs sur le plan 2 ; les centaines de Mio de tenseurs circulent directement de worker à worker sur le plan 4." },
       { label: "Éviter le repli TCP", visual: lanes("Conditions pour NVLink CUDA IPC entre deux pods (UCX 1.22 / 1.23)", [
-        ["Pod par défaut", "PID isolé", "1 GPU visible", hi("Repli RDMA ou tcp/eth0 (200–500× lent)", "red")],
-        ["NVLink / IMEX", "IMEX (NVL72) ou hostPID+privileged", "GPU pair visible", hi("cuda_ipc sur NVLink", "green")],
-      ]), explanation: "Les pods par défaut sur un même nœud sans IMEX ne parlent pas CUDA IPC. En multi-nœuds : IB/RoCE (plugin RDMA, IPC_LOCK ou LimitMEMLOCK=infinity, sharedMemorySize: 16Gi) ou AWS EFA (image --make-efa, opt-in LIBFABRIC et privileged: true)." },
+        ["Pod par défaut", "PID isolé", "1 GPU visible", hi("RDMA ou TCP possibles", "red")],
+        ["NVLink / IMEX", "IMEX (NVL72) ou hostPID+privileged", "GPU pair visible", hi("CUDA IPC possible", "green")],
+      ]), explanation: "La visibilité des GPU et l’isolation des processus déterminent si CUDA IPC est utilisable. Vérifier la topologie du nœud, puis le protocole retenu pour les données KV. Pour AWS EFA, le chemin documenté s’appuie sur LIBFABRIC." },
       { label: "Prouver le transport", visual: matrix("Lecture des journaux avec UCX_PROTO_INFO=y", ["Symbole observé", "Signification"], [
         ["NVLink / PCIe", hi("cuda_ipc", "green"), "Confirmer NV# via nvidia-smi topo -m"],
-        ["InfiniBand / RoCE", hi("rc_mlx5", "green"), "GPUDirect RDMA zéro-copie actif"],
+        ["InfiniBand / RoCE", hi("rc_mlx5", "green"), "RDMA identifié, accès GPU direct à vérifier"],
         ["Ethernet logiciel", hi("tcp/eth0", "red"), "Repli lent : vérifier RDMA / IPC_LOCK / shm"],
       ]), explanation: "Retirer UCX_PROTO_INFO=y après vérification pour ne pas alourdir les journaux en production." },
     ],

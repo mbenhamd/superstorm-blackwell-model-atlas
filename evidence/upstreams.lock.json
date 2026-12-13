@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "upstreams": [
     {
       "key": "vllm",
@@ -6634,7 +6634,7 @@
       }
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2. December 11, 2026 UTC expands the lockfile to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4 with their exporter and draft artifacts) and records the Red Hat Gemma 4 31B IT FP8-dynamic and Inkling 2 Mini artifacts plus identity rechecks of the Gemma FP8-block, Gemma NVFP4 and Red Hat Kimi K3.1 Pro DSpark pins.",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2. December 11, 2026 UTC expands the lockfile to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4 with their exporter and draft artifacts) and records the Red Hat Gemma 4 31B IT FP8-dynamic and Inkling 2 Mini artifacts plus identity rechecks of the Gemma FP8-block, Gemma NVFP4 and Red Hat Kimi K3.1 Pro DSpark pins. December 12 UTC adds the Academy channel and 18 native model metadata comparison. Older snapshots retain their dated scope.",
   "development_controller_metadata_observations": [
     {
       "id": "KEXP-DEVIMAGE",
@@ -9568,6 +9568,255 @@
           "MI355-Q27-BLOG-SCRIPT"
         ],
         "base_image": "rocm/pytorch@sha256:bbdaba66029f905321be3bbc95206a2d9a56a2bc5300877d146ad24d40db9a12"
+      }
+    }
+  },
+  "academy_december_12": {
+    "scope": "Official upstream metadata only. Installed KServe version, resource kind, integration and images remain unknown. No inference, throughput or memory measurements.",
+    "projects": {
+      "vllm": {
+        "stable": {
+          "tag": "v0.35.0",
+          "published_at": "2026-12-08T11:07:57Z",
+          "source_id": "ACA12-VLLM-STABLE"
+        },
+        "development_branch": {
+          "branch": "main",
+          "commit": "fa63c976dbd26d189f8bd0c94a77d83255439c8e",
+          "source_id": "ACA12-VLLM-HEAD"
+        },
+        "development_channel": {
+          "listed_wheel": "vllm-0.35.0rc1.dev875+gfa63c976d-cp38-abi3-manylinux_2_28_x86_64.whl",
+          "source_id": "ACA12-VLLM-DEV"
+        }
+      },
+      "sglang": {
+        "stable": {
+          "tag": "v1.0.0",
+          "published_at": "2026-12-04T22:25:32Z",
+          "source_id": "ACA12-SGLANG-STABLE"
+        },
+        "development_branch": {
+          "branch": "main",
+          "commit": "b9736a9efcceafeb3be75c9fc574c9015831c902",
+          "source_id": "ACA12-SGLANG-HEAD"
+        },
+        "development_channel": {
+          "listed_wheel": "sglang-1.0.1.dev20261212+gdd93fc66f7-cp312-cp312-manylinux_2_39_x86_64.whl",
+          "source_id": "ACA12-SGLANG-DEV"
+        },
+        "qwen4": {
+          "head": "a790f5cd1cd386e7e5297197d3b1366f32b56762",
+          "state": "open",
+          "merged_at": null,
+          "source_id": "ACA12-SGLANG-PR55182"
+        }
+      },
+      "kserve": {
+        "stable": {
+          "tag": "v0.21.0",
+          "published_at": "2026-09-25T17:04:20Z",
+          "source_id": "ACA12-KSERVE-STABLE"
+        },
+        "development_branch": {
+          "branch": "master",
+          "commit": "3fe2d16592cd72a5f4db2905b5fbf1e95b821822",
+          "source_id": "ACA12-KSERVE-HEAD"
+        },
+        "development_channel": {
+          "workflow": "Pushes to master publish the mutable latest controller tag.",
+          "source_id": "ACA12-KSERVE-DEV"
+        },
+        "prerelease": {
+          "tag": "v0.22.0-rc1",
+          "published_at": "2026-12-09T20:45:14Z",
+          "source_id": "ACA12-KSERVE-RC"
+        }
+      },
+      "dynamo": {
+        "stable": {
+          "tag": "v1.7.1",
+          "published_at": "2026-12-04T02:46:11Z",
+          "source_id": "ACA12-DYNAMO-STABLE"
+        },
+        "development_branch": {
+          "branch": "main",
+          "commit": "3c21c8823dc1ce1040abe9194699160d165c3304",
+          "source_id": "ACA12-DYNAMO-HEAD"
+        },
+        "development_channel": {
+          "workflow": "The nightly CI workflow schedules a run at 08:00 UTC.",
+          "source_id": "ACA12-DYNAMO-DEV"
+        }
+      }
+    },
+    "comparison": "SHA-256 of raw config.json and README.md at the primary publisher revision and observed Hub head. All 18 config files matched. Where a README differed, head_readme_sha256 records the second hash. Excludes weights, tokenizers, variants and runtime behavior.",
+    "models": {
+      "kimi-k3": {
+        "config_source_id": "kimi-k3-CFG",
+        "card_source_id": "kimi-k3-CARD",
+        "atlas_revision": "f831ab66814297da540d832a5235f8e904f29d06",
+        "observed_head": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
+        "checked_at": "2026-12-12T13:02:44Z",
+        "config_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+        "readme_sha256": "57de265b5842dfa465c6e73b368b0e15a89b8793b5450528dad577da202cc6fe",
+        "head_readme_sha256": "466acd9fc8428e5a8522694bfe4969351ec547dc1ba29ee3735743d0f1cd2fc9"
+      },
+      "kimi-k3.1-pro": {
+        "config_source_id": "kimi-k3.1-pro-CFG",
+        "card_source_id": "kimi-k3.1-pro-CARD",
+        "atlas_revision": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
+        "observed_head": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+        "checked_at": "2026-12-12T13:02:44Z",
+        "config_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+        "readme_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085"
+      },
+      "glm-5.3": {
+        "config_source_id": "glm-5.3-CFG",
+        "card_source_id": "glm-5.3-CARD",
+        "atlas_revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "observed_head": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "checked_at": "2026-12-12T13:02:44Z",
+        "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "readme_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf"
+      },
+      "glm-5.3-flash": {
+        "config_source_id": "glm-5.3-flash-CFG",
+        "card_source_id": "glm-5.3-flash-CARD",
+        "atlas_revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "observed_head": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "checked_at": "2026-12-12T13:02:44Z",
+        "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "readme_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02"
+      },
+      "deepseek-v4-flash-0731": {
+        "config_source_id": "deepseek-v4-flash-0731-CFG",
+        "card_source_id": "deepseek-v4-flash-0731-CARD",
+        "atlas_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+        "observed_head": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+        "checked_at": "2026-12-12T13:02:44Z",
+        "config_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+        "readme_sha256": "252acafdc9204d0dba3fde1b0a93d71cd1664a4ceadfe222b60117ed0ccc56ff"
+      },
+      "deepseek-v4.1-flash-1017": {
+        "config_source_id": "deepseek-v4.1-flash-1017-CFG",
+        "card_source_id": "deepseek-v4.1-flash-1017-CARD",
+        "atlas_revision": "1bae0e1088993b9b82de08f59de5be5a34e42170",
+        "observed_head": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "checked_at": "2026-12-12T13:02:44Z",
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "readme_sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a"
+      },
+      "qwen3.8-27b": {
+        "config_source_id": "qwen3.8-27b-CFG",
+        "card_source_id": "qwen3.8-27b-CARD",
+        "atlas_revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+        "observed_head": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "checked_at": "2026-12-12T13:02:44Z",
+        "config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+        "readme_sha256": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
+        "head_readme_sha256": "7c24f46af1e0024e6ce9b799df6f4865f9200acf3b6f92b6530c37248cc9e821"
+      },
+      "qwen3.8-flash-next": {
+        "config_source_id": "qwen3.8-flash-next-CFG",
+        "card_source_id": "qwen3.8-flash-next-CARD",
+        "atlas_revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540",
+        "observed_head": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+        "readme_sha256": "35ca37ccc366f1ba478dab33841a2c0c18ce53fd62f291ca05341f7728b225b2",
+        "head_readme_sha256": "5c151489c5de6ba51318e5e03d9ffb80622f118b37e7af550a6c174c5a9fe104"
+      },
+      "gemma-4-31b-it": {
+        "config_source_id": "gemma-4-31b-it-CFG",
+        "card_source_id": "gemma-4-31b-it-CARD",
+        "atlas_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "observed_head": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "readme_sha256": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b"
+      },
+      "mistral-medium-3.5": {
+        "config_source_id": "mistral-medium-3.5-CFG",
+        "card_source_id": "mistral-medium-3.5-CARD",
+        "atlas_revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab",
+        "observed_head": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
+        "readme_sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465"
+      },
+      "mistral-large-4": {
+        "config_source_id": "mistral-large-4-CFG",
+        "card_source_id": "mistral-large-4-CARD",
+        "atlas_revision": "af26e7869af601441d5cdf75a1272469ddc3d059",
+        "observed_head": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+        "readme_sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c"
+      },
+      "muse-glimmer-30b": {
+        "config_source_id": "muse-glimmer-30b-CFG",
+        "card_source_id": "muse-glimmer-30b-CARD",
+        "atlas_revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+        "observed_head": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+        "readme_sha256": "2ba646dcbe5b3b97daedc59e64ef19505312fa99b6598cacc0b82d93f4d74163"
+      },
+      "inkling-2-mini": {
+        "config_source_id": "inkling-2-mini-CFG",
+        "card_source_id": "inkling-2-mini-CARD",
+        "atlas_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "observed_head": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+        "readme_sha256": "275cf5967a1633d7dfd1d0891fb117999870ec6e7ac4e08cafbd65f022d7c610",
+        "head_readme_sha256": "5e284e6124b3a60831f68f05d97a8d550e4a51a3f1149bcf8c5e300ab1a0a460"
+      },
+      "qwen4-35b-a3b": {
+        "config_source_id": "qwen4-35b-a3b-CFG",
+        "card_source_id": "qwen4-35b-a3b-CARD",
+        "atlas_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "observed_head": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+        "readme_sha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42"
+      },
+      "mistral-small-4": {
+        "config_source_id": "mistral-small-4-CFG",
+        "card_source_id": "mistral-small-4-CARD",
+        "atlas_revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "observed_head": "7ecb947bde3885a67436a956c76681660eb32456",
+        "checked_at": "2026-12-12T13:02:45Z",
+        "config_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+        "readme_sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996"
+      },
+      "gpt-oss-120b": {
+        "config_source_id": "gpt-oss-120b-CFG",
+        "card_source_id": "gpt-oss-120b-CARD",
+        "atlas_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "observed_head": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "checked_at": "2026-12-12T13:02:46Z",
+        "config_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+        "readme_sha256": "92b0408cf5dce04e4c5e4e5f2be0361da710d3650baefd7d7519badd1c687919"
+      },
+      "nemotron-3-super-120b-a12b": {
+        "config_source_id": "nemotron-3-super-CFG",
+        "card_source_id": "nemotron-3-super-CARD",
+        "atlas_revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+        "observed_head": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+        "checked_at": "2026-12-12T13:02:46Z",
+        "config_sha256": "699f34f0fc645d29ebffa5767fb59e6ae6ec98e3a4605485eb9913256d0df7e6",
+        "readme_sha256": "cade76c064eda90d4f53e12614f45816ae6cfe43dacc8a9410abcc2fc7a17e59"
+      },
+      "nemotron-3-ultra-550b-a55b": {
+        "config_source_id": "nemotron-3-ultra-CFG",
+        "card_source_id": "nemotron-3-ultra-CARD",
+        "atlas_revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "observed_head": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "checked_at": "2026-12-12T13:02:46Z",
+        "config_sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
+        "readme_sha256": "8ac2780e2662ac579b68f2a228f566839f8b1608ac39ee6bde29f2580a08dcec"
       }
     }
   }

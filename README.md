@@ -4,6 +4,8 @@ Technical reference for eighteen model families on one **8×NVIDIA B300** node: 
 
 [Superstorm Académie](frontend-academie/README.md) is the illustrated French companion. Follow an image to a detection, a prompt to its next token, a Git revision to a KServe service, or a container image from IBM Cloud Container Registry to an OpenShift worker. Two further paths trace a request through vLLM, SGLang and NVIDIA Dynamo and an operation from model tensors to a GPU kernel. Each lesson and paper includes a step-by-step illustrated example.
 
+The **December 12, 2026** [Academy update](frontend-academie/README.md) includes all eighteen model families. The new diagrams trace attention windows in gpt-oss-120b, latent KV in Mistral Small 4 and the distinct block schedules of Nemotron 3 Super and Ultra. The [upstream record](evidence/upstreams.lock.json) tracks configuration comparisons and separates stable releases from development channels.
+
 Two illustrated French learning paths cover self-supervised vision (MAE, DINOv2 and DINOv3) and graph inference (ONNX Runtime on NVIDIA and Intel hardware, including TensorRT and OpenVINO). The original paper dossiers link controlled comparisons to the corresponding PDF pages. [French lesson guide](frontend-academie/README.md#préentraînement-visuel-et-inférence-onnx).
 
 The Academy also covers learned Engram tables, GGUF inference with llama.cpp, Qualcomm NPU graph execution with QNN, and inter-node transfers using NVIDIA InfiniBand and GPUDirect RDMA. [French lesson guide](frontend-academie/README.md#explorer-les-tables-les-moteurs-locaux-et-les-interconnexions).

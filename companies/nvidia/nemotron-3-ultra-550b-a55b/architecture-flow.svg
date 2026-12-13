@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" role="img" aria-labelledby="figure-title figure-desc" xml:lang="en">
+  <title id="figure-title">Nemotron 3 Ultra block sequence and memory</title>
+  <desc id="figure-desc">The 108 blocks contain 48 Mamba-2 mixers, 48 LatentMoE mixers and 12 attention blocks. Dots mark attention. Routing uses the full hidden state.</desc>
+  <style>
+    text{font-family:system-ui,sans-serif;fill:#182e39}
+    .title{font-size:29px;font-weight:720} .label{font-size:18px;font-weight:660}
+    .note{font-size:15px;fill:#344d5c} .legend{font-size:16px;font-weight:570}
+    .cap{font-size:14px;font-weight:700;letter-spacing:1px;fill:#455568}
+    .violet{fill:#edecfb;stroke:#7871b1} .teal{fill:#dff3ef;stroke:#428177}
+    .gold{fill:#fff0d4;stroke:#b4853b} .plain{fill:#ffffff;stroke:#b2bfc8}
+    .line{fill:none;stroke:#394b62;stroke-width:1.9;stroke-linejoin:round}
+  </style>
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#394b62"/>
+    </marker>
+  </defs>
+  <rect width="840" height="520" fill="#f8fafb"/>
+  <text x="28" y="44" text-anchor="start" class="title">Nemotron 3 Ultra</text>
+  <text x="812" y="41" text-anchor="end" class="cap" data-fr="108 BLOCS">108 BLOCKS</text>
+  <path d="M28 62H812M28 198H812M28 331H812M28 451H812" stroke="#c7d1d6"/>
+  <g id="region-1">
+    <title>Separate the three block families</title>
+    <desc>Forty-eight Mamba-2, forty-eight LatentMoE and twelve attention blocks form the 108-block target.</desc>
+    <text x="28" y="89" text-anchor="start" class="cap" data-fr="01   UN SIGNE PAR BLOC">01   ONE MARK PER BLOCK</text>
+    <text x="812" y="89" text-anchor="end" class="note" data-fr="Indice 0 → 107">Index 0 → 107</text>
+    <g id="block-order">
+      <rect data-kind="mamba" x="28.0" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="35.26" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="42.52" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="49.78" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="57.04" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="64.3" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="71.56" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M78.81 138v-22h5.66v22z" fill="#584caf"/><circle cx="81.64" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="86.07" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="93.33" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="100.59" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="107.85" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="115.11" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="122.37" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M129.63 138v-22h5.66v22z" fill="#584caf"/><circle cx="132.46" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="136.89" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="144.15" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="151.41" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="158.67" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="165.93" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="173.19" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="180.44" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="187.7" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M194.96 138v-22h5.66v22z" fill="#584caf"/><circle cx="197.79" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="202.22" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="209.48" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="216.74" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="224.0" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="231.26" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="238.52" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="245.78" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="253.04" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M260.3 138v-22h5.66v22z" fill="#584caf"/><circle cx="263.13" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="267.56" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="274.81" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="282.07" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="289.33" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="296.59" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="303.85" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M311.11 138v-22h5.66v22z" fill="#584caf"/><circle cx="313.94" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="318.37" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="325.63" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="332.89" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="340.15" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="347.41" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="354.67" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="361.93" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="369.19" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M376.44 138v-22h5.66v22z" fill="#584caf"/><circle cx="379.27" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="383.7" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="390.96" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="398.22" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="405.48" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="412.74" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="420.0" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="427.26" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="434.52" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M441.78 138v-22h5.66v22z" fill="#584caf"/><circle cx="444.61" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="449.04" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="456.3" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="463.56" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="470.81" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="478.07" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="485.33" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M492.59 138v-22h5.66v22z" fill="#584caf"/><circle cx="495.42" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="499.85" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="507.11" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="514.37" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="521.63" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="528.89" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="536.15" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="543.41" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="550.67" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M557.93 138v-22h5.66v22z" fill="#584caf"/><circle cx="560.76" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="565.19" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="572.44" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="579.7" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="586.96" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="594.22" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="601.48" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="608.74" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="616.0" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M623.26 138v-22h5.66v22z" fill="#584caf"/><circle cx="626.09" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="630.52" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="637.78" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="645.04" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="652.3" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="659.56" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="666.81" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M674.07 138v-22h5.66v22z" fill="#584caf"/><circle cx="676.9" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="681.33" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="688.59" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="695.85" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="703.11" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="710.37" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="717.63" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="724.89" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="732.15" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <path data-kind="full" d="M739.41 138v-22h5.66v22z" fill="#584caf"/><circle cx="742.24" cy="110" r="3" fill="#584caf"/>
+      <rect data-kind="moe" x="746.67" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="753.93" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="761.19" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="768.44" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="775.7" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="782.96" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="790.22" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+      <rect data-kind="mamba" x="797.48" y="116" width="5.66" height="22" rx="1" fill="#27776e"/>
+      <rect data-kind="moe" x="804.74" y="123" width="5.66" height="15" rx="2" fill="#bd7828"/>
+    </g>
+    <rect data-kind="mamba" x="30" y="164" width="12" height="22" rx="1" fill="#27776e"/>
+    <text x="52" y="180" text-anchor="start" class="legend">Mamba-2 × 48</text>
+    <rect data-kind="moe" x="297" y="171" width="12" height="15" rx="2" fill="#bd7828"/>
+    <text x="319" y="180" text-anchor="start" class="legend">LatentMoE × 48</text>
+    <path data-kind="full" d="M573 186v-22h12v22z" fill="#584caf"/><circle cx="579.0" cy="158" r="3" fill="#584caf"/>
+    <text x="595" y="180" text-anchor="start" class="legend" data-fr="Attention globale × 12">Full attention × 12</text>
+  </g>
+  <g id="region-2">
+    <title>Explain the small KV footprint</title>
+    <desc>Only 12 attention blocks store two KV heads of dimension 128. In BF16 this is 12 KiB per token at TP1 before allocator overhead.</desc>
+    <text x="28" y="224" text-anchor="start" class="cap" data-fr="02   HISTORIQUE D’ATTENTION · BF16">02   ATTENTION HISTORY · BF16</text>
+    <rect x="28" y="245" width="421" height="64" rx="7" class="plain"/>
+    <text x="238" y="271" text-anchor="middle" class="label">12 × 2 × 2 × 128 × 2</text>
+    <text x="238" y="294" text-anchor="middle" class="note" data-fr="Blocs × K/V × têtes × largeur × octets">Blocks × K/V × heads × width × bytes</text>
+    <path d="M454 277H488" class="line" marker-end="url(#a)"/>
+    <rect x="492" y="245" width="320" height="64" rx="7" class="violet"/>
+    <text x="652" y="271" text-anchor="middle" class="label" data-fr="12 Kio par token">12 KiB per token</text>
+    <text x="652" y="294" text-anchor="middle" class="note" data-fr="Hors états Mamba">Excluding Mamba state</text>
+  </g>
+  <g id="region-3">
+    <title>Route from the full state</title>
+    <desc>The router uses the full hidden state to select 22 of 512 experts. A separate projection compresses the input for the selected experts. Their output is expanded and combined with a shared expert.</desc>
+    <text x="28" y="357" text-anchor="start" class="cap" data-fr="03   EXPERTS LATENTS">03   LATENT MOE</text>
+    <rect x="28" y="371" width="241" height="64" rx="7" class="teal"/>
+    <text x="148" y="397" text-anchor="middle" class="label" data-fr="Routeur · 8 192">Router · 8,192</text>
+    <text x="148" y="420" text-anchor="middle" class="note" data-fr="22 experts sur 512">22 of 512 experts</text>
+    <path d="M271 403H292" class="line" marker-end="url(#a)"/>
+    <rect x="296" y="371" width="248" height="64" rx="7" class="gold"/>
+    <text x="420" y="397" text-anchor="middle" class="label" data-fr="Largeur latente · 2 048">Latent width · 2,048</text>
+    <text x="420" y="420" text-anchor="middle" class="note" data-fr="Somme pondérée">Weighted sum of outputs</text>
+    <path d="M546 403H567" class="line" marker-end="url(#a)"/>
+    <rect x="571" y="371" width="241" height="64" rx="7" class="violet"/>
+    <text x="691" y="397" text-anchor="middle" class="label" data-fr="Retour à 8 192">Expand to 8,192</text>
+    <text x="691" y="420" text-anchor="middle" class="note" data-fr="+ expert partagé">+ shared expert</text>
+  </g>
+  <g id="region-4">
+    <title>Keep the MTP boundary explicit</title>
+    <desc>One MTP module is auxiliary to the target. Draft acceptance, kernels, and long-context support are unmeasured on B300.</desc>
+    <text x="28" y="482" text-anchor="start" class="cap" data-fr="04   BROUILLON MTP">04   MTP DRAFT</text>
+    <text x="811" y="483" text-anchor="end" class="note" data-fr="Attention + MoE en dehors des 108 blocs de la cible">Attention + MoE outside the 108 target blocks</text>
+  </g>
+</svg>

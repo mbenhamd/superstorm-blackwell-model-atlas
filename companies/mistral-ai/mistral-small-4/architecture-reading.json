@@ -1,0 +1,75 @@
+{
+  "diagram": {
+    "file": "figures/modeles/mistral-small-4.svg",
+    "title": "Comment Mistral Small 4 mêle-t-il vision, MLA et experts ?",
+    "alt": "Le texte et les patches image passent dans un projecteur Pixtral puis dans 36 couches MLA. Chaque couche route quatre experts parmi 128 et conserve une représentation KV latente de 320 éléments.",
+    "caption": "La branche Pixtral apporte des embeddings image au flux texte. Les 36 couches cibles utilisent MLA et le routage MoE. Le brouillon EAGLE est un artefact auxiliaire.",
+    "regions": [
+      {
+        "label": "Fusionner texte et image",
+        "explanation": "La tour Pixtral encode les patches puis le projecteur les insère dans la séquence texte. Cette branche multimodale précède le tronc de 36 couches.",
+        "box": [2, 13, 96, 25]
+      },
+      {
+        "label": "Lire le KV latent",
+        "explanation": "Pour une position dans une couche, la voie KV comprimée associe un latent de 256 éléments à une clé positionnelle de 64 éléments. La projection de requête de rang 1 024 est indépendante de cette somme.",
+        "box": [2, 39, 96, 24]
+      },
+      {
+        "label": "Router quatre experts",
+        "explanation": "Le routeur sélectionne quatre experts parmi 128. Un expert partagé contribue à chaque token, en plus des quatre branches choisies.",
+        "box": [2, 64, 96, 23]
+      },
+      {
+        "label": "Séparer la cible du brouillon",
+        "explanation": "La tête EAGLE est un artefact de prédiction spéculative séparé du tronc cible. Son acceptation et le choix du noyau restent à mesurer sur le déploiement réel.",
+        "box": [2, 87, 96, 12]
+      }
+    ],
+    "source": {
+      "id": "mistral-small-4-CFG",
+      "at": "config.json, text_config.kv_lora_rank, qk_rope_head_dim, num_hidden_layers, n_routed_experts, n_shared_experts et vision_config.patch_size."
+    }
+  },
+  "worked": {
+    "title": "Estimer le cache latent d’un token",
+    "assumptions": "Cache MLA comprimé des 36 couches texte de la cible. Une seule séquence, BF16 à deux octets par élément, hors pagination et duplication.",
+    "steps": [
+      {
+        "label": "Compter les éléments par couche",
+        "detail": "Le latent de 256 éléments et la clé positionnelle de 64 éléments occupent ensemble (256 + 64) × 2 = 640 octets en BF16 pour une position."
+      },
+      {
+        "label": "Étendre aux 36 couches",
+        "detail": "Pour les 36 couches, 36 × 640 = 23 040 octets par position, soit 22,5 Kio. Les têtes partagent cette représentation."
+      },
+      {
+        "label": "Étendre à 1 024 positions",
+        "detail": "1 024 × 22,5 Kio = 22,5 Mio. Les positions visuelles insérées dans la séquence comptent aussi dans sa longueur."
+      }
+    ],
+    "conclusion": "Les 22,5 Mio représentent uniquement les entrées MLA de cette séquence. L’encodeur visuel, le brouillon EAGLE et les tampons d’exécution ont leurs propres besoins."
+  },
+  "check": {
+    "question": "Que faut-il vérifier avant de transformer ces 320 éléments en mémoire de service ?",
+    "answer": "Vérifier que le moteur conserve la représentation comprimée, puis relever le type numérique, la taille et le remplissage des pages et la répartition des données entre GPU. Le calcul par position ne suffit pas à prévoir le pic de mémoire."
+  },
+  "sources": [
+    {
+      "id": "mistral-small-4-CFG",
+      "at": "config.json, text_config.kv_lora_rank, qk_rope_head_dim, num_hidden_layers, n_routed_experts, n_shared_experts et vision_config.patch_size."
+    },
+    {
+      "id": "mistral-small-4-CARD",
+      "at": "Key Features et lien vers la tête EAGLE séparée."
+    },
+    {
+      "id": "mistral-small-4-VLLM-ML3",
+      "at": "Source vLLM v0.35.0 : adaptateur Mistral Small 4 et chemins de chargement MLA."
+    },
+    {
+      "id": "mistral-small-4-SGLANG-COOKBOOK",
+      "at": "Guide SGLang v1.0.0 : commande et limites de déploiement."
+    }
+  ]
+}

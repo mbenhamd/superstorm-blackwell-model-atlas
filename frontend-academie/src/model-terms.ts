@@ -18,6 +18,7 @@ const terms: Record<string, { term: string; meaning?: string; lesson?: string }>
     lesson: "dsa",
     meaning: "L’indexeur attribue un score aux positions admissibles. Une sélection top-k fournit à l’attention les adresses des positions les mieux classées, dans la limite de k. Les contenus à lire se trouvent dans le cache.",
   },
+  "etat-recurrent": { term: "État récurrent de Mamba-2", meaning: "À chaque token, Mamba-2 met à jour un état de taille fixe. Le moteur peut conserver des copies supplémentaires pour réutiliser des préfixes." },
   "cache-kv": {
     term: "KV · clés et valeurs",
     meaning: "Une clé sert à comparer une position à la requête courante. La valeur fournit le contenu à combiner selon le poids obtenu. Le cache conserve ces informations pour les lectures suivantes.",
@@ -82,6 +83,10 @@ const byModel: Record<string, string[]> = {
   "modele-mistral-large-4": ["classement", "cache-kv", "mla"],
   "modele-inkling-2-mini": ["fenetre-glissante", "moe", "nvfp4", "dspark"],
   "modele-qwen4-35b-a3b": ["gdn", "qsa", "ple", "nvfp4"],
+  "modele-gpt-oss-120b": ["fenetre-glissante", "gqa", "moe"],
+  "modele-mistral-small-4": ["mla", "moe", "expert-partage"],
+  "modele-nemotron-3-super-120b-a12b": ["etat-recurrent", "moe", "gqa"],
+  "modele-nemotron-3-ultra-550b-a55b": ["etat-recurrent", "moe", "gqa"],
 }
 
 export function termsForModel(id: string): PaperStudy["vocabulary"] {
