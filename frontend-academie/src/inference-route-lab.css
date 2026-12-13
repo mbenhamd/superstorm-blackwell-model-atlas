@@ -1,0 +1,255 @@
+.inference-route-lab {
+  margin: 2rem 0;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+.inference-lab-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: flex-end;
+}
+.inference-lab-heading h3 {
+  margin: 0.2rem 0;
+  font: clamp(1.45rem, 3vw, 2.1rem) var(--display-font, Georgia);
+}
+.inference-lab-heading > p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.inference-lab-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.inference-lab-tabs {
+  display: flex;
+  gap: 0.45rem;
+  margin: 1.15rem 0;
+  flex-wrap: wrap;
+}
+.inference-lab-tabs button,
+.inference-lab-segment button {
+  border: 1px solid var(--line-strong);
+  background: var(--subtle);
+  color: var(--ink);
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+}
+.inference-lab-tabs button[aria-pressed="true"],
+.inference-lab-segment button[aria-pressed="true"] {
+  background: var(--accent-solid);
+  color: #fff;
+}
+.inference-lab-tabs button:focus-visible,
+.inference-lab-segment button:focus-visible,
+.inference-lab-check input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.inference-lab-graph {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 1rem 0.2rem;
+}
+.inference-lab-input,
+.inference-lab-output,
+.inference-lab-node {
+  min-width: 6.7rem;
+  flex: 1 0 6.7rem;
+  min-height: 5.2rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  background: var(--subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.inference-lab-node {
+  border-top: 3px solid var(--accent);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.inference-lab-node:hover,
+.inference-lab-node.is-selected,
+.inference-lab-node[aria-pressed="true"] { border-color: var(--accent-solid); background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent-solid); }
+.inference-lab-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.inference-lab-input span,
+.inference-lab-output span,
+.inference-lab-facts span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.inference-lab-input strong,
+.inference-lab-output strong,
+.inference-lab-node strong {
+  font-size: 0.88rem;
+}
+.inference-lab-node small,
+.inference-lab-input small,
+.inference-lab-output small {
+  color: var(--muted);
+  margin-top: 0.25rem;
+  line-height: 1.3;
+}
+.inference-lab-node output {
+  margin-top: 0.35rem;
+  color: var(--accent-strong);
+  font: 0.9rem var(--mono);
+}
+.inference-lab-arrow {
+  align-self: center;
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+.inference-lab-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-top: 0.65rem;
+}
+.inference-operand-inspector { display: grid; gap: .55rem; margin: .35rem 0 .85rem; padding: .8rem 1rem; border-inline-start: 4px solid var(--accent-solid); background: color-mix(in srgb, var(--accent-soft) 64%, var(--panel)); }
+.inference-operand-title { display: grid; gap: .18rem; }
+.inference-operand-title span { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+.inference-operand-title strong { font-size: .95rem; }
+.inference-operand-inspector code { width: fit-content; padding: .35rem .5rem; border: 1px solid var(--line); background: var(--panel); font: .9rem var(--mono); color: var(--accent-strong); }
+.inference-operand-inspector p { margin: 0; color: var(--muted); font-size: .82rem; }
+.inference-operand-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.inference-operand-values div { display: grid; gap: .15rem; padding: .45rem .55rem; border: 1px solid var(--line); background: var(--panel); }
+.inference-operand-values span { color: var(--muted); font-size: .68rem; text-transform: uppercase; }
+.inference-operand-values strong { font: .78rem var(--mono); }
+.inference-profile-ruler { display: grid; gap: .35rem; margin-top: .65rem; }
+.inference-profile-track { position: relative; height: 10px; border: 1px solid var(--line-strong); background: var(--panel); }
+.inference-profile-track i { position: absolute; inset-block: 0; background: color-mix(in srgb, var(--accent) 44%, transparent); }
+.inference-profile-track b { position: absolute; top: -4px; width: 3px; height: 18px; background: var(--accent-solid); transform: translateX(-50%); }
+.inference-profile-ticks { position: relative; height: 1.8rem; font: .62rem var(--mono); color: var(--muted); }
+.inference-profile-ticks span { position: absolute; top: .25rem; white-space: nowrap; transform: translateX(-50%); }
+.inference-profile-ticks span:first-child { transform: none; }
+.inference-profile-ticks span:last-child { transform: translateX(-100%); color: var(--accent-strong); }
+.inference-profile-ruler p { margin: 0; font-size: .72rem; color: var(--muted); }
+.inference-lab-facts > div {
+  padding: 0.75rem;
+  background: var(--subtle);
+  border-top: 2px solid var(--line-strong);
+}
+.inference-lab-facts p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+.inference-lab-facts strong {
+  display: block;
+  margin-top: 0.35rem;
+}
+.inference-lab-segment {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+.inference-lab-segment button {
+  padding: 0.25rem 0.4rem;
+  font-size: 0.7rem;
+}
+.inference-lab-check {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+  margin: 0.55rem 0;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.inference-lab-check input {
+  accent-color: var(--accent-solid);
+}
+.inference-lab-note {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.inference-lab-scroll-cue {
+  display: none;
+  margin: -0.35rem 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.inference-lab-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0.15rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.73rem;
+}
+.inference-lab-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.inference-lab-legend i {
+  width: 0.65rem;
+  height: 0.65rem;
+  display: inline-block;
+  border-radius: 50%;
+}
+.legend-compute {
+  background: var(--accent-solid);
+}
+.legend-transfer {
+  border: 2px solid var(--accent);
+  background: transparent;
+}
+@media (max-width: 700px) {
+  .inference-lab-heading {
+    display: block;
+  }
+  .inference-lab-heading > p {
+    margin-top: 0.7rem;
+  }
+  .inference-lab-facts {
+    grid-template-columns: 1fr;
+  }
+  .inference-operand-values { grid-template-columns: 1fr; }
+  .inference-profile-ticks { font-size: .57rem; }
+  .inference-lab-node,
+  .inference-lab-input,
+  .inference-lab-output {
+    min-width: 7rem;
+  }
+}
+@media (max-width: 700px) {
+  .inference-lab-scroll-cue {
+    display: block;
+  }
+}
+
+.inference-lab-blocked {
+  padding: 1rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--subtle);
+}
+.inference-transfer {
+  align-self: center;
+  color: var(--accent-strong);
+  font-weight: 700;
+}

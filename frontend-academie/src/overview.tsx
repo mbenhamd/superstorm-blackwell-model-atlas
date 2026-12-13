@@ -31,6 +31,7 @@ import { chapterIcons, SectionHead } from "./navigation"
 import { chapterNotionGroups, paperTopics } from "./navigation-taxonomy"
 import { readingForLesson } from "./model-readings"
 import type { Lesson, Paper } from "./types"
+import { JourneyMap } from "./journey-map"
 
 export function Kicker({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
@@ -66,7 +67,7 @@ export function JourneyCards() {
     <div className="journey-grid">
       {journeys.map((journey) => {
         const theme = journeyTheme(journey.id, journey.title)
-        const category = { vision: "Vision", langage: "Langage", plateforme: "Infrastructure", registre: "IBM Cloud", moteurs: "Moteurs d’inférence", noyaux: "Exécution GPU" }[theme]
+        const category = { vision: "Vision", langage: "Langage", plateforme: "Infrastructure", registre: "IBM Cloud", moteurs: "Moteurs d’inférence", noyaux: "Exécution GPU", apprentissage: "Apprentissage", inference: "Runtime" }[theme]
         return (
           <a key={journey.id} className="journey-card" href={journeyLink(journey.id)}>
             <JourneyArt theme={theme} />
@@ -231,7 +232,7 @@ export function JourneyPage({ journey }: { journey: Journey }) {
   const items = journey.lessons.map(getLesson).filter((lesson): lesson is Lesson => Boolean(lesson))
   return (
     <>
-      <div className="journey-heading">
+      <div className="journey-heading journey-heading-plain">
         <div>
           <LandingHeading
             icon={RouteIcon}
@@ -245,8 +246,8 @@ export function JourneyPage({ journey }: { journey: Journey }) {
             </a>
           )}
         </div>
-        <JourneyArt theme={journeyTheme(journey.id, journey.title)} />
       </div>
+      <JourneyMap journey={journey} />
       <SectionHead title={"Les " + items.length + " étapes"} />
       <LessonList items={items} numbered />
     </>

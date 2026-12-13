@@ -164,6 +164,7 @@ export const chapterNotionGroups: Record<Chapter, NavigationGroup[]> = {
       "multi-lora-service",
     ]),
     group("aligner", "Préférences et distillation", ["preferences", "rlhf", "dpo", "distillation"]),
+    group("vision-auto-supervisee", "Préentraînement visuel auto-supervisé", ["mae", "dinov2", "dinov3"]),
   ],
   generation: [
     group("choisir", "Choisir le prochain token", [
@@ -238,6 +239,7 @@ export const chapterNotionGroups: Record<Chapter, NavigationGroup[]> = {
     ]),
     group("executer", "Moteurs et runtime", ["requete-jusqu-au-gpu", "pytorch", "runtime", "llama-cpp"]),
     group("qualcomm", "Qualcomm et exécution sur NPU", ["qnn", "partitionnement-qnn"]),
+    group("onnx", "ONNX, CUDA et Intel", ["onnx-runtime", "tensorrt-cuda", "onnx-intel"]),
     group("vllm", "vLLM", ["vllm", "vllm-engine-core", "vllm-budget-iteration", "vllm-blocs-kv"]),
     group("sglang", "SGLang", ["sglang", "sglang-processus", "sglang-radixattention", "sglang-chevauchement"]),
     group("dynamo", "NVIDIA Dynamo", ["nvidia-dynamo", "dynamo-kubernetes-crd", "dynamo-routage-kv", "dynamo-transfert-kv", "dynamo-memoire-stockage", "dynamo-protocoles-reseau", "dynamo-planificateur"]),
@@ -292,6 +294,7 @@ export const chapterNotionGroups: Record<Chapter, NavigationGroup[]> = {
 }
 
 export const paperTopics: NavigationGroup[] = [
+  group("auto-supervision", "Préentraînement visuel", ["article-mae", "article-dinov2", "article-dinov3"]),
   group("memoire-lexicale", "Mémoires lexicales", ["article-engram"]),
   group("attention", "Transformers et attention", [
     "lecture-transformer",

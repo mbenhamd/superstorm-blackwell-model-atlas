@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title description">
+  <title id="title">Les deux comparaisons du préentraînement DINOv2</title>
+  <desc id="description">En haut, DINO compare les sorties globales de deux recadrages différents d’une image. En bas, iBOT compare le même patch du même grand recadrage, visible chez l’enseignant et masqué chez l’étudiant.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#534d47"/></marker>
+  </defs>
+  <rect width="960" height="360" fill="#f7f4ed"/>
+  <g font-family="Arial,sans-serif" fill="#252321">
+    <g font-size="21" font-weight="700">
+      <text x="30" y="34">Vues d’une même image</text>
+      <text x="365" y="34">Sorties comparées</text>
+      <text x="730" y="34">Objectif</text>
+    </g>
+    <g stroke="#534d47" stroke-width="1.5">
+      <rect x="26" y="57" width="270" height="106" rx="8" fill="#f0eadf"/>
+      <rect x="26" y="190" width="270" height="118" rx="8" fill="#f0eadf"/>
+      <rect x="352" y="57" width="297" height="106" rx="8" fill="#e0e9dd"/>
+      <rect x="352" y="190" width="297" height="118" rx="8" fill="#e0e9dd"/>
+      <rect x="720" y="57" width="212" height="106" rx="8" fill="#f2d5a7"/>
+      <rect x="720" y="190" width="212" height="118" rx="8" fill="#f2d5a7"/>
+    </g>
+    <g stroke="#534d47" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M297 108h48"/><path d="M650 108h62"/>
+      <path d="M297 249h48"/><path d="M650 249h62"/>
+    </g>
+    <g font-size="19">
+      <text x="43" y="99">A · grand recadrage</text>
+      <text x="43" y="135">B · autre recadrage</text>
+      <text x="43" y="231">A · position i visible</text>
+      <text x="43" y="273">A · position i masquée</text>
+      <text x="369" y="99">Enseignant · jeton global A</text>
+      <text x="369" y="135">Étudiant · jeton global B</text>
+      <text x="369" y="231">Enseignant · patch i</text>
+      <text x="369" y="273">Étudiant · jeton masqué i</text>
+      <text x="737" y="99" font-weight="700">DINO</text><text x="737" y="132">Entre deux vues</text>
+      <text x="737" y="231" font-weight="700">iBOT</text><text x="737" y="264">À la même position</text>
+    </g>
+    <text x="28" y="342" font-size="17">A et B désignent des recadrages. Le jeton global résume une vue entière.</text>
+  </g>
+</svg>

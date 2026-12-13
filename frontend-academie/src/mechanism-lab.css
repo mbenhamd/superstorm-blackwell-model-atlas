@@ -1,0 +1,324 @@
+.mechanism-lab {
+  --amber: #c58b2a;
+  --amber-soft: #f5e5bb;
+  --teal: #397e78;
+  --teal-soft: #dcefeb;
+  --red: #a44c4c;
+  --conv-cell-size: 42px;
+  margin: 0 0 1.5rem;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--panel), var(--subtle));
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.mechanism-head {
+  max-width: 52rem;
+}
+.mechanism-kicker {
+  display: block;
+  color: var(--accent);
+  font: 600 0.68rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mechanism-head h3 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+}
+.mechanism-head p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 48rem;
+}
+.conv-toolbar,
+.softmax-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.3rem;
+  align-items: end;
+  margin: 1.1rem 0;
+  padding: 0.75rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+.conv-toolbar label,
+.softmax-control label,
+.range-wide {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--muted);
+}
+.conv-toolbar input[type="range"] {
+  width: 7rem;
+}
+.conv-toolbar select {
+  font: inherit;
+  padding: 0.25rem;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.conv-layout {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow: auto;
+  padding: 0.45rem 0 1rem;
+}
+.conv-board-wrap {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font: 600 0.7rem var(--mono);
+}
+.conv-board {
+  display: grid;
+  grid-template-columns: repeat(var(--conv-cols), var(--conv-cell-size));
+  gap: 3px;
+  padding: 4px;
+  background: var(--line);
+}
+.conv-board span {
+  display: grid;
+  place-items: center;
+  width: var(--conv-cell-size);
+  height: var(--conv-cell-size);
+  background: var(--panel);
+  font: 700 0.95rem var(--mono);
+  color: var(--ink);
+  transition: 0.18s;
+}
+.conv-board span.is-border {
+  background: var(--amber-soft);
+  color: #745217;
+}
+.conv-board span.is-window {
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+}
+.conv-board span.is-border.is-window {
+  background: #e8c66f;
+}
+.conv-board.output span {
+  background: var(--teal-soft);
+}
+.conv-board.output span.is-selected {
+  background: var(--teal);
+  color: white;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.conv-board-wrap small {
+  font-weight: 400;
+}
+.conv-equation {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 14rem;
+  text-align: center;
+}
+.conv-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(45px, 1fr));
+  gap: 3px;
+}
+.conv-products span {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.25rem;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  font: 600 0.72rem var(--mono);
+}
+.conv-products em {
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-style: normal;
+}
+.conv-products strong {
+  color: var(--accent);
+}
+.conv-equation > strong {
+  font: 1.55rem var(--mono);
+  color: var(--accent);
+}
+.conv-equation small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.mechanism-note {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.8rem;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.softmax-control code {
+  margin-left: auto;
+  color: var(--ink);
+  font: 600 0.78rem var(--mono);
+}
+.softmax-control output,
+.range-wide output {
+  color: var(--accent);
+  font-family: var(--mono);
+}
+.prob-bars {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 43rem;
+}
+.prob-bars > div,
+.attention-bars > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr 4rem;
+  gap: 0.6rem;
+  align-items: center;
+  font: 0.75rem var(--mono);
+}
+.prob-bars i,
+.attention-bars i {
+  display: block;
+  height: 1.1rem;
+  background: var(--teal);
+  transition: width 0.25s;
+}
+.prob-bars b,
+.attention-bars b {
+  font-weight: 600;
+  text-align: right;
+}
+.projection-flow,
+.residual-flow {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1.3rem 0;
+}
+.tensor-chip,
+.weight-matrix,
+.projection-result,
+.residual-node {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font: 600 0.9rem var(--mono);
+}
+.weight-matrix,
+.projection-result {
+  display: grid;
+  gap: 0.25rem;
+}
+.weight-matrix b,
+.projection-result b {
+  font-family: var(--body);
+  color: var(--accent);
+}
+.flow-arrow {
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+.range-wide {
+  max-width: 25rem;
+}
+.range-wide input {
+  width: 100%;
+}
+.residual-branches {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--amber);
+  font: 0.78rem var(--mono);
+}
+.residual-branches b {
+  color: var(--accent);
+}
+.attention-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  margin: 1.2rem 0;
+}
+.attention-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 56px);
+  gap: 5px;
+}
+.attention-grid button {
+  height: 56px;
+  border: 1px solid var(--line);
+  background: var(--teal);
+  color: #fff;
+  font: 700 1rem var(--mono);
+  cursor: pointer;
+  transition: 0.18s;
+}
+.attention-grid button small {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 400;
+}
+.attention-grid button:hover,
+.attention-grid button:focus-visible,
+.attention-grid button.focus {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.attention-bars {
+  display: grid;
+  gap: 0.6rem;
+  min-width: min(100%, 28rem);
+}
+.attention-bars small {
+  color: var(--muted);
+  font: 0.72rem var(--mono);
+}
+.attention-bars .attention-sum {
+  color: var(--accent);
+  font: 600 0.78rem var(--mono);
+}
+@media (max-width: 680px) {
+  .mechanism-lab {
+    padding: 0.85rem;
+    --conv-cell-size: 34px;
+  }
+  .conv-layout {
+    display: grid;
+    justify-items: start;
+    align-items: start;
+    gap: 1.1rem;
+    overflow: visible;
+    width: 100%;
+  }
+  .conv-equation {
+    width: min(100%, 22rem);
+    min-width: 0;
+    text-align: left;
+  }
+  .conv-products {
+    width: 100%;
+  }
+  .attention-layout {
+    display: grid;
+    gap: 1.2rem;
+  }
+  .softmax-control code {
+    margin-left: 0;
+  }
+  .prob-bars > div,
+  .attention-bars > div {
+    grid-template-columns: 5rem 1fr 3.5rem;
+  }
+  .projection-flow,
+  .residual-flow {
+    gap: 0.55rem;
+  }
+  .flow-arrow {
+    font-size: 1.2rem;
+  }
+}

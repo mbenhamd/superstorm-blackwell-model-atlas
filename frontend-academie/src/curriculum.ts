@@ -15,6 +15,7 @@ import passages from "./content/these-passages.json"
 import { runtimeModules } from "./content/runtime-curriculum"
 import { paper as engramPaper } from "./readings/engram"
 import { paper as freehandPaper } from "./readings/freehand"
+import { papers as selfSupervisedPapers } from "./readings/self-supervised"
 
 export const chapters: { id: Chapter; title: string; description: string }[] = [
   {
@@ -89,9 +90,21 @@ export const lessons: Lesson[] = allLessons.map(lesson => {
   const citation: Citation = { id: manuscriptSource, page: passage.page, at: passage.heading + " · `" + passage.file + "`" }
   return { ...lesson, sources: [...lesson.sources, citation] }
 })
-export const papers: Paper[] = [...modules.flatMap((domain) => domain.papers), engramPaper, freehandPaper]
+export const papers: Paper[] = [...modules.flatMap((domain) => domain.papers), engramPaper, freehandPaper, ...selfSupervisedPapers]
 
 export const journeys = [
+  {
+    id: "preentrainement-visuel",
+    title: "Apprendre à reconnaître une image sans étiquettes",
+    description: "Que doit prédire le modèle quand personne n’a annoté l’image ? Suivre les pixels cachés de MAE, les deux vues de DINOv2 et les relations entre régions de DINOv3.",
+    lessons: ["mae", "dinov2", "dinov3"],
+  },
+  {
+    id: "inference-onnx",
+    title: "Du graphe ONNX au moteur d’inférence",
+    description: "Calculer une sortie sur CPU, puis suivre les mêmes opérations sur un GPU NVIDIA avec CUDA ou TensorRT et sur du matériel Intel avec OpenVINO.",
+    lessons: ["onnx-runtime", "tensorrt-cuda", "onnx-intel"],
+  },
   {
     id: "image-objet",
     title: "De l’image à l’objet",

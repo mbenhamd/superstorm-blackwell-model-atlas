@@ -17,6 +17,7 @@ import {
 } from "lucide-react"
 import type { CaseStudy, Visual } from "./ateliers/types"
 import { CaseVisual } from "./case-visual"
+import { comparisonPoints as safeComparisonPoints } from "./comparison-rail"
 import { visualGuides } from "./parcours-visuels"
 import type { VisualGuide } from "./parcours-visuels/types"
 import type { Citation } from "./types"
@@ -61,6 +62,7 @@ function PublishedCase({ study }: { study: CaseStudy }) {
 
 interface IllustrationProps {
   visual: Visual
+  highlight?: Set<string>
   explanation: string
   result?: string
   label?: string
@@ -74,7 +76,7 @@ function figureName(visual: Visual, label?: string) {
 }
 
 function FigureFrame({
-  visual, explanation, result, label, showLabel = true, stateRole, origin, expanded = false, zoom = 1, onOpen,
+  visual, highlight, explanation, result, label, showLabel = true, stateRole, origin, expanded = false, zoom = 1, onOpen,
 }: IllustrationProps & { expanded?: boolean; zoom?: number; onOpen?: () => void }) {
   const titleId = useId()
   const name = figureName(visual, label)
@@ -112,7 +114,7 @@ function FigureFrame({
           data-visual={visual.kind}
           style={zoom === 1 ? undefined : { zoom, width: zoom * 100 + "%" }}
         >
-          <CaseVisual visual={visual} />
+          <CaseVisual visual={visual} highlight={highlight} />
         </div>
       </div>
       <figcaption className="case-reading">
@@ -174,6 +176,36 @@ function Illustration(props: IllustrationProps) {
   </>
 }
 
+function ComparisonRail({ base, variant }: { base: Visual; variant: Visual }) {
+  const comparison = safeComparisonPoints(base, variant)
+  if (!comparison.compatible) return null
+  return (
+    <aside className="case-comparison" aria-label="Ce qui change entre les deux figures">
+      <div className="case-comparison-head">
+        <span className="case-eyebrow">Lecture visuelle</span>
+        <strong>Départ <span aria-hidden="true">→</span> variante</strong>
+      </div>
+      <div className="case-comparison-figures" aria-label="Titres des figures comparées">
+        <span><b>Départ</b>{base.title}</span>
+        <span aria-hidden="true">→</span>
+        <span><b>Variante</b>{variant.title}</span>
+      </div>
+      {comparison.points.length > 0 && (
+        <ul className="case-diff-list">
+          {comparison.points.slice(0, 8).map(point => (
+            <li key={point.label} data-diff={point.tone ?? "change"}>
+              <span>{point.label}</span>
+              <b>{point.before}</b><span aria-hidden="true">→</span><b>{point.after}</b>
+              {point.delta && <small>Δ {point.delta}</small>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>{comparison.note}{comparison.points.length > 8 ? ` ${comparison.points.length - 8} autres changements sont visibles dans les figures.` : ""}</p>
+    </aside>
+  )
+}
+
 function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number, count: number, select: (next: number) => void) {
   const next = new Map([
     ["ArrowLeft", (index + count - 1) % count], ["ArrowRight", (index + 1) % count],
@@ -193,6 +225,8 @@ function CaseExplorer({ study, href }: { study: CaseStudy; href: string }) {
   const rootId = useId()
   const state = study.states[selected]
   const states = useRef<HTMLDivElement>(null)
+  const comparison = comparing ? safeComparisonPoints(study.states[0].visual, state.visual) : undefined
+  const changedFigureLabels = comparison?.compatible ? new Set(comparison.points.map(point => point.label)) : undefined
   const realSource = study.real.source ?? study.source
   const alternateSource =
     realSource.id !== study.source.id ||
@@ -248,6 +282,7 @@ function CaseExplorer({ study, href }: { study: CaseStudy; href: string }) {
           }}>Voir la variante <ArrowDownRight size={15} /></button>
         )}
       </div>
+      {comparing && <ComparisonRail base={study.states[0].visual} variant={state.visual} />}
       <div
         id={rootId + "-view"}
         role="tabpanel"
@@ -257,10 +292,10 @@ function CaseExplorer({ study, href }: { study: CaseStudy; href: string }) {
         ref={states}
       >
         {comparing && (
-          <Illustration visual={study.states[0].visual} explanation={study.states[0].operation} result={study.states[0].result}
+          <Illustration visual={study.states[0].visual} highlight={changedFigureLabels} explanation={study.states[0].operation} result={study.states[0].result}
             label={"Départ · " + study.states[0].label} stateRole="depart" origin="de l’atelier" />
         )}
-        <Illustration visual={state.visual} explanation={state.operation} result={state.result}
+        <Illustration visual={state.visual} highlight={changedFigureLabels} explanation={state.operation} result={state.result}
           label={(selected === 0 ? "Départ · " : "Variante · ") + state.label} showLabel={compare}
           stateRole={selected === 0 ? "depart" : "variante"} origin="de l’atelier" />
       </div>

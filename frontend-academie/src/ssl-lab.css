@@ -1,0 +1,274 @@
+.ssl-lab {
+  display: grid;
+  gap: 14px;
+  --ssl-ink: #243541;
+  --ssl-teal: #17736d;
+  --ssl-amber: #b7672c;
+  --ssl-soft: #e9f4f1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 12px;
+}
+.ssl-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.ssl-tabs a {
+  font: 600 12px/1.2 inherit;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  background: var(--subtle);
+  color: var(--muted);
+  padding: 7px 11px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+.ssl-tabs a.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.ssl-lab h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+.ssl-lead,
+.ssl-reading {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--text);
+  font-size: 14px;
+}
+.ssl-flow,
+.ssl-dino-flow,
+.ssl-gram-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ssl-flow > div,
+.ssl-dino-flow > div,
+.ssl-gram-wrap > div {
+  display: grid;
+  gap: 7px;
+  justify-items: center;
+  min-width: 110px;
+}
+.ssl-flow b,
+.ssl-dino-flow b,
+.ssl-gram-wrap > b {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.ssl-flow small,
+.ssl-dino-flow small {
+  max-width: 130px;
+  text-align: center;
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+.ssl-arrow {
+  font-size: 24px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.ssl-patch-image {
+  display: grid;
+  grid-template-columns: repeat(4, 28px);
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  background: #eee9df;
+}
+.ssl-patch-tile {
+  width: 28px;
+  height: 28px;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.ssl-patch-tile.is-hidden {
+  background: var(--accent-soft);
+}
+.ssl-range {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ssl-range output {
+  justify-self: end;
+  font: 600 12px var(--mono);
+  color: var(--accent-strong);
+}
+.ssl-range input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.ssl-distribution {
+  justify-items: stretch !important;
+  gap: 6px !important;
+}
+.ssl-distribution > div {
+  display: grid;
+  grid-template-columns: 78px 1fr 44px;
+  align-items: center;
+  gap: 4px;
+  min-width: 220px;
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+.ssl-distribution i {
+  height: 12px;
+  display: block;
+  background: var(--ssl-teal);
+  border-radius: 2px;
+  min-width: 2px;
+}
+.ssl-distribution em {
+  font-style: normal;
+  text-align: right;
+}
+.ssl-metric {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.ssl-metric strong {
+  font: 600 14px var(--mono);
+}
+.ssl-metric span {
+  font-size: 12px;
+  color: var(--text);
+}
+.ssl-accounting {
+  display: grid;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 72%, var(--ssl-soft));
+  padding: 10px;
+}
+.ssl-accounting-flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.ssl-accounting-flow > div { min-width: 100px; padding: 7px 9px; border: 1px solid var(--line-strong); background: var(--panel); display: grid; gap: 2px; }
+.ssl-accounting-flow > div.is-accent { border-color: var(--ssl-teal); background: var(--ssl-soft); }
+.ssl-accounting-flow span, .ssl-accounting-line span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.ssl-accounting-flow strong, .ssl-accounting-line strong { font: 600 14px var(--mono); color: var(--ink); }
+.ssl-accounting-flow > b { align-self: center; color: var(--accent); }
+.ssl-accounting-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 8px; border-top: 1px solid var(--line); }
+.ssl-accounting-line.is-target strong { color: var(--ssl-amber); }
+.ssl-contribution { display: grid; gap: 6px; border: 1px solid var(--line); padding: 10px; background: var(--subtle); }
+.ssl-contribution-head { display: flex; justify-content: space-between; gap: 12px; font: 600 11px var(--mono); color: var(--ink); }
+.ssl-contribution-head b { color: var(--muted); font: 10px inherit; }
+.ssl-contribution-row { display: grid; grid-template-columns: 90px 1fr 42px; align-items: center; gap: 7px; font: 10px var(--mono); color: var(--muted); }
+.ssl-contribution-row i { display: block; height: 12px; background: var(--ssl-amber); min-width: 2px; }
+.ssl-contribution-row strong { text-align: right; color: var(--ink); }
+.ssl-gram-inspect { display: grid; grid-template-columns: minmax(210px, 250px) 1fr; gap: 16px; align-items: center; border: 1px solid var(--line); padding: 11px; background: var(--subtle); }
+.ssl-vector-plot { display: grid; gap: 3px; justify-items: center; }
+.ssl-vector-plot svg { width: min(220px, 100%); background: var(--panel); border: 1px solid var(--line); }
+.ssl-vector-plot text { fill: var(--muted); font: 11px var(--mono); }
+.ssl-vector-label { font-weight: 700; }
+.ssl-axis { stroke: var(--line-strong); stroke-width: 1; }
+.ssl-rotation-arc { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 3; }
+.ssl-vector-plot p { margin: 0; text-align: center; color: var(--muted); font: 11px/1.35 var(--mono); }
+.ssl-gram-inspect > div:last-child { border-inline-start: 2px solid var(--accent); padding-inline-start: 12px; color: var(--text); font-size: 13px; line-height: 1.5; }
+.ssl-gram-inspect p { margin: 6px 0 0; }
+.ssl-gram-wrap {
+  align-items: start;
+}
+.ssl-gram-controls {
+  display: grid !important;
+  justify-items: start !important;
+  gap: 8px !important;
+  align-content: center;
+  max-width: 190px;
+}
+.ssl-gram-controls label {
+  font-size: 12px;
+  color: var(--text);
+}
+.ssl-gram-controls .ssl-range {
+  width: 100%;
+}
+.ssl-gram-table {
+  border-collapse: collapse;
+  font: 12px var(--mono);
+  color: var(--text);
+}
+.ssl-gram-table caption {
+  caption-side: top;
+  font: 600 11px/1.3 inherit;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.ssl-gram-table th,
+.ssl-gram-table td {
+  border: 1px solid var(--line);
+  padding: 5px 7px;
+  text-align: center;
+  min-width: 38px;
+}
+.ssl-gram-table th {
+  background: var(--subtle);
+  font-weight: 600;
+}
+.ssl-gram-table td {
+  background: var(--ssl-soft);
+}
+@media (max-width: 620px) {
+  .ssl-lab {
+    padding: 12px;
+  }
+  .ssl-flow,
+  .ssl-dino-flow,
+  .ssl-gram-wrap {
+    gap: 8px;
+  }
+  .ssl-arrow {
+    font-size: 19px;
+  }
+  .ssl-flow > div,
+  .ssl-dino-flow > div,
+  .ssl-gram-wrap > div {
+    min-width: 82px;
+  }
+  .ssl-patch-image {
+    grid-template-columns: repeat(4, 23px);
+    gap: 1px;
+    padding: 4px;
+  }
+  .ssl-patch-tile {
+    width: 23px;
+    height: 23px;
+  }
+  .ssl-distribution > div {
+    min-width: 180px;
+    grid-template-columns: 64px 1fr 38px;
+  }
+  .ssl-gram-controls {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+  }
+  .ssl-accounting-line { align-items: baseline; flex-direction: column; gap: 2px; }
+  .ssl-contribution-head { display: grid; gap: 3px; }
+  .ssl-contribution-row { grid-template-columns: 68px 1fr 38px; }
+  .ssl-gram-inspect { grid-template-columns: 1fr; }
+  .ssl-gram-inspect > div:last-child { border-inline-start: 0; border-top: 2px solid var(--accent); padding: 9px 0 0; }
+}
+
+.ssl-patch-image.ssl-crop { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+.ssl-crop .ssl-patch-tile { width: 100%; height: auto; }

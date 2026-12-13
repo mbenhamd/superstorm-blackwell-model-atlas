@@ -48,6 +48,46 @@ test("les publications relient leurs figures, calculs et résultats aux pages du
   } finally { await page.close() }
 }, 60_000)
 
+test("les résultats sélectionnés disposent d’un graphique avec conditions visibles", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" })
+  const selected = [
+    ["article-mae", "Ajustement complet (%)"],
+    ["article-dinov2", "ADE20K mIoU"],
+    ["article-dinov3", "ADE20K mIoU"],
+    ["papier-edgecrafter", "2 couches cibles · AP"],
+    ["papier-detr", "AP"],
+    ["papier-gqa", "s/exemple/puce"],
+    ["papier-kimi-linear", "PPL validation"],
+    ["article-engram", "MoE-27B"],
+    ["article-freehand", "Score Freehand (%)"],
+  ] as const
+  try {
+    for (const [id, metric] of selected) {
+      await page.goto(entry + "#/article/" + id + "?section=resultat")
+      const graphic = page.locator("#resultat .result-graphic")
+      await graphic.waitFor()
+      const metricTab = graphic.getByRole("tab", { name: metric, exact: true })
+      if (await metricTab.count()) await metricTab.click()
+      expect(await graphic.locator("h3").innerText()).toContain(metric)
+      expect(await graphic.locator(".result-graphic-row").count()).toBeGreaterThanOrEqual(2)
+      expect(await graphic.locator("figcaption").innerText()).toContain("conditions")
+      if (id === "article-engram") {
+        const values = await graphic.locator(".result-graphic-paired-values").first().innerText()
+        expect(values).toContain("57,4")
+        expect(values).toContain("60,4")
+        expect(values).toContain("+3")
+      }
+      if (id === "article-freehand") {
+        const values = await graphic.locator(".result-graphic-paired-values").last().innerText()
+        expect(values).toContain("54,9")
+        expect(values).toContain("61,9")
+        expect(values).toContain("+7")
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    }
+  } finally { await page.close() }
+}, 30_000)
+
 test("passer d’une notion au schéma et inspecter un détail au clavier", async () => {
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: "reduce" })
   try {
