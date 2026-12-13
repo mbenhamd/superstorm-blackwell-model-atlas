@@ -1,5 +1,6 @@
-.engram-lab { display: grid; gap: 16px; overflow-wrap: anywhere }
-.engram-lookup { width: 100%; border-collapse: collapse; table-layout: fixed }
+.engram-lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow-wrap: anywhere }
+.engram-table-scroll { min-width: 0; max-width: 100%; overflow-x: auto; }
+.engram-lookup { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: auto }
 .engram-lookup caption { text-align: left; padding-bottom: 8px; font-weight: 650 }
 .engram-lookup :is(td, th) { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: left }
 .engram-lookup thead { background: var(--subtle) }

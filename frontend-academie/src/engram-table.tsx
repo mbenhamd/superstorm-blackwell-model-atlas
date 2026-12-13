@@ -22,16 +22,18 @@ export function EngramTable() {
       et regarde quelle tête relit exactement les mêmes poids.</p>
     <Choices label="Motif à rechercher" value={selected} onChange={setSelected}
       options={pairs.map((pair, i) => ({ value: i, label: "(" + pair.join(", ") + ")" }))} />
-    <table className="engram-lookup">
-      <caption>Poids des deux tables · cinq lignes par tête</caption>
-      <thead><tr><th scope="col">Ligne</th><th scope="col">Tête 1</th><th scope="col">Tête 2</th></tr></thead>
-      <tbody>{engramTables[0].map((_, row) =>
-        <tr key={row}><th scope="row">{row}</th>{engramTables.map((table, head) => {
-          const hit = addresses[head] === row
-          return <td key={head} data-read={hit}><span>{vector(table[row])}</span>{hit && <b>lue</b>}</td>
-        })}</tr>
-      )}</tbody>
-    </table>
+    <div className="engram-table-scroll" role="region" aria-label="Table des poids" tabIndex={0}>
+      <table className="engram-lookup">
+        <caption>Poids des deux tables · cinq lignes par tête</caption>
+        <thead><tr><th scope="col">Ligne</th><th scope="col">Tête 1</th><th scope="col">Tête 2</th></tr></thead>
+        <tbody>{engramTables[0].map((_, row) =>
+          <tr key={row}><th scope="row">{row}</th>{engramTables.map((table, head) => {
+            const hit = addresses[head] === row
+            return <td key={head} data-read={hit}><span>{vector(table[row])}</span>{hit && <b>lue</b>}</td>
+          })}</tr>
+        )}</tbody>
+      </table>
+    </div>
     <div className="engram-addresses">
       <p><strong>Tête 1</strong><span>(3 × {a} + {b}) mod 5 = <b>{addresses[0]}</b></span></p>
       <p><strong>Tête 2</strong><span>({a} + {b}) mod 5 = <b>{addresses[1]}</b></span></p>

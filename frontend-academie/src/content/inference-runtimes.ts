@@ -52,7 +52,7 @@ const graph: Visual = {
 }
 const providers: Visual = {
   kind: "matrix",
-  title: "Trois hypothèses de placement du même graphe",
+    title: "Trois hypothèses de placement du même graphe",
   columns: ["MatMul", "Add", "Relu"],
   rows: [
     {
@@ -64,7 +64,7 @@ const providers: Visual = {
       ],
     },
     {
-      label: "TensorRT + repli CPU fictif",
+      label: "TensorRT + repli CPU · hypothèse",
       cells: [
         { text: "TensorRT", tone: "accent" },
         { text: "CPU", tone: "amber" },
@@ -72,7 +72,7 @@ const providers: Visual = {
       ],
     },
     {
-      label: "OpenVINO sur GPU",
+      label: "OpenVINO sur GPU · hypothèse",
       cells: [
         { text: "GPU", tone: "green" },
         { text: "GPU", tone: "green" },
@@ -288,7 +288,7 @@ export const guides: Record<string, VisualGuide> = {
         label: "Les fournisseurs",
         visual: providers,
         explanation:
-          "La matrice montre des affectations plausibles à titre pédagogique. Le placement de Add sur CPU est imposé dans la deuxième ligne pour faire apparaître les transferts. Une trace de la session renseigne sur les régions effectivement exécutées.",
+          "La matrice montre des affectations plausibles à titre pédagogique. Les deux lignes marquées « hypothèse » ne prédisent pas la partition d’une installation. Le placement de Add sur CPU est imposé dans la deuxième ligne pour faire apparaître les transferts. Une trace de la session renseigne sur les régions effectivement exécutées.",
       },
     ],
   },

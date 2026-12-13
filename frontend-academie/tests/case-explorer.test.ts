@@ -247,6 +247,9 @@ test("la comparaison conserve les unités et les échelles et montre les embranc
       const tabs = page.locator(".case-tabs [role=tab]")
       for (let i = 0; i < await tabs.count(); i++) {
         await tabs.nth(i).click()
+        // The graph switches to its portrait layout after ResizeObserver measures the new figure.
+        await page.evaluate(() => new Promise<void>(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
         expect(await page.locator("#atelier .case-graph .case-scroll").last().evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
         const nodes = await page.locator("#atelier figure").last().locator(".case-node-box").evaluateAll(boxes => boxes.map(box => box.getBoundingClientRect().toJSON()))
         expect(nodes[1].top).toBeGreaterThan(nodes[0].bottom)

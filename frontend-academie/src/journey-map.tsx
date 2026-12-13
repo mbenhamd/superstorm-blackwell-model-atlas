@@ -890,7 +890,7 @@ export function JourneyMap({ journey }: { journey: Journey }) {
           <h2 id={journey.id + "-map-title"}>{definition.title}</h2>
           <p>{definition.intro}</p>
         </div>
-        <span className="journey-map-note">Cliquez une étape pour ouvrir sa fiche</span>
+        <span className="journey-map-note">{definition.stops.length} repères · cliquez pour ouvrir une fiche</span>
       </div>
       <div className={"journey-map-board journey-map-board-" + journey.id} aria-label={definition.title}>
         {definition.stops.map((stop, index) => (
@@ -898,7 +898,7 @@ export function JourneyMap({ journey }: { journey: Journey }) {
             className="journey-map-stop"
             key={stop.lesson + index}
             href={stopHref(stop)}
-            aria-label={`${stop.title}, ${stop.detail}, ${stop.output}. Ouvrir la fiche`}
+            aria-label={`Étape ${index + 1} sur ${definition.stops.length}. ${stop.title}, ${stop.detail}, ${stop.output}. Ouvrir la fiche`}
           >
             <div className="journey-map-stop-head">
               <span>{String(index + 1).padStart(2, "0")}</span>

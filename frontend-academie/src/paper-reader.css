@@ -4,6 +4,7 @@
   max-width: 70ch;
   line-height: 1.65;
   overflow-wrap: anywhere;
+  min-width: 0;
 }
 .reader-section > .purpose-why { font-size: 16px }
 .purpose-why-collapsible {
@@ -92,6 +93,7 @@
   padding: 13px 15px 10px;
   border-bottom: 1px solid var(--line);
 }
+.purpose-figure-head > :first-child { min-width: 0; }
 .purpose-figure-head h3 {
   margin: 2px 0 0;
   color: var(--ink);
@@ -156,7 +158,11 @@
 }
 @media (pointer: coarse) {
   .purpose-links > a, .purpose-links summary { min-height: 44px }
+  .model-glossary summary { min-height: 44px; }
   .purpose-figure-link { min-height: 40px; align-items: center }
+  .purpose-use > button,
+  .purpose-why-collapsible > button,
+  .result-graphic-tabs button { min-height: 44px }
 }
 .reader-page .contents a[aria-current="location"] {
   position: relative;
@@ -688,6 +694,7 @@
   padding: 9px 11px;
   border-block-end: 1px solid var(--line);
   overflow-wrap: anywhere;
+  min-width: 0;
 }
 .study-table thead th {
   background: var(--subtle);
@@ -741,6 +748,8 @@
   color: var(--muted);
   font: 11px var(--mono);
   white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .result-graphic-tabs {
   display: flex;
@@ -757,6 +766,9 @@
   color: var(--muted);
   font-size: 11px;
   cursor: pointer;
+}
+@media (pointer: coarse) {
+  .result-graphic-tabs button { min-height: 44px; }
 }
 .result-graphic-tabs button[aria-selected="true"] {
   border-color: var(--accent);
@@ -779,11 +791,12 @@
 .result-graphic-row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(110px, 1fr) minmax(120px, 2.2fr) 58px;
+  grid-template-columns: minmax(110px, 1fr) minmax(120px, 2.2fr) minmax(58px, max-content);
   align-items: center;
   gap: 10px;
   min-height: 23px;
 }
+.result-graphic-row > * { min-width: 0; }
 .result-graphic-label {
   color: var(--text);
   font-size: 12px;
@@ -850,7 +863,9 @@
 }
 .result-graphic-paired-values {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, max-content);
+  justify-content: end;
+  min-width: 0;
   align-items: baseline;
   gap: 4px;
 }
@@ -859,6 +874,7 @@
 }
 .result-graphic-paired-values span {
   white-space: nowrap;
+  min-width: 0;
 }
 .result-graphic-paired-values span + span::before {
   content: "·";
@@ -877,6 +893,7 @@
   color: var(--ink);
   font: 600 12px var(--mono);
   text-align: right;
+  overflow-wrap: anywhere;
 }
 .result-graphic figcaption {
   max-width: 75ch;
@@ -1030,21 +1047,26 @@
     gap: 7px;
   }
   .result-graphic-paired .result-graphic-row {
-    grid-template-columns: minmax(74px, .8fr) minmax(70px, 1.5fr) minmax(78px, .95fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+    grid-template-areas: "label values" "track track";
+    align-items: baseline;
   }
-  .result-graphic-paired-values {
-    grid-template-columns: repeat(2, max-content);
-    justify-content: end;
-    column-gap: 8px;
+  .result-graphic-paired .result-graphic-label { grid-area: label; }
+  .result-graphic-paired .result-graphic-track { grid-area: track; }
+  .result-graphic-paired .result-graphic-paired-values {
+    grid-area: values;
+    justify-self: end;
   }
   .result-graphic-label,
   .result-graphic-row strong {
     font-size: 11px;
   }
+  .result-graphic-paired-values span { white-space: normal; overflow-wrap: anywhere; }
 }
 @media (max-width: 700px) {
   .purpose-figure { margin-block: 18px 22px; }
-  .purpose-figure-head { padding: 12px 12px 9px; }
+  .purpose-figure-head { padding: 12px 12px 9px; flex-wrap: wrap; }
+  .purpose-figure-link { max-width: 100%; white-space: normal; margin-left: auto; }
   .purpose-figure-stage { min-height: 114px; padding-inline: 8px; }
   .purpose-figure-case { padding-inline: 2px; }
   .purpose-figure figcaption { padding-inline: 12px; }
@@ -1075,4 +1097,15 @@
     width: 38px;
     height: 38px;
   }
+}
+@media (max-width: 1100px) {
+  .result-graphic-paired-values {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+  .result-graphic-paired-values span + span::before {
+    content: "";
+    margin: 0;
+  }
+  .result-graphic-count { white-space: normal; }
 }

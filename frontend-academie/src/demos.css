@@ -28,7 +28,7 @@
 }
 .lab-demo *, .lab-demo *::before, .lab-demo *::after { box-sizing: border-box }
 .lab-demo .lab-title { margin: 0 0 3px; font-size: clamp(16px, 2vw, 19px); line-height: 1.35; letter-spacing: -.025em; color: inherit }
-.lab-demo button, .lab-demo input { font: inherit; color: inherit }
+.lab-demo button, .lab-demo input, .lab-demo textarea { font: inherit; color: inherit }
 .lab-demo button {
   min-height: 34px;
   border: 1px solid var(--lab-line);
@@ -44,14 +44,20 @@
   border-color: color-mix(in srgb, var(--lab-key) 65%, var(--lab-line));
   color: var(--lab-key-ink);
 }
-.lab-demo :is(button,input):focus-visible { outline: 2px solid var(--lab-key); outline-offset: 3px; z-index: 1 }
+.lab-demo :is(button,input,textarea):focus-visible { outline: 2px solid var(--lab-key); outline-offset: 3px; z-index: 1 }
 .lab-control, .lab-choices, .lab-units, .lab-slider { display: flex; flex-wrap: wrap; align-items: center; gap: 5px }
 .lab-control { column-gap: 12px; row-gap: 5px }
 .lab-label, .lab-field, .lab-slider > span { font-size: 13px; font-weight: 550; color: var(--text, #3c4149) }
 .lab-demo .lab-field { display: grid; gap: 6px }
+.lab-demo .lab-field select { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
 .lab-field input {
   width: 100%; padding: 8px 10px; border: 1px solid var(--lab-line);
   border-radius: 5px; background: var(--canvas, #fff); font-family: var(--lab-mono); font-weight: 400;
+}
+.lab-field .prefix-prompt {
+  width: 100%; min-width: 0; max-width: 100%; padding: 8px 10px; border: 1px solid var(--lab-line);
+  border-radius: 5px; background: var(--canvas, #fff); font-family: var(--lab-mono); font-size: inherit;
+  font-weight: 400; line-height: 1.45; resize: vertical; overflow-wrap: anywhere;
 }
 .lab-board {
   background-color: var(--lab-soft);
@@ -93,6 +99,8 @@
 .lab-ruler, .lab-time-axis { position: relative }
 .lab-ruler { height: 23px; margin: 0 4px; font: 10px/1 var(--lab-mono); color: var(--lab-muted) }
 .lab-ruler span { position: absolute; transform: translateX(-50%) }
+.lab-ruler span:first-child { transform: none }
+.lab-ruler span:last-child { transform: translateX(-100%) }
 .lab-time-axis { height: 45px; margin: 0 4px; background: linear-gradient(to right, var(--lab-line) 1px, transparent 1px) left top/20% 11px repeat-x }
 .lab-time-axis > span { position: absolute; top: 6px; height: 4px }
 .lab-time-queue { background: repeating-linear-gradient(90deg, var(--lab-muted) 0 2px, transparent 2px 4px) }
@@ -112,11 +120,13 @@
 .lab-slider input { accent-color: var(--lab-key); height: 30px; max-width: 180px; flex: 1; min-width: 80px }
 .lab-vision { align-items: start; justify-content: start }
 .lab-vision > div { min-width: 0 }
-.lab-pixelgrid, .lab-outputgrid { display: grid; grid-template-columns: repeat(var(--cells), 1fr); margin-top: 8px; gap: 2px }
+.lab-vision-output, .lab-pixelgrid, .lab-outputgrid { min-width: 0; max-width: 100%; }
+.lab-pixelgrid, .lab-outputgrid { display: grid; grid-template-columns: repeat(var(--cells), minmax(0, 1fr)); margin-top: 8px; gap: 2px }
 .lab-pixelgrid { width: min(158px,100%); width: calc(11 * clamp(8px,1.4vw,13px) + 20px) }
 .lab-pixelgrid span, .lab-outputgrid button { aspect-ratio: 1; background: var(--panel, #fff); border: 1px solid var(--lab-line); border-radius: 2px }
 .lab-pixelgrid .hit { background: color-mix(in srgb, var(--lab-key) 34%, var(--panel, #fff)); border-color: var(--lab-key) }
-.lab-outputgrid button { display: grid; place-items: center; width: clamp(16px,2vw,24px); min-height: 0; padding: 0; font-size: 9px; line-height: 1 }
+.lab-outputgrid { width: min(100%, 180px); }
+.lab-outputgrid button { display: grid; place-items: center; width: 100%; min-height: 0; padding: 0; font-size: 9px; line-height: 1 }
 @media (max-width: 640px) {
   .lab-track { grid-template-columns: 1fr; gap: 3px }
   .lab-route { grid-template-columns: 1fr; gap: 3px; justify-items: stretch }
@@ -125,6 +135,18 @@
   .lab-route button { min-height: 40px }
   .lab-matrix-board { justify-content: start }
 }
+
+@media (pointer: coarse) {
+  .lab-demo button,
+  .lab-demo select,
+  .lab-demo input:not([type="range"]) { min-height: 44px }
+  .lab-demo select { height: 44px }
+  .lab-demo .lab-choices button,
+  .lab-demo .lab-slider input[type="range"] { min-height: 44px }
+  .lab-slider input[type="range"] { height: 44px }
+  .lab-demo .lab-choices { gap: 7px }
+}
+
 @media (forced-colors: active) {
   .lab-demo [aria-pressed="true"], .lab-pixelgrid .hit, .lab-active { outline: 2px solid Highlight }
 }

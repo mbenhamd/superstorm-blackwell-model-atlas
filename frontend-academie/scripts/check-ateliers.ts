@@ -2,8 +2,13 @@ import { existsSync } from "node:fs"
 import { resolve } from "node:path"
 import { caseStudies } from "../src/ateliers"
 import { visualGuides } from "../src/parcours-visuels"
-import type { Visual } from "../src/ateliers/types"
+import type { Cell, Visual } from "../src/ateliers/types"
 import type { Citation } from "../src/types"
+
+function hasCellText(cell: Cell): boolean {
+  const text = typeof cell === "string" ? cell : cell?.text
+  return typeof text === "string" && text.trim().length > 0
+}
 
 function validVisual(v: Visual, fileExists: (name: string) => boolean): boolean {
   if (!v.title.trim()) return false
@@ -12,14 +17,14 @@ function validVisual(v: Visual, fileExists: (name: string) => boolean): boolean 
       const { scale } = v
       if (scale && (!scale.label.trim() || !Number.isFinite(scale.min) || !Number.isFinite(scale.max) || scale.max <= scale.min)) return false
       return v.columns.length > 0 && v.rows.length > 0 && v.rows.every(row =>
-        row.cells.length === v.columns.length && (!scale || row.cells.every(cell => {
+        row.cells.length === v.columns.length && row.cells.every(hasCellText) && (!scale || row.cells.every(cell => {
           if (typeof cell !== "string" || !cell.trim()) return false
           const value = Number(cell.trim().replace("−", "-").replace(",", "."))
           return Number.isFinite(value) && value >= scale.min && value <= scale.max
         })))
     }
     case "tokens":
-      return v.lanes.length > 0 && v.lanes.every(lane => lane.label.trim() && lane.cells.length > 0)
+      return v.lanes.length > 0 && v.lanes.every(lane => lane.label.trim() && lane.cells.length > 0 && lane.cells.every(hasCellText))
     case "bars":
       return !!v.unit.trim() && Number.isFinite(v.max) && v.max > (v.min ?? 0) && v.bars.length > 0 &&
         v.bars.every(bar => bar.label.trim() && Number.isFinite(bar.value) && bar.value <= v.max && bar.value >= (v.min ?? 0))

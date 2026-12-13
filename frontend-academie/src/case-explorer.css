@@ -492,7 +492,7 @@
   margin-inline: auto;
 }
 .case-matrix th {
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   font-size: 13px;
   color: var(--muted);
   font-weight: 540;
@@ -521,7 +521,7 @@
   border: 1px solid color-mix(in srgb, var(--plot-color) 50%, var(--line));
   border-radius: 4px;
   word-break: normal;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
 }
 .case-matrix td.heat-cell {
   background: color-mix(in srgb, var(--viz-accent) var(--cell-strength), var(--panel));
@@ -537,8 +537,8 @@
 .case-tokens li.case-cell-changed::after {
   content: "Δ";
   position: absolute;
-  top: -8px;
-  right: -5px;
+  top: 2px;
+  right: 2px;
   display: grid;
   place-items: center;
   width: 17px;
@@ -610,6 +610,9 @@
   border-radius: 4px;
   font: 540 14px/1.4 var(--mono);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
   max-width: 205px;
 }
 .case-tokens li[data-tone] {
@@ -626,6 +629,8 @@
   gap: 4px 10px;
   align-items: baseline;
 }
+.case-bar-row dt,
+.case-bar-row dd { min-width: 0; overflow-wrap: anywhere; }
 .case-bar-row dt {
   font-weight: 550;
   font-size: 14px;
@@ -944,6 +949,7 @@
   }
 }
 @container case-plot (max-width: 410px) {
+  .case-matrix table { min-width: 460px; }
   .case-matrix tbody td {
     height: 35px;
     min-width: 32px;

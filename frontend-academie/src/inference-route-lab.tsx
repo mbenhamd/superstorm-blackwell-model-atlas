@@ -143,7 +143,8 @@ function ProfileRuler({ batch, visible }: { batch: number; visible: boolean }) {
   return (
     <div className="inference-profile-ruler" aria-label="Profil de formes TensorRT">
       <div className="inference-profile-track"><i style={{ left: "0%", width: "87.5%" }} /><b style={{ left: `${percentage}%` }} /></div>
-      <div className="inference-profile-ticks"><span style={{ left: "0%" }}>B=1 · min</span><span style={{ left: "37.5%" }}>B=4 · opt</span><span style={{ left: "87.5%" }}>B=8 · max</span><span style={{ left: "100%" }}>B=9 · dehors</span></div>
+      <div className="inference-profile-ticks" aria-hidden="true"><span style={{ left: "0%" }}>MIN · B=1</span><span style={{ left: "37.5%" }}>OPT · B=4</span><span style={{ left: "87.5%" }}>MAX · B=8</span><span style={{ left: "100%" }}>B=9</span></div>
+      <div className="sr-only">Profil autorisé de B=1 à B=8, optimisé autour de B=4. Le lot demandé est B={batch}.</div>
       <p>{visible ? `B = ${batch} est dans le profil [1, 8].` : `B = ${batch} dépasse la borne max 8.`}</p>
     </div>
   )
@@ -184,7 +185,7 @@ export function InferenceRouteLab({ lessonId }: { lessonId: string }) {
           <strong>Lot de 9 lignes hors profil.</strong> Le plan de cet exemple accepte au plus 8 lignes.{" "}
           {target === "native"
             ? "L’appel ne produit aucune sortie avec ce plan."
-            : "ONNX Runtime doit disposer d’un moteur couvrant la forme demandée. La construction ou la réutilisation dépend des options du fournisseur TensorRT."}
+            : "Cette région TensorRT n’a pas de profil couvrant la forme demandée. Selon sa configuration, l’EP peut construire ou réutiliser un autre moteur. Cette simulation ne le fait pas automatiquement."}
         </p>
       ) : (
         <Graph target={target} batch={batch} mixedCpu={mixedCpu} selectedNode={selectedNode} onSelect={setSelectedNode} />
@@ -197,7 +198,7 @@ export function InferenceRouteLab({ lessonId }: { lessonId: string }) {
         <span>
           <i className="legend-compute" /> calcul
         </span>
-        <span>⇄ transfert entre CPU et GPU</span>
+        <span><i className="legend-transfer" /> frontière de mémoire</span>
         <span>valeurs affichées par ligne, B×2</span>
       </div>
       <div className="inference-lab-facts">

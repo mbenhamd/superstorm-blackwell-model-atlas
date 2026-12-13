@@ -69,7 +69,7 @@
   }
 
   .reader-page .map-grid {
-    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(3em, 1fr));
   }
 
   .reader-page .map-cell {
@@ -136,12 +136,17 @@
   }
 
   .lab-demo .lab-vision-output {
-    width: min(100%, calc(var(--cells) * 32px - 2px));
+    width: min(100%, calc(var(--cells) * 44px + (var(--cells) - 1) * 2px));
   }
 
   .lab-demo .lab-outputgrid button {
     width: 100%;
+    height: auto;
+    min-height: 0;
     font-size: 12px;
+  }
+  .lab-demo .lab-outputgrid {
+    width: 100%;
   }
 }
 

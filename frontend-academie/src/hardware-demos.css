@@ -15,14 +15,15 @@
   align-items: center; font: 12px/1.4 var(--lab-mono);
 }
 .hw-weight b { text-align: right; font-weight: 500; }
+.hw-weight > * { min-width: 0; overflow-wrap: anywhere; }
 .hw-weight .extra-bar { height: 8px; }
 .hw-weight:last-child .extra-bar span { background: var(--lab-green); }
 .hw-inputs { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
 .hw-inputs .lab-field { width: min(100%, 9rem); }
 .hw-inputs .lab-field input { min-width: 0; }
 .hw-inputs .lab-field input[aria-invalid="true"] { border-color: var(--lab-red); }
-.hw-octet { display: flex; flex-wrap: nowrap; gap: clamp(5px, 1.4vw, 14px); }
-.hw-octet > div { min-width: 0; }
+.hw-octet { display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(5px, 1.4vw, 14px); min-width: 0; }
+.hw-octet > div { flex: 0 1 max-content; min-width: max-content; max-width: 100%; }
 .hw-octet .lab-track-label { display: block; margin-bottom: 4px; font-size: 10px; }
 .hw-bits { display: flex; gap: 2px; }
 .hw-bits b {
@@ -52,4 +53,14 @@
 .hw-axis-limits { justify-content: space-between; color: var(--lab-muted); }
 @media (forced-colors: active) {
   .hw-tick, .hw-axis::before, .hw-weight .extra-bar span { background: CanvasText; }
+}
+
+@media (max-width: 360px) {
+  .hw-octet {
+    flex-wrap: wrap;
+  }
+  .hw-octet > div {
+    flex: 0 1 max-content;
+    min-width: max-content;
+  }
 }

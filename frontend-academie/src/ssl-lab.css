@@ -1,23 +1,39 @@
 .ssl-lab {
   display: grid;
   gap: 14px;
-  --ssl-ink: #243541;
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
   --ssl-teal: #17736d;
-  --ssl-amber: #b7672c;
+  --ssl-amber: #964f1c;
   --ssl-soft: #e9f4f1;
   background: var(--panel);
   border: 1px solid var(--line);
   padding: 16px;
   border-radius: 12px;
 }
+.ssl-lab > * { min-width: 0; max-width: 100%; }
+[data-theme="dark"] .ssl-lab {
+  --ssl-soft: #163435;
+  --ssl-amber: #ffc184;
+  --ssl-teal: #6fd5c4;
+}
+.ssl-view {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
 .ssl-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 10px;
 }
 .ssl-tabs a {
-  font: 600 12px/1.2 inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
   letter-spacing: 0.04em;
   border: 1px solid var(--line);
   background: var(--subtle);
@@ -30,6 +46,12 @@
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-strong);
+}
+.ssl-tabs a:focus-visible,
+.ssl-range input:focus-visible,
+.ssl-gram-controls input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .ssl-lab h3 {
   margin: 0;
@@ -56,16 +78,22 @@
 .ssl-dino-flow > div,
 .ssl-gram-wrap > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 7px;
   justify-items: center;
   min-width: 110px;
+  max-width: 100%;
 }
+.ssl-dino-flow { gap: clamp(16px, 8cqw, 80px); }
 .ssl-flow b,
 .ssl-dino-flow b,
 .ssl-gram-wrap > b {
   font-size: 12px;
   color: var(--muted);
   text-align: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .ssl-flow small,
 .ssl-dino-flow small {
@@ -75,21 +103,53 @@
   font: 10px var(--mono);
 }
 .ssl-arrow {
-  font-size: 24px;
   color: var(--accent);
-  font-weight: 700;
+  width: 18px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  font-size: 0;
+  flex: none;
+}
+.ssl-arrow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.ssl-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  transform: translate(2px, -50%) rotate(45deg);
 }
 .ssl-patch-image {
   display: grid;
-  grid-template-columns: repeat(4, 28px);
+  box-sizing: border-box;
+  width: 130px;
+  max-width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2px;
   padding: 5px;
   border: 1px solid var(--line-strong);
   background: #eee9df;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--line-strong) 55%, transparent);
 }
 .ssl-patch-tile {
-  width: 28px;
-  height: 28px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   display: block;
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
@@ -115,29 +175,50 @@
   accent-color: var(--accent);
 }
 .ssl-distribution {
-  justify-items: stretch !important;
-  gap: 6px !important;
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--subtle);
 }
 .ssl-distribution > div {
   display: grid;
-  grid-template-columns: 78px 1fr 44px;
+  grid-template-columns: minmax(0, 80px) repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 4px;
-  min-width: 220px;
-  font: 10px var(--mono);
-  color: var(--muted);
+  gap: 14px;
+  font: 12px var(--mono);
+  color: var(--text);
+  min-width: 0;
 }
-.ssl-distribution i {
-  height: 12px;
+.ssl-distribution > div > span,
+.ssl-contribution-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ssl-distribution .ssl-probability-head {
+  color: var(--ink);
+  font: 600 12px/1.4 system-ui, sans-serif;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ssl-probability {
+  display: grid;
+  grid-template-columns: 1fr 54px;
+  align-items: center;
+  gap: 6px;
+}
+.ssl-probability > span {
+  background: var(--line);
+  border-radius: 2px;
+}
+.ssl-probability i {
+  height: 11px;
   display: block;
   background: var(--ssl-teal);
   border-radius: 2px;
-  min-width: 2px;
 }
-.ssl-distribution em {
-  font-style: normal;
-  text-align: right;
-}
+.ssl-probability:last-child i { background: var(--accent); }
+.ssl-distribution em { font-style: normal; text-align: right; }
 .ssl-metric {
   display: flex;
   gap: 10px;
@@ -162,18 +243,19 @@
   background: color-mix(in srgb, var(--panel) 72%, var(--ssl-soft));
   padding: 10px;
 }
-.ssl-accounting-flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.ssl-accounting-flow > div { min-width: 100px; padding: 7px 9px; border: 1px solid var(--line-strong); background: var(--panel); display: grid; gap: 2px; }
+.ssl-accounting-flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.ssl-accounting-flow > div { min-width: 100px; max-width: 100%; padding: 7px 9px; border: 1px solid var(--line-strong); background: var(--panel); display: grid; gap: 2px; }
 .ssl-accounting-flow > div.is-accent { border-color: var(--ssl-teal); background: var(--ssl-soft); }
 .ssl-accounting-flow span, .ssl-accounting-line span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
 .ssl-accounting-flow strong, .ssl-accounting-line strong { font: 600 14px var(--mono); color: var(--ink); }
+.ssl-accounting-flow span, .ssl-accounting-flow strong { min-width: 0; overflow-wrap: anywhere; }
 .ssl-accounting-flow > b { align-self: center; color: var(--accent); }
 .ssl-accounting-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 8px; border-top: 1px solid var(--line); }
 .ssl-accounting-line.is-target strong { color: var(--ssl-amber); }
 .ssl-contribution { display: grid; gap: 6px; border: 1px solid var(--line); padding: 10px; background: var(--subtle); }
 .ssl-contribution-head { display: flex; justify-content: space-between; gap: 12px; font: 600 11px var(--mono); color: var(--ink); }
-.ssl-contribution-head b { color: var(--muted); font: 10px inherit; }
-.ssl-contribution-row { display: grid; grid-template-columns: 90px 1fr 42px; align-items: center; gap: 7px; font: 10px var(--mono); color: var(--muted); }
+.ssl-contribution-head b { color: var(--muted); font-size: 11px; }
+.ssl-contribution-row { display: grid; grid-template-columns: minmax(0, 90px) minmax(0, 1fr) minmax(0, 42px); align-items: center; gap: 7px; font: 10px var(--mono); color: var(--muted); }
 .ssl-contribution-row i { display: block; height: 12px; background: var(--ssl-amber); min-width: 2px; }
 .ssl-contribution-row strong { text-align: right; color: var(--ink); }
 .ssl-gram-inspect { display: grid; grid-template-columns: minmax(210px, 250px) 1fr; gap: 16px; align-items: center; border: 1px solid var(--line); padding: 11px; background: var(--subtle); }
@@ -210,7 +292,9 @@
 }
 .ssl-gram-table caption {
   caption-side: top;
-  font: 600 11px/1.3 inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--muted);
   margin-bottom: 5px;
 }
@@ -225,39 +309,57 @@
   background: var(--subtle);
   font-weight: 600;
 }
-.ssl-gram-table td {
-  background: var(--ssl-soft);
+.ssl-gram-table .ssl-gram-focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ssl-lab *,
+  .ssl-lab *::before,
+  .ssl-lab *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 @media (max-width: 620px) {
-  .ssl-lab {
-    padding: 12px;
+  .ssl-lab { padding: 12px; }
+}
+@container (max-width: 530px) {
+  .ssl-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr);
+    gap: 4px;
   }
-  .ssl-flow,
-  .ssl-dino-flow,
-  .ssl-gram-wrap {
-    gap: 8px;
+  .ssl-flow > div {
+    align-self: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    min-width: 0;
+    width: 100%;
   }
+  .ssl-flow b { font-size: 11px; line-height: 1.3; }
   .ssl-arrow {
-    font-size: 19px;
+    width: 18px;
+    height: 24px;
+    transform: none;
   }
-  .ssl-flow > div,
-  .ssl-dino-flow > div,
-  .ssl-gram-wrap > div {
-    min-width: 82px;
+  .ssl-patch-image { width: min(100%, 112px); gap: 1px; padding: 3px; }
+  .ssl-dino-flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
   }
-  .ssl-patch-image {
-    grid-template-columns: repeat(4, 23px);
-    gap: 1px;
-    padding: 4px;
-  }
-  .ssl-patch-tile {
-    width: 23px;
-    height: 23px;
-  }
-  .ssl-distribution > div {
-    min-width: 180px;
-    grid-template-columns: 64px 1fr 38px;
-  }
+  .ssl-dino-flow > div { grid-template-rows: 1fr auto auto; align-items: end; }
+  .ssl-distribution { padding: 9px; }
+  .ssl-distribution > div { grid-template-columns: minmax(max-content, 80px) repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 11px; }
+  .ssl-distribution .ssl-probability-head { font-size: 11px; }
+  .ssl-probability { grid-template-columns: 1fr; gap: 2px; }
+  .ssl-probability em { text-align: left; }
+  .ssl-accounting-flow { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr); gap: 4px; }
+  .ssl-accounting-flow > div { min-width: 0; width: 100%; padding: 6px 3px; grid-template-rows: 1fr auto; text-align: center; }
+  .ssl-accounting-flow span { text-transform: none; font-size: 11px; letter-spacing: normal; }
+  .ssl-gram-wrap { gap: 8px; }
   .ssl-gram-controls {
     order: 3;
     max-width: 100%;
@@ -265,10 +367,13 @@
   }
   .ssl-accounting-line { align-items: baseline; flex-direction: column; gap: 2px; }
   .ssl-contribution-head { display: grid; gap: 3px; }
-  .ssl-contribution-row { grid-template-columns: 68px 1fr 38px; }
+  .ssl-contribution-row { grid-template-columns: minmax(max-content, 90px) minmax(0, 1fr) minmax(max-content, 42px); }
   .ssl-gram-inspect { grid-template-columns: 1fr; }
   .ssl-gram-inspect > div:last-child { border-inline-start: 0; border-top: 2px solid var(--accent); padding: 9px 0 0; }
 }
 
+@media (pointer: coarse) {
+  .ssl-range input[type="range"] { min-height: 44px; height: 44px; }
+}
+
 .ssl-patch-image.ssl-crop { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-.ssl-crop .ssl-patch-tile { width: 100%; height: auto; }

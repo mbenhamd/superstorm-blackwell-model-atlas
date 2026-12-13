@@ -10,6 +10,7 @@
   border: 1px solid var(--line);
   background: linear-gradient(135deg, var(--panel), var(--subtle));
   box-shadow: 0 12px 30px color-mix(in srgb, var(--ink) 8%, transparent);
+  container-type: inline-size;
 }
 .mechanism-head {
   max-width: 52rem;
@@ -285,7 +286,8 @@
 @media (max-width: 680px) {
   .mechanism-lab {
     padding: 0.85rem;
-    --conv-cell-size: 34px;
+    /* Keep a 7×7 padded input inside the lab's actual content box. */
+    --conv-cell-size: min(34px, calc((100cqw - 32px) / 7));
   }
   .conv-layout {
     display: grid;
@@ -293,6 +295,8 @@
     align-items: start;
     gap: 1.1rem;
     overflow: visible;
+    overflow-y: visible;
+    max-width: 100%;
     width: 100%;
   }
   .conv-equation {
@@ -302,6 +306,12 @@
   }
   .conv-products {
     width: 100%;
+  }
+  .conv-toolbar input[type="range"],
+  .softmax-control input[type="range"],
+  .range-wide input[type="range"] {
+    min-height: 44px;
+    height: 44px;
   }
   .attention-layout {
     display: grid;
@@ -320,5 +330,17 @@
   }
   .flow-arrow {
     font-size: 1.2rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .mechanism-lab .conv-toolbar select,
+  .mechanism-lab input[type="range"],
+  .mechanism-lab .range-wide,
+  .mechanism-lab .range-wide input,
+  .mechanism-lab input.range-wide,
+  .mechanism-lab select {
+    min-height: 44px;
+    height: 44px;
   }
 }

@@ -173,10 +173,16 @@ export function ReaderLayout({
     if (!body) return
     const headings = [...body.querySelectorAll<HTMLElement>(".reader-section")]
     let frame = 0
+    let restoreFrame = 0
+    let restoring = false
+    let pendingWidth = 0
+    let snapshot: { id: string; fraction: number; width: number } | undefined
     const update = () => {
       frame = 0
       if (!headings[0]) return
-      const threshold = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) + 4
+      if (restoring) return
+      const margin = parseFloat(getComputedStyle(headings[0]).scrollMarginTop)
+      const threshold = margin + 4
       let current = headings[0]
       for (const section of headings) {
         if (section.getBoundingClientRect().top > threshold) break
@@ -190,6 +196,11 @@ export function ReaderLayout({
         current = requested ?? headings[headings.length - 1]
       }
       setActive(current.id)
+      if (window.scrollY <= 1) snapshot = undefined
+      else if (!pendingWidth && (!snapshot || snapshot.width === window.innerWidth) && current.getBoundingClientRect().top <= threshold) {
+        const rect = current.getBoundingClientRect()
+        snapshot = { id: current.id, fraction: Math.max(0, Math.min(1, (margin - rect.top) / Math.max(rect.height, 1))), width: window.innerWidth }
+      }
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -198,14 +209,78 @@ export function ReaderLayout({
     const observer = new ResizeObserver(schedule)
     observer.observe(body)
     window.addEventListener("scroll", schedule, { passive: true })
-    window.addEventListener("hashchange", schedule)
-    window.addEventListener("resize", schedule)
+    const cancelRestoreOnNavigation = () => {
+      pendingWidth = 0
+      snapshot = undefined
+      cancelAnimationFrame(restoreFrame)
+      schedule()
+    }
+    window.addEventListener("hashchange", cancelRestoreOnNavigation)
+    const preserveViewportAnchor = () => {
+      const width = window.innerWidth
+      const previous = snapshot
+      const significantWidthChange = previous && width !== previous.width && Math.abs(width - previous.width) >= 80
+      const desktop = width >= 1200 && (previous?.width ?? 0) >= 1200
+      if (desktop || (!significantWidthChange && previous && width !== previous.width)) {
+        pendingWidth = 0
+        snapshot = undefined
+        cancelAnimationFrame(restoreFrame)
+        schedule()
+        return
+      }
+      if (document.querySelector(".figure-dialog[open], .academy-dialog[open]")) return
+      pendingWidth = significantWidthChange ? width : 0
+      if (!significantWidthChange || !previous) {
+        schedule()
+        return
+      }
+      cancelAnimationFrame(restoreFrame)
+      let lastTop = Number.NaN
+      let lastHeight = Number.NaN
+      let stableFrames = 0
+      let frames = 0
+      const settleAndRestore = () => {
+        frames += 1
+        const section = headings.find((item) => item.id === previous.id)
+        if (!section) {
+          pendingWidth = 0
+          return
+        }
+        const top = section?.getBoundingClientRect().top ?? Number.NaN
+        const height = section?.getBoundingClientRect().height ?? Number.NaN
+        if (Math.abs(top - lastTop) < 0.5 && Math.abs(height - lastHeight) < 0.5) stableFrames += 1
+        else stableFrames = 0
+        lastTop = top
+        lastHeight = height
+        if (stableFrames >= 4 || frames >= 20) {
+          const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0
+          const targetTop = margin - previous.fraction * Math.max(section.getBoundingClientRect().height, 1)
+          const target = window.scrollY + section.getBoundingClientRect().top - targetTop
+          if (Math.abs(window.scrollY - target) > 1) {
+            restoring = true
+            window.scrollTo(0, Math.max(0, target))
+            requestAnimationFrame(() => {
+              restoring = false
+              schedule()
+            })
+          }
+          snapshot = { id: previous.id, fraction: previous.fraction, width }
+          pendingWidth = 0
+          schedule()
+          return
+        }
+        restoreFrame = requestAnimationFrame(settleAndRestore)
+      }
+      restoreFrame = requestAnimationFrame(settleAndRestore)
+    }
+    window.addEventListener("resize", preserveViewportAnchor)
     return () => {
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(restoreFrame)
       observer.disconnect()
       window.removeEventListener("scroll", schedule)
-      window.removeEventListener("hashchange", schedule)
-      window.removeEventListener("resize", schedule)
+      window.removeEventListener("hashchange", cancelRestoreOnNavigation)
+      window.removeEventListener("resize", preserveViewportAnchor)
     }
   }, [href])
   const activeSection = sections.find(section => section.id === active)

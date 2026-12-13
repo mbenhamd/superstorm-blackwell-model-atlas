@@ -432,6 +432,7 @@ kbd {
   letter-spacing: -0.065em;
   font-weight: 630;
   margin: 16px 0 13px;
+  overflow-wrap: anywhere;
 }
 .accent-period {
   color: var(--accent-solid);
@@ -590,6 +591,29 @@ kbd {
 .svg-token {
   font: 600 13px var(--mono);
 }
+.svg-axis {
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+}
+.embedding-svg .svg-caption {
+  font-size: 17px;
+}
+.embedding-svg .svg-axis {
+  font-size: 15px;
+}
+.embedding-svg .svg-token {
+  font-size: 20px;
+}
+.onnx-node-label,
+.onnx-provider-label {
+  font-size: 11px;
+  letter-spacing: -0.02em;
+}
+.journey-art-label {
+  font-size: 12px;
+  font-weight: 650;
+}
 .home-section + .home-section {
   margin-top: 36px;
 }
@@ -607,6 +631,7 @@ kbd {
   color: var(--ink);
   line-height: 1.28;
   letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
 }
 .text-link {
   display: inline-flex;
@@ -651,6 +676,9 @@ kbd {
   border-bottom: 1px solid var(--art-dot);
   height: 113px;
   padding: 6px;
+}
+.journey-art svg {
+  overflow: visible;
 }
 .journey-art svg {
   width: 100%;
@@ -710,6 +738,7 @@ kbd {
   line-height: 1.25;
   letter-spacing: -0.043em;
   font-weight: 610;
+  overflow-wrap: anywhere;
 }
 .journey-card p {
   color: var(--text);
@@ -780,6 +809,7 @@ kbd {
   font-weight: 590;
   font-size: 13px;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .chapter-info small {
   color: var(--muted);
@@ -810,6 +840,7 @@ kbd {
 .row-copy {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .article-row > .lucide,
 .lesson-list a > .lucide {
@@ -832,12 +863,14 @@ kbd {
   font-size: 14px;
   font-weight: 570;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .article-row small,
 .row-copy small {
   color: var(--muted);
   font-size: 12px;
   margin-top: 2px;
+  overflow-wrap: anywhere;
 }
 .landing-heading,
 .reader-header {
@@ -852,6 +885,7 @@ kbd {
   font-weight: 620;
   margin: 12px 0 9px;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .landing-heading p,
 .reader-question,
@@ -987,6 +1021,7 @@ kbd {
 }
 .definition {
   white-space: pre-line;
+  overflow-wrap: anywhere;
   color: var(--ink);
   font-size: clamp(16px, 1.15vw, 19px);
   line-height: 1.75;
@@ -1067,6 +1102,11 @@ kbd {
   margin-bottom: 13px;
   font-size: clamp(20px, 1.55vw, 25px);
 }
+.reader-section h3,
+.diagram-steps h3,
+.mechanism-detail h3 {
+  overflow-wrap: anywhere;
+}
 .reader-section > p,
 .caveat p,
 .source-list p,
@@ -1106,6 +1146,7 @@ code {
   align-items: start;
   padding: 14px 16px 13px;
 }
+.diagram-steps li > div { min-width: 0; }
 .diagram-steps li + li {
   border-top: 1px solid var(--line);
 }
@@ -1150,6 +1191,7 @@ code {
   border-left: 3px solid var(--accent);
   border-radius: 0 6px 6px 0;
   padding: 13px 15px;
+  overflow-wrap: anywhere;
 }
 .caveat {
   background: var(--cream);
@@ -1159,9 +1201,15 @@ code {
   align-items: flex-start;
   gap: 9px;
 }
+.caveat,
+.caveat p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .caveat > svg {
   color: var(--olive);
   margin-top: 3px;
+  flex: 0 0 auto;
 }
 .related-links {
   display: flex;
@@ -1803,8 +1851,10 @@ a.source-title:hover {
     gap: 9px;
   }
   .index-input,
+  .index-select,
   .index-select select {
     min-height: 44px;
+    height: 44px;
     font-size: 16px;
   }
   .index-input input {
@@ -2130,6 +2180,7 @@ a.source-title:hover {
 }
 .mechanism-detail {
   padding: 15px 16px;
+  min-width: 0;
 }
 .mechanism-detail h3 {
   font-weight: 600;
@@ -2143,6 +2194,7 @@ a.source-title:hover {
   line-height: 1.7;
   color: var(--text);
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .mechanism-detail .text-link {
   margin-top: 7px;
@@ -2169,6 +2221,20 @@ a.source-title:hover {
   border-top: 1px solid var(--line);
   border-radius: 0;
 }
+.mechanism-transcript .diagram-steps li {
+  min-width: 0;
+}
+.mechanism-transcript .diagram-steps li > div,
+.mechanism-transcript .diagram-steps h3,
+.mechanism-transcript .diagram-steps p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.mechanism-transcript .diagram-steps h3 a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .hero-copy h1 {
   letter-spacing: -0.055em;
 }
@@ -2177,9 +2243,6 @@ a.source-title:hover {
     width: 100%;
     height: auto;
     max-height: 183px;
-  }
-  .embedding-svg .svg-caption {
-    font-size: 12px;
   }
 }
 @media (max-width: 520px) {
@@ -2226,6 +2289,10 @@ a.source-title:hover {
   color: var(--art-ink);
   font: 14px/1.5 var(--mono);
   font-variant-numeric: tabular-nums;
+}
+.embedding-note {
+  color: var(--art-ink);
+  font-size: 11px;
 }
 .embedding-result strong {
   color: var(--ink);

@@ -14,10 +14,10 @@ export const cases: Record<string, CaseStudy> = {
     setup: "Deux clubs de lecture apprennent chacun une valeur à partir de notes. Ils partent du poids 4. A dispose de 2 notes et rend 2. B dispose de 6 notes et rend 6. Les deux clubs participent.",
     states: [
       state("Même influence par club", matrix("Une voix pour chacun des deux modèles", ["Poids reçu", "Fraction", "Contribution"], [
-        ["Club A", "2", "1/2", "1"], ["Club B", "6", "1/2", "3"], ["Serveur", "", "1", mark("4")],
+        ["Club A", "2", "1/2", "1"], ["Club B", "6", "1/2", "3"], ["Serveur", "—", "1", mark("4")],
       ]), "Multiplier chaque poids reçu par 1/2 et additionner les deux contributions.", "Le serveur reste à 4. Cette règle donne autant d’influence à une collection de deux notes qu’à une collection de six."),
       state("Même influence par note", matrix("La part des exemples détermine la contribution", ["Poids reçu", "Fraction", "Contribution"], [
-        ["Club A", "2", "2/8", "0,5"], ["Club B", "6", "6/8", "4,5"], ["Serveur", "", "1", mark("5", "green")],
+        ["Club A", "2", "2/8", "0,5"], ["Club B", "6", "6/8", "4,5"], ["Serveur", "—", "1", mark("5", "green")],
       ]), "Calculer les fractions sur les huit notes représentées. Les poids locaux et le point initial sont identiques au premier calcul.", "La valeur rediffusée est 5. La contribution de B pèse trois fois celle de A à valeur reçue égale."),
     ],
     insight: "Le poids d’agrégation décrit l’importance accordée à un client dans l’objectif. Il faut le distinguer du poids appris par le modèle, ici un simple nombre.",

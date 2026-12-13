@@ -63,7 +63,9 @@ function PatchImage({ masked, mode = "source" }: { masked: Set<number>; mode?: P
     <div
       className="ssl-patch-image"
       role="img"
-      aria-label={`${mode === "target" ? "Cible des patches masqués" : mode === "visible" ? "Image avec patches masqués" : "Échantillon Fashion-MNIST"}. ${16 - masked.size} visibles, ${masked.size} masqués.`}
+      aria-label={mode === "target"
+        ? `Cible de reconstruction. Nombre de patches évalués : ${masked.size}.`
+        : `Échantillon Fashion-MNIST. Nombre de patches visibles : ${16 - masked.size} sur 16.`}
     >
       {Array.from({ length: 16 }, (_, index) => (
         <PatchTile key={index} index={index} mode={mode} masked={masked} />
@@ -74,23 +76,28 @@ function PatchImage({ masked, mode = "source" }: { masked: Set<number>; mode?: P
 
 function MaeAccounting({ visible, masked }: { visible: number; masked: number }) {
   const encoderTokens = visible + 1
+  const patchPairs = visible * visible
   const attentionPairs = encoderTokens * encoderTokens
   return (
     <div className="ssl-accounting" aria-label="Comptage des tokens et des paires d’attention">
       <div className="ssl-accounting-flow">
-        <div><span>patchs visibles</span><strong>{visible}</strong></div>
+        <div><span>{visible === 1 ? "patch visible" : "patches visibles"}</span><strong>{visible}</strong></div>
         <b>+</b>
         <div><span>jeton de classe</span><strong>1</strong></div>
         <b>=</b>
         <div className="is-accent"><span>tokens du codeur</span><strong>{encoderTokens}</strong></div>
       </div>
       <div className="ssl-accounting-line">
-        <span>attention du codeur</span>
-        <strong>{encoderTokens} × {encoderTokens} = {attentionPairs} paires</strong>
+        <span>paires patch–patch (hors classe)</span>
+        <strong>{visible} × {visible} = {patchPairs}</strong>
+      </div>
+      <div className="ssl-accounting-line">
+        <span>total des paires, classe incluse</span>
+        <strong>{encoderTokens} × {encoderTokens} = {attentionPairs}</strong>
       </div>
       <div className="ssl-accounting-line is-target">
         <span>cibles du décodeur</span>
-        <strong>{masked} positions évaluées</strong>
+        <strong>{masked === 1 ? "1 position évaluée" : `${masked} positions évaluées`}</strong>
       </div>
     </div>
   )
@@ -104,7 +111,7 @@ function MaeView() {
     <div className="ssl-view">
       <div className="ssl-flow">
         <div>
-          <b>Échantillon Fashion-MNIST</b>
+          <b>Image originale</b>
           <PatchImage masked={new Set()} />
         </div>
         <span className="ssl-arrow">→</span>
@@ -114,7 +121,7 @@ function MaeView() {
         </div>
         <span className="ssl-arrow">→</span>
         <div>
-          <b>Pixels utilisés dans la perte</b>
+          <b>Pixels évalués</b>
           <PatchImage masked={mask} mode="target" />
         </div>
       </div>
@@ -135,9 +142,9 @@ function MaeView() {
       <MaeAccounting visible={visible} masked={mask.size} />
       <p className="ssl-reading">
         <strong>
-          Le codeur reçoit {visible} fragments d’image sur 16. La perte porte sur les {mask.size} autres.
+          Le codeur reçoit {visible} fragment{visible > 1 ? "s" : ""} sur 16. La perte porte sur {mask.size === 1 ? "le fragment masqué" : `les ${mask.size} fragments masqués`}.
         </strong>{" "}
-        À droite figurent les pixels d’origine à retrouver. Chaque tuile contient 7 × 7 pixels. Déplacer le curseur révèle les mêmes tuiles dans un ordre fixe pour faciliter la comparaison. Dans l’article, les positions sont tirées au hasard. Image de test nº 0 de Fashion-MNIST (Zalando).
+        Les croix marquent les positions écartées à chaque étape. La dernière grille montre les pixels d’origine à retrouver. Chaque tuile contient 7 × 7 pixels. Déplacer le curseur révèle les mêmes tuiles dans un ordre fixe pour faciliter la comparaison. Dans l’article, les positions sont tirées au hasard. Image de test nº 0 de Fashion-MNIST (Zalando).
       </p>
     </div>
   )
@@ -168,20 +175,6 @@ function DinoView() {
           <PatchImage masked={new Set()} />
           <small>logits [0,42 · 0,34 · 0,16 · 0,08]</small>
         </div>
-        <span className="ssl-arrow">→</span>
-        <div className="ssl-distribution">
-          <b>
-            p<sub>t</sub> · cible
-          </b>
-          {teacher.map((value, index) => (
-            <div key={index}>
-              <span>prototype {index + 1}</span>
-              <i style={{ width: `${value * 100}%` }} />
-              <em>{(value * 100).toFixed(1).replace(".", ",")} %</em>
-            </div>
-          ))}
-        </div>
-        <span className="ssl-arrow">←</span>
         <div>
           <b>Vue locale · étudiant</b>
           <div className="ssl-patch-image ssl-crop" role="img" aria-label="Recadrage sur quatre patches de la bottine">
@@ -201,6 +194,24 @@ function DinoView() {
           onChange={(event) => setTemperature(Number(event.target.value))}
         />
       </label>
+      <div className="ssl-distribution">
+        <div className="ssl-probability-head">
+          <span>Prototype</span>
+          <b>Cible p<sub>t</sub></b>
+          <b>Étudiant p<sub>s</sub></b>
+        </div>
+        {teacher.map((value, index) => (
+          <div key={index}>
+            <span>nº {index + 1}</span>
+            {[value, student[index]].map((probability, role) => (
+              <span className="ssl-probability" key={role}>
+                <span><i style={{ width: `${probability * 100}%` }} /></span>
+                <em>{(probability * 100).toFixed(1).replace(".", ",")} %</em>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
       <div className="ssl-metric">
         <strong>
           −Σ p<sub>t</sub> log p<sub>s</sub> = {crossEntropy.toFixed(3).replace(".", ",")}
@@ -220,7 +231,7 @@ function DinoView() {
         ))}
       </div>
       <p className="ssl-reading">
-        L’exercice isole une seule paire de vues et quatre prototypes. Les scores sont choisis à la main. Le curseur modifie la cible pendant que la prédiction de l’étudiant reste fixe. Une température plus basse concentre la cible sur le prototype préféré de l’enseignant. Dans le préentraînement du grand ViT, Sinkhorn-Knopp équilibre les cibles entre les images du lot. iBOT ajoute une perte sur les patches masqués des vues larges.
+        L’exercice isole une seule paire de vues et quatre prototypes. Les scores sont choisis à la main. Le curseur modifie la cible pendant que la prédiction de l’étudiant reste fixe. Une température plus basse concentre la cible sur le prototype préféré de l’enseignant. Ici, un softmax transforme les scores en probabilités. Dans DINOv2, l’option Sinkhorn-Knopp équilibre les cibles de l’enseignant sur un lot, pour les jetons de classe (DINO) comme pour les patches masqués (iBOT).
       </p>
     </div>
   )
@@ -263,7 +274,7 @@ function GramTable({ label, matrix }: { label: string; matrix: number[][] }) {
           <tr key={i}>
             <th scope="row">p{i + 1}</th>
             {row.map((value, j) => (
-              <td key={j} style={{backgroundColor: `color-mix(in srgb, var(--ssl-teal) ${Math.round(Math.abs(value) * 26)}%, var(--panel))`}} aria-label={`${label}, p${i + 1}, p${j + 1}: ${value.toFixed(2).replace(".", ",")}`}>
+              <td key={j} className={i === 0 && j === 1 ? "ssl-gram-focus" : undefined} style={{backgroundColor: `color-mix(in srgb, var(--ssl-teal) ${Math.round(Math.abs(value) * 26)}%, var(--panel))`}} aria-label={`${label}, p${i + 1}, p${j + 1}: ${value.toFixed(2).replace(".", ",")}`}>
                 {value.toFixed(2).replace(".", ",")}
               </td>
             ))}
@@ -277,27 +288,29 @@ function GramTable({ label, matrix }: { label: string; matrix: number[][] }) {
 function VectorPlot({ vectors, mode, angle }: { vectors: Vector[]; mode: "together" | "local"; angle: number }) {
   const size = 220
   const origin = 110
-  const scale = 76
-  const colors = ["#17736d", "#b7672c", "#6e5bb6"]
+  const scale = 70
+  const colors = ["var(--ssl-teal)", "var(--ssl-amber)", "var(--accent)"]
   const point = ([x, y]: Vector) => [origin + x * scale, origin - y * scale]
   return (
     <div className="ssl-vector-plot">
       <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Vecteurs de patches dans un plan de représentation">
         <line x1="20" y1={origin} x2="200" y2={origin} className="ssl-axis" />
         <line x1={origin} y1="20" x2={origin} y2="200" className="ssl-axis" />
-        <text x="194" y="104">x₁</text><text x="116" y="27">x₂</text>
+        <text x="194" y="129">x₁</text><text x="83" y="18">x₂</text>
         {vectors.map((vector, index) => {
           const [x, y] = point(vector)
-          if (mode === "together" && index === 1) return null
-          const coincident = mode === "together" && index === 0
+          const coincident = mode === "together" || angle === 0
+          if (coincident && index === 1) return null
+          const label = coincident && index === 0 ? "p1 = p2" : `p${index + 1}`
+          const labelY = index === 0 && !coincident ? y + 18 : y - 10
           return <g key={index}>
             <line x1={origin} y1={origin} x2={x} y2={y} stroke={colors[index]} strokeWidth="3" markerEnd={`url(#ssl-arrow-${index})`} />
             <circle cx={x} cy={y} r="5" fill={colors[index]} />
-            <text x={x + 7} y={y - 7} className="ssl-vector-label">{coincident ? "p1 = p2" : `p${index + 1}`}</text>
+            <text x={x} y={labelY} textAnchor="middle" className="ssl-vector-label">{label}</text>
             <defs><marker id={`ssl-arrow-${index}`} markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill={colors[index]} /></marker></defs>
           </g>
         })}
-        {mode === "local" && <path d={`M${origin + 42} ${origin} A42 42 0 0 1 ${origin + Math.cos(angle) * 42} ${origin - Math.sin(angle) * 42}`} className="ssl-rotation-arc" />}
+        {mode === "local" && <path d={`M${origin + 42} ${origin} A42 42 0 0 0 ${origin + Math.cos(angle) * 42} ${origin - Math.sin(angle) * 42}`} className="ssl-rotation-arc" />}
       </svg>
       <p><b>{mode === "together" ? "rotation commune" : "rotation de p2"}</b><br />θ = {Math.round(angle * 180 / Math.PI)}° · normes = 1</p>
     </div>
@@ -361,7 +374,7 @@ function Dino3View() {
       </div>
       <div className="ssl-gram-inspect">
         <VectorPlot vectors={student} mode={mode} angle={angle} />
-        <div><b>Lire la cellule sélectionnée</b><p>p1 · p2 = <strong>{studentGram[0][1].toFixed(2).replace(".", ",")}</strong></p><p>La case symétrique p2 · p1 reçoit la même valeur. Quand seul p2 tourne, ce couple change avec l’angle.</p></div>
+        <div><b>Lire la cellule encadrée</b><p>p1 · p2 = <strong>{studentGram[0][1].toFixed(2).replace(".", ",")}</strong></p><p>La case symétrique p2 · p1 reçoit la même valeur. Quand seul p2 tourne, ce couple change avec l’angle.</p></div>
       </div>
       <p className="ssl-reading">
         <strong>Chaque case compare deux patches.</strong> Ici, les vecteurs de départ sont (1, 0), (1, 0) et (0, 1). L’équation 2 de l’article somme les écarts carrés. Le code publié calcule leur moyenne et peut aussi ramener les similarités négatives à zéro. Dans cet exercice, toutes les similarités sont positives ou nulles.

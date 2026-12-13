@@ -21,16 +21,6 @@ const tone = "var(--art-ink)"
 const strong = "var(--art-strong)"
 const wash = "var(--art-wash)"
 
-function gridPoint(col: number, row: number) {
-  return [202 + 33 * col - 16 * row, 30 + 9 * col + 15 * row]
-}
-
-function facet(col: number, row: number) {
-  return [gridPoint(col, row), gridPoint(col + 1, row), gridPoint(col + 1, row + 1), gridPoint(col, row + 1)]
-    .map((p) => p.join(","))
-    .join(" ")
-}
-
 const embeddingTokens = [
   { word: "Le", id: 0 },
   { word: "chat", id: 2 },
@@ -47,13 +37,15 @@ const embeddingTable = [
 function EmbeddingPlate({ row, word }: { row: number; word: string }) {
   const values = embeddingTable[row]
   const colors = ["#dcd8f7", "#b2a7ed", "#7467ba", "#584eac"]
-  const [leftX, leftY] = gridPoint(0, row + 0.5)
-  const [rightX, rightY] = gridPoint(4, row + 0.5)
-  const [centerX, centerY] = gridPoint(2, row + 0.5)
+  const x0 = 156
+  const y0 = 57
+  const cellW = 48
+  const cellH = 29
+  const rowCenter = y0 + (row + 0.5) * cellH
   return (
     <svg
       className="embedding-svg"
-      viewBox="0 0 458 185"
+      viewBox="0 0 560 220"
       role="img"
       aria-labelledby="embedding-plate-title embedding-plate-description"
     >
@@ -62,73 +54,37 @@ function EmbeddingPlate({ row, word }: { row: number; word: string }) {
         Dans cet exemple fictif, le token {word} a pour identifiant {row}. Il sélectionne la ligne d’indice{" "}
         {row} d’une table de cinq lignes et quatre colonnes. Son vecteur est [{values.join(", ")}].
       </desc>
-      <g fill="none" stroke={line} strokeWidth="1">
-        <path d={`M37 121h60L${leftX} ${leftY}`} stroke={strong} strokeWidth="1.7" strokeDasharray="3 4" />
-        <path d="m122 105 0 7 132 36 80-75 0-7" fill={wash} />
-        <path d="m122 105 132 36 80-75" />
-        <path d="m254 141 0 7" />
+      <g className="svg-caption" fill={tone}>
+        <text x="252" y="21" textAnchor="middle" fontWeight="600">TABLE E · 5 × 4</text>
+        <text x="135" y="48" textAnchor="end">ID</text>
+        {embeddingTable[0].map((_, c) => <text key={c} x={x0 + c * cellW + cellW / 2} y="48" textAnchor="middle" fontWeight="600">d{c + 1}</text>)}
       </g>
-      {embeddingTable.map((items, r) =>
-        items.map((level, c) => (
-          <polygon
-            key={r + "-" + c}
-            points={facet(c, r)}
-            fill={
-              r === row
-                ? colors[level]
-                : [surface, "var(--plate-cell-1)", "var(--plate-cell-2)", "var(--plate-cell-3)"][level]
-            }
-            stroke={r === row ? "var(--plate-seam)" : line}
-            strokeWidth={r === row ? 1.4 : 1}
-          />
-        )),
-      )}
-      <g fill="none" stroke={strong} strokeWidth="1.5">
-        <path d={`M${rightX} ${rightY} L339 109h12`} />
-        <circle cx={rightX} cy={rightY} r="2.7" fill={surface} />
-        <path d="M198 31l-13-12h-17" stroke={line} />
+      {embeddingTable.map((items, r) => (
+        <g key={r}>
+          {r === row && <rect x={x0 - 8} y={y0 + r * cellH - 3} width={cellW * 4 + 16} height={cellH + 6} rx="4" fill={wash} stroke={strong} strokeWidth="1.5" />}
+          {items.map((level, c) => (
+            <g key={c}>
+              <rect x={x0 + c * cellW} y={y0 + r * cellH} width={cellW - 2} height={cellH - 2} rx="3" fill={r === row ? colors[level] : [surface, "var(--plate-cell-1)", "var(--plate-cell-2)", "var(--plate-cell-3)"][level]} stroke={r === row ? strong : line} />
+              <text x={x0 + c * cellW + (cellW - 2) / 2} y={y0 + r * cellH + 20} textAnchor="middle" className="svg-token" fill={r !== row ? tone : level > 1 ? "#fff" : "#282148"}>{level}</text>
+            </g>
+          ))}
+        </g>
+      ))}
+      <g fill="none" stroke={strong} strokeWidth="1.6">
+        <path d={`M94 129H106V${rowCenter}H119m-5-5 5 5-5 5`} />
+        <path d={`M${x0 + cellW * 4 + 8} ${rowCenter}H370V129H388m-5-5 5 5-5 5`} />
+      </g>
+      <g className="svg-caption" fill={tone} aria-hidden="true">
+        {embeddingTable.map((_, r) => <text key={r} x="135" y={y0 + r * cellH + 20} textAnchor="end" fill={r === row ? strong : tone} fontWeight={r === row ? 700 : 500}>{r}</text>)}
       </g>
       <g className="svg-caption" fill={tone}>
-        <text x="164" y="22" textAnchor="end">
-          table [5 × 4]
-        </text>
-        <rect x="14" y="100" width="70" height="38" rx="5" stroke={line} fill={surface} />
-        <text x="49" y="124" textAnchor="middle" className="svg-token">
-          « {word} »
-        </text>
-        <text x="15" y="154">
-          ID = {row}
-        </text>
-        <rect x="347" y="91" width="90" height="37" rx="4" fill={surface} stroke={line} />
-        {values.map((value, c) => (
-          <g key={c}>
-            <rect x={356 + c * 18} y="100" width="17" height="18" rx="1" fill={colors[value]} />
-            <text
-              x={364.5 + c * 18}
-              y="113"
-              textAnchor="middle"
-              fill={value > 1 ? "#fff" : "#2c234c"}
-              fontWeight="bold"
-            >
-              {value}
-            </text>
-          </g>
-        ))}
-        <text x="392" y="145" textAnchor="middle">
-          vecteur [4]
-        </text>
-        <text x="189" y="171" textAnchor="middle">
-          ligne d’indice {row}
-        </text>
+        <rect x="12" y="101" width="82" height="56" rx="6" stroke={line} fill={surface} />
+        <text x="53" y="124" textAnchor="middle" className="svg-token">{word}</text>
+        <text x="53" y="145" textAnchor="middle">ID {row}</text>
+        <rect x="390" y="101" width="160" height="56" rx="6" fill={surface} stroke={strong} />
+        <text x="470" y="122" textAnchor="middle" fontWeight="600">Vecteur</text>
+        <text x="470" y="145" textAnchor="middle" className="svg-token">[{values.join(", ")}]</text>
       </g>
-      <path
-        d={`M189 157v-10L${centerX} 127V${centerY}`}
-        fill="none"
-        stroke={tone}
-        strokeWidth=".9"
-        strokeDasharray="2.5 3"
-      />
-      <circle cx={centerX} cy={centerY} r="2.3" fill={strong} />
     </svg>
   )
 }
@@ -175,7 +131,7 @@ export function EmbeddingExplorer({ lessonHref }: { lessonHref?: string }) {
             </button>
           ))}
         </div>
-        <span>Table fictive · 5 × 4</span>
+        <span className="embedding-note">L’identifiant sélectionne une ligne.</span>
         <output className="embedding-result" aria-live="polite" aria-atomic="true">
           ID {id} → ligne {id} → <strong>[{embeddingTable[id].join(", ")}]</strong>
         </output>
@@ -400,20 +356,35 @@ export function JourneyArt({ theme }: { theme: JourneyTheme }) {
       )}
     </div>
   if (theme === "apprentissage") return <div className="journey-art art-vision">
-    <svg viewBox="0 0 275 98" role="img" aria-label="Trois vues d’un même apprentissage visuel, avec patches masqués et grille de similarité.">
-      <g className="svg-caption" fill={tone}><text x="12" y="20">préentraînement</text><text x="195" y="88">Gram</text></g>
-      {Array.from({ length: 16 }, (_, i) => <rect key={i} x={12 + (i % 4) * 23} y={31 + Math.floor(i / 4) * 12} width="19" height="9" rx="1" fill={i % 5 === 0 ? wash : surface} stroke={i % 5 === 0 ? strong : line} />)}
-      <path d="M111 54h35m-6-5 6 5-6 5" fill="none" stroke={strong} />
-      {Array.from({ length: 9 }, (_, i) => <rect key={i} x={158 + (i % 3) * 15} y={36 + Math.floor(i / 3) * 15} width="12" height="12" fill={i % 2 ? wash : surface} stroke={line} />)}
+    <svg viewBox="0 0 275 98" role="img" aria-label="Le codeur reçoit quatre patches. Le décodeur prédit les pixels des douze patches masqués.">
+      <g className="svg-caption journey-art-label" textAnchor="middle" fill={tone}>
+        <text x="64" y="18">4 visibles</text>
+        <text x="211" y="18">12 à prédire</text>
+      </g>
+      {[20, 167].map((left, side) => (
+        <g key={left}>
+          {Array.from({ length: 16 }, (_, i) => {
+            const visible = i % 5 === 0
+            const active = side === 0 ? visible : !visible
+            return <rect key={i} x={left + (i % 4) * 23} y={28 + Math.floor(i / 4) * 15} width="19" height="12" rx="1.5" fill={active ? wash : surface} stroke={active ? strong : line} strokeDasharray={active ? undefined : "2 2"} />
+          })}
+        </g>
+      ))}
+      <Arrow x={119} y={56} width={34} />
     </svg>
   </div>
   if (theme === "inference") return <div className="journey-art art-plateforme">
-    <svg viewBox="0 0 275 98" role="img" aria-label="Un graphe ONNX se partitionne vers CUDA, TensorRT ou OpenVINO selon le fournisseur.">
-      <g className="svg-caption" fill={tone}><text x="12" y="19">graphe ONNX</text><text x="191" y="19">fournisseurs</text></g>
-      <rect x="14" y="34" width="64" height="24" rx="3" fill={surface} stroke={tone}/><text x="46" y="50" textAnchor="middle" className="svg-caption">MatMul → Add</text>
-      <path d="M78 46h32m-6-5 6 5-6 5M110 46v-19h56M110 46v19h56" fill="none" stroke={strong}/>
-      <rect x="166" y="24" width="93" height="20" rx="3" fill={wash} stroke={strong}/><text x="212" y="38" textAnchor="middle" className="svg-caption">CUDA / TRT</text>
-      <rect x="166" y="54" width="93" height="20" rx="3" fill={surface} stroke={line}/><text x="212" y="68" textAnchor="middle" className="svg-caption">OpenVINO Intel</text>
+    <svg viewBox="0 0 275 98" role="img" aria-label="Deux opérations ONNX peuvent être confiées à différents fournisseurs selon leur prise en charge.">
+      <g className="svg-caption" fill={tone} textAnchor="middle">
+        <text x="53" y="18">graphe ONNX</text><text x="205" y="18">fournisseurs</text>
+        <rect x="7" y="42" width="92" height="28" rx="3" fill={surface} stroke={tone}/>
+        <text x="53" y="60" className="onnx-node-label">MatMul + Add</text>
+        <path d="M99 56H121V40H144M121 56V72H144" fill="none" stroke={strong} strokeWidth="1.4"/>
+        <rect x="144" y="28" width="122" height="24" rx="3" fill={wash} stroke={strong}/>
+        <text x="205" y="44" className="onnx-provider-label">CUDA · TensorRT</text>
+        <rect x="144" y="60" width="122" height="24" rx="3" fill={surface} stroke={line}/>
+        <text x="205" y="76" className="onnx-provider-label">OpenVINO · Intel</text>
+      </g>
     </svg>
   </div>
   return (

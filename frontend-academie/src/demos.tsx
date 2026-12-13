@@ -104,7 +104,13 @@ function PrefixDemo() {
     <Diagram title="Où s’arrête le préfixe réutilisable ?">
       <label className="lab-field">
         Nouveau prompt
-        <input type="text" value={prompt} maxLength={110} onChange={(e) => setPrompt(e.target.value)} />
+        <textarea
+          className="prefix-prompt"
+          rows={3}
+          value={prompt}
+          maxLength={110}
+          onChange={(e) => setPrompt(e.target.value)}
+        />
       </label>
       <div className="lab-choices" role="group" aria-label="Exemples de modification">
         {prefixExamples.map((ex) => (

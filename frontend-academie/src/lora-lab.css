@@ -35,6 +35,10 @@
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 
+@media (pointer: coarse) {
+  .lora-lab-tabs button { min-height: 44px; }
+}
+
 .lora-lab-tabs button.is-active {
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -106,6 +110,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
   gap: 8px;
+  min-width: 0;
 }
 
 .lora-metrics > div {
@@ -115,6 +120,8 @@
   background: var(--subtle);
   display: grid;
   gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .lora-metrics span {

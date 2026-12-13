@@ -25,6 +25,14 @@ async function pageFits(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1)
 }
 
+async function resizePhone(page: Page, width: number, height: number) {
+  await page.setViewportSize({ width, height })
+  // Wait for the new layout viewport and the reader's scroll/resize callbacks.
+  await page.evaluate(() => new Promise<void>(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+  await pageFits(page)
+}
+
 test("deux motifs peuvent partager une ligne sans partager la seconde", () => {
   expect(lookupBigram(1, 2)).toEqual({ addresses: [0, 3], embedding: [2, -1, 0, 3], projected: [2, 2] })
   expect(lookupBigram(2, 4)).toEqual({ addresses: [0, 1], embedding: [2, -1, -2, 5], projected: [0, 4] })
@@ -47,6 +55,12 @@ test("la table Engram s’ouvre par recherche et la porte conserve les adresses"
     await lab.getByRole("button", { name: "0,75", exact: true }).press("Space")
     expect(await lab.getByRole("status").innerText()).toContain("[0 ; 3]")
     expect(await selected.count()).toBe(2)
+    const table = lab.locator(".engram-lookup")
+    await table.locator("th, td span").evaluateAll(items => {
+      for (const cell of items) cell.style.fontSize = parseFloat(getComputedStyle(cell).fontSize) * 2 + "px"
+    })
+    expect(await table.locator("td, th").evaluateAll(cells =>
+      cells.every(cell => cell.scrollWidth <= cell.clientWidth + 1))).toBe(true)
     await pageFits(page)
     await lab.getByRole("link", { name: "Lire la méthode des auteurs" }).tap()
     await page.locator("#methode:focus").waitFor()
@@ -229,3 +243,185 @@ test("les schémas de modèles se trouvent par chapitre et par recherche et se l
     await pageFits(page)
   } finally { await page.close() }
 }, 20_000)
+
+test("à 320 px les seize reconstructions INT4 restent entières à chaque échelle", async () => {
+  const page = await openPhone(320, 568, "/notion/int4?section=experience")
+  try {
+    const grid = page.locator(".extra-grid16")
+    await grid.waitFor()
+    expect(await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(4)
+    expect(await grid.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+    const scales = page.getByRole("group", { name: "Échelle", exact: true })
+    for (const scale of ["0,25", "0,5", "1"]) {
+      await scales.getByRole("button", { name: scale, exact: true }).tap()
+      const cells = grid.locator(".extra-code")
+      expect(await cells.count()).toBe(16)
+      expect(await cells.evaluateAll(items => items.every(cell => {
+        const value = cell.querySelector("small")!
+        const text = document.createRange()
+        text.selectNodeContents(value)
+        const bounds = cell.getBoundingClientRect()
+        const rects = text.getClientRects()
+        return rects.length === 1 && rects[0].left >= bounds.left - 1 && rects[0].right <= bounds.right + 1
+      }))).toBe(true)
+      await pageFits(page)
+    }
+  } finally { await page.close() }
+}, 15_000)
+
+test("les quatre tailles de lot sont accessibles au toucher et survivent à la rotation", async () => {
+  const page = await openPhone(320, 568, "/notion/tensorrt-cuda?section=laboratoire")
+  try {
+    const buttons = page.locator(".inference-lab-segment button")
+    await buttons.first().waitFor()
+    expect(await buttons.count()).toBe(4)
+    expect(await buttons.evaluateAll(items => items.every(item => {
+      const { width, height } = item.getBoundingClientRect()
+      return width >= 44 && height >= 44
+    }))).toBe(true)
+    await buttons.last().tap()
+    await page.locator(".inference-lab-blocked").waitFor()
+    await page.setViewportSize({ width: 568, height: 320 })
+    expect(await buttons.last().getAttribute("aria-pressed")).toBe("true")
+    await buttons.nth(2).tap()
+    await page.locator(".inference-lab-output").waitFor()
+    expect(await page.locator(".inference-lab-output strong").innerText()).toBe("8×2")
+    await pageFits(page)
+    const ruler = page.locator(".inference-profile-ruler")
+    for (const [width, height] of [[768, 1024], [1440, 960]]) {
+      await resizePhone(page, width, height)
+      expect(await ruler.evaluate(el => {
+        const ticks = [...el.querySelectorAll(".inference-profile-ticks span")].map(tick => tick.getBoundingClientRect())
+        return ticks.length === 4 && el.scrollWidth <= el.clientWidth + 1 &&
+          ticks.every((rect, i) => !i || rect.left >= ticks[i - 1].right || rect.top >= ticks[i - 1].bottom)
+      })).toBe(true)
+    }
+  } finally { await page.close() }
+}, 15_000)
+
+test("les deux scores et leur écart tiennent dans chaque ligne du graphique après rotation", async () => {
+  const page = await openPhone(390, 844, "/article/article-engram?section=resultat")
+  try {
+    const rows = page.locator(".result-graphic-paired .result-graphic-row")
+    await rows.first().waitFor()
+    const values = rows.locator(".result-graphic-paired-values")
+    const initial = await values.allTextContents()
+    expect(initial.length).toBeGreaterThan(1)
+    for (const [width, height] of [[568, 320], [768, 1024], [320, 568]]) {
+      await resizePhone(page, width, height)
+      expect(await values.allTextContents()).toEqual(initial)
+      expect(await rows.evaluateAll(items => items.every(row =>
+        row.scrollWidth <= row.clientWidth + 1 &&
+        [...row.querySelectorAll(".result-graphic-paired-values span")].every(el => el.scrollWidth <= el.clientWidth + 1)
+      ))).toBe(true)
+    }
+  } finally { await page.close() }
+}, 15_000)
+
+test("la rotation conserve la section lue même après avoir quitté le lien initial", async () => {
+  const page = await openPhone(390, 844, "/article/article-engram?section=resultat")
+  try {
+    const atHeading = (id: string) => page.waitForFunction(sectionId => {
+      const current = document.querySelector('.mobile-reader-contents nav a[aria-current="location"]')
+      const section = document.getElementById(sectionId)!
+      const offset = section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).scrollMarginTop)
+      return current?.getAttribute("href")?.endsWith("?section=" + sectionId) && Math.abs(offset) <= 4
+    }, id, { timeout: 2500 })
+    await page.locator("#resultat:focus").waitFor()
+    await atHeading("resultat")
+    await resizePhone(page, 844, 390)
+    await atHeading("resultat")
+
+    // Scrolling into another section must take priority over the deep link.
+    await page.locator("#atelier").evaluate(section => section.scrollIntoView({ block: "start" }))
+    await atHeading("atelier")
+    expect(page.url()).toContain("?section=resultat")
+    await resizePhone(page, 390, 844)
+    await atHeading("atelier")
+
+    const section = page.locator("#atelier")
+    // Let the browser deliver the scroll event before simulating a second rotation.
+    await section.evaluate(el => new Promise<void>(resolve => {
+      window.addEventListener("scroll", () => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      }, { once: true })
+      window.scrollBy(0, el.getBoundingClientRect().height * 0.55)
+    }))
+    const withinSection = () => page.waitForFunction(() => {
+      const el = document.getElementById("atelier")!
+      const { top, height } = el.getBoundingClientRect()
+      return Math.abs((parseFloat(getComputedStyle(el).scrollMarginTop) - top) / height - 0.55) < 0.02
+    }, undefined, { timeout: 2500 })
+    await withinSection()
+    await resizePhone(page, 844, 390)
+    await withinSection()
+    await resizePhone(page, 390, 844)
+    await withinSection()
+  } finally { await page.close() }
+}, 15_000)
+
+test("à 320 px les titres et les identifiants techniques restent lisibles avec le texte agrandi", async () => {
+  const page = await openPhone(320, 568, "/notion/retropropagation")
+  try {
+    for (const [route, selector] of [
+      ["/notion/retropropagation", "main h1"],
+      ["/notion/dynamo-protocoles-reseau", ".mechanism-detail p"],
+      ["/article/article-engram", ".result-graphic-count"],
+    ]) {
+      await page.goto(entry + "#" + route)
+      const target = page.locator(selector).first()
+      await target.waitFor()
+      // These captions and headings use px sizes, so increase the text itself.
+      await target.evaluate(el => {
+        el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * 1.5 + "px"
+      })
+      expect(await target.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+      await pageFits(page)
+    }
+  } finally { await page.close() }
+}, 15_000)
+
+test("les commandes de classement et de mesure des articles sont assez grandes au toucher", async () => {
+  const page = await openPhone(390, 844, "/articles")
+  try {
+    const sort = page.getByRole("combobox", { name: "Classement des articles" })
+    expect((await sort.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    await sort.selectOption("annee")
+    const mae = page.locator('main a[href="#/article/article-mae"]')
+    await mae.tap()
+    const metrics = page.getByRole("tablist", { name: "Mesure à afficher" }).getByRole("tab")
+    await metrics.first().waitFor()
+    expect(await metrics.count()).toBeGreaterThan(1)
+    for (const metric of await metrics.all()) {
+      expect((await metric.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+      await metric.tap()
+      expect(await metric.getAttribute("aria-selected")).toBe("true")
+      expect(await page.locator("#result-graphic-title").innerText()).toBe(await metric.innerText())
+      await pageFits(page)
+    }
+  } finally { await page.close() }
+}, 15_000)
+
+test("à 320 px les légendes agrandies restent séparées dans les figures MAE et FP8", async () => {
+  const page = await openPhone(320, 568, "/notion/mae?section=laboratoire")
+  try {
+    for (const [route, selector] of [
+      ["/notion/mae?section=laboratoire", ".ssl-flow, .ssl-accounting-flow"],
+      ["/article/papier-formats-fp8?section=experience", ".hw-octet"],
+    ]) {
+      await page.goto(entry + "#" + route)
+      const figures = page.locator(selector)
+      await figures.first().waitFor()
+      await figures.evaluateAll(items => {
+        const labels = items.flatMap(item => [...item.querySelectorAll<HTMLElement>("span, b, strong")])
+        const sizes = labels.map(label => parseFloat(getComputedStyle(label).fontSize))
+        labels.forEach((label, index) => { label.style.fontSize = sizes[index] * 2 + "px" })
+      })
+      expect(await figures.evaluateAll(items => items.every(item => {
+        const groups = [...item.querySelectorAll(":scope > div")]
+        return groups.length === 3 && groups.every(group => group.scrollWidth <= group.clientWidth + 1)
+      }))).toBe(true)
+      await pageFits(page)
+    }
+  } finally { await page.close() }
+}, 15_000)
