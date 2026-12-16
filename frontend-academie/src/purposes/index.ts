@@ -11,9 +11,10 @@ import { edgeModules } from "../content/edge-curriculum"
 import { purposes as engramPaper } from "../readings/engram"
 import { purposes as freehandPaper } from "../readings/freehand"
 import { purposes as selfSupervisedPaper } from "../readings/self-supervised"
+import { purposes as kernelKvPaper } from "../readings/kernels-kv"
 
 export const purposes: Record<string, Purpose> = {}
-for (const group of [architecture, inference, langage, materiel, plateforme, vision, ...edgeModules.map(module => module.purposes), engramPaper, freehandPaper, selfSupervisedPaper]) {
+for (const group of [architecture, inference, langage, materiel, plateforme, vision, ...edgeModules.map(module => module.purposes), engramPaper, freehandPaper, selfSupervisedPaper, kernelKvPaper]) {
   for (const [id, purpose] of Object.entries(group)) {
     if (Object.hasOwn(purposes, id)) throw new Error("Deux introductions pour " + id)
     purposes[id] = purpose

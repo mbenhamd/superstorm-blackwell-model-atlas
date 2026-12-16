@@ -5,8 +5,8 @@ export type JourneyTheme = "vision" | "langage" | "plateforme" | "registre" | "m
 
 export function journeyTheme(id: string, title: string): JourneyTheme {
   if (id === "icr-openshift") return "registre"
-  if (id === "moteurs-et-dynamo") return "moteurs"
-  if (id === "du-modele-au-kernel") return "noyaux"
+  if (id === "moteurs-et-dynamo" || id === "architectures-kv-et-service-distribue") return "moteurs"
+  if (id === "du-modele-au-kernel" || id === "ingenierie-noyaux-cuda-rocm") return "noyaux"
   if (id === "preentrainement-visuel") return "apprentissage"
   if (id === "inference-onnx") return "inference"
   const name = (id + " " + title).toLowerCase()

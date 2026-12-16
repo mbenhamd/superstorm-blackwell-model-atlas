@@ -45,6 +45,7 @@ import { HarnessLab } from "./harness-lab"
 import { SslLab } from "./ssl-lab"
 import { InferenceRouteLab } from "./inference-route-lab"
 import { MechanismLab } from "./mechanism-lab"
+import { KernelLab } from "./kernel-lab"
 import { lessonLabSection } from "./lab-sections"
 import { ReadingCheck, RelatedPaperFigures, Terms, WorkedExample } from "./paper-reader"
 import { ModelExecutionSection } from "./model-execution"
@@ -435,7 +436,14 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
     sections.unshift({ id: harnessLabSection.section, title: harnessLabSection.title, content: <HarnessLab /> })
   const labSection = lessonLabSection(lesson.id)
   if (labSection) {
-    const Lab = labSection.kind === "vision" ? SslLab : labSection.kind === "inference" ? InferenceRouteLab : MechanismLab
+    const Lab =
+      labSection.kind === "vision"
+        ? SslLab
+        : labSection.kind === "inference"
+          ? InferenceRouteLab
+          : labSection.kind === "kernel"
+            ? KernelLab
+            : MechanismLab
     sections.unshift({ id: labSection.section, title: labSection.title, content: <Lab lessonId={lesson.id} /> })
   }
   if (lesson.id === "runtime") {

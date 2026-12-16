@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="smcu-title smcu-desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="smcu-title">NVIDIA Blackwell SM103 vs AMD CDNA4 gfx950 Microarchitecture Comparison</title>
+  <desc id="smcu-desc">Side-by-side internal block diagram of a Blackwell Streaming Multiprocessor with 256 KiB TMEM, TMA and tcgen05 compared with an AMD CDNA4 XCD/CU with Wave64, SALU, VALU, MFMA and 160 KiB 64-bank LDS.</desc>
+  <rect width="1120" height="560" fill="#0f172a" rx="14"/>
+  <text x="36" y="40" fill="#f8fafc" font-size="21" font-weight="700">Silicon Execution Anatomy: NVIDIA Blackwell (SM103) vs AMD CDNA4 (gfx950)</text>
+  <text x="36" y="62" fill="#94a3b8" font-size="12.5">Both offer 288 GB HBM3e @ 8 TB/s per GPU, but schedule threads, accumulators, and scratchpad traffic very differently</text>
+
+  <!-- LEFT: NVIDIA Blackwell SM -->
+  <rect x="36" y="84" width="510" height="444" rx="12" fill="#0b1f17" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="56" y="112" fill="#86efac" font-size="16" font-weight="700">NVIDIA Blackwell Ultra SM (B300 · SM103)</text>
+  <text x="56" y="132" fill="#bbf7d0" font-size="11.5">Lockstep unit: Warp-32 · Supports 2-SM CTA-Pair Cooperative MMA</text>
+
+  <!-- 4 Sub-partitions -->
+  <rect x="56" y="148" width="470" height="104" rx="8" fill="#132a20" stroke="#4ade80" stroke-opacity="0.5"/>
+  <text x="70" y="170" fill="#dcfce7" font-size="12" font-weight="700">4 × SM Sub-Partitions (Warp-32 · 32 EXP2/clk/SM = 8/sub-part)</text>
+  <rect x="70" y="182" width="104" height="56" rx="6" fill="#1e3a2f"/>
+  <text x="122" y="203" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">Sub-Part 0</text>
+  <text x="122" y="220" fill="#86efac" font-size="10" text-anchor="middle">Warp32 · RF · SFU</text>
+  <rect x="183" y="182" width="104" height="56" rx="6" fill="#1e3a2f"/>
+  <text x="235" y="203" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">Sub-Part 1</text>
+  <text x="235" y="220" fill="#86efac" font-size="10" text-anchor="middle">Warp32 · RF · SFU</text>
+  <rect x="296" y="182" width="104" height="56" rx="6" fill="#1e3a2f"/>
+  <text x="348" y="203" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">Sub-Part 2</text>
+  <text x="348" y="220" fill="#86efac" font-size="10" text-anchor="middle">Warp32 · RF · SFU</text>
+  <rect x="409" y="182" width="104" height="56" rx="6" fill="#1e3a2f"/>
+  <text x="461" y="203" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">Sub-Part 3</text>
+  <text x="461" y="220" fill="#86efac" font-size="10" text-anchor="middle">Warp32 · RF · SFU</text>
+
+  <!-- Tensor Core + TMEM -->
+  <rect x="56" y="266" width="228" height="92" rx="8" fill="#14532d" stroke="#4ade80"/>
+  <text x="70" y="290" fill="#f0fdf4" font-size="13" font-weight="700">5th-Gen Tensor Core</text>
+  <text x="70" y="310" fill="#bbf7d0" font-size="11">• tcgen05.mma (single-thread)</text>
+  <text x="70" y="328" fill="#bbf7d0" font-size="11">• Native NVFP4 [1,16] + FP8</text>
+  <text x="70" y="346" fill="#fde68a" font-size="10.5">• sm_103a omits kind::i8 MMA</text>
+
+  <rect x="298" y="266" width="228" height="92" rx="8" fill="#1e3a8a" stroke="#60a5fa"/>
+  <text x="312" y="290" fill="#eff6ff" font-size="13" font-weight="700">256 KiB Tensor Memory</text>
+  <text x="312" y="310" fill="#bfdbfe" font-size="11">• Dedicated MMA accumulators</text>
+  <text x="312" y="328" fill="#bfdbfe" font-size="11">• Frees RF for softmax/control</text>
+  <text x="312" y="346" fill="#bfdbfe" font-size="11">• Managed via tcgen05.alloc</text>
+
+  <!-- SMEM + TMA -->
+  <rect x="56" y="372" width="300" height="72" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="70" y="396" fill="#e0f2fe" font-size="12" font-weight="700">Up to 228 KiB SMEM / SM (227 KiB/blk)</text>
+  <text x="70" y="416" fill="#94a3b8" font-size="11">32 banks × 4B (128 B/clk) · TMA XOR Swizzle</text>
+  <text x="70" y="432" fill="#94a3b8" font-size="11">Cluster Distributed SMEM across 2-SM CTA pairs</text>
+
+  <rect x="368" y="372" width="158" height="72" rx="8" fill="#312e81" stroke="#a78bfa"/>
+  <text x="447" y="396" fill="#ede9fe" font-size="12.5" font-weight="700" text-anchor="middle">Hardware TMA</text>
+  <text x="447" y="415" fill="#c4b5fd" font-size="10.5" text-anchor="middle">Async bulk tensor copy</text>
+  <text x="447" y="431" fill="#c4b5fd" font-size="10.5" text-anchor="middle">+ mbarrier sync</text>
+
+  <!-- Unified L2 + HBM -->
+  <rect x="56" y="456" width="470" height="54" rx="8" fill="#111827" stroke="#64748b"/>
+  <text x="291" y="479" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">Unified L2 Cache  ↔  288 GB HBM3e (8 TB/s)  ↔  NVLink 5 / NVSwitch</text>
+  <text x="291" y="498" fill="#94a3b8" font-size="11" text-anchor="middle">NVLS SHARP in-switch reduction · CUDA 12.9/13.x (sm_103a / sm_103f)</text>
+
+  <!-- RIGHT: AMD CDNA4 XCD/CU -->
+  <rect x="574" y="84" width="510" height="444" rx="12" fill="#231012" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="594" y="112" fill="#fca5a5" font-size="16" font-weight="700">AMD Instinct MI355X (CDNA4 · gfx950)</text>
+  <text x="594" y="132" fill="#fecaca" font-size="11.5">8 XCD Chiplets (N3P) × 32 active CUs = 256 CUs · Lockstep: Wavefront-64</text>
+
+  <!-- CU Internals -->
+  <rect x="594" y="148" width="470" height="104" rx="8" fill="#321619" stroke="#f87171" stroke-opacity="0.5"/>
+  <text x="608" y="170" fill="#fee2e2" font-size="12.5" font-weight="700">Compute Unit (CU) · 4 × SIMD Units + Dedicated Scalar Pipe</text>
+  <rect x="608" y="182" width="142" height="56" rx="6" fill="#451a1d"/>
+  <text x="679" y="203" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle">SALU + SGPRs</text>
+  <text x="679" y="220" fill="#fecaca" font-size="10" text-anchor="middle">Uniform loops, ptrs, desc</text>
+  <rect x="760" y="182" width="142" height="56" rx="6" fill="#451a1d"/>
+  <text x="831" y="203" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">VALU + VGPRs</text>
+  <text x="831" y="220" fill="#fecaca" font-size="10" text-anchor="middle">Wave64 vector + DPP</text>
+  <rect x="912" y="182" width="138" height="56" rx="6" fill="#7f1d1d"/>
+  <text x="981" y="203" fill="#fff1f2" font-size="11.5" font-weight="700" text-anchor="middle">4 Matrix Cores</text>
+  <text x="981" y="220" fill="#fecaca" font-size="10" text-anchor="middle">MFMA + AGPRs</text>
+
+  <!-- Scaled MFMA + Explicit Waitcnt -->
+  <rect x="594" y="266" width="242" height="92" rx="8" fill="#7f1d1d" stroke="#f87171"/>
+  <text x="608" y="290" fill="#fff1f2" font-size="13" font-weight="700">CDNA4 Scaled MFMA</text>
+  <text x="608" y="310" fill="#fecaca" font-size="11">• OCP FP8 (5.0 PFLOPS dense)</text>
+  <text x="608" y="328" fill="#fecaca" font-size="11">• Native MXFP4 [1,32] (10.1 PF)</text>
+  <text x="608" y="346" fill="#bbf7d0" font-size="10.5">• Native INT8 &amp; FP64 retained</text>
+
+  <rect x="848" y="266" width="216" height="92" rx="8" fill="#3f1d38" stroke="#f472b6"/>
+  <text x="862" y="290" fill="#fdf2f8" font-size="13" font-weight="700">Explicit Scheduling</text>
+  <text x="862" y="310" fill="#fbcfe8" font-size="11">• s_waitcnt vmcnt / lgkmcnt</text>
+  <text x="862" y="328" fill="#fbcfe8" font-size="11">• s_sched_barrier interleaving</text>
+  <text x="862" y="346" fill="#fbcfe8" font-size="11">• XCD tile swizzle for L2 hits</text>
+
+  <!-- 160 KiB LDS + Direct-to-LDS -->
+  <rect x="594" y="372" width="290" height="72" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="608" y="396" fill="#e0f2fe" font-size="12" font-weight="700">160 KiB Local Data Share (LDS) / CU</text>
+  <text x="608" y="416" fill="#94a3b8" font-size="10.8">2.5× CDNA3 (64 KiB) · 64 banks (256 B/clk)</text>
+  <text x="608" y="432" fill="#94a3b8" font-size="11">Enables double-buffered GEMM/FA tiles</text>
+
+  <rect x="896" y="372" width="168" height="72" rx="8" fill="#312e81" stroke="#a78bfa"/>
+  <text x="980" y="396" fill="#ede9fe" font-size="12.5" font-weight="700" text-anchor="middle">Direct-to-LDS</text>
+  <text x="980" y="415" fill="#c4b5fd" font-size="10.5" text-anchor="middle">buffer_load_lds</text>
+  <text x="980" y="431" fill="#c4b5fd" font-size="10.5" text-anchor="middle">bypasses VGPR file</text>
+
+  <!-- XCD L2 + 2 IODs + HBM -->
+  <rect x="594" y="456" width="470" height="54" rx="8" fill="#111827" stroke="#64748b"/>
+  <text x="829" y="479" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">XCD L2  ↔  2 × IODs (MALL Cache)  ↔  288 GB HBM3E (8 TB/s)  ↔  7× xGMI</text>
+  <text x="829" y="498" fill="#94a3b8" font-size="11" text-anchor="middle">SPX/NPS1 · DPX/QPX/CPX (NPS2) · AITER / CK / ROCm</text>
+</svg>

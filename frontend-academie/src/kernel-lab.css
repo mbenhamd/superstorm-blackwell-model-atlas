@@ -1,0 +1,240 @@
+.kernel-lab {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  background: var(--panel);
+  display: grid;
+  gap: 1rem;
+}
+
+.kernel-lab-intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.kernel-lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.kernel-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.kernel-btn-group button {
+  border: 1px solid var(--line);
+  background: var(--subtle);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.42rem 0.72rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.14s,
+    border-color 0.14s,
+    color 0.14s;
+}
+
+.kernel-btn-group button:hover:not(.active) {
+  background: var(--hover);
+  border-color: var(--line-strong);
+}
+
+.kernel-btn-group button:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 2px;
+}
+
+.kernel-btn-group button.active,
+.kernel-btn-group button[aria-pressed="true"] {
+  background: var(--accent-solid);
+  color: #fff;
+  border-color: var(--accent-solid);
+}
+
+.kernel-sliders-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.kernel-slider {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+}
+
+.kernel-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-solid);
+}
+
+.kernel-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.65rem;
+}
+
+.kernel-stat {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  background: var(--subtle);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.kernel-stat span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.kernel-stat strong {
+  font-size: 0.92rem;
+}
+
+.kernel-stat.good {
+  border-color: #16a34a;
+}
+
+.kernel-stat.bad {
+  border-color: #dc2626;
+}
+
+.kernel-stat.warn {
+  border-color: #d97706;
+}
+
+:root[data-theme="dark"] .kernel-stat.good {
+  border-color: #4ade80;
+}
+
+:root[data-theme="dark"] .kernel-stat.bad {
+  border-color: #f87171;
+}
+
+:root[data-theme="dark"] .kernel-stat.warn {
+  border-color: #fbbf24;
+}
+
+.bank-grid-wrap {
+  overflow-x: auto;
+}
+
+.bank-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 460px;
+}
+
+.bank-grid th,
+.bank-grid td {
+  border: 1px solid var(--line);
+  padding: 0.36rem 0.45rem;
+  text-align: center;
+}
+
+.bank-grid thead th,
+.bank-grid tbody th {
+  background: var(--subtle);
+}
+
+.bank-grid thead th small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.bank-grid th.bank-hot {
+  background: rgba(220, 38, 38, 0.16);
+}
+
+.bank-grid th.bank-ok {
+  background: rgba(22, 163, 74, 0.16);
+}
+
+.bank-grid td.cell-conflict {
+  background: rgba(220, 38, 38, 0.24);
+  font-weight: 700;
+}
+
+.bank-grid td.cell-clean {
+  background: rgba(22, 163, 74, 0.24);
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .bank-grid th.bank-hot {
+  background: rgba(248, 113, 113, 0.22);
+}
+
+:root[data-theme="dark"] .bank-grid th.bank-ok {
+  background: rgba(74, 222, 128, 0.2);
+}
+
+:root[data-theme="dark"] .bank-grid td.cell-conflict {
+  background: rgba(248, 113, 113, 0.3);
+  color: #fee2e2;
+}
+
+:root[data-theme="dark"] .bank-grid td.cell-clean {
+  background: rgba(74, 222, 128, 0.26);
+  color: #dcfce7;
+}
+
+.roofline-bar-box {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.roofline-bar-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.roofline-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.roofline-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 150ms ease;
+}
+
+.roofline-fill.memory {
+  background: #0ea5e9;
+}
+
+.roofline-fill.compute {
+  background: #16a34a;
+}
+
+.kernel-lab-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .kernel-btn-group button {
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+  }
+}

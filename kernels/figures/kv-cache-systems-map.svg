@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 516" role="img" aria-labelledby="kvmap-title kvmap-desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="kvmap-title">Four-Layer KV-Cache Architecture and Disaggregated Transfer Landscape</title>
+  <desc id="kvmap-desc">Visual comparison of architectural KV compression (MHA 240 GiB, GQA-8 30/15 GiB, MLA 8.44/4.22 GiB, Mamba-2 O(1)), node virtualization (PagedAttention, vAttention, RadixAttention, FlashInfer BSR), and cluster-wide disaggregated transfer (Mooncake, NIXL, llm-d EPP).</desc>
+  <defs>
+    <marker id="kv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="516" fill="#0f172a" rx="14"/>
+  <text x="36" y="38" fill="#f8fafc" font-size="20" font-weight="700">KV-Cache Engineering Landscape: From Model State Algebra to Cluster Transfer</text>
+  <text x="36" y="60" fill="#94a3b8" font-size="12.5">Illustrative 60-layer model at 128k context (131,072 tokens) + node virtualization + OpenShift / KServe / llm-d disaggregation</text>
+
+  <!-- Column 1: Model State Compression -->
+  <rect x="36" y="82" width="338" height="404" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="54" y="106" fill="#7dd3fc" font-size="14" font-weight="700">1 · Architecture Footprint (128k Context)</text>
+  <text x="54" y="123" fill="#94a3b8" font-size="10">Non-linear bar scale · Bright segment = FP8 KV</text>
+
+  <!-- Bars -->
+  <text x="54" y="149" fill="#f1f5f9" font-size="11.2" font-weight="600">MHA (64 KV heads · BF16): 240.0 GiB (257.7 GB)</text>
+  <rect x="54" y="157" width="300" height="22" rx="4" fill="#ef4444"/>
+
+  <text x="54" y="204" fill="#f1f5f9" font-size="11.2" font-weight="600">GQA-8: 30.0 GiB BF16 · 15.0 GiB FP8</text>
+  <rect x="54" y="212" width="120" height="22" rx="4" fill="#b45309"/>
+  <rect x="54" y="212" width="60" height="22" rx="4" fill="#fbbf24"/>
+  <text x="182" y="227" fill="#fde68a" font-size="10.2">BF16 (dark) / FP8 (bright)</text>
+
+  <text x="54" y="259" fill="#f1f5f9" font-size="11.2" font-weight="600">MLA (576 dim): 8.44 GiB BF16 · 4.22 GiB FP8</text>
+  <rect x="54" y="267" width="44" height="22" rx="4" fill="#15803d"/>
+  <rect x="54" y="267" width="22" height="22" rx="4" fill="#4ade80"/>
+  <text x="106" y="282" fill="#86efac" font-size="10.8">28.4×–56.9× smaller than MHA!</text>
+
+  <text x="54" y="314" fill="#f1f5f9" font-size="11.2" font-weight="600">Hybrid SSM (Mamba-2 / GDN) + Sparse KV</text>
+  <rect x="54" y="322" width="14" height="22" rx="4" fill="#38bdf8"/>
+  <text x="76" y="337" fill="#7dd3fc" font-size="10.8">O(1) FP32 recurrent state + minimal KV</text>
+
+  <rect x="54" y="364" width="302" height="102" rx="6" fill="#0f172a"/>
+  <text x="66" y="386" fill="#fde68a" font-size="11.5" font-weight="700">Kernel &amp; State Tradeoff:</text>
+  <text x="66" y="405" fill="#cbd5e1" font-size="10.5">• MLA needs absorbed decode kernels (d=576/512)</text>
+  <text x="66" y="423" fill="#cbd5e1" font-size="10.5">• SSM prefix reuse needs FP32 state snapshots</text>
+  <text x="66" y="441" fill="#cbd5e1" font-size="10.5">• NSA/DSA cuts 64k decode reads 11.6×</text>
+  <text x="66" y="457" fill="#94a3b8" font-size="9.8">Binary GiB (1 GiB = 2³⁰ B); 60 layers, d=128</text>
+
+  <!-- Column 2: Node Virtualization & Prefix -->
+  <rect x="392" y="82" width="336" height="404" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="410" y="106" fill="#c4b5fd" font-size="14" font-weight="700">2 · GPU Memory Virtualization &amp; Reuse</text>
+
+  <rect x="410" y="126" width="300" height="78" rx="8" fill="#0f172a" stroke="#64748b"/>
+  <text x="424" y="148" fill="#f8fafc" font-size="12.5" font-weight="700">PagedAttention (vLLM)</text>
+  <text x="424" y="167" fill="#cbd5e1" font-size="11">Software block tables (16/32/64 tok/block)</text>
+  <text x="424" y="185" fill="#94a3b8" font-size="10.5">Ref-counted CoW + APC · Kernels chase page_table</text>
+
+  <rect x="410" y="216" width="300" height="78" rx="8" fill="#0f172a" stroke="#64748b"/>
+  <text x="424" y="238" fill="#f8fafc" font-size="12.5" font-weight="700">vAttention (ASPLOS 2025)</text>
+  <text x="424" y="257" fill="#cbd5e1" font-size="11">CUDA VMM (cuMemCreate/Map) demand paging</text>
+  <text x="424" y="275" fill="#94a3b8" font-size="10.5">Virtually contiguous → unmodified FA2/FI kernels</text>
+
+  <rect x="410" y="306" width="300" height="76" rx="8" fill="#0f172a" stroke="#64748b"/>
+  <text x="424" y="328" fill="#f8fafc" font-size="12.5" font-weight="700">RadixAttention (SGLang)</text>
+  <text x="424" y="347" fill="#cbd5e1" font-size="11">Compressed prefix trie + LRU leaf eviction</text>
+  <text x="424" y="365" fill="#94a3b8" font-size="10.5">Cache-aware DFS scheduling for multi-turn trees</text>
+
+  <rect x="410" y="394" width="300" height="72" rx="8" fill="#312e81" stroke="#a78bfa"/>
+  <text x="424" y="416" fill="#ede9fe" font-size="12" font-weight="700">FlashInfer Composable BSR</text>
+  <text x="424" y="435" fill="#c4b5fd" font-size="10.5">Unifies paged + ragged + shared-prefix cascade</text>
+  <text x="424" y="452" fill="#c4b5fd" font-size="10.5">CPU plan() + CUDA-Graph-captured GPU run()</text>
+
+  <!-- Column 3: Disaggregated Cluster Transfer -->
+  <rect x="746" y="82" width="338" height="404" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="764" y="106" fill="#6ee7b7" font-size="14" font-weight="700">3 · Cluster KV Pools &amp; Disaggregation</text>
+
+  <rect x="764" y="126" width="302" height="58" rx="8" fill="#064e3b" stroke="#34d399"/>
+  <text x="915" y="149" fill="#ecfdf5" font-size="11.5" font-weight="700" text-anchor="middle">KV-Aware Router (llm-d EPP / Dynamo / Mooncake)</text>
+  <text x="915" y="168" fill="#a7f3d0" font-size="10.5" text-anchor="middle">Scores prefix hit + queue depth + TTFT/TBT SLOs</text>
+
+  <rect x="764" y="204" width="138" height="84" rx="8" fill="#0f172a" stroke="#60a5fa"/>
+  <text x="833" y="228" fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle">Prefill Pool (P)</text>
+  <text x="833" y="248" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Compute-bound</text>
+  <text x="833" y="264" fill="#cbd5e1" font-size="10.5" text-anchor="middle">FA4 / AITER-FA</text>
+  <text x="833" y="280" fill="#94a3b8" font-size="10" text-anchor="middle">Emits KV + SSM</text>
+
+  <rect x="928" y="204" width="138" height="84" rx="8" fill="#0f172a" stroke="#fbbf24"/>
+  <text x="997" y="228" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">Decode Pool (D)</text>
+  <text x="997" y="248" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Bandwidth-bound</text>
+  <text x="997" y="264" fill="#cbd5e1" font-size="10.5" text-anchor="middle">CUDA/HIP Graphs</text>
+  <text x="997" y="280" fill="#94a3b8" font-size="10" text-anchor="middle">Large Batch + MLA</text>
+
+  <line x1="902" y1="246" x2="923" y2="246" stroke="#34d399" stroke-width="2.5" marker-end="url(#kv-arrow)"/>
+
+  <rect x="764" y="306" width="302" height="72" rx="8" fill="#172554" stroke="#60a5fa"/>
+  <text x="778" y="328" fill="#eff6ff" font-size="11.5" font-weight="700">Async Transfer Engines (RDMA / NVLink / xGMI)</text>
+  <text x="778" y="347" fill="#bfdbfe" font-size="10.3">• NIXL v1.6.0 (NixlConnector · llm-d · Dynamo)</text>
+  <text x="778" y="364" fill="#bfdbfe" font-size="10.3">• Mooncake Messenger/TE · LMCache · MoriIO</text>
+
+  <rect x="764" y="394" width="302" height="72" rx="8" fill="#451a03" stroke="#f59e0b"/>
+  <text x="778" y="416" fill="#fef3c7" font-size="11.5" font-weight="700">Verified vLLM v0.35.0 ROCm Coupling:</text>
+  <text x="778" y="435" fill="#fde68a" font-size="10.3">KV connector skips ROCM_ATTN (rocm.py L532–535)</text>
+  <text x="778" y="452" fill="#fde68a" font-size="10.3">→ requires AITER (ROCM_AITER_FA / UNIFIED_ATTN)</text>
+</svg>

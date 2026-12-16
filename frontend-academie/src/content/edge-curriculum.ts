@@ -6,5 +6,20 @@ import * as loraDeep from "./lora-deep"
 import * as harnais from "./harnais"
 import * as runtimes from "./inference-runtimes"
 import * as selfSupervised from "./self-supervised"
+import * as kernelsHardware from "./kernels-hardware"
+import * as kernelsLlmOps from "./kernels-llm-ops"
+import * as kernelsSystemsPlatform from "./kernels-systems-platform"
 
-export const edgeModules = [engram, local, qualcomm, network, loraDeep, harnais, runtimes, selfSupervised]
+export const edgeModules = [
+  engram,
+  local,
+  qualcomm,
+  network,
+  loraDeep,
+  harnais,
+  runtimes,
+  selfSupervised,
+  kernelsHardware,
+  kernelsLlmOps,
+  kernelsSystemsPlatform,
+]

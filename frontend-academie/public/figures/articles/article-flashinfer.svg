@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="fi-t fi-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="fi-t">FlashInfer : formats KV composables BSR, ordonnancement plan/run et graphes CUDA</title>
+  <desc id="fi-d">Quatre zones décrivant la représentation unifiée BSR avec cascade de préfixes, le modèle Inspector-Executor plan/run compatible CUDA Graph, les gains ITL mesurés en Figure 7 et le rôle de FlashInfer v0.7.7.</desc>
+  <rect width="960" height="460" fill="#f8fafc" rx="12"/>
+  <text x="28" y="30" fill="#0f172a" font-size="17.5" font-weight="700">FlashInfer · Formats KV composables (BSR), plan/run et graphes CUDA (MLSys 2025)</text>
+
+  <!-- Panel 1: Composable BSR [2.08, 16.09, 30.00, 53.04] -->
+  <rect x="20" y="74" width="288" height="244" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="36" y="102" fill="#1d4ed8" font-size="14" font-weight="700">1 · Format unifié BSR (Fig. 2–3)</text>
+  <text x="36" y="126" fill="#334155" font-size="12">Une abstraction pour tout cache KV :</text>
+  <rect x="36" y="144" width="256" height="44" rx="6" fill="#dbeafe"/>
+  <text x="164" y="171" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">Pages KV + Ragged + Arbre Radix</text>
+  <rect x="36" y="200" width="256" height="52" rx="6" fill="#e0e7ff"/>
+  <text x="164" y="222" fill="#312e81" font-size="12" font-weight="700" text-anchor="middle">Cascade de préfixes partagés</text>
+  <text x="164" y="240" fill="#4338ca" font-size="11" text-anchor="middle">Préfixe calculé 1 fois en tuile dense</text>
+  <text x="36" y="294" fill="#475569" font-size="11.5">p. 4 · évite les relectures redondantes</text>
+
+  <!-- Panel 2: Plan / Run + CUDA Graph [33.96, 16.09, 32.08, 53.04] -->
+  <rect x="326" y="74" width="308" height="244" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="342" y="102" fill="#15803d" font-size="14" font-weight="700">2 · Inspector-Executor plan / run</text>
+  <rect x="342" y="126" width="276" height="54" rx="6" fill="#fef3c7"/>
+  <text x="480" y="149" fill="#78350f" font-size="12" font-weight="700" text-anchor="middle">CPU : attn.plan(seqlen_info)</text>
+  <text x="480" y="168" fill="#92400e" font-size="11" text-anchor="middle">Équilibre les longueurs inégales (Alg. 1, p. 7)</text>
+  <rect x="342" y="192" width="276" height="54" rx="6" fill="#bbf7d0"/>
+  <text x="480" y="215" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">GPU : g.replay() → attn.run()</text>
+  <text x="480" y="234" fill="#166534" font-size="11" text-anchor="middle">Capturé en CUDA Graph (Listing 1, p. 8)</text>
+  <text x="342" y="288" fill="#475569" font-size="11.5">Plan réutilisé à travers toutes les couches</text>
+
+  <!-- Panel 3: Measured SGLang Impact [67.92, 16.09, 30.00, 53.04] -->
+  <rect x="652" y="74" width="288" height="244" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="668" y="102" fill="#b45309" font-size="14" font-weight="700">3 · Gains ITL publiés (Fig. 7, p. 8)</text>
+  <text x="668" y="124" fill="#334155" font-size="11.2">SGLang v0.3.4 · 26,7–50,3 % (résumé : 29–69 %)</text>
+  <rect x="668" y="142" width="256" height="54" rx="6" fill="#fef3c7"/>
+  <text x="680" y="163" fill="#78350f" font-size="11.8" font-weight="700">Llama 3.1 8B (1×H100) ITL :</text>
+  <text x="680" y="182" fill="#92400e" font-size="10.6">ShareGPT : 29,6 → 21,7 ms · Var : 13,5 → 9,1 ms</text>
+  <rect x="668" y="206" width="256" height="54" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="680" y="227" fill="#14532d" font-size="11.8" font-weight="700">Llama 3.1 70B (4×H100) ITL :</text>
+  <text x="680" y="246" fill="#166534" font-size="11">ShareGPT : 48,3 → 24,0 ms (−50,3 %)</text>
+  <text x="668" y="292" fill="#475569" font-size="10.5">RoPE Streaming-LLM : −28 à −30 % ITL (Fig. 9)</text>
+
+  <!-- Panel 4: Bottom summary [2.08, 73.04, 95.83, 22.61] -->
+  <rect x="20" y="336" width="920" height="104" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="40" y="366" fill="#0f172a" font-size="14" font-weight="700">4 · Rôle dans l’atlas actuel (FlashInfer v0.7.7 · vLLM v0.35.0 &amp; SGLang v1.0.0)</text>
+  <text x="40" y="394" fill="#047857" font-size="12" font-weight="600">Backend prioritaire par défaut sur Blackwell SM100/SM103 dans vllm/platforms/cuda.py pour l’attention causale et MLA.</text>
+  <text x="40" y="420" fill="#334155" font-size="12">Écosystème CUDA uniquement : sur AMD MI355X (ROCm), le rôle analogue est assuré par AITER et Composable Kernel.</text>
+</svg>

@@ -4,7 +4,7 @@ This atlas documents eighteen model families on an 8×NVIDIA B300 reference node
 
 ## Retrieval map
 
-For AMD, start with the [MI355X model and recipe assessment](amd/inference/mi355x.md) and filter the configuration catalog on `hardware_platform == "amd-mi355x"`.
+For AMD, start with the [MI355X model and recipe assessment](amd/inference/mi355x.md), pair it with the [CUDA & ROCm kernel engineering handbook](kernels/README.md) for `gfx950` LDS/MFMA/AITER/dispatch mechanics, and filter the configuration catalog on `hardware_platform == "amd-mi355x"`.
 
 For a guided reading in French, open [Superstorm Académie](frontend-academie/README.md). Its figures, layer maps, worked examples and paper notes refer to the same evidence registry as the technical reports.
 
@@ -16,7 +16,7 @@ For a guided reading in French, open [Superstorm Académie](frontend-academie/RE
 | Model identity | [Model catalog](catalog/models.json), [family index](README.md#model-families) | Exact target/export/draft, architecture, revision and source IDs |
 | Model mechanisms | [Illustrated architectures for the fourteen December 9 models](reports/comparison.md#follow-one-more-token-through-two-models), then each family's `precision.md` and `serving.md` | Trace a query, identify its history or recurrent state, and distinguish the weights selected for its feed-forward computation. |
 | Cross-model analysis | [Comparison](reports/comparison.md), [memory accounting](reports/memory-math.md) | Component counts, cache/state scaling and placement assumptions |
-| GPU execution | [Precision and kernels](reports/precision-and-kernels.md), [attention and FA4](reports/attention-and-fa4.md) | Storage versus arithmetic precision, kernel dispatch and shape restrictions |
+| GPU execution | [Precision and kernels](reports/precision-and-kernels.md), [attention and FA4](reports/attention-and-fa4.md), [CUDA & ROCm kernel engineering handbook](kernels/README.md) | Storage versus arithmetic precision, SM103 vs CDNA4 microarchitecture, memory/TMA/LDS, compiler/DSL stack, GEMM/attention/MoE/SSM kernels, KV-cache systems, OpenShift/KServe/llm-d integration and profiling |
 | Routing and scheduling | [Follow one request to the GPU](frameworks/DECISION.md#from-the-service-endpoint-to-the-next-gpu-operation), [NVIDIA Dynamo](frameworks/dynamo/ARCHITECTURE.md) | Worker selection, per-iteration scheduling budgets, prefix reuse and the KV transfer required by a separate decode worker |
 | Runtime and platform | [vLLM](frameworks/vllm/SOURCE_REVIEW.md), [SGLang](frameworks/sglang/SOURCE_REVIEW.md), [KServe](frameworks/kserve/ARCHITECTURE.md) | Inspected implementation paths, version boundaries and integration requirements |
 | Optimization | [Workload analysis](reports/optimization.md), [engine comparison](frameworks/DECISION.md) | Bottleneck hypothesis, tradeoffs, rejection conditions and unresolved measurements |

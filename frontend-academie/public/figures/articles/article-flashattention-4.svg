@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="fa4-t fa4-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="fa4-t">FlashAttention-4 : co-conception Blackwell tcgen05, TMEM, EXP2 et CuTe-DSL</title>
+  <desc id="fa4-d">Quatre zones comparant le roofline asymétrique B200/B300, le pipeline TMEM 256 Kio avec émulation polynomiale EXP2, les gains de compilation CuTe-DSL du Tableau 4 et la différence SM100/SM103.</desc>
+  <rect width="960" height="460" fill="#f8fafc" rx="12"/>
+  <text x="28" y="30" fill="#0f172a" font-size="17.5" font-weight="700">FlashAttention-4 · Blackwell tcgen05, TMEM, goulot EXP2 et CuTe-DSL (2026)</text>
+
+  <!-- Panel 1: Asymmetric Roofline [2.08, 16.09, 30.00, 53.04] -->
+  <rect x="20" y="74" width="288" height="244" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="36" y="102" fill="#991b1b" font-size="14" font-weight="700">1 · Asymétrie Blackwell (Tab. 1)</text>
+  <text x="36" y="126" fill="#334155" font-size="12">Tuile 128 × 128 × 128 sur B200 :</text>
+  <rect x="36" y="144" width="256" height="36" rx="6" fill="#fee2e2"/>
+  <text x="48" y="167" fill="#7f1d1d" font-size="12" font-weight="700">MMA tcgen05 : 1 024 cycles</text>
+  <rect x="36" y="190" width="256" height="36" rx="6" fill="#fecaca"/>
+  <text x="48" y="213" fill="#7f1d1d" font-size="12" font-weight="700">Unité EXP2 (16/clk) : 1 024 cycles !</text>
+  <rect x="36" y="236" width="192" height="36" rx="6" fill="#dbeafe"/>
+  <text x="48" y="259" fill="#1e3a8a" font-size="12" font-weight="600">SMEM : 768 cycles</text>
+  <text x="36" y="298" fill="#0f766e" font-size="11.5" font-weight="700">B300 (SM103) : 32 EXP2/clk/SM (§2.2, p. 4)</text>
+
+  <!-- Panel 2: TMEM & Ping-Pong [33.96, 16.09, 32.08, 53.04] -->
+  <rect x="326" y="74" width="308" height="244" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="342" y="102" fill="#1d4ed8" font-size="14" font-weight="700">2 · Pipeline TMEM + High/Low Q</text>
+  <text x="342" y="126" fill="#334155" font-size="12">Accumulateurs sortis du banc RF</text>
+  <rect x="342" y="144" width="276" height="44" rx="6" fill="#dbeafe"/>
+  <text x="480" y="171" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">1 fil lance tcgen05.mma → 256 Kio TMEM</text>
+  <rect x="342" y="200" width="276" height="44" rx="6" fill="#dcfce7"/>
+  <text x="480" y="227" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">Alternance tuile Q Haute / tuile Q Basse</text>
+  <text x="342" y="272" fill="#475569" font-size="11.2">Sur B200 : émulation 2ˣ en FMA (Tab. 2, p. 8)</text>
+  <text x="342" y="292" fill="#475569" font-size="11.2">max 8,77e−5 vs arrondi BF16 3,90e−3 (≈44×)</text>
+
+  <!-- Panel 3: CuTe-DSL Compile Speed [67.92, 16.09, 30.00, 53.04] -->
+  <rect x="652" y="74" width="288" height="244" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="668" y="102" fill="#15803d" font-size="14" font-weight="700">3 · CuTe-DSL en Python (Tab. 4)</text>
+  <text x="668" y="126" fill="#334155" font-size="12">Compilation d’un noyau (§4, p. 14)</text>
+  <rect x="668" y="146" width="256" height="58" rx="6" fill="#dcfce7"/>
+  <text x="680" y="169" fill="#14532d" font-size="12" font-weight="700">Passe avant : 55 s → 2,5 s (22×)</text>
+  <text x="680" y="190" fill="#166534" font-size="11.2">Gabarits C++ FA3 vs CuTe-DSL FA4</text>
+  <rect x="668" y="216" width="256" height="58" rx="6" fill="#bbf7d0"/>
+  <text x="680" y="239" fill="#14532d" font-size="12" font-weight="700">Passe arrière : 45 s → 1,4 s (32×)</text>
+  <text x="680" y="260" fill="#166534" font-size="11.2">Permet FlexAttention / bloc-sparse JIT</text>
+  <text x="668" y="298" fill="#475569" font-size="11">Requiert un cache JIT monté en production</text>
+
+  <!-- Panel 4: Bottom summary [2.08, 73.04, 95.83, 22.61] -->
+  <rect x="20" y="336" width="920" height="104" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="40" y="366" fill="#0f172a" font-size="14" font-weight="700">4 · Point clé pour l’atlas B300 (SM103 vs B200 SM100 · Figs. 4–6, pp. 15–16)</text>
+  <text x="40" y="394" fill="#047857" font-size="11.8" font-weight="600">L’article mesure B200 (16 EXP2/clk) et note B300 = 32 EXP2/clk/SM (§2.2 p. 4) ; le code amont FA4 [FP8A-FA4-SM100] désactive l’émulation sur SM103.</text>
+  <text x="40" y="420" fill="#334155" font-size="12">Une mesure B200 ne se transpose donc pas automatiquement à B300 : toujours vérifier le noyau et les compteurs sur SM103.</text>
+</svg>

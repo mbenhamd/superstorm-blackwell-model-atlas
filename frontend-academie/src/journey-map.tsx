@@ -396,6 +396,102 @@ const maps: Record<string, MapDefinition> = {
       },
     ],
   },
+  "ingenierie-noyaux-cuda-rocm": {
+    eyebrow: "Du silicium au compteur matériel",
+    title: "Construire et vérifier un noyau CUDA ou ROCm",
+    intro:
+      "Chaque étape relie l’exécution matérielle (Blackwell SM103 vs CDNA4 gfx950), la mémoire locale sans conflit, la compilation cible et la mesure SOL.",
+    stops: [
+      {
+        lesson: "architecture-sm-cu",
+        kicker: "silicium",
+        title: "SM vs CU",
+        detail: "Warp-32 · Wave-64",
+        output: "TMEM 256 Kio / LDS 160 Kio",
+        section: "atelier",
+      },
+      {
+        lesson: "memoire-partagee-lds",
+        kicker: "banques",
+        title: "Swizzle XOR",
+        detail: "phys = c ^ r",
+        output: "0 conflit (32 / 64 banques)",
+        section: "laboratoire",
+      },
+      {
+        lesson: "chaine-compilation-ptx-amdgcn",
+        kicker: "compilation",
+        title: "PTX · AMDGCN",
+        detail: "sm_103a · gfx950",
+        output: "cubin / HSACO ciblé",
+        section: "atelier",
+      },
+      {
+        lesson: "gemm-specialisation-warps",
+        kicker: "calcul",
+        title: "GEMM & Roofline",
+        detail: "tcgen05 · MFMA",
+        output: "M* ≈ 335–475 tokens",
+        section: "laboratoire",
+      },
+      {
+        lesson: "profilage-nsight-rocprof",
+        kicker: "mesure",
+        title: "nsys · rocprofv3",
+        detail: "SOL% · stalls",
+        output: "goulot vérifié",
+        section: "laboratoire",
+      },
+    ],
+  },
+  "architectures-kv-et-service-distribue": {
+    eyebrow: "De l’algèbre du modèle au cluster OpenShift",
+    title: "Maîtriser le cache KV et le service distribué",
+    intro:
+      "Du vecteur latent MLA et de l’état récurrent O(1) jusqu’au routage llm-d EPP, aux transferts NIXL RDMA et au contrôle KServe sur OpenShift.",
+    stops: [
+      {
+        lesson: "attention-decode-splitkv-mla",
+        kicker: "compression",
+        title: "MLA & Split-KV",
+        detail: "576 vs 32 768",
+        output: "−98,2 % par couche",
+        section: "laboratoire",
+      },
+      {
+        lesson: "noyaux-ssm-etat-recurrent",
+        kicker: "hybrides",
+        title: "Mamba-2 / GDN",
+        detail: "état FP32 O(1)",
+        output: "instantanés préfixes",
+        section: "atelier",
+      },
+      {
+        lesson: "noyaux-collectifs-chevauchement",
+        kicker: "collectifs",
+        title: "NVLS · xGMI · EP",
+        detail: "DeepEP · TBO",
+        output: "latence masquée",
+        section: "atelier",
+      },
+      {
+        lesson: "llm-d",
+        kicker: "désagrégation",
+        title: "llm-d EPP + NIXL",
+        detail: "pools P / D",
+        output: "transfert RDMA KV",
+        section: "laboratoire",
+      },
+      {
+        lesson: "openshift-noyaux-gpu",
+        kicker: "plateforme",
+        title: "OpenShift & KServe",
+        detail: "SCC · /dev/shm · JIT",
+        output: "dispatch vérifié",
+        section: "atelier",
+      },
+    ],
+  },
 }
 
 function stopHref(stop: MapStop) {
@@ -763,7 +859,7 @@ function MiniDiagram({ journey, index }: { journey: string; index: number }) {
       </svg>
     )
   }
-  if (journey === "moteurs-et-dynamo") {
+  if (journey === "moteurs-et-dynamo" || journey === "architectures-kv-et-service-distribue") {
     if (index === 0)
       return (
         <svg viewBox="0 0 150 58" aria-hidden="true">

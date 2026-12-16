@@ -10,6 +10,8 @@ Two illustrated French learning paths cover self-supervised vision (MAE, DINOv2 
 
 The Academy also covers learned Engram tables, GGUF inference with llama.cpp, Qualcomm NPU graph execution with QNN, and inter-node transfers using NVIDIA InfiniBand and GPUDirect RDMA. [French lesson guide](frontend-academie/README.md#explorer-les-tables-les-moteurs-locaux-et-les-interconnexions).
 
+The **December 13, 2026** GPU systems & kernel engineering expansion adds a 15-page [CUDA & ROCm kernel handbook](kernels/README.md) (Blackwell `SM103` vs AMD CDNA4 `gfx950`, memory/TMA/LDS, PTX/AMDGCN, GEMM/FA4/MLA/NSA/MoE/SSM, KV-cache systems, OpenShift/KServe/`llm-d` dispatch, and profiling) paired with two French Academy paths (`Ingénierie des noyaux CUDA & ROCm` and `Architectures KV & service distribué`), six annotated paper dossiers (FA3, FA4, DeepSeek-V2 MLA, Mamba-2 SSD, Mooncake, FlashInfer), and two interactive kernel/roofline laboratories. [French kernel & KV guide](frontend-academie/README.md#noyaux-gpu-cuda-rocm-et-cache-kv).
+
 The chapter “Notions du manuscrit” connects structured detection, experimental comparisons, federated optimization and confidentiality. Its lessons give the physical page and Typst passage in the November 12 thesis alongside public references and worked examples.
 
 **Infrastructure requirement: KServe is mandatory.** All deployment guidance assumes the existing KServe platform, with vLLM or SGLang providing inference.
@@ -33,6 +35,7 @@ Choose the [workload and quality comparison](reports/optimization.md#nvfp4-compa
 | Architecture | [Follow the next token through seven pairs of models](reports/comparison.md#follow-one-more-token-through-two-models). Each linked report includes an annotated diagram and a worked example. |
 | Memory | [Weights, KV, recurrent state and workspaces](reports/memory-math.md) |
 | Quantization | [NVFP4, MXFP4, FP8 and actual kernel execution](reports/precision-and-kernels.md) |
+| GPU Kernels & Systems (CUDA + ROCm) | [15-page deep-dive kernel engineering handbook](kernels/README.md): Blackwell SM103 vs CDNA4 `gfx950`, memory/TMA/LDS, PTX/AMDGCN, GEMM/FA4/MLA/NSA/MoE/SSM, KV-cache systems, OpenShift/KServe/llm-d dispatch and profiling |
 | Attention | [FlashAttention, FA4, FP8 arithmetic, paging and model-specific sparsity](reports/attention-and-fa4.md) |
 | Engines | [vLLM](frameworks/vllm/SOURCE_REVIEW.md), [SGLang](frameworks/sglang/SOURCE_REVIEW.md), [selection tradeoffs](frameworks/DECISION.md) |
 | Request routing and execution | [Trace a request from endpoint to GPU](frameworks/DECISION.md#from-the-service-endpoint-to-the-next-gpu-operation), [NVIDIA Dynamo routing and KV transfer](frameworks/dynamo/ARCHITECTURE.md) |

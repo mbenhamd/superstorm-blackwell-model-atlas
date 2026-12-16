@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="m2-t m2-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="m2-t">Mamba-2 SSD : dualité espace d’états et attention linéaire par blocs sur Tensor Cores</title>
+  <desc id="m2-d">Quatre zones expliquant la dualité SSM/attention linéaire, l’algorithme SSD par blocs sur Tensor Cores, les hybrides Mamba-2 plus Attention du Tableau 3 page 31, et les performances matérielles section 9.3 page 31.</desc>
+  <rect width="960" height="460" fill="#f8fafc" rx="12"/>
+  <text x="28" y="30" fill="#0f172a" font-size="17.5" font-weight="700">Mamba-2 · Structured State Space Duality (SSD) : matrices en prefill, O(1) en décodage</text>
+
+  <!-- Panel 1: Duality [2.08, 16.09, 30.00, 53.04] -->
+  <rect x="20" y="74" width="288" height="244" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="36" y="102" fill="#1d4ed8" font-size="14" font-weight="700">1 · Dualité SSM ↔ Attention</text>
+  <rect x="36" y="126" width="256" height="58" rx="6" fill="#dbeafe"/>
+  <text x="164" y="150" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">Forme récurrente (décodage)</text>
+  <text x="164" y="170" fill="#1e40af" font-size="12" text-anchor="middle">h_t = a_t·h_(t−1) + B_t·x_t · O(1)</text>
+  <rect x="36" y="200" width="256" height="58" rx="6" fill="#e0e7ff"/>
+  <text x="164" y="224" fill="#312e81" font-size="12" font-weight="700" text-anchor="middle">Forme matricielle (masquée)</text>
+  <text x="164" y="244" fill="#3730a3" font-size="12" text-anchor="middle">M = L_decay ⊙ (C · Bᵀ) · 1-SS</text>
+  <text x="36" y="294" fill="#475569" font-size="11.5">Contrainte clé : A_t = a_t·I scalaire</text>
+
+  <!-- Panel 2: Chunkwise SSD [33.96, 16.09, 32.08, 53.04] -->
+  <rect x="326" y="74" width="308" height="244" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="342" y="102" fill="#15803d" font-size="14" font-weight="700">2 · Algorithme SSD par blocs (p. 22)</text>
+  <rect x="342" y="126" width="276" height="44" rx="6" fill="#dcfce7"/>
+  <text x="480" y="153" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">Blocs diagonaux : BMM Tensor Cores</text>
+  <rect x="342" y="180" width="276" height="44" rx="6" fill="#fef3c7"/>
+  <text x="480" y="207" fill="#78350f" font-size="12" font-weight="700" text-anchor="middle">États inter-blocs : scan court T/Q</text>
+  <rect x="342" y="234" width="276" height="44" rx="6" fill="#bbf7d0"/>
+  <text x="480" y="261" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">Hors-diagonale : BMM(T/Q, Q, P, N)</text>
+  <text x="342" y="300" fill="#15803d" font-size="11.2" font-weight="700">Par tête (N=P=Q) : O(TN²) FLOPs · O(TN) mém.</text>
+
+  <!-- Panel 3: Hybrid Architecture [67.92, 16.09, 30.00, 53.04] -->
+  <rect x="652" y="74" width="288" height="244" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="668" y="102" fill="#b45309" font-size="14" font-weight="700">3 · Hybrides SSD + Attention</text>
+  <text x="668" y="126" fill="#334155" font-size="12">Tableau 3 (2,7B · 300B tok Pile, p. 31)</text>
+  <rect x="668" y="144" width="256" height="36" rx="6" fill="#fef3c7"/>
+  <text x="680" y="167" fill="#78350f" font-size="12">Transformer++ : ppl 6,13 · moy 60,2</text>
+  <rect x="668" y="188" width="256" height="36" rx="6" fill="#fde68a"/>
+  <text x="680" y="211" fill="#78350f" font-size="12">Mamba-2 pur : ppl 6,09 · moy 60,2</text>
+  <rect x="668" y="232" width="256" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="680" y="257" fill="#14532d" font-size="12" font-weight="700">Mamba-2 + 6 Attn : ppl 5,95 · 61,0</text>
+  <text x="668" y="298" fill="#475569" font-size="11">Base des hybrides Nemotron 3 &amp; Qwen</text>
+
+  <!-- Panel 4: Bottom summary [2.08, 73.04, 95.83, 22.61] -->
+  <rect x="20" y="336" width="920" height="104" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="40" y="366" fill="#0f172a" font-size="14" font-weight="700">4 · Vitesse matérielle (§9.3, p. 31) et contraintes système</text>
+  <text x="40" y="394" fill="#047857" font-size="12" font-weight="600">SSD est 2–8× plus rapide que le scan Mamba-1 (4 BMM sur 3 étapes Tensor Cores) et dépasse FA2 dès T = 2 048 tokens.</text>
+  <text x="40" y="420" fill="#334155" font-size="12">En service KServe : l’état récurrent reste en FP32 et exige des instantanés dédiés pour le cache de préfixes ou le décodage spéculatif.</text>
+</svg>

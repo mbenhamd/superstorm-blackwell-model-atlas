@@ -68,7 +68,9 @@
 .journey-map-board-icr-openshift,
 .journey-map-board-moteurs-et-dynamo,
 .journey-map-board-du-modele-au-kernel,
-.journey-map-board-inference-onnx {
+.journey-map-board-inference-onnx,
+.journey-map-board-ingenierie-noyaux-cuda-rocm,
+.journey-map-board-architectures-kv-et-service-distribue {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .journey-map-stop {

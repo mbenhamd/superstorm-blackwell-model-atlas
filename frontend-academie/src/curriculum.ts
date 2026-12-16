@@ -16,6 +16,7 @@ import { runtimeModules } from "./content/runtime-curriculum"
 import { paper as engramPaper } from "./readings/engram"
 import { paper as freehandPaper } from "./readings/freehand"
 import { papers as selfSupervisedPapers } from "./readings/self-supervised"
+import { papers as kernelKvPapers } from "./readings/kernels-kv"
 
 export const chapters: { id: Chapter; title: string; description: string }[] = [
   {
@@ -90,7 +91,7 @@ export const lessons: Lesson[] = allLessons.map(lesson => {
   const citation: Citation = { id: manuscriptSource, page: passage.page, at: passage.heading + " · `" + passage.file + "`" }
   return { ...lesson, sources: [...lesson.sources, citation] }
 })
-export const papers: Paper[] = [...modules.flatMap((domain) => domain.papers), engramPaper, freehandPaper, ...selfSupervisedPapers]
+export const papers: Paper[] = [...modules.flatMap((domain) => domain.papers), engramPaper, freehandPaper, ...selfSupervisedPapers, ...kernelKvPapers]
 
 export const journeys = [
   {
@@ -181,5 +182,44 @@ export const journeys = [
     description: "Suivre les données d’une couche dans les blocs CUDA, calculer les octets d’une fusion et lire la trace du noyau effectivement exécuté.",
     lessons: ["noyau-gpu", "hierarchie-cuda", "gemm", "gemm-quantifie", "fusion-noyaux",
       "compilation-pytorch-triton", "backend-attention", "cuda-graph", "profilage-gpu"],
+  },
+  {
+    id: "ingenierie-noyaux-cuda-rocm",
+    title: "Ingénierie des noyaux GPU : NVIDIA Blackwell et AMD ROCm",
+    description: "Comparer SM103 et CDNA4 (gfx950), éliminer les conflits de banques et le spilling, maîtriser TMA/LDS, AITER/CUTLASS, GEMM, MLA, MoE, megakernels et profilage ncu/rocprof.",
+    lessons: [
+      "architecture-sm-cu",
+      "warp-vs-wavefront",
+      "memoire-partagee-lds",
+      "registres-occupation-spill",
+      "transferts-asynchrones-tma",
+      "chaine-compilation-ptx-amdgcn",
+      "pile-rocm-hip-aiter-ck",
+      "gemm-specialisation-warps",
+      "attention-decode-splitkv-mla",
+      "noyaux-moe-groupes",
+      "megakernels-noyaux-persistants",
+      "noyaux-ssm-etat-recurrent",
+      "noyaux-collectifs-chevauchement",
+      "profilage-nsight-rocprof",
+    ],
+  },
+  {
+    id: "architectures-kv-et-service-distribue",
+    title: "Cache KV, architectures hybrides et service OpenShift / KServe / llm-d",
+    description: "Relier compression MLA et états Mamba-2/GDN aux noyaux Split-KV/FlashInfer, aux collectives RDMA et au déploiement KServe + llm-d sur OpenShift.",
+    lessons: [
+      "taille-cache-kv",
+      "mla",
+      "attention-decode-splitkv-mla",
+      "noyaux-ssm-etat-recurrent",
+      "cache-pagine",
+      "desagregation-pd",
+      "rdma-gpudirect",
+      "noyaux-collectifs-chevauchement",
+      "llm-d",
+      "openshift-noyaux-gpu",
+      "kserve",
+    ],
   },
 ]
