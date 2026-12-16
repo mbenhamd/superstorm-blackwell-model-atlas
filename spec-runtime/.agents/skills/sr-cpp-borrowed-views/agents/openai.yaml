@@ -1,0 +1,4 @@
+interface:
+  display_name: "spec-runtime · C++ Borrowed Views"
+  short_description: "Trace spans, references and views through moves and queues"
+  default_prompt: "Use $sr-cpp-borrowed-views to trace these queued views through relocation and make their lifetimes explicit."

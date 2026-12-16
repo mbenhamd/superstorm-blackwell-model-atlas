@@ -1,0 +1,43 @@
+[Design](../../architecture/concepts.md) · [Issue protocol](../lib/replica/issue-protocol.md) · [Collective order](../lib/rank/ordering.md) · [Counts](../../bench/evidence/rank-modes.csv)
+
+# When data-parallel workers share experts
+
+A data-parallel attention shard can own an independent queue even when the experts it calls span all eight ranks. In that case its local queue is the wrong unit of issue authority. An empty queue may still own the busiest expert. Use one order for coupled work and keep unrelated replicas independent.
+
+## A schedule that deadlocks
+
+Take four attention groups of two tensor-parallel ranks. One expert group spans all eight. Let groups 0 and 1 choose a split with two dispatches and two combines. Let groups 2 and 3 choose a single dispatch and combine. Even if their first operations happen to agree, half the ranks can leave while others await a second dispatch. A per-rank fallback from a missing graph to an eager kernel with a different communication trace has the same defect. A second possible error is subtler. Two equal-byte sends arrive in legal order but carry the other microbatch's rows. A transport success flag alone cannot catch this.
+
+For the first single-node design, form components by joining rank sets with overlapping ordered communicators or shared ordering dependencies. Within a component, one existing coordinator owns the ordered issue ledger. Keep per-shard queues and committed request state partitioned under that owner. For separate service processes, require an equivalent elected sequencer, fencing and a tested recovery protocol before enabling shared experts. Do not introduce a fleet-wide barrier. Start with one owner on the node for the coupled example.
+
+| Phase | Message or obligation | Failure action |
+| --- | --- | --- |
+| Offer | Local ordered row identities, valid counts, verification widths, empty-rank participation, graph candidates and capacity. Include epoch and snapshot version. | Reject old offers. One rank's clock cannot remove a request from a sealed collective. |
+| Solve | Choose compatible partitions, a global operation order and the projection for every rank. Bind communicator incarnation, peer map, operation, type, reduction, chunk, send/receive rule, offsets, valid bounds and any allowed dynamic counts protocol. | No common schedule means reprice an alternative before issue. Include capacity for count exchange and scratch. |
+| Prepare | Each rank proves its own pack, local digest, dependency edges and leases under the group digest. Validate row and origin lane provenance, pack rules and bounds for any choices made later on device. | Abort all contacted ranks and wait for release proofs on refusal. Replan with a fresh issue number. |
+| Authorize | Record potential launch before the first ticket. Run only the signed-off projection. Dynamic routing must fit a bounded count handshake, even when a peer receives zero. | After possible launch, suppress affected output on failure. Coordinate failure and quarantine uncertain resources. No local retry. |
+| Reconcile | Compare dispatch/combine counts per peer and restore the original token and top-k lane. Account for the shared expert once. Validate results and sequence order before commit. | A missing or duplicate contribution invalidates the result. Last-use receipts remain independent of successful output. |
+
+**Implementation detail.** For variable routing counts, require a bounded matrix D with Dᵢⱼ sent from i to j and exactly Dᵢⱼ received at j from i. Define counts in rows, encoding and bytes per row including metadata and scale storage. Once device routing has produced real assignments, validate the expert, source, top-k lane and routing-weight association and check sums with bounded arithmetic before the payload access. These assignments can depend on the current forward and are generally unknown at prepare time. A control exchange of counts is itself ordered work. A preauthorized fallback for overflow needs a common branch decision and reserved resources. The simplest first plan is to make the maximum representable or decline it. Empty computation never grants permission to skip an agreed exchange.
+
+## A concrete competing policy
+
+In [vLLM 0.35's single-node setup](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/docs/serving/expert_parallel_deployment.md#L69-L83), EP size is TP × DP. This is a property of that placement. It says nothing about whether replication or a different placement wins for a particular model. The [DBO design](https://docs.vllm.ai/en/v0.35.0/design/dbo/) describes the overlap technique. Inspect which runner and backend actually executed.
+
+The [MRV2 coordination path](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/worker/gpu/dp_utils.py#L121-L179) tests all votes, uses the smallest live count for thresholds and the maximum for joint sizing. Suppose all ranks pass the threshold, the smallest count is 96 and the captured descriptor pads to 256. Since 2 × 96 < 256 the graph descriptor is discarded. The replacement can **still be microbatched**. A trace recording only “DBO on” loses this distinction. Test 127, 128 and 129 against 256 for the strict inequality, controlling the threshold separately. The [slice builder](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/worker/gpu/ubatch_utils.py#L57-L86) can split uniform verification on request boundaries and represent padding with zero live query tokens. [Single-DP handling](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/worker/gpu/ubatch_utils.py#L610-L632) also depends on the schedule. The [other worker path](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/v1/worker/dp_utils.py#L79-L96) checks for an empty last microbatch differently. Record runner and exact shape.
+
+On MI355X, [the integration's version table](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/docs/serving/expert_parallel_deployment.md#L119-L159) describes conditions that can select MoRI EPv1 despite EPv2 being available on the architecture. These include the MoRI build, model dtype, per-tensor FP8 activations and the AITER MegaMoE option. Verify [MoRI's own interface](https://rocm.github.io/mori/MORI-EP-GUIDE.html) and the effective path in the image. Keep the proposed Petit pairing and GLM-5.2 TPOT gain unqualified until matching runs exist. A device family cannot establish a legal combination of transport, packing, expert kernel and capture.
+
+## Finite agreement check
+
+Take three **synthetic mutually incompatible communication schedules** A, B and C, illustrated by an eager schedule, a captured single batch and a captured double batch with different traces. Every rank offers one of {A}, {A,B}, {A,C} or {A,B,C}. Give all the same artificial preference C then B then A. Intersect offers before taking the best choice. Real local kernels can differ when their projections are compatible.
+
+| Best common schedule | Assignments | Local choices agree | Local choices conflict |
+| --- | ---: | ---: | ---: |
+| A | 65,025 | 1 | 65,024 |
+| B | 255 | 1 | 254 |
+| C | 256 | 256 | 0 |
+
+All 4⁸ = 65,536 ordered assignments were enumerated. [Six bins](../../bench/evidence/rank-modes.csv) distinguish one, two or three distinct local winners. Cross-check C by counting the two C-containing offers per rank, giving 2⁸. B likewise has 2⁸ combinations minus the all-ABC case. For local unanimity each of A and B has just one choice per rank, while C has two. Thus 65,278 assignments disagree under an independent greedy choice. This is a counterexample generator with no probability attached. Add two negative cases outside these assumptions. A B-only rank and a C-only rank have no common solution. Equal schedule labels with inconsistent peer counts also fail.
+
+**Performance experiment.** On each homogeneous node test TP with replicated state wherever it fits, DP attention plus EP without overlap, then the same mapping with eager and captured overlap. Hold artifact, numerical policy, arrivals, expert trace for isolated replay, topology and output quality constant. Log replicated bytes, useful versus padded rows, peer imbalance, communication on the critical path, host agreement time, graph residency, p95 and p99 gaps and [correct useful output](../../bench/moe-study.md). Include idle ranks, highly skewed requests, simultaneous long prefill and short decode, and the loss of one graph. Keep overlap only when total service improves at the same gates. An infeasible layout is a capacity finding.

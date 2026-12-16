@@ -12,6 +12,8 @@ The Academy also covers learned Engram tables, GGUF inference with llama.cpp, Qu
 
 The **December 13, 2026** GPU systems & kernel engineering expansion adds a 15-page [CUDA & ROCm kernel handbook](kernels/README.md) (Blackwell `SM103` vs AMD CDNA4 `gfx950`, memory/TMA/LDS, PTX/AMDGCN, GEMM/FA4/MLA/NSA/MoE/SSM, KV-cache systems, OpenShift/KServe/`llm-d` dispatch, and profiling) paired with two French Academy paths (`Ingénierie des noyaux CUDA & ROCm` and `Architectures KV & service distribué`), six annotated paper dossiers (FA3, FA4, DeepSeek-V2 MLA, Mamba-2 SSD, Mooncake, FlashInfer), and two interactive kernel/roofline laboratories. [French kernel & KV guide](frontend-academie/README.md#noyaux-gpu-cuda-rocm-et-cache-kv).
 
+The **December 16, 2026** formal inference runtime design ([Sillage · `spec-runtime`](spec-runtime/README.md)) adds C++23 worker contracts, Lean 4.24.0 verified invariants (109 locked theorems plus candidate hybrid-restore and ABI-interop proofs in [`spec-runtime/tests/hybrid_formal/`](spec-runtime/tests/hybrid_formal/README.md)), Premix / SGLang 1.0.0 / vLLM 0.35.0 hybrid-cache comparisons, primary-source deep research audits ([`deep-research-2026.md`](spec-runtime/research/frontier/deep-research-2026.md)), vLLM/SGLang CI & agentic safeguards ([`ci-agentic-safeguards.md`](spec-runtime/research/engines/ci-agentic-safeguards.md)), and formal C++23 checker blueprints ([`formal-checkers.md`](spec-runtime/runtime/engineering/cpp/formal-checkers.md)).
+
 The chapter “Notions du manuscrit” connects structured detection, experimental comparisons, federated optimization and confidentiality. Its lessons give the physical page and Typst passage in the November 12 thesis alongside public references and worked examples.
 
 **Infrastructure requirement: KServe is mandatory.** All deployment guidance assumes the existing KServe platform, with vLLM or SGLang providing inference.
@@ -36,6 +38,7 @@ Choose the [workload and quality comparison](reports/optimization.md#nvfp4-compa
 | Memory | [Weights, KV, recurrent state and workspaces](reports/memory-math.md) |
 | Quantization | [NVFP4, MXFP4, FP8 and actual kernel execution](reports/precision-and-kernels.md) |
 | GPU Kernels & Systems (CUDA + ROCm) | [15-page deep-dive kernel engineering handbook](kernels/README.md): Blackwell SM103 vs CDNA4 `gfx950`, memory/TMA/LDS, PTX/AMDGCN, GEMM/FA4/MLA/NSA/MoE/SSM, KV-cache systems, OpenShift/KServe/llm-d dispatch and profiling |
+| Formal Runtime Design (`spec-runtime`) | [Sillage C++23 & Lean 4.24.0 worker specification](spec-runtime/README.md): formal KV-cache/retirement/speculation/MoE/CTC proofs, hybrid restore checks, C11/C++23 ABI interop, vLLM/SGLang CI & agentic safeguards and formal checkers |
 | Attention | [FlashAttention, FA4, FP8 arithmetic, paging and model-specific sparsity](reports/attention-and-fa4.md) |
 | Engines | [vLLM](frameworks/vllm/SOURCE_REVIEW.md), [SGLang](frameworks/sglang/SOURCE_REVIEW.md), [selection tradeoffs](frameworks/DECISION.md) |
 | Request routing and execution | [Trace a request from endpoint to GPU](frameworks/DECISION.md#from-the-service-endpoint-to-the-next-gpu-operation), [NVIDIA Dynamo routing and KV transfer](frameworks/dynamo/ARCHITECTURE.md) |

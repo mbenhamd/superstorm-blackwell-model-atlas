@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sillage — Quelle conversation peut reprendre ?</title>
+<style>
+:root{color-scheme:light;--ink:#071e2b;--green:#00675e;--red:#af3a1c;--paper:#f7f6f1;--line:#c8cec9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.45 system-ui,sans-serif;letter-spacing:-.02em}
+main{width:min(1200px,91vw);margin:auto}header,footer,.facts,.views{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header{padding:1.55em 0;border-bottom:1px solid var(--ink)}header strong{font-size:1.55em;letter-spacing:-.055em}
+header span,.eyebrow,dt{font-size:.77rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650}
+h1{font-size:clamp(2.2rem,4.4vw,4.25rem);max-width:19em;line-height:1.03;letter-spacing:-.06em;margin:.56em 0 .24em}
+p{margin:.5em 0;max-width:53em}.intro{font-size:clamp(1rem,1.45vw,1.31rem);color:#354e58}
+.views{justify-content:flex-start;border-bottom:1px solid var(--line);margin:1.4em 0 0;gap:clamp(.65em,2.7vw,2.8em)}
+button{font:inherit;font-weight:600;letter-spacing:-.02em;appearance:none;color:#405864;padding:.7em 0;border:0;border-bottom:4px solid transparent;cursor:pointer;background:transparent}
+button[aria-pressed=true]{color:var(--ink);border-color:#e75529}button:focus-visible,a:focus-visible{outline:3px solid #ed5924;outline-offset:4px}
+.exhibit{display:grid;grid-template-columns:1.85fr 1fr;gap:4%;padding:1.3em 0 1.65em;align-items:center;border-bottom:1px solid var(--ink)}
+figure{margin:0}svg{width:100%;display:block;overflow:visible}svg text{font:600 19px system-ui;letter-spacing:-.02em}
+.link{fill:none;stroke:#879499;stroke-width:2}.box{fill:var(--ink)}.object text{fill:white}.object[data-off=true] .box{stroke:#ad351c;stroke-width:2;stroke-dasharray:6 4;fill:#fff2ec}.object[data-off=true] text{fill:var(--red)}
+.strike{display:none;stroke:var(--red);stroke-width:3}.object[data-off=true] .strike{display:block}
+#shared rect{fill:#dfebe9;stroke:#8da7a4;stroke-width:1}#shared text{fill:#134b47}#shared[data-off=true] rect{stroke:var(--red);stroke-width:2}
+#shared[data-off=true] text{fill:var(--red)}text.sub{font-size:15px;font-weight:480}
+.end{font-size:21px;font-weight:700;fill:var(--green)}.end.lost{fill:var(--red)}
+figcaption{font-size:.95rem;color:#425962;max-width:40em}aside{padding-left:1.4em;border-left:1px solid var(--line)}
+#score{font-weight:620;font-size:clamp(4.5rem,9vw,8rem);line-height:1;letter-spacing:-.07em;margin:.05em 0}
+#score.refused{font-size:clamp(2.4rem,4.4vw,3.8rem);margin:.3em 0}#unit{font-size:1.38rem;line-height:1.1;font-weight:640}
+#why{font-size:1.02rem;line-height:1.48;padding-top:.45rem}.facts{align-items:flex-start;display:grid;grid-template-columns:repeat(3,1fr);gap:3em;margin:1.5em 0}
+dl{margin:0}dd{margin:.5em 0 0;color:#334e57;font-size:.96rem}footer{padding:1.45em 0;font-size:.9rem;border-top:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:.2em}#objects{font-size:.89rem;min-height:1.5em;margin:.9em 0 0;color:#485962}
+@media(max-width:850px){.exhibit{grid-template-columns:1fr;gap:1.6em}.facts{grid-template-columns:1fr;gap:1.1em}aside{padding-left:0;border:0}header{font-size:.94rem}
+.views{font-size:.91rem;display:grid;grid-template-columns:1fr 1fr;gap:.2em .75em}button{text-align:left}#score{font-size:4rem}main{width:92vw}}
+@media(max-width:520px){header span{font-size:.65rem}.intro{line-height:1.4}svg{font-size:19px}.exhibit{gap:.65em;padding-top:.25em}figcaption{font-size:.87rem}footer{display:grid}#objects{min-height:2.9em}}
+@media print{.views button:not([aria-pressed=true]){display:none}header{padding-top:0}body{font-size:12pt}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><strong>Sillage</strong><span>Cache hybride &nbsp; / &nbsp; Exemple vérifié dans Lean</span></header>
+<h1>Quelle conversation peut reprendre&nbsp;?</h1>
+<p class="intro">Deux demandes attendent. Chacune peut reprendre après quatre tokens si elle garde sa page de cache et sa sauvegarde. Il faut libérer cinq octets dans le premier espace mémoire.</p>
+<nav class="views" aria-label="Cas du modèle">
+<button type="button" aria-pressed="true" data-choice="mixed">Retraits croisés</button>
+<button type="button" aria-pressed="false" data-choice="same">Retraits sur A</button>
+<button type="button" aria-pressed="false" data-choice="protected">Page protégée</button>
+<button type="button" aria-pressed="false" data-choice="nocold">Texte A indisponible</button>
+</nav>
+<div id="objects"></div>
+<div class="exhibit">
+<figure>
+<svg viewBox="0 0 690 318" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">Les dépendances des deux reprises</title>
+<desc id="chartDesc">Chaque branche a besoin de la page commune et de deux objets privés.</desc>
+<path class="link" d="M151 157 H167 Q184 157 184 140 V87 Q184 65 206 65 H550 M167 157 Q184 157 184 174 V228 Q184 250 206 250 H550"/>
+<g id="shared" class="object"><rect x="1" y="106" width="153" height="102" rx="3"/><text x="77" y="139" text-anchor="middle">Page KV</text><text x="77" y="162" text-anchor="middle">commune</text><text class="sub" x="77" y="187" text-anchor="middle">8 o · protégée</text></g>
+<g id="sA" class="object" transform="translate(205 27)"><rect class="box" width="164" height="76" rx="3"/><text x="82" y="32" text-anchor="middle">Sauvegarde A</text><text x="82" y="57" class="sub" text-anchor="middle">3 octets</text><path class="strike" d="M12 41H152"/></g>
+<g id="kA" class="object" transform="translate(391 27)"><rect class="box" width="134" height="76" rx="3"/><text x="67" y="32" text-anchor="middle">Page KV A</text><text x="67" y="57" class="sub" text-anchor="middle">2 octets</text><path class="strike" d="M12 41H122"/></g>
+<g id="sB" class="object" transform="translate(205 212)"><rect class="box" width="164" height="76" rx="3"/><text x="82" y="32" text-anchor="middle">Sauvegarde B</text><text x="82" y="57" class="sub" text-anchor="middle">3 octets</text><path class="strike" d="M12 41H152"/></g>
+<g id="kB" class="object" transform="translate(391 212)"><rect class="box" width="134" height="76" rx="3"/><text x="67" y="32" text-anchor="middle">Page KV B</text><text x="67" y="57" class="sub" text-anchor="middle">2 octets</text><path class="strike" d="M12 41H122"/></g>
+<text x="562" y="72" id="a" class="end">A</text><text x="562" y="257" id="b" class="end">B</text>
+</svg>
+<figcaption>Une page KV contient des clés et des valeurs déjà calculées. La sauvegarde contient l’état récurrent au même endroit du texte. Les tailles en octets sont celles du test unitaire.</figcaption>
+</figure>
+<aside aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="status"></div><div id="score"></div><div id="unit"></div><p id="why"></p>
+</aside>
+</div>
+<div class="facts">
+<dl><dt>Ce qui est vérifié</dt><dd>Parmi les retraits proposés et admissibles, le sélecteur minimise le nombre total de positions perdues pour les demandes en attente.</dd></dl>
+<dl><dt>Ce qu’il faut encore mesurer</dt><dd>Le temps du choix, la latence du premier token et l’attente des nouvelles demandes sur B300 et MI355X.</dd></dl>
+<dl><dt>Contrôle croisé</dt><dd>Lean, C++23 et Python concordent sur 3 456 cas limités à deux demandes. Les refus comptent aussi.</dd></dl>
+</div>
+<footer><span>Exemples KV-03 &nbsp; / &nbsp; 16 décembre 2026</span>
+<a href="../../formal/SpecRuntime/KVCache/Retention.lean">Lire la preuve</a>
+<a href="../../specifications/retention.md">Consulter le contrat</a>
+<a href="https://arxiv.org/html/2612.17776v1#S3">Lire Premix, section 3</a></footer>
+</main>
+<script>
+const cases={
+ mixed:{removed:["sA","kB"], label:"Sauvegarde A et page B retirées. Les pointillés indiquent les objets retirés.",a:"A relit 4",b:"B relit 4",loss:"8",status:"5 octets libérables",why:"A a perdu sa sauvegarde et B sa page KV. Les deux demandes doivent donc relire leurs quatre tokens depuis le début."},
+ same:{removed:["sA","kA"],label:"Sauvegarde A et page A retirées. La page commune reste disponible.",a:"A relit 4",b:"B reprend",loss:"4",status:"5 octets libérables",why:"A doit relire son texte. B garde les deux objets dont elle dépend et reprend après le quatrième token. Les deux retraits libèrent ensemble autant de mémoire que les retraits croisés."},
+ protected:{removed:["shared"],label:"Tentative de retrait de la page commune. Aucun objet ne change de propriétaire.",a:"A intacte",b:"B intacte",loss:null,status:"Retrait interdit",why:"Un lecteur utilise encore la page commune. Le moteur peut la lire, mais il ne peut pas récupérer ses huit octets. Il faut choisir un autre retrait."},
+ nocold:{removed:[],label:"Les deux retraits proposés suppriment la sauvegarde A. Aucun n’est appliqué.",a:"A intacte",b:"B intacte",loss:null,status:"Aucune solution proposée",why:"A n’a plus accès au texte initial. Les deux choix supprimeraient sa seule sauvegarde. Il faut conserver cette sauvegarde ou différer la nouvelle demande."}
+}
+const el=id=>document.getElementById(id);
+function show(key){
+ const item=cases[key];
+ document.querySelectorAll("button").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.choice===key)));
+ document.querySelectorAll(".object").forEach(node=>node.dataset.off=String(item.removed.includes(node.id)));
+ for (const id of ["a","b"]) {el(id).textContent=item[id];el(id).classList.toggle("lost",item[id].includes("relit"))}
+ el("objects").textContent=item.label;
+ el("chartDesc").textContent=item.label+" "+item.a+". "+item.b+".";
+ el("score").textContent=item.loss??"Refus";
+ el("score").classList.toggle("refused",item.loss===null);
+ el("score").style.color=key==="same"?"var(--green)":"var(--red)";
+ el("unit").textContent=item.loss?"tokens à relire":"";
+ el("why").textContent=item.why;el("status").textContent=item.status;
+}
+document.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>show(button.dataset.choice)));
+show("mixed");
+</script>
+</html>

@@ -1,0 +1,9 @@
+name = "spec_runtime"
+version = "0.8.0"
+defaultTargets = ["SpecRuntime"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "SpecRuntime"

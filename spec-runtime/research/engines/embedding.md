@@ -1,0 +1,55 @@
+[Design](../../architecture/routes.md) · [Embedding contracts and qualification](../../runtime/tasks/embedding/README.md) · [Three work records](../../architecture/concepts.md)
+
+# Which retrieval optimizations preserve the score?
+
+**Source review · 15 December 2026.** The most consequential boundary is between the hidden rows and the object a search system stores. Token selection, projection, normalization and late interaction all change what can be compared. The first experiment should hold the encoder constant, record the exact input and output contracts, and compare several terminal paths. Separate encoding, candidate scoring and ranking end to end. Source inspection and scalar fixtures below give no evidence of deployment readiness or speed on the target GPUs.
+
+## What to borrow at each boundary
+
+### vLLM 0.35.0
+
+The [sequence methods](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/model_executor/layers/pooler/seqwise/methods.py#L38-L113) gather the first or last rows by cursor. CLS and mean explicitly reject a partial prefill here. Mean chooses between separate sequence FP32 sums under batch invariance and a chunked FP32 segmented accumulation using `index_add_`. This last chunking bounds intermediate conversion work within a pooling call. It says nothing about whether an incomplete attention pass has produced valid hidden states.
+
+The [sequence head](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/model_executor/layers/pooler/seqwise/heads.py#L64-L116) optionally casts, projects, slices requested dimensions and applies the configured activation. Heterogeneous widths can produce a list. The [token head](https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/model_executor/layers/pooler/tokwise/heads.py#L115-L160) can split per request, finish rows separately and take means over late chunks before projection. Preserve these semantic stages explicitly. A provider can gather one hidden row per sequence before a dense projector only if no other live head needs the discarded rows. Keep document boundaries alongside any late chunks so changing a transport batch cannot change the units indexed.
+
+### SGLang 1.0.0
+
+The [Qwen3 branch](https://github.com/sgl-project/sglang/blob/168f85b3a1d85935da845cef2dd7fdd777329db1/python/sglang/srt/models/qwen3.py#L827-L870) selects the LAST pooler with normalization requested in the embedding path of the final pipeline stage. Its [raw pooling helper](https://github.com/sgl-project/sglang/blob/168f85b3a1d85935da845cef2dd7fdd777329db1/python/sglang/srt/layers/pooler.py#L49-L76) addresses packed rows via extension lengths and uses differences of cumulative sums for mean. The [pooler wrapper](https://github.com/sgl-project/sglang/blob/168f85b3a1d85935da845cef2dd7fdd777329db1/python/sglang/srt/layers/pooler.py#L243-L286) handles per-row width and normalization. A complete row map is part of the proof for this shortcut. Extension length alone cannot recover a mean over hidden rows that a prefix cache omitted.
+
+Test cumulative subtraction at the **stored prefix precision**. In a one-channel example, consecutive one-token sequences have values 256 and 1. BF16 round-to-nearest-even stores both 256 and 257 as 256. Subtracting these stored prefixes gives zero for the second sequence, while a local sum yields one. This arithmetic fixture exercises a candidate low-precision path. The source alone does not establish a deployed dtype or observed engine error. Compare a local FP32 reduction, an FP32 scan and a fixed-tree reduction with adversarial neighbors and deterministic replay.
+
+### Hugging Face Text Embeddings Inference
+
+The [TEI queue](https://github.com/huggingface/text-embeddings-inference/blob/e5bae877d23aa17f2f5d44717efb0a7c72e7de44/core/src/queue.rs#L129-L186) removes requests whose receivers closed, charges a padded model for batch size times the new longest length, charges a packed model for the total length, and distinguishes pooled from raw entries. The [tokenizer](https://github.com/huggingface/text-embeddings-inference/blob/e5bae877d23aa17f2f5d44717efb0a7c72e7de44/core/src/tokenization.rs#L287-L364) applies a character limit before actual tokenization, validates the pre-prompt differently for paired input and can decode and re-encode supplied IDs. The [inference path](https://github.com/huggingface/text-embeddings-inference/blob/e5bae877d23aa17f2f5d44717efb0a7c72e7de44/core/src/infer.rs#L239-L299) rejects normalization for SPLADE and slices dimensions before normalization for dense outputs. A client requiring unchanged token IDs needs a distinct exact-ID route. Compare post-tokenization IDs in every control.
+
+For lengths 64, 64, 64 and 2,048, the packed charge is 2,240 tokens and the padded charge is 8,192. An ideal block-diagonal, bidirectional attention calculation visits 4,206,592 valid pairs per head. The padded dense rectangle contains 16,777,216 pairs. A packed kernel can still visit padding at tile boundaries. Record tile visits, real workspace and bytes returned in addition to the queue's token cost. Test a long-request bypass bound so length bucketing cannot starve the longest job.
+
+### FlagEmbedding and ColPali
+
+[FlagEmbedding's M3 model](https://github.com/FlagOpen/FlagEmbedding/blob/897baa67c0ffddbfccf4e6776ff55310d67809d4/FlagEmbedding/finetune/embedder/encoder_only/m3/modeling.py#L116-L172) uses a rectified scalar per occurrence and max by vocabulary ID for its sparse representation. The [inference wrapper](https://github.com/FlagOpen/FlagEmbedding/blob/897baa67c0ffddbfccf4e6776ff55310d67809d4/FlagEmbedding/inference/embedder/encoder_only/m3.py#L354-L374) removes the configured CLS, EOS, PAD and UNK IDs from lexical output, keeps the largest positive duplicate and retains a different token sequence for ColBERT. The [single-pair scorer](https://github.com/FlagOpen/FlagEmbedding/blob/897baa67c0ffddbfccf4e6776ff55310d67809d4/FlagEmbedding/inference/embedder/encoder_only/m3.py#L169-L183) takes the mean of per-query maxima. Avoid projecting a full vocabulary per input token for this head. A vocabulary-expanding model needs a different primitive. A lexical exclusion mask is unsafe as a general token-output mask.
+
+[ColPali](https://github.com/illuin-tech/colpali/blob/97487f8871ff4d5d2284411fe61bdcd2cfe99894/colpali_engine/models/paligemma/colpali/modeling_colpali.py#L49-L78) projects to 128 components, normalizes per row, multiplies by the attention mask and may also mask non-image rows. Its [batch processor](https://github.com/illuin-tech/colpali/blob/97487f8871ff4d5d2284411fe61bdcd2cfe99894/colpali_engine/utils/processing_utils.py#L162-L188) pads to the local block maximum with zeros. Its [torch score](https://github.com/illuin-tech/colpali/blob/97487f8871ff4d5d2284411fe61bdcd2cfe99894/colpali_engine/utils/maxsim.py#L9-L36) maximizes over document positions then **sums** over query positions. Replacing the sum with a query mean preserves the ranking within one nonempty query for a pure score. It changes absolute thresholds and combinations with other scores.
+
+## A padding choice that changes the winner
+
+Take one unit query row `(1,0)`. Page A has one row `(−1,0)`. Page B has two rows `(−3/5,4/5)` and `(−4/5,3/5)`. The signed dot products and maxima were checked with rational arithmetic.
+
+| Scoring law | A | B | Winner |
+| --- | ---: | ---: | --- |
+| Valid document rows only | −1 | −3/5 | B |
+| Zeros appended to the shorter page before max | 0 | −3/5 | A |
+
+No specific checkpoint is claimed to produce these values. They disprove equivalence of the two operators over their unconstrained input domain. Zero query rows contribute zero to a sum, while zero document rows can defeat negative matches. For parity with the cited scorer, replay its exact padding groups including any existing model zeros. A stable valid-only index instead needs its own declared score contract and a relevance check. Never let a queue's incidental padding determine the indexed score. A streaming implementation can emulate the padded operator by taking the maximum with zero **only** on documents that really contain a zero candidate under the selected contract.
+
+## Research worth testing against a tuned control
+
+| Evidence and scope | Candidate implementation | What would overturn the choice |
+| --- | --- | --- |
+| [Qwen3 Embedding](https://arxiv.org/abs/2506.05176) and [Qwen3-VL Embedding and Reranking](https://arxiv.org/abs/2601.04720) give text and multimodal retrieval families, including pair scorers. | Reuse the final-row machinery for a declared dense head or a two-logit pair head. Retain the processor's media and position rules. | A text-only and a visual checkpoint with the same width fail a cross-index retrieval check. Never infer index compatibility from width. |
+| [Flash-MaxSim](https://arxiv.org/abs/2605.29517) reports streaming tiles with on-chip reductions on A100 and H100. | Compare a fused scorer to a tuned batched GEMM plus reduction with bounded score tiles at equal precision and candidate residency. Include variable-length and signed fixtures. | The candidate spends more time staging document rows than scoring, spills maxima, or changes the valid-row law. |
+| [TileMaxSim](https://arxiv.org/abs/2606.26439) reports multi-query reuse and dimension tiling on H100, plus a product-quantized path. | Compare small and wide vectors. Finish every partial dot across feature tiles before updating a maximum. Qualify product quantization separately. | Reuse delays isolated queries beyond their deadline or retrieval loss appears near ties. |
+| [Reconstructive Late Interaction](https://arxiv.org/abs/2612.10866) proposes sparse candidate retrieval and selective reconstruction for visual pages. | Treat it as a different index and search pipeline. Hold the candidate set fixed to measure reconstruction, then vary candidate retrieval separately. | Full-corpus candidate recall falls, storage savings disappear with the index and decoder included, or cold retrieval erases the scoring gain. |
+
+The last three rows use the authors' reported preprint abstracts. None of their reported speedups are projected onto B300 or MI355X. A single query with 32 rows against 1,000 resident documents of 1,024 rows each would materialize **65,536,000 bytes** of FP16 pair scores. One FP32 maximum per query row per document needs **128,000 bytes** of logical running values. Neither count covers embeddings, register allocation, partial tiles, cross-block merges or transport. The comparison motivates a memory-traffic experiment. It does not predict peak allocation or speed.
+
+**Decision rule.** First compare the specialist's public output with the same pinned model through each supported general engine. Score fallback implementations against identical stored rows. A faster scorer cannot justify a slower embedding API when customers only request vectors. Keep a proposed specialization only if it improves the relevant end-to-end envelope under the [task gates](../../runtime/tasks/embedding/README.md).

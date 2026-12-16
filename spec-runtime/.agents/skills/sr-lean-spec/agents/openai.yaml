@@ -1,0 +1,4 @@
+interface:
+  display_name: "spec-runtime · Lean Specification"
+  short_description: "Formalize a scoped runtime claim and its counterexample"
+  default_prompt: "Use $sr-lean-spec to turn this runtime obligation into a precise Lean statement, a reachable example and a failing control. Identify every unverified assumption."

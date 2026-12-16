@@ -1,0 +1,4 @@
+interface:
+  display_name: "spec-runtime · C++ Memory Checks"
+  short_description: "Validate C++ memory behavior in test and release builds"
+  default_prompt: "Use $sr-cpp-memory-checks to choose and run the relevant host memory checks and report what still needs device testing."

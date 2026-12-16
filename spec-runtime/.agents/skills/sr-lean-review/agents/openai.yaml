@@ -1,0 +1,4 @@
+interface:
+  display_name: "spec-runtime · Lean Review"
+  short_description: "Challenge theorem scope, assumptions and evidence claims"
+  default_prompt: "Use $sr-lean-review to compare this claim against the runtime contract, test a counterexample and audit the evidence before accepting it."

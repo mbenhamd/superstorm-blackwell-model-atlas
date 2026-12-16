@@ -1,0 +1,6 @@
+profile,action,transport,path,request_schema,response_schema
+I02,generate,POST,/v1/images/generations,image.prompt.v1,image.png.v1
+V02,submit,POST,/v1/videos,video.prompt.v1,video.job.v1
+V02,status,GET,/v1/videos/{id},none,video.job.v1
+V02,content,GET,/v1/videos/{id}/content,none,video.mp4.v1
+V02,cancel,POST,/v1/videos/{id}/cancel,none,video.job.v1

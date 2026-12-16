@@ -1,0 +1,30 @@
+[Scope map](README.md) · [Claims](../evidence/claims.yaml) · [Lean model](../formal/SpecRuntime/Speculation/Adaptive.lean) · [One-step correction](correction.md) · [Verification research](../research/frontier/verification.md)
+
+# Adaptive speculation, ragged-batch offsets and complete-step payoff
+
+**Scope.** Extend [exact one-step correction](correction.md) (`DEC-01`, `DEC-02`) to three runtime obligations exposed by adaptive speculative execution: history-gated (`F_{t-1}`) switching between speculation, `K=0` fallback and alternative draft sources; checked batch-level ragged acceptance accounting; and exact cross-multiplied complete-step throughput ordering.
+
+## The three proof obligations
+
+| Claim | Lean declarations | Exact statement in words |
+| --- | --- | --- |
+| DEC-03 | `SpecRuntime.Speculation.Adaptive.historyGatedExact`, `hybridSourceExact`, `tokenFilteredBias`, `gatedWitness`, `hybridWitness` | Any `F_{t-1}`-measurable positive mixture between exact speculative correction and target-only decoding (`K=0`)—or between two equal-total proposal sources sharing the same target counts (even with different list lengths or residual scales)—preserves exact target token frequencies across all tokens. Filtering after inspecting the sampled draft token biases the distribution (`3/4` vs. `1/2` on fair binary weights, and on rejecting weights whether dropping a rejected or accepted token). |
+| DEC-04 | `SpecRuntime.Speculation.Adaptive.raggedStepSafe`, `raggedArenaDisjoint`, `raggedWitness`, `batchMaxCorruption` | Checked batch-level `stepBatch` rejects `accepted > draft` and `base + 1 + draft > cap`, advances valid rows within `[base+1, base+1+draft]` (strictly past `base`), maintains `committed = materialized + 1`, conserves `accepted + discarded = draft`, proves `nextInputPos < cap ∧ committed ≤ cap` when one extra position of headroom exists (`base + 2 + draft ≤ cap`), isolates each row from peer counts or peer refusals, and maps every position in each admitted row's full verification envelope `[0, base+1+draft)` injectively inside `[0, m * cap)`. Naive batch-max advancement corrupts 3 of 4 rows on `(0,3,1,2)` and overruns shorter-draft envelopes. |
+| POL-01 | `SpecRuntime.Speculation.Adaptive.beats_order`, `beats_of_faster`, `zeroStepPoisonsArgmax`, `nfpGreedyTrap`, `adsdZeroDominates` | Exact integer cross-multiplication `tau_a * step_b > tau_b * step_a` is a strict order on all plans and a strict weak order (transitive incomparability for order-independent `argmax`) when `step > 0`; a zero-duration `⟨0,0⟩` plan breaks negative transitivity and poisons linear `argmax`. On the scaled [NFP bucket fixture](../bench/evidence/speculation-tradeoffs.csv) (`nfpNormal`), `K=1` beats `K=2` (trapping greedy unimodal stopping) while `K=3` strictly beats all 7 other rows including max-`tau` `K=7`; under ADSD collapse (`nfpCollapse`), `K=0` strictly beats every `K=1..7`. |
+
+## Controls and distinguishing counterexamples
+
+| Lean witness | What it distinguishes |
+| --- | --- |
+| `gatedWitness`, `hybridWitness` | Nontrivial rejecting mixtures (`rejects = 1`, zero-support token, unequal residual scales `2 ≠ 1` and unequal list lengths `3 ≠ 4`) recover exact target frequencies. |
+| `tokenFilteredBias` | Dropping token `1` after sampling biases fair binary `[(1,1),(1,1)]` to `[0,0,0,1]` (`3/4 ≠ 1/2`); dropping token `1` or token `0` on rejecting `[(2,1),(1,2),(1,1)]` exercises both drop and kept-rejection residual branches and biases output frequencies. |
+| `raggedWitness`, `batchMaxCorruption` | Heterogeneous `(base, draft)` rows advance to `[101,84,122,93]` materialized and `[102,85,123,94]` committed while isolating row `0` from peer failure (`acc = 9`), rejecting capacity overrun (`125+1+3 > 128`), witnessing next-step aliasing at exact boundary `base+1+draft = cap`, and exposing naive batch-max corruption of 3 of 4 rows plus shorter-draft overrun. |
+| `zeroStepPoisonsArgmax`, `nfpGreedyTrap`, `adsdZeroDominates` | Proves `⟨0,0⟩` breaks negative transitivity and stalls `argmax`, non-unimodal NFP bucket jumps defeat greedy unimodal stopping (`K=1 < K=3`) and `tau`-maximization (`K=7 < K=3`), `K=3` is globally optimal across all 8 exact `10^7`-scaled rows of `nfpNormal`, and `K=0` dominates `nfpCollapse` (where exact `K=7` strictly exceeds `K=6` in `tau` with zero truncation). |
+
+Run the standalone check with the [pinned Lean 4.24.0 compiler](../formal/lean-toolchain) and compare with the independent [Python policy suite](../tests/check_speculation_policy.py) and [C++23 speculation fixture](../tests/conformance/speculation_contracts.cpp) (`HOST-02`).
+
+## Gap to a production runtime
+
+`DEC-03` models one-step discrete integer weights with an idealized pre-draw gate. Runtime enforcement that telemetry cannot leak current-step sampled tokens into the gate, multi-step tree coupling, floating-point logit normalization, cross-denominator mixtures (`N1 ≠ N2`), and PRNG stream divergence across retries require conformance testing. `DEC-04` models a flat per-row stride; paged KV block tables, cross-step multi-turn continuation (requiring `base + 2 + draft ≤ cap` before materializing `nextInputPos`), hybrid GDN/convolution rollback, grammar/stop truncation, and composition with `Retirement.lean` / `Release.lean` remain external obligations. `POL-01` certifies exact ranking given positive step durations and calibrated survival probabilities; rejecting zero-duration inputs before `argmax`, verifying C++ 128-bit arithmetic, and measuring true B300 and MI355X profiles remain host/device obligations ([qualification](../bench/QUALIFICATION.md)).
+
+**Reversal conditions.** Disable any adaptive controller if a gate inspects current-step sampled tokens without a proved joint correction (`DEC-03`), if heterogeneous acceptance shifts any non-matching row or writes outside its envelope (`DEC-04`), or if discrete bucket search admits zero-duration plans or loses to a simpler static or bucket-rounded control after decision overhead (`POL-01`).

@@ -1,0 +1,19 @@
+rows,stages,transfer_allowed,min_max_depth,latent_cuts,selection_cuts,first_right_layers,stage_depths
+05-08,2,local,40,0,0,38,38 40
+05-08,2,selection,39,0,1,39,39 39
+05-08,2,latent_and_selection,39,0,1,39,39 39
+05-08,4,local,20,0,0,18 38 58,18 20 20 20
+05-08,4,selection,20,0,0,18 38 58,18 20 20 20
+05-08,4,latent_and_selection,20,0,0,18 38 58,18 20 20 20
+05-08,8,local,12,0,0,10 18 26 34 42 54 66,10 8 8 8 8 12 12 12
+05-08,8,selection,10,0,3,10 18 28 38 48 58 68,10 8 10 10 10 10 10 10
+05-08,8,latent_and_selection,10,0,3,10 18 28 38 48 58 68,10 8 10 10 10 10 10 10
+18-19,2,local,37,0,0,35,35 37
+18-19,2,selection,37,0,0,35,35 37
+18-19,2,latent_and_selection,36,1,0,36,36 36
+18-19,4,local,37,0,0,11 23 35,11 12 12 37
+18-19,4,selection,37,0,0,11 23 35,11 12 12 37
+18-19,4,latent_and_selection,18,2,2,18 36 54,18 18 18 18
+18-19,8,local,37,0,0,4 9 14 19 23 28 35,4 5 5 5 4 5 7 37
+18-19,8,selection,37,0,0,4 9 14 19 23 28 35,4 5 5 5 4 5 7 37
+18-19,8,latent_and_selection,9,4,3,9 18 27 36 45 54 63,9 9 9 9 9 9 9 9

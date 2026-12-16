@@ -1,0 +1,74 @@
+name: Design and formal evidence
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed, edited]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check documentation, metadata, task bindings and the host ABI
+        env:
+          CC: gcc-14
+          CXX: g++-14
+        run: |
+          set -euo pipefail
+          python3 tests/check_tree.py
+          python3 tests/check_configs.py
+          python3 tests/check_weights.py
+          python3 tests/check_extensions.py --abi
+          python3 tests/check_speculation_policy.py --sanitizers --tsan
+      - name: Install pinned Lean distribution
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          a=lean-4.24.0-linux.tar.zst
+          curl --retry 3 --fail --location --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.24.0/$a" -o "$a"
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $a" | sha256sum --check
+          tar --zstd -xf "$a"
+          echo "$PWD/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Rebuild and compare with the candidate tree's exact lock
+        env:
+          CXX: g++-14
+        run: python3 tools/verify/check.py
+  statement-review:
+    if: github.event_name != 'push'
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require independent approval for a changed review baseline
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          REVIEWER_IDS: ${{ vars.FORMAL_REVIEWER_IDS }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet "$BASE" HEAD -- evidence/baseline.json .github/workflows/verify.yml tools/verify; then
+            echo "Review lock and verification policy unchanged"
+            exit 0
+          fi
+          policy="$RUNNER_TEMP/base-review.py"
+          git show "$BASE:tools/verify/review.py" > "$policy" || {
+            echo "Bootstrap review policy from a separately trusted base before enabling this check"
+            exit 1
+          }
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews?per_page=100" |
+            python3 -I "$policy" --head "$PR_HEAD" --author "$AUTHOR_ID" --reviewers "$REVIEWER_IDS"

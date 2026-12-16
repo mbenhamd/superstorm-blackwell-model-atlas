@@ -1,0 +1,17 @@
+scenario,output,reuse_at_resolution_unsafe,reuse_at_results_unsafe,reuse_at_first_terminal_or_resolution_unsafe,fence_before_all_results,schedules
+collective,suppressed,0,0,0,1,112
+collective,suppressed,0,0,1,1,224
+collective,suppressed,0,1,0,0,48
+collective,suppressed,0,1,1,0,288
+collective,suppressed,1,1,1,0,368
+collective,visible,0,0,0,1,48
+collective,visible,0,1,0,0,48
+collective,visible,1,1,1,0,144
+independent,suppressed,0,0,0,1,184
+independent,suppressed,0,0,1,1,376
+independent,suppressed,0,1,0,0,80
+independent,suppressed,0,1,1,0,480
+independent,suppressed,1,1,1,0,600
+independent,visible,0,0,0,1,80
+independent,visible,0,1,0,0,80
+independent,visible,1,1,1,0,232

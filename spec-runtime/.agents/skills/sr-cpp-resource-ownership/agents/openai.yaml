@@ -1,0 +1,4 @@
+interface:
+  display_name: "spec-runtime · C++ Resource Ownership"
+  short_description: "Design RAII, moves and reliable cleanup on failure"
+  default_prompt: "Use $sr-cpp-resource-ownership to refactor this native handle into a move-only owner and test partial acquisition failure."

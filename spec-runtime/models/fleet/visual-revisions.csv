@@ -1,0 +1,5 @@
+profile,role,repository,revision,component,license_label,access,rights_review,source
+I01,control,black-forest-labs/FLUX.1-schnell,169573f54945f633efbe126a40a5676b4228363c,FluxPipeline,apache-2.0,gated,pending,https://huggingface.co/black-forest-labs/FLUX.1-schnell/tree/169573f54945f633efbe126a40a5676b4228363c
+V01,control,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b6463e45facd96134c9f345acfa5b,WanPipeline,apache-2.0,public_metadata,pending,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/tree/0fad780a534b6463e45facd96134c9f345acfa5b
+I02,candidate,Qwen/Qwen-Image,75e0b4be04f60ec59a75f475837eced720f823b6,QwenImagePipeline,apache-2.0,public_metadata,pending,https://huggingface.co/Qwen/Qwen-Image/tree/75e0b4be04f60ec59a75f475837eced720f823b6
+V02,candidate,MiniMaxAI/MiniMax-H3,12253298adb81e36757eabebb81d2ba1c0cc70cc,FL2VA,minimax-h3-community-license-agreement,public_metadata,pending,https://huggingface.co/MiniMaxAI/MiniMax-H3/tree/12253298adb81e36757eabebb81d2ba1c0cc70cc

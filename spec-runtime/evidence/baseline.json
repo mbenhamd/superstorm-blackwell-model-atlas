@@ -1,0 +1,1165 @@
+{
+  "files": {
+    ".agents/skills/sr-cpp-async-retirement/scripts/check_orders.py": "cba2df180d2c13978c1073e032b28dda32e508c40b1a12d838baff740313444e",
+    ".agents/skills/sr-lean-review/SKILL.md": "bafc6c7254a2ad29fb959f3d232b398c1fe6f83f15ddcd675b188a57f491e36b",
+    ".agents/skills/sr-lean-review/agents/openai.yaml": "3869496d4b66921cf2a339fb4fb374cfc6a0a27a4eb6ff9c5ae756cf9c7613cc",
+    ".agents/skills/sr-lean-spec/SKILL.md": "fd0ecdc1fc6931c9580e5fb344fb0bb105e2a22843f43b6e909f63fabb1b125c",
+    ".agents/skills/sr-lean-spec/agents/openai.yaml": "43822e7808338c8c05c8701e01d7aad3b0ebdfb4f46c6a2b568644eafade9d5c",
+    ".github/workflows/verify.yml": "54698715523841d2d9ee69499a8ef85f59875e80c49325ecf1dc65a29dbda5aa",
+    "AGENTS.md": "9ebc237c8eda0ef02a44cade476be9a3a9fc04f183a84d606e54ec75d5b56ed4",
+    "CONTRIBUTING.md": "b3084b8e122c858df139e0de34cb5626ab06f9a23f7cf756be235c0b48948f9c",
+    "INDEX.md": "3e57730f377e2e53644813df3f594b517a07d001c2e201c5412c09a27278c215",
+    "README.md": "7f9a0be43f9da079dedd26d0d0687c303dea798807af6bac87459c586acdd363",
+    "ROADMAP.md": "90ee43b7db568df375821cd937a41c3097035f4235cd84612f01739815022111",
+    "adr/0001-formal-evidence.md": "0fef589f7054e7a218bbd9bf5c38ae14bcd551bea0ee5f61a3827c047cf209ea",
+    "adr/0002-public-api.md": "b8f15206726bd39646921572a8b004d8699e4a4863c380b7c330acfc473260f5",
+    "adr/0003-service-policy.md": "52e412308c39d9001a5c18fc62b20299cd29cecd0de2a7282b448630bbb28ddb",
+    "adr/0004-visual-generation.md": "1ae6b8b78a7c93bf72132e3d382ef491d5f76bbab85d4610bf00a598ba06083e",
+    "adr/0005-local-retention.md": "c6bb1c1cfdbda90493edfe718ec0e0cc26170580a2f43a8fa1cd63e0e4de5a8a",
+    "architecture/concepts.md": "3efb9109975b3ff8df9e6f5127e13bbd7cd9f75103e9c8f171fd0b747b3aa73e",
+    "architecture/decisions.md": "5b3338c91d0b4b81f9c76cf7cdbf8fa18ee4e6708d06b6235a73bccbfe4fa8b2",
+    "architecture/execution.md": "2e3e8729c1b5052ebc10943992663608a5c788433d0fd0fcf3ff4f44170f1049",
+    "architecture/host-slice.md": "419ddf4338294636d9bc78392d81e4f5c0d3ce485eadff9987d0e11925682e65",
+    "architecture/modules.csv": "fbb230c00e771756bd28a1a4518be16ae3861d8f9dc88b4c59e0aac2d983ab26",
+    "architecture/requirements.md": "a46d592a5a6bff5ef2c9aec0d8c525d49e16ea6b3bdf3eeb44e4bce8c0ff4afc",
+    "architecture/routes.md": "938d021738ab20e4303a43a2d31742eecbf91728381d9a701f1354e2a390af1b",
+    "architecture/skeleton.md": "3a0ea5a4a0b31066507078efc13faf319b7ef663e50e98f42b015e8cb89c019c",
+    "architecture/visual-modules.csv": "acbb9a309bc1a02475fa029518f544e34c3f613de58d7965a58fb1df94ec3ca9",
+    "bench/QUALIFICATION.md": "296a500939c4bc1c4743e2178795a5e49e9a3cbb0f426e00451425ea034bddc1",
+    "bench/agent-study.md": "dcf38a40065fb71951603135e877c7f5d1ea58f4a876771161a3439cbb0a7d68",
+    "bench/architecture-duel.md": "f97318f0b35323fd34b384da8d360856fcdfb06bebcc76951386109b907a6b70",
+    "bench/attention-merge.md": "53c00d0a7b5dd529941d937e93c66d1c0b543840dbe1903c8c055b139c805668",
+    "bench/change-cost.md": "563915462ef120ac459b397e6067f3181e60661814847f92ba4f54edda896873",
+    "bench/company-study.md": "7093928be6df074c1ba62ea6d5834c93342a427951184877898a7ee44d0b5582",
+    "bench/engine-controls.md": "145cddbb516c64839b3b95ac7aebfb245bb88e4ed43ab9862e1622c776bc8f53",
+    "bench/evidence/README.md": "6652c401901a9563f2bd2af2917915a858e2ce413b860db9117a74b97f9c580f",
+    "bench/evidence/last-use.csv": "b6ac3cee514c70270f22f9a25451e7d9724e04ea8bf36e14163b765fab1d4c87",
+    "bench/evidence/memory-orders.csv": "3e25f760d0e88d04dbd39d096f39a488a9883ec743edbc6747f47a4f337719f1",
+    "bench/evidence/sensitivity.md": "9d41e7a62bfbbf487aa84e9eb541c338601b13a51627047e934005d5e93f6e7e",
+    "bench/evidence/speculation-tradeoffs.csv": "e788d1494de45851fbfbe2176dfd50937df982e6ed2a5119a9a4be4b9c7a51ae",
+    "bench/fleet.md": "b3fbd518118ef021f1ea568f8ae941320f2e48feefe512bfca4c61726e57b79c",
+    "bench/moe-study.md": "c6656389730365fd80462161aae557c5a36bcc5997c949045d7fca2315175182",
+    "bench/process-topology.md": "5c8baf573ed87ea16fa0e8eac8c37fea9d194afc5dee2317d8774b4207f20ec2",
+    "bench/restore-study.md": "f70203c038d7904f401150dff1d8938fa07768f7523878dd716bc74bb28aef3e",
+    "bench/statistics.md": "9624284d116435ed609fcd7c23ff980befeb0d72dab4957391ba0b2e93c70d48",
+    "bench/task-profiles.csv": "c7d9b621dbe225e7f1a33ba8945332864736708ca73e8c3133f71a0ad835b1f5",
+    "bench/tasks.md": "dbc96dac6f174dd4fba40298cb5e108707196bf414671a192fbf39b4d406f79c",
+    "bench/visual-profiles.csv": "1e0067bdbab32561f996c57c4c165b2c0bcf09faff23a4d6dd7e2027bb0525f2",
+    "bench/visual-serving.md": "f16a17320745fafcbc296d03a14287fbe5439e8ca7e84e66f23ba47eda651f50",
+    "evidence/README.md": "b8e6c8273f80ff45436c2a1f1c9d47801f334f65e7f4b74950116fcdb95e77d5",
+    "evidence/benchmarks/README.md": "5dd1e21e2a5a647e64530877be5618f93a0b82bb92b8d1a297cc014996d3f21b",
+    "evidence/claims.yaml": "38ec821381d90e1cc6f3277bbb257f25b9b28a6df50c1fc8d99794b457bb0aab",
+    "evidence/counterexamples/finite.json": "14e582484aae372bd18a0460c62abc3882ac5c3a4e01d1109b93dead07ecce87",
+    "evidence/sources/lean.md": "c523484871902c9ad157873033e7aaceda006d423268f69220f38fd491c7f7a8",
+    "formal/.gitignore": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3",
+    "formal/README.md": "ad8639a58a842a54c8963b6cb2855e7766e826a7c7a5bed2936c374bab1c0620",
+    "formal/SpecRuntime.lean": "dd2e8f35223bfd3ab7436170733fc1d362e8802efb79e3c619fa7dd41abb017b",
+    "formal/SpecRuntime/Distributed/Issue.lean": "8dfd8172567a05fd12fdffd89b02345d900d37dc85a4aac0a8c2ff8203580827",
+    "formal/SpecRuntime/KVCache/Prefix.lean": "ca6451c539781fd118aa2b1b13d0bf9a97a3fedc857feb8fd49263fab50568fa",
+    "formal/SpecRuntime/KVCache/Retention.lean": "e4beeb65f7bbee36135ece1b0f5b3239d0854475cf40eb3982e148a6a28038ca",
+    "formal/SpecRuntime/Lifecycle/JointRelease.lean": "df75d48b5f6ae7209cc938a0fc6fcff16cd614abd439d6241c5b5ad31c320d0e",
+    "formal/SpecRuntime/Lifecycle/Release.lean": "51ab52efb9df5d9aa55395f6e7c6e8fa93c274ea9647f741613d473fe42fde37",
+    "formal/SpecRuntime/Memory/Retirement.lean": "5b4bfb9160617670be6c2557c7dd751bab926a97c160e28579d415d531b16668",
+    "formal/SpecRuntime/Numerics/CtcFold.lean": "68844932f6e69fb8029addd721ddd353ecca82f0c227f02d73b0d005886087a8",
+    "formal/SpecRuntime/Numerics/MoeRouting.lean": "36844c252069a19637ac379e200e0fa6118db4888c31160e0ee91c04e32b695d",
+    "formal/SpecRuntime/Numerics/Quantization.lean": "5f0dc81147b8693a82e96815c9d3e5c5319f0abc3ea8dfa8937eda2b10b04620",
+    "formal/SpecRuntime/Numerics/README.md": "e5734b52edef18fbc9890f04fc5f76cc6f530bdabbc459dba53e82fad0ee4442",
+    "formal/SpecRuntime/Qualification/Screen.lean": "842d1d425229f6b6e7713cccf551ff82b3345da4c9853f725a4e0605df94080a",
+    "formal/SpecRuntime/Scheduler/Capacity.lean": "cceaa0f65af5015e58138b73f85f8ddddd07bbe8ea7b1226edc0b2ac93961e24",
+    "formal/SpecRuntime/Speculation/Adaptive.lean": "ee7f214a2825764d0f2bf18a88001d2e4ea88f7b88bbc7639d05284b38d144c7",
+    "formal/SpecRuntime/Speculation/Correction.lean": "8f98e65df511bebb6786a465c879f57ea4d7f601db74290fdb14656229aabb62",
+    "formal/lake-manifest.json": "55b122cda24b4db131fdc6cbc1eac97a674a0d88233a98d41753303c732bc681",
+    "formal/lakefile.toml": "9ea97b68909a7a7f083b7f8ab9fbe0a064a759b9d4379e6c2a73e1272b77b1f8",
+    "formal/lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "models/fleet/README.md": "e208900dd36c8ec42f09f18cb9794b6c420cb4a6b1304426631c996899e60f7b",
+    "models/fleet/card-licenses.csv": "5441c73308de98b62a3c50cb7dceef5de09feee604387c76ec52d5f76b91a4cf",
+    "models/fleet/checkpoints.csv": "23106740a67cad2e321434427065d841240be2892a26c0dcaa3029a3eb6b1358",
+    "models/fleet/configuration.md": "a829280187f4cc90ca360c49f7def4dcdb5fca6609795ef04af34d7f05b7efc8",
+    "models/fleet/visual-revisions.csv": "4c071e4479b48463b1547d138277f804a3cf9fad1cd696762cb9a20c67f3ce68",
+    "models/fleet/weight-inventory.csv": "a8981e45c594711384af526e6361cdf98d11c0e21de540414c7db49684f39c11",
+    "models/onboarding.md": "e60ffbcd4fe91bd9f21f5a27ada4ac9476601229769eb7d54ec4210cc3f2f550",
+    "research/SOURCES.md": "e99f15b780503ce191f5e327d4ba1afefe3fc201827c748f10f915c1069fc49e",
+    "research/frontier/README.md": "6f0e0d02f7029b0c0da6e49350501322ea587899717bcaf8d644e5b209ac0280",
+    "research/frontier/compilation.md": "c423d5600822730b54c37cdf89098c5e14f36c9e4d17da773aa609cd54bfaf0e",
+    "research/frontier/premix.md": "acffcbee6a1de5492bcd761adf20611fd1d476bd24ab9150ec015e710be7474f",
+    "research/frontier/reprise.html": "a21fd6a09eb49eb80d2912029c65cfd624a25de3a204b3c86b1245e59a6e2e05",
+    "research/frontier/verification.md": "626c5a0d6feb8cc4c55abcce542861af315d495a9a52dd682f2d6112222e1e4c",
+    "reviews/formal-statements.md": "48f8f9af8f35f019a7cf9705606284705210cb6020bb153ec970a32ff6aa7af5",
+    "reviews/retention.md": "8ee3fbe37b3f4920e88d5131482c466adcb3943c1761addc0780773eaf1710bb",
+    "reviews/service-policy.md": "abfe69eb3dc66b329781f2f9ad5823139ceec7993b4a7cfb8f61ec3bea104b1e",
+    "reviews/serving-screen.md": "cdeccb52eeaa4e76e0974bc2ecd8ced11f6e6dd0275b2a178e2e5735d8c7ad4d",
+    "reviews/visual-serving.md": "126eda9cb3cc50889ad8943c0d858ddf201caea846b7bd280e2a02781837a9f3",
+    "rfc/0001-verification.md": "db3498e154af40a67bd0dc2730775e68874ac33e324c4fb539c4bdb3da0105d4",
+    "rfc/0002-benchmark-admission.md": "4831aa3a16a6f708e31c3213c919ed951ba596e2f6be0b837ec93af37d4f379f",
+    "rfc/0003-client-validation.md": "73163fc9751910967b74b4d702cddbba3049d3f2bef9e2e8167633cd9e963c88",
+    "rfc/0004-media-jobs.md": "cb1bcd4fe0ed8b85d13248d2067d1cb8fdd8be118714dd7b5612df33e7ee75c1",
+    "rfc/0005-restart-traces.md": "474d062f925407e77d1e2229c37a39dd34c0f522cf8f1393c8b95609df1c59a6",
+    "runtime/adapters/http/acceptance.md": "ebfed639429bd49e7bfae7ebcdec7c380aaf568c8c0508a41cde1eb3bda17499",
+    "runtime/adapters/http/cache-policy.md": "7f64680d4cd6f960061cdd667d277d8dd94188f35cc832c907d08f186d96dfd8",
+    "runtime/adapters/http/generation.csv": "d2411b1e53c4297f83c59b064a3367b40f9ee0039bc123798a15f3daac8f7915",
+    "runtime/adapters/http/profiles.csv": "366423dd763545d4336fb837b33fe9ed06f97f529c8a3cf198f8aeed0472d486",
+    "runtime/adapters/http/task-api.md": "c7bfd74367065f8bdf1cd1b6bb10a3b8ad7fb8a9b7744d33bcbcce9a0ff8104a",
+    "runtime/adapters/metrics/prefill.md": "c28ba13ff1d9c919472be93621758130830750b195d22f74924838186c242127",
+    "runtime/adapters/routing/compatibility.md": "6760445585911903fed3424d1bfb5d6d438432717269ec58469be4e6944b0b22",
+    "runtime/deploy/startup.md": "b259b18c3dabe5d29f19acffbe6ef517c961f210a3f9d473814837d4340ef6a7",
+    "runtime/lib/flow/handoff.md": "727d9e92ebe9e5c00107198eb1e68936facc6892cf1537770f061fd350110110",
+    "runtime/lib/flow/parent.md": "6244fd3e11b7f514990a81f89dfcb1af0033ec38474fcbc5134c101529b4a25b",
+    "runtime/lib/policy/retention.md": "53ece28e2d7ec5171cd8e229430be1ec4501f9253190af03a99e35d690951fb4",
+    "runtime/lib/replica/backpressure.md": "d010de3e031baf0e99c64420cea4ce9d347f724c52a4a4e9e69abaee01e2656a",
+    "runtime/lib/replica/decode-contract.md": "a9737e8c51445f3a2ee4c94cb7f36f5bf84f4c0f2e5bd4f5c122dec2770a9e6f",
+    "runtime/lib/replica/issue-protocol.md": "01a3f2177afdc5d93ea6fb424eb787b83e643a863c6669d6c1195b575eae9af1",
+    "runtime/lib/replica/speculation.md": "79988e477f564dd36c01b57fb208ca9d4106275196eafea389614b3dd3ee3269",
+    "runtime/lib/schema/catalog.md": "eee2893aea7b7d667e9ffb4c5823e71032dc5579e2fe42eb18af32bc276b987d",
+    "runtime/lib/schema/task-contracts.md": "216f9eeff8bb8a9d16e890fb6c1ec25c27ec4dfa7291d5260148182521680044",
+    "runtime/lib/state/feasibility.md": "9cb981d73942b843a0549dc1ae602e81917d190fc5f8bb67446c671a97fe35d4",
+    "runtime/lib/state/last-use.md": "5d0c0919741e794395f4590fd83cf614026707dc367ce045af922836c89951ef",
+    "runtime/lib/state/lease.md": "1fa0b616631e2ffa543e87131381f635002d94abb32356ef7c1afad7be346abe",
+    "runtime/lib/state/mapping.md": "41c0dda9f308e44dd8eebcf742eeaf2d51021d51b8615ab08f1c7897ec328b79",
+    "runtime/lib/state/reservation.md": "8ac6353ee9854dd3b1173e17e6764e60d657acb973850d5daeb39c28094b5429",
+    "runtime/lib/state/restart-sets.md": "42ec5d44e7bd41e96cc2e83aebecae4ec20c3e07f317d35031fd97dc609ddc67",
+    "runtime/providers/binary-contract.md": "481599add77143db0d233da79ac98283ac2771e7a9a72a13b5fad0d4ce9e5d6d",
+    "runtime/tasks/visual/README.md": "4599d578947377bf4413f6cc90ecdf4476194da88ecbd295fef78201e1179ea2",
+    "specifications/README.md": "cf9dc82a41dd1f75fdf73716dcc43977326cdbec77eabc5eabcb7bfd8d062f82",
+    "specifications/adaptive-speculation.md": "853fe6bef8482f546dcda4badbd4103fb70fff29647f11798c9e71e5b32fda7c",
+    "specifications/capacity.md": "73114d1c0da8fc60b2ad21e373a6efe883e9ced05224f4a9fa5dd963f453caa1",
+    "specifications/catalog.md": "4fd0833d1807fa9ad712f91fdd901b47ef2162fc50c291528dbd67b375e25665",
+    "specifications/correction.md": "843cf0964df60f2fca8f7afb4df274febd695488b34f5d00f7c0bc7c5a4be304",
+    "specifications/issue.md": "cd7ce35a0e87a6fa5e83b42fb7afe608a6cf65b253751454e44ce5bb08446ca8",
+    "specifications/numerics.md": "60ac22c342745626dbab19f3f61034a96a7e3afbbd219327093524b9bc77c702",
+    "specifications/prefix.md": "7925e67fe88ec8618f558b0e39a3d4648daba1a2108d735f24b8a100f7cf1728",
+    "specifications/release.md": "947833a76ffc046d83e1a5d2b08bd08715705d0a38d740574107d274fbaad28d",
+    "specifications/retention.md": "ac16d491fd0cb4211d5a3344c4e7f37e67a44e730ab02e53f1a950956a8abab5",
+    "specifications/retirement.md": "aab473046a7a319cd43a7cf1ed7ff74b5822cd6f9bb319ff6f6ee21fdbff2588",
+    "specifications/service-capacity.md": "ed8c982e6fcfbde2e520750bb60081b8e3d34b995d57afb2892c8e5659edcec1",
+    "specifications/serving.md": "539f6117b9cf659b8b5481140f605ea4365717d1782166a64259447f355e9e55",
+    "tests/check_benchmark_bridge.py": "77d009807ca3e5b54b91b92c841c32592f0ae2c1b7aaf6fbf7157919d00c4e1d",
+    "tests/check_cache_policy.py": "0e144da6708daa76e1be310342ad1ac45029a84b1857a637d369967a85f1c0cb",
+    "tests/check_catalog.py": "c74c0def0d96a89d3052ecd74c492c77b74dbbadab93f21b3837e7db6354d03e",
+    "tests/check_configs.py": "a947027db63e535bb3e6fb983b4c05f6dda9051f4cae393a93f5197e19f53ef8",
+    "tests/check_extensions.py": "c74bf9acb74270cda63fd0d91ce304d8396c9247ecff4ffe90bbca80a240af18",
+    "tests/check_media_files.py": "4cd58d58efc179ba30cd8011cdc9f22e5b86185caa3f3d5eff2b040a3ea57397",
+    "tests/check_memory.py": "0d4b0b80228e69bd1714b47a89765a516ede419d09c269d9fc98dd7f47f22d6b",
+    "tests/check_qualification.py": "898e6b9a6ed46d2a267a1c95402eb32cf93a29341eae64a5b0cd545c3d94389a",
+    "tests/check_restart_trace.py": "9e98ac6158a624d3e2024729fd939fa6427709fe9df7b007af32460ebb6d717e",
+    "tests/check_serving.py": "e709c3fb22cc7fedd1266c75588b0430ec703c032460effa99bb7d52b1143ad6",
+    "tests/check_speculation_policy.py": "def1d961eefbff170e20bd3c38558af88bb0125396a6098299685d44ec5900e8",
+    "tests/check_task_results.py": "336fffdd61088e21be4282231b53e9cca1b0153a3c334f7f62e521d7e176f951",
+    "tests/check_tree.py": "6a8ecf13257438ab28ad49eca9193ea6f6d977a5b976c5a73acfbbaed718f567",
+    "tests/check_visual_jobs.py": "fa813d1f28840492655be20272ed291243e93acbfd6735092b52700a87908570",
+    "tests/check_visual_profiles.py": "1c68ab293e102dfc4c782be5981b7e0b572148b3dda8c35f5e47620230f49b36",
+    "tests/check_weights.py": "5b9b4df51b0d79289ddd39edd36fe59673fca047cca9de3d25cd76a6e1d04f67",
+    "tests/conformance/changes/attention/attention.cpp": "ebba8f83420c1a3753cc8cd50d662823347d18b91aea75bb490bced7b976e209",
+    "tests/conformance/changes/attention/attention.hpp": "65bc340875fac703abf6f3210815f090592b22076a6e56426ea7fd554459c380",
+    "tests/conformance/changes/attention/corpus.cpp": "9aa041e3cec012e58ea1b074367bc0317b33913b84b8ddf46bf68a0cb0432138",
+    "tests/conformance/changes/attention/dense.cpp": "94c54e1f5092c44be41d0831025a509eca79cf68ecac1586cc53e3218bad5c74",
+    "tests/conformance/changes/attention/divided.cpp": "b457919b60d491fef1f487517fa8f6e425a42c82f609b5052bac423dc347d212",
+    "tests/conformance/changes/attention/tests.cpp": "1b719ee8f81d66dbf041607f3ea7110a1f2ac5b3293bc6aa8c60b6831a3e3b2c",
+    "tests/conformance/changes/comparer.py": "5391c03ba3c1fa53290e240831878b931a9153e88720476f8bf42269d35b523a",
+    "tests/conformance/changes/pipeline.py": "d6d82734b3ab3430e7bfcbcb26d94f556fe09a276fc6b42f80d8eb27c5f1a6c4",
+    "tests/conformance/changes/reprise/choix.hpp": "d106d8eed31749f54afefdb7c2183c1597ec1cc979fff98399d1984126df2923",
+    "tests/conformance/changes/reprise/collectif.cpp": "ef3236bc8528b21bca42882066d2a661c4204cd594d8f2ee6c606e7659793827",
+    "tests/conformance/changes/reprise/essai.cpp": "5f4aee0f795f061ab15edf7cc3c4180d66678bb6254b63f8acd75328f2293f3f",
+    "tests/conformance/changes/reprise/etat.cpp": "e30b789700b14084650fd8a28381f832ccaec53a1c18dd16b728351b3032ce89",
+    "tests/conformance/changes/reprise/etat.hpp": "31919df39125eb033aa44c52b794276dbaa0f5cf6baf93428e19b24b27cc48b9",
+    "tests/conformance/changes/reprise/individuel.cpp": "135fd37259728aa4a8bb5d863db5a31c2c148f593d33c7b67ee4ce909d194e6b",
+    "tests/conformance/changes/retention/Matrix.lean": "b21ed8f7146877ab535a7ac817773097f95185b88752dde19e011729012efe45",
+    "tests/conformance/changes/retention/README.md": "bf23857a8ed4badf36335048381d92c0723bdc0a9ff11d7075ab0a81fc6b29c1",
+    "tests/conformance/changes/retention/check_retention.py": "86ece89799b525527bfcfd88361f918c4a77cccb83598f027e8ce50aaafe948d",
+    "tests/conformance/changes/retention/retention.cpp": "b7870c033172f21d313ec75590130ff6cbb5e9091fe724cddf6a829a8228ea13",
+    "tests/conformance/changes/retention/retention.hpp": "232b399d2055ccf14f952cc1b593cd3edd04bc4db50628df7cc188add0f3395f",
+    "tests/conformance/changes/skeleton/apps/serve/main.cpp": "b05f82ca82f60ad2e520d6897c271e7d6544aee2dff96826beea71f6379a3765",
+    "tests/conformance/changes/skeleton/lib/plan/rewrite/regions.cpp": "382a3618d8b0280ce885b3b6a168007e36368fc180476bbf0e887c8315dc6314",
+    "tests/conformance/changes/skeleton/lib/plan/rewrite/regions.hpp": "a8529c5827bb68bb2581e1de7660289253e7de9e80d117179eef7488e8512a9c",
+    "tests/conformance/changes/skeleton/lib/policy/choice.hpp": "09da5cfd2bea5a6683cad846b91034cbb1b552cecaf742765d3467543c728028",
+    "tests/conformance/changes/skeleton/lib/policy/deadlines.cpp": "75a57042e7246f50d5f9835b4251860af034ce6a3eb55cb8cc3ecee26e0c3d10",
+    "tests/conformance/changes/skeleton/lib/policy/fixed.cpp": "07c0d02d4e61c8b58282b3d7d15e67f8196eb7ce93a7ce12beca6b208af12650",
+    "tests/conformance/changes/skeleton/lib/rank/bind.cpp": "e9965f75dfe9a7c65607aded5a1aa09d7260c5fab760bfa971d14cb4e0560348",
+    "tests/conformance/changes/skeleton/lib/rank/bind.hpp": "d829bcc553cc02bc406c893c04afdcf2d3bd469243744f115a1142dfb2c6302d",
+    "tests/conformance/changes/skeleton/lib/replica/owner.cpp": "f1383a420d4c79b3377f40487a32b00fb47ae7ab671832c2bd2781aac8ffae9b",
+    "tests/conformance/changes/skeleton/lib/replica/owner.hpp": "94b4772439ba2ff4a0a838b654e753daa601a6272134e30ee8b565e8a030f889",
+    "tests/conformance/changes/skeleton/lib/schema/layout/execution.hpp": "e1b8e58fa01d8824c450161b3dc3597c8977c40c4fc41483ec56c4173059847f",
+    "tests/conformance/changes/skeleton/lib/schema/layout/trace.hpp": "2e0ab01cb7e9a0086ea0ef9df40a9214941835a226719da18fe6917fec0813fc",
+    "tests/conformance/changes/skeleton/lib/schema/ops/attention.hpp": "5f42ef9b85d0b19d4ad857e2aa45a8a1b802ae2dca6293e1206d43a95df5cb19",
+    "tests/conformance/changes/skeleton/lib/schema/work/step.hpp": "ffe2c7c0f9924e248ad411bab7f37bc458b0f397191f80b1a4d253410706d56f",
+    "tests/conformance/changes/skeleton/tests/cpu/main.cpp": "7a2ccb5601bf3dfa43fd5fd6d214ade55e72cf9dd74f4c1d700365ec5831097a",
+    "tests/conformance/changes/skeleton/tools/inspect/main.cpp": "f19705043e2832b96f5a7576184ef1d00a9d7d5b6f6abf28f2fd627c8023abd2",
+    "tests/conformance/changes/verifier.py": "987d9038e44185bd71427282d8565176b47e218a9a9a82e3fda78b005066fd24",
+    "tests/conformance/extensions.md": "b1341cc2746b20b5a5ed0773cc455be40f702510274c4ba2f4853404e59c2df4",
+    "tests/conformance/memory_contracts.cpp": "946f84ae80a57787f7ab6693491227ff43417e2a56686b8405052f9a2ccd8a2d",
+    "tests/conformance/speculation_contracts.cpp": "e3870cf4a81f3eb1a9e537b53c9494f32b835553e0445018b9e6f6e1e1210297",
+    "tests/conformance/transfer_contracts.cpp": "8746803d4ce524fa7518193fe276320ca9379c251b8de393f66b65b6ac0bc698",
+    "tests/verification-plan.md": "78ca2b910bd7e05deb90f6158a0fce7baed984742416818fc57519e4349d632c",
+    "tools/check.py": "e481040d2c19796b58b6d37c4032f0032e8ff0e1b2b65049ce032a64ab33d529",
+    "tools/verify/README.md": "74e8cb778c6ea7540dcc3f0947d4fd99a9e51cdc7bd1606a4689588ab42c33b3",
+    "tools/verify/Replay.lean": "cba0e32d4c997b43f9a443b39ff62e9d7bf16d9405b30b4cbc4ab4f04175232e",
+    "tools/verify/check.py": "2f6fee867e2b8878741aaadbea2ba3be610a103e1252316fa938827e4833bc87",
+    "tools/verify/finite.py": "2c805740c786aa82646ba90b82ab45a37af5ea56c7eba4b095d490520cc4f193",
+    "tools/verify/mutations.py": "2f3c420205660163113dd4baabf3151afeb8e9208c1f04cc7bb74b119f04edf9",
+    "tools/verify/negative.py": "3378218d8275b8e055357dcfb851d3ed143ce3cef87f56e58250314c6eb56c57",
+    "tools/verify/review.py": "89984524ef52effe8d25c673698cedf87a89cde6048ed020d379a1a298b3a3a0"
+  },
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "replay": {
+    "declarations": 1881,
+    "execution_only": [
+      "SpecRuntime.KVCache.Retention.Replay._unsafe_rec",
+      "SpecRuntime.KVCache.Retention.choose._unsafe_rec",
+      "SpecRuntime.KVCache.Retention.distinctIDs._unsafe_rec",
+      "SpecRuntime.KVCache.Retention.loss._unsafe_rec",
+      "SpecRuntime.KVCache.descend._unsafe_rec",
+      "SpecRuntime.KVCache.onePass._unsafe_rec",
+      "SpecRuntime.KVCache.predecessor._unsafe_rec",
+      "SpecRuntime.Numerics.CtcFold.chunkByLastEmitted._unsafe_rec",
+      "SpecRuntime.Numerics.CtcFold.collapseRuns._unsafe_rec",
+      "SpecRuntime.Numerics.CtcFold.ctcFold._unsafe_rec",
+      "SpecRuntime.Numerics.CtcFold.ctcFoldChunks._unsafe_rec",
+      "SpecRuntime.Numerics.MoeRouting.assignFrom._unsafe_rec",
+      "SpecRuntime.Scheduler.sumBelow._unsafe_rec",
+      "SpecRuntime.Speculation.Adaptive.maxList._unsafe_rec",
+      "SpecRuntime.Speculation.Adaptive.repeatList._unsafe_rec",
+      "SpecRuntime.Speculation.Adaptive.targetTickets._unsafe_rec",
+      "SpecRuntime.Speculation.proposals._unsafe_rec",
+      "SpecRuntime.Speculation.residual._unsafe_rec",
+      "_private.SpecRuntime.Lifecycle.JointRelease.0.SpecRuntime.Lifecycle.Joint.Witness.stepIssueList._unsafe_rec"
+    ]
+  },
+  "statuses": {
+    "API-01": "HYPOTHESIS",
+    "BENCH-01": "UNKNOWN",
+    "BRG-01": "PROVEN",
+    "BRG-02": "PROVEN",
+    "CAP-01": "PROVEN",
+    "CAP-02": "PROVEN",
+    "CLIENT-01": "UNKNOWN",
+    "CTC-01": "PROVEN",
+    "DEC-01": "PROVEN",
+    "DEC-02": "PROVEN",
+    "DEC-03": "PROVEN",
+    "DEC-04": "PROVEN",
+    "FIN-01": "MODEL_CHECKED",
+    "FIN-02": "MODEL_CHECKED",
+    "FLEET-01": "UNKNOWN",
+    "HOST-01": "TESTED",
+    "HOST-02": "TESTED",
+    "ISS-01": "PROVEN",
+    "JOB-01": "UNKNOWN",
+    "KV-01": "PROVEN",
+    "KV-02": "PROVEN",
+    "KV-03": "PROVEN",
+    "LIFE-01": "PROVEN",
+    "LOAD-01": "HYPOTHESIS",
+    "MEM-01": "PROVEN",
+    "MEM-02": "PROVEN",
+    "MOE-01": "PROVEN",
+    "NUM-01": "PROVEN",
+    "PERF-01": "HYPOTHESIS",
+    "PERF-02": "UNKNOWN",
+    "POL-01": "PROVEN",
+    "POLICY-01": "UNKNOWN",
+    "REF-01": "UNKNOWN",
+    "RET-01": "HYPOTHESIS",
+    "SERVE-01": "UNKNOWN",
+    "SRC-01": "SOURCED",
+    "TRACE-01": "UNKNOWN",
+    "VIS-01": "UNKNOWN"
+  },
+  "theorems": {
+    "SpecRuntime.Distributed.Witness.cleanRefusal": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "c5c10ff2933244ffde1d9839994aff49153608399db760f066d77aca2d374849"
+    },
+    "SpecRuntime.Distributed.Witness.delayedAfterCancel": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "LIFE-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "93aa43bb33b1572fea2460d5c68761c2734d13b210316b94dd2e3ba4f9d1f5e1"
+    },
+    "SpecRuntime.Distributed.Witness.duplicateCounterexample": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "79400f7e42f868c72aa6dd0404df991a783a3186a1c02343a864f1d779f12a3d"
+    },
+    "SpecRuntime.Distributed.Witness.grantOnly": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "cf2d2511915c75a2c733f20ce57b103bc8d3f7cd0d16b994e82462ca4604f89d"
+    },
+    "SpecRuntime.Distributed.Witness.localRollbackCounterexample": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "b67e5d12cfbd8481e06204ed03e8a7ead70f431126060cb96a1a1f15f06a63e6"
+    },
+    "SpecRuntime.Distributed.Witness.race": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "LIFE-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "46ef6f6cb4c18feace6cd2cc76be49edb719720e84237d2476f6764f85ae7627"
+    },
+    "SpecRuntime.Distributed.Witness.staleGeneration": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "d7c348e40eab758df4ed15eab6b919f1c146f3630219839588ba9edd093df7af"
+    },
+    "SpecRuntime.Distributed.authentic": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "7db24ca04b41249a9209dfa506b5d8d3ede8c863f94b4c87f4c7ca98b2a0909c"
+    },
+    "SpecRuntime.Distributed.duplicateIgnored": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "64465659977d58c99b1573b07c76c5b22e066f9172a0745c06fbf57884fdf260"
+    },
+    "SpecRuntime.Distributed.grantIrreversible": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "02d5bed1b20bfc5edc025cfc281805c0af8209633cfdd1b70e0ad2f8d41a7739"
+    },
+    "SpecRuntime.Distributed.issueSafety": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "c4ef3da51b3afb98e95c80d8dbdc466d2d1381d400109cbb0a8a993757a35141"
+    },
+    "SpecRuntime.Distributed.reachableAudit": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "d8b60500db3467866c7935fe842333fcee58a1427aea18dfa4bd51c411b170a5"
+    },
+    "SpecRuntime.Distributed.retained": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "c1c36c05261bfabeaf6535eacfc1088528e2aa3a86f63e4e7fb25ec47e996910"
+    },
+    "SpecRuntime.Distributed.staleIgnored": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "22c7d41f5fba9eb1c6205cdf4709495d2f7426cbbb70d800ed90ca775f757cf8"
+    },
+    "SpecRuntime.Distributed.staleKeysExcluded": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "7190ca942a4de6b0db848d5d14c1f38f4aab8e02fb418241c363c73ce329bfac"
+    },
+    "SpecRuntime.Distributed.terminalSafety": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "LIFE-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "fa85beca9783c9340ce909a351b70945dd15039a3f3b953d6158a28adcdc8946"
+    },
+    "SpecRuntime.Distributed.terminalStable": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "LIFE-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "33aa8ace5c2ac7e83104a2ac382539fd8f47bda55cbd062d3d1a3d8f432bc4a6"
+    },
+    "SpecRuntime.Distributed.zeroWorkUnresolved": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "ISS-01",
+      "module": "formal/SpecRuntime/Distributed/Issue.lean",
+      "type_sha256": "4bc73979374b80b6b3720b5bea983064ee138d9564a92b22f464d71a3ed670ac"
+    },
+    "SpecRuntime.KVCache.Controls.both_ranks": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "a6bdb7a189d6245c7efa6474b4fe263bf1adc26056bb8d481eb8fe8257f8b686"
+    },
+    "SpecRuntime.KVCache.Controls.exact_end": {
+      "axioms": [],
+      "claim": "KV-02",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "a5e717d098850aa08493881d0001c656d38f1a4b44b1932d6e78281a0a71f8ca"
+    },
+    "SpecRuntime.KVCache.Controls.hole": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "de08cee5c9e5532911b9e08ed0ae1ac14c8ab47cf6610a8ff0ace4b250fb7cd5"
+    },
+    "SpecRuntime.KVCache.Controls.lane_overrun": {
+      "axioms": [],
+      "claim": "KV-02",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "2a52129b54c5bc31edf42147f20af2ad3049ba05f700ccdf8377e383f0863e25"
+    },
+    "SpecRuntime.KVCache.Controls.reject_partial": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "f2112ebb44597b8785f3b2bc4e6f6f1116f21db71734620ce016ea8944558db6"
+    },
+    "SpecRuntime.KVCache.Retention.Controls.alias_rank_pin": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "450a5a142b0145c1555aeba430b0f2193268635484e4ffef40ee3302d07d355f"
+    },
+    "SpecRuntime.KVCache.Retention.Controls.equal_bytes": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "56a33530e8a5611f2d845e6a3b9d8fa24cffe9e6d4c1a9f4dacda405f8323faa"
+    },
+    "SpecRuntime.KVCache.Retention.Controls.first_tie": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "e09b0cd0b48f53fc5dab025ae2212748a3aab73a615ec16c606cfe9265b21d37"
+    },
+    "SpecRuntime.KVCache.Retention.Controls.joint_loss": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "3596a56922d5fd8c4cb61c48533607d38c7b07711641a41933c4fe761731df95"
+    },
+    "SpecRuntime.KVCache.Retention.Controls.no_implicit_replay": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "d8847602ce14ee6d40d3e0afa6e3acfe4c1e3ba749cb4866ac73bb2d592a2c41"
+    },
+    "SpecRuntime.KVCache.Retention.allowed_exact": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "315b25475a900c6b5ce4e359d022a8185b601f5ddc3f5a854508502a5f384d25"
+    },
+    "SpecRuntime.KVCache.Retention.available_iff": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "932b1886d271cb3937a5ea8c7c0acbeeb79cc6313db77169f12d234e65097507"
+    },
+    "SpecRuntime.KVCache.Retention.choose_min": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "7021596b0912b3e2e4e0567f0ab79d2dc7eef32c7356d01e69af8e44af8ac586"
+    },
+    "SpecRuntime.KVCache.Retention.deepest_exact": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "c29e8f86802a615d85d4aad062e04388c9fcc6f1e53c867fc8fab904073e3b40"
+    },
+    "SpecRuntime.KVCache.Retention.deepest_some_iff": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "4a244992a370e545272b589c022b43aabbf01eb1882b5907f5e1cd1dd4389f4f"
+    },
+    "SpecRuntime.KVCache.Retention.distinct_counted_once": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "888461c73d9a4322f628565b056764d86632a7cd94a6b3aea3d4707f880d21bf"
+    },
+    "SpecRuntime.KVCache.Retention.distinct_mem": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "79d234a1e3ae971d252cb3a2ae229a3c4e6836d24bf4d5f7c63c19d3555e1b0b"
+    },
+    "SpecRuntime.KVCache.Retention.loss_exact": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "b0745907a9179ccd15ff566fce5e4dba25f8d35a6736387dceae4e5800bfdc6d"
+    },
+    "SpecRuntime.KVCache.Retention.no_choice_iff": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "e543d5b3cc1aa33735dadde36dcf778c3991d81431e10ffd31e24dd59c92abfa"
+    },
+    "SpecRuntime.KVCache.Retention.removal_bound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "11786b806e2cff83b09a4579171bb3663c42cff700143748586ee3cee1979f3d"
+    },
+    "SpecRuntime.KVCache.Retention.score_exact": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "ef836f205fc0df06069c8a8863efa14fe2558f316ac9dd9d68dc7889278edc4b"
+    },
+    "SpecRuntime.KVCache.Retention.select_exact": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "6a37404e2086786d2e32959cb1059f70eda48a6fdd92e2af881cd3813c831265"
+    },
+    "SpecRuntime.KVCache.Retention.supported_before": {
+      "axioms": [],
+      "claim": "KV-03",
+      "module": "formal/SpecRuntime/KVCache/Retention.lean",
+      "type_sha256": "3a001aad6a7dbae25b0271ae2313efd9dadd18193debfab22746ea45790f58c0"
+    },
+    "SpecRuntime.KVCache.before_next": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-02",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "77ba5169f8d0e532ade4cb17c9beb097bab9d2ce871726bfd6642d55b712d8ad"
+    },
+    "SpecRuntime.KVCache.coverage_correct": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "e439494074186e05711e0d3d935638d655fa832bef54d4cf918e4379749dfc10"
+    },
+    "SpecRuntime.KVCache.descend_exact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "cb44f830a1a54e1e192e11d27b6a3f8f207a75abef2ac556b734f8ad52681e9a"
+    },
+    "SpecRuntime.KVCache.pass_bounds": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "8daaa87484082559e38a1819cbf0aca3ab3c8cbf2efcfde37284fe19b4269b9c"
+    },
+    "SpecRuntime.KVCache.predecessor_exact": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "dd0eb936d71d825eb429e99760cbfbcc2832c9df4a0d55ea9d33a0de61ae9fd0"
+    },
+    "SpecRuntime.KVCache.restart_exact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-01",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "dadc684175ee75033e70cb1cba91e8affda335967f8967e1633bad8ce24d9cc5"
+    },
+    "SpecRuntime.KVCache.tail_partition": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "KV-02",
+      "module": "formal/SpecRuntime/KVCache/Prefix.lean",
+      "type_sha256": "1895337a83c4bd5b0cccde1a93dc14fcef7876a3821681bd70bd0e99f254e08d"
+    },
+    "SpecRuntime.Lifecycle.Joint.interruptedCleanAbortRefused": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-02",
+      "module": "formal/SpecRuntime/Lifecycle/JointRelease.lean",
+      "type_sha256": "5b8f0e8b17298c1cbcd7682ccbd2a042dc9a3670a8d2832303c8d12e700668b3"
+    },
+    "SpecRuntime.Lifecycle.Joint.jointInvariant": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-02",
+      "module": "formal/SpecRuntime/Lifecycle/JointRelease.lean",
+      "type_sha256": "10e7e3b9aac2b343c490f02d8c6f75bfae78ca4cd85885fd36dc0372aa91346e"
+    },
+    "SpecRuntime.Lifecycle.Joint.jointRefundSafe": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-02",
+      "module": "formal/SpecRuntime/Lifecycle/JointRelease.lean",
+      "type_sha256": "fbc5031241a49d51f2e9484153376176b2ec1db77b50d3bf4e7bc1a549879586"
+    },
+    "SpecRuntime.Lifecycle.Joint.jointReleaseWitness": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-02",
+      "module": "formal/SpecRuntime/Lifecycle/JointRelease.lean",
+      "type_sha256": "0ef5ebcac57a4e882835dad60fac6659d12cb69ba2e257ee862b890ca85af532"
+    },
+    "SpecRuntime.Lifecycle.Joint.missingRankRefused": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-02",
+      "module": "formal/SpecRuntime/Lifecycle/JointRelease.lean",
+      "type_sha256": "1ef24325140dab63a7394b0601b3214d5c3754aa5f181b0d4738b87cc216c5a7"
+    },
+    "SpecRuntime.Lifecycle.Joint.swappedSameGenRefused": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-02",
+      "module": "formal/SpecRuntime/Lifecycle/JointRelease.lean",
+      "type_sha256": "06156e5dc546e8136a31a49a245ce422b03637ab88d03d93f19b51a9ca00ed3a"
+    },
+    "SpecRuntime.Lifecycle.independentLedgers": {
+      "axioms": [],
+      "claim": "BRG-01",
+      "module": "formal/SpecRuntime/Lifecycle/Release.lean",
+      "type_sha256": "f60acca1d295178241cad4d01a0cdbe43b4c87b26a9846d78aa363f2c1ff2938"
+    },
+    "SpecRuntime.Lifecycle.refund_safe": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-01",
+      "module": "formal/SpecRuntime/Lifecycle/Release.lean",
+      "type_sha256": "d664e98a2a8bdef15ae79376af463990b1ee6eca0324777905185f8f96b8a668"
+    },
+    "SpecRuntime.Lifecycle.releaseWitness": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "BRG-01",
+      "module": "formal/SpecRuntime/Lifecycle/Release.lean",
+      "type_sha256": "8ea19fb822dc1c4763ac640651a63326a6bd310b0ea7b2b28e826759debc6658"
+    },
+    "SpecRuntime.Memory.arm_many": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "1493476cfa94d429df300267dcdb84a28a0f81843cf1b6df5fec61a144c5e7da"
+    },
+    "SpecRuntime.Memory.covered": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "6a1df694dc1ef3d3d1d094dd8a4d2fa9e379206579bd4bd3c6ae5ff66709b21f"
+    },
+    "SpecRuntime.Memory.debt_origin": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "2a57ba5a4a2e273474fcba10cfd3c54706a343079703e1bb328d7dcc5ff1fe90"
+    },
+    "SpecRuntime.Memory.forgotten_reader": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "a7ccde11e67baee3c83a69e59032163a83633a6decdde5c3a0ffce9bd63c999e"
+    },
+    "SpecRuntime.Memory.grant_precharged": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "5265e967c9612a6e50c2873cc1426960ac7b00a79e102f87ad5adb312b84dafc"
+    },
+    "SpecRuntime.Memory.grant_registered": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "3aec83bc6e2ba68c4d0d7a9aa79c296d6ef791b890cb74c169ab248d668e1d52"
+    },
+    "SpecRuntime.Memory.no_grant_after_close": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "MEM-02",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "375b321798d3496d0393689134f12048e33ff488504cd02a36973206644e8c93"
+    },
+    "SpecRuntime.Memory.no_start_after_retire": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-02",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "e2cf6d8f1bea480f3a7bbb0ee22268e35cf335240fe3848f003389d03c84f1eb"
+    },
+    "SpecRuntime.Memory.receipt_once": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-02",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "bda229b0a3787d55b4676c51b91067a1d8cbe116d25a1dc714ece22b59269a08"
+    },
+    "SpecRuntime.Memory.recycle_witness": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-02",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "10572991609e0ac58cf594bd3f6d20ab0a05a9157d7cc2d825c5c52ed506430a"
+    },
+    "SpecRuntime.Memory.retirement_safe": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "59b96d664030ee731a89dd590e7a12f4af0c0f7c998c341e515ec6795dcf0c26"
+    },
+    "SpecRuntime.Memory.stale_receipt": {
+      "axioms": [],
+      "claim": "MEM-02",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "5c4c26ddca0a851140a2d4957c391f43b90cd3ef82502dc1d2bcdd005fc803b8"
+    },
+    "SpecRuntime.Memory.start_precharged": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MEM-01",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "f9da0bc9be295025356296c04b5fbbc92d1ba90ef1dd782df723611c7b452c28"
+    },
+    "SpecRuntime.Memory.stays_closed": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "MEM-02",
+      "module": "formal/SpecRuntime/Memory/Retirement.lean",
+      "type_sha256": "7c62f513477a7f50b7014a3bd16420d3f35493b0a90e4a80906f9c4bf03e79f2"
+    },
+    "SpecRuntime.Numerics.CtcFold.ctcFoldChunks_eq_collapse": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "CTC-01",
+      "module": "formal/SpecRuntime/Numerics/CtcFold.lean",
+      "type_sha256": "14f4f3af14f5bd9676e8699fdc09fa73abccb27ae5ac38343e9cad70984fbea2"
+    },
+    "SpecRuntime.Numerics.CtcFold.ctcFold_append": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "CTC-01",
+      "module": "formal/SpecRuntime/Numerics/CtcFold.lean",
+      "type_sha256": "bc4def9ce343dd94e2a1da0ef3071776aa30906f022de0c7089de8c78c63646c"
+    },
+    "SpecRuntime.Numerics.CtcFold.ctcFold_eq_collapse": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "CTC-01",
+      "module": "formal/SpecRuntime/Numerics/CtcFold.lean",
+      "type_sha256": "e80f45726c39f012991f2e0b786893764e08749e2d6fb944f12cd016a5775148"
+    },
+    "SpecRuntime.Numerics.CtcFold.ctcFold_flatten": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "CTC-01",
+      "module": "formal/SpecRuntime/Numerics/CtcFold.lean",
+      "type_sha256": "68333d9ec33c2175bffad62e83010bad012375309b1f78aed4d87968511b3d33"
+    },
+    "SpecRuntime.Numerics.CtcFold.ctcWitness": {
+      "axioms": [],
+      "claim": "CTC-01",
+      "module": "formal/SpecRuntime/Numerics/CtcFold.lean",
+      "type_sha256": "d68db06fcd4458a596cd7fde7240665aa042b3c48af33067fd5c60f58ea92227"
+    },
+    "SpecRuntime.Numerics.CtcFold.emittedStateConflation": {
+      "axioms": [],
+      "claim": "CTC-01",
+      "module": "formal/SpecRuntime/Numerics/CtcFold.lean",
+      "type_sha256": "6abbd0ec87bd7f64245d7e0fcedc61732f31bec8fdc780797a5061e9bfe4c87a"
+    },
+    "SpecRuntime.Numerics.MoeRouting.globalPlacementSafe": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "MOE-01",
+      "module": "formal/SpecRuntime/Numerics/MoeRouting.lean",
+      "type_sha256": "318e1e36e2c10c1d6181bbacbd9b80689ba1d9636c84edc9178dd6ce566d34e8"
+    },
+    "SpecRuntime.Numerics.MoeRouting.independentRankCollision": {
+      "axioms": [],
+      "claim": "MOE-01",
+      "module": "formal/SpecRuntime/Numerics/MoeRouting.lean",
+      "type_sha256": "a398f3bd75a58feea8431b80d41b317f000ee0d948cb5275a0bf243f15d7e7a5"
+    },
+    "SpecRuntime.Numerics.MoeRouting.moeRoutingWitness": {
+      "axioms": [],
+      "claim": "MOE-01",
+      "module": "formal/SpecRuntime/Numerics/MoeRouting.lean",
+      "type_sha256": "c1d69c7131e6ab5cdcfcd77cea344d38d53d1d980409af40507d26988ec5e13c"
+    },
+    "SpecRuntime.Numerics.Quantization.mxfp4NonUniformWitness": {
+      "axioms": [],
+      "claim": "NUM-01",
+      "module": "formal/SpecRuntime/Numerics/Quantization.lean",
+      "type_sha256": "08ec3c53736229f70ec713870671e1703cb127e1940e422612a8221d955742c9"
+    },
+    "SpecRuntime.Numerics.Quantization.nearestErrorBound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "NUM-01",
+      "module": "formal/SpecRuntime/Numerics/Quantization.lean",
+      "type_sha256": "ff057fa37ab0f8b25d142b38a68a19d5523d2fd69b05166f6498cdca6633880b"
+    },
+    "SpecRuntime.Numerics.Quantization.saturationCounterexample": {
+      "axioms": [],
+      "claim": "NUM-01",
+      "module": "formal/SpecRuntime/Numerics/Quantization.lean",
+      "type_sha256": "8eb999bab3acf61110e6ce2d41c2b05ebf9b99fcb11734357da900a65a587337"
+    },
+    "SpecRuntime.Numerics.Quantization.scaleStorageErrorBound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "NUM-01",
+      "module": "formal/SpecRuntime/Numerics/Quantization.lean",
+      "type_sha256": "3e2f2f88b7fa367b7212b7a1825c45b8974d5abd6295db0f0135b3caa4de7aed"
+    },
+    "SpecRuntime.Scheduler.capacity": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "CAP-01",
+      "module": "formal/SpecRuntime/Scheduler/Capacity.lean",
+      "type_sha256": "6d7a3cc56279b4a861b2c18bb58c04c1460f2846589232ffff721dce097be2a1"
+    },
+    "SpecRuntime.Scheduler.drainTrace": {
+      "axioms": [],
+      "claim": "CAP-01",
+      "module": "formal/SpecRuntime/Scheduler/Capacity.lean",
+      "type_sha256": "95e565f5e4a9afa18eff4a2989f4ff0e6ff1b0418bcdceac29eb36a0fd30c049"
+    },
+    "SpecRuntime.Scheduler.noSecondRefund": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "CAP-02",
+      "module": "formal/SpecRuntime/Scheduler/Capacity.lean",
+      "type_sha256": "ae550ab119b87f4d5705e315fb721feb483443340dda669607f2e5bc51963b32"
+    },
+    "SpecRuntime.Scheduler.pooledCounterexample": {
+      "axioms": [],
+      "claim": "CAP-01",
+      "module": "formal/SpecRuntime/Scheduler/Capacity.lean",
+      "type_sha256": "65f72a854e4acb849c221259e314316074368402e6e0f06c7d6cd7b0719a227b"
+    },
+    "SpecRuntime.Scheduler.quarantine": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "CAP-02",
+      "module": "formal/SpecRuntime/Scheduler/Capacity.lean",
+      "type_sha256": "a1254d0a9f1aecb637aa88d3e8de464315b057905960e89d75024b7ac1e880e8"
+    },
+    "SpecRuntime.Speculation.Adaptive.adsdZeroDominates": {
+      "axioms": [],
+      "claim": "POL-01",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "a14b8ff54e11e7f7f272c4ee8270a31a2e0cce3e3cb3aa1b8c9ac3d36748d802"
+    },
+    "SpecRuntime.Speculation.Adaptive.batchMaxCorruption": {
+      "axioms": [],
+      "claim": "DEC-04",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "6c1e48199e95f2f9bc2ca1faba0070462457ca05da3cf94815ec669dde90778e"
+    },
+    "SpecRuntime.Speculation.Adaptive.beats_of_faster": {
+      "axioms": [],
+      "claim": "POL-01",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "7985ee05dfb9d524a94b36e648bd4878e24cef41dc38fd58d2c769b35e88870b"
+    },
+    "SpecRuntime.Speculation.Adaptive.beats_order": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "POL-01",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "f69706289c71383a3e0bb05277f4f522464def03a84839dcefbf0a10db2431bc"
+    },
+    "SpecRuntime.Speculation.Adaptive.gatedWitness": {
+      "axioms": [],
+      "claim": "DEC-03",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "35aacb6d0fc0918821f2d0856230b2233f023a4487dbbbc9ffc80f2889e5eff7"
+    },
+    "SpecRuntime.Speculation.Adaptive.historyGatedExact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "DEC-03",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "27846252174a3404ab5204121206c2cd9c9a09db3eb2ad5284b8aca74b5f88aa"
+    },
+    "SpecRuntime.Speculation.Adaptive.hybridSourceExact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "DEC-03",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "4617071ddfe4b442a74ccbc43a9ece512904c4c2ac8ab9f21cb266f43da47582"
+    },
+    "SpecRuntime.Speculation.Adaptive.hybridWitness": {
+      "axioms": [],
+      "claim": "DEC-03",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "e8e1feae05b767b19897c7379263ebf1a6036d412a9ebe07f9748cf3fee1eff7"
+    },
+    "SpecRuntime.Speculation.Adaptive.nfpGreedyTrap": {
+      "axioms": [],
+      "claim": "POL-01",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "54ee67dbcc6d0cc74477238a1faafa354bbfe8c27b72ddb3ae77bcc798eaf399"
+    },
+    "SpecRuntime.Speculation.Adaptive.raggedArenaDisjoint": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "DEC-04",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "cab87d0a03a82b870d850848e3e9e2f044bf3d7328c2f0d5f1c22c338c315d4a"
+    },
+    "SpecRuntime.Speculation.Adaptive.raggedStepSafe": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "DEC-04",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "5a5062969d71ecd28c8437919fc25ea0d1437faef585115c28871e37c77cd484"
+    },
+    "SpecRuntime.Speculation.Adaptive.raggedWitness": {
+      "axioms": [
+        "propext"
+      ],
+      "claim": "DEC-04",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "e1a68e3ac4758e14dfc130be68fda6a2b30b509288643a218e5c381ba70df8d2"
+    },
+    "SpecRuntime.Speculation.Adaptive.tokenFilteredBias": {
+      "axioms": [],
+      "claim": "DEC-03",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "c12940d06e6e482a58ad54c6c9edc673fb4f192d6421f2d76a0cdb3f02c0b159"
+    },
+    "SpecRuntime.Speculation.Adaptive.zeroStepPoisonsArgmax": {
+      "axioms": [],
+      "claim": "POL-01",
+      "module": "formal/SpecRuntime/Speculation/Adaptive.lean",
+      "type_sha256": "cfc5e9bf14422ba9c56369c00e04ce5bb6f2e5a4201caea4a166831ede480ae0"
+    },
+    "SpecRuntime.Speculation.biasedRedraw": {
+      "axioms": [],
+      "claim": "DEC-01",
+      "module": "formal/SpecRuntime/Speculation/Correction.lean",
+      "type_sha256": "4a93fc7b76ccfa87fb467c480596f599aa9020337652f47aee40139b5438fa90"
+    },
+    "SpecRuntime.Speculation.disjointWitness": {
+      "axioms": [],
+      "claim": "DEC-02",
+      "module": "formal/SpecRuntime/Speculation/Correction.lean",
+      "type_sha256": "dad4c9bd6bd4dbd78e6fea1046350d9c764ede8940224a3e83430c5d79ed9b4a"
+    },
+    "SpecRuntime.Speculation.exactDistribution": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "DEC-01",
+      "module": "formal/SpecRuntime/Speculation/Correction.lean",
+      "type_sha256": "32dd3157afaafd4d3863de1d1a31b8e06625de42a5bb2fc2162fb9911e37a3bb"
+    },
+    "SpecRuntime.Speculation.identicalWitness": {
+      "axioms": [],
+      "claim": "DEC-02",
+      "module": "formal/SpecRuntime/Speculation/Correction.lean",
+      "type_sha256": "e266b91a0e368f1aa3a49d84d7b7ab2959a0c67de555178a9b7efdb0beb30c1d"
+    },
+    "SpecRuntime.Speculation.rejectingWitness": {
+      "axioms": [],
+      "claim": "DEC-01",
+      "module": "formal/SpecRuntime/Speculation/Correction.lean",
+      "type_sha256": "14f3f0425e95b9542e52dc491338d9eba48e6df380047d7564290a8071c1360f"
+    },
+    "SpecRuntime.Speculation.ticketLaw": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "DEC-02",
+      "module": "formal/SpecRuntime/Speculation/Correction.lean",
+      "type_sha256": "3e1651c4f0460436f09bab25e90764182c53739efd77280ef28d4cddd3c13622"
+    }
+  }
+}

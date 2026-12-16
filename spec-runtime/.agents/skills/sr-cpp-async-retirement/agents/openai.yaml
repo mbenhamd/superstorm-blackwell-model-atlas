@@ -1,0 +1,4 @@
+interface:
+  display_name: "spec-runtime · C++ Async Retirement"
+  short_description: "Test when a shared buffer can safely be reused"
+  default_prompt: "Use $sr-cpp-async-retirement to determine when this cancelled inference request can release each buffer and check the event orders."
