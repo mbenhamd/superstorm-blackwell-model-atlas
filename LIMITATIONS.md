@@ -1,5 +1,7 @@
 # What is known and what remains open
 
+**December 21 parameter review.** [The counting rules](reports/parameter-accounting.md) keep family, checkpoint and per-phase values separate. A missing active value may mean a dense label, a phase-dependent count or insufficient evidence. No parameter count establishes serving speed, memory residency or accuracy.
+
 **December 21 release records.** The [directory](README.md#model-families) spans 25 model or release identities. The 21 B300 records include eight new vLLM development candidates for three releases. No B300 timing or quality score is assigned to those candidates. The original Academy curriculum remains separate. Four records have MI355X coverage only. The measured AMD archive covers specific text workloads and does not qualify image positions, video fidelity, speculative agreement, tool correctness or the installed KServe integration. [Evidence and engine boundaries](reports/december-21-serving.md)
 
 

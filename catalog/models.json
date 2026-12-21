@@ -802,6 +802,12 @@
           ],
           "tested_on_target": false
         }
+      ],
+      "family_total_b": 2800,
+      "family_active_b": 104,
+      "family_parameter_scope": "Rounded publisher headline in decimal billions.",
+      "family_parameter_source_ids": [
+        "kimi-k3-CARD"
       ]
     },
     {
@@ -1410,6 +1416,12 @@
       },
       "mi355x_checkpoint_keys": [
         "kimi"
+      ],
+      "family_total_b": 2800,
+      "family_active_b": 104,
+      "family_parameter_scope": "Rounded publisher headline in decimal billions.",
+      "family_parameter_source_ids": [
+        "kimi-k3.1-pro-CARD"
       ]
     },
     {
@@ -2211,6 +2223,12 @@
         "glm-amd",
         "glm-rh",
         "glm-z"
+      ],
+      "family_total_b": null,
+      "family_active_b": null,
+      "family_parameter_scope": "The pinned publisher card gives no comparable pair. The checkpoint includes MTP, and backend reports disagree about the active count.",
+      "family_parameter_source_ids": [
+        "glm-5.3-CARD"
       ]
     },
     {
@@ -2572,7 +2590,18 @@
       "parameter_accounting": {
         "checkpoint_parameters": 321323031390,
         "total_b_scope": "Hub-reported official checkpoint parameter count, including serialized MTP; unique training parameters and tied/shared-weight accounting not independently verified",
-        "active_b_scope": "Publisher or engine-recipe headline; active path not independently counted"
+        "active_b_scope": "Publisher or engine-recipe headline; active path not independently counted",
+        "source_ids": [
+          "glm-5.3-flash-CARD",
+          "glm-5.3-flash-META",
+          "glm-5.3-flash-INDEX",
+          "glm-5.3-flash-CFG"
+        ],
+        "elements_by_dtype": {
+          "BF16": 6926096640,
+          "F8_E4M3": 314396639232,
+          "F32": 295518
+        }
       },
       "publisher_total_b": 320,
       "verified_on_timezone": "UTC",
@@ -2959,7 +2988,14 @@
         "flash",
         "flash-amd",
         "flash-z"
-      ]
+      ],
+      "family_total_b": 320,
+      "family_active_b": 18,
+      "family_parameter_scope": "Rounded publisher headline. The Hub checkpoint count includes serialized prediction weights.",
+      "family_parameter_source_ids": [
+        "glm-5.3-flash-CARD"
+      ],
+      "parameter_count_note": "The publisher gives 320B total and 18B active. Hub metadata counts 321,323,031,390 elements across BF16, FP8 and F32, including serialized MTP weights. The index includes prediction layer 45 after 45 target layers. The difference from the rounded headline cannot be assigned entirely to MTP."
     },
     {
       "key": "deepseek-v4-flash-0731",
@@ -3599,7 +3635,11 @@
           "tested_on_target": false
         }
       ],
-      "weight_file_bytes_note": "Across all 48 native shard headers, tensor spans sum to 156,015,698,140 target bytes and 10,862,838,300 DSpark bytes, including auxiliary entries. The 48 safetensors files total 166,886,535,336 bytes with headers. Runtime residency depends on which components are loaded and how they are represented."
+      "weight_file_bytes_note": "Across all 48 native shard headers, tensor spans sum to 156,015,698,140 target bytes and 10,862,838,300 DSpark bytes, including auxiliary entries. The 48 safetensors files total 166,886,535,336 bytes with headers. Runtime residency depends on which components are loaded and how they are represented.",
+      "family_parameter_scope": "Family figures from the original V4 Flash card. The 0731 target and bundled DSpark draft have a separate census.",
+      "family_parameter_source_ids": [
+        "deepseek-v4-flash-0731-FAMILY"
+      ]
     },
     {
       "key": "deepseek-v4.1-flash-1017",
@@ -4338,7 +4378,27 @@
       "serialized_bytes_note": "Index metadata.total_size: tensor payload, equal to the header census. The 48 shard files total 510,296,708,312 bytes including safetensors headers (deepseek-v4.1-flash-1017-TREE).",
       "mi355x_checkpoint_keys": [
         "ds"
-      ]
+      ],
+      "family_total_b": null,
+      "family_active_b": null,
+      "family_parameter_scope": "The 1017 publisher card supplies no pair. See the pinned logical census. A separate NVIDIA derivative reports phase-specific figures.",
+      "family_parameter_source_ids": [
+        "deepseek-v4.1-flash-1017-CARD"
+      ],
+      "parameter_accounting": {
+        "logical_elements": {
+          "backbone": 551566180464,
+          "engram": 196928504320,
+          "dspark": 14225362530,
+          "vision": 485268480
+        },
+        "logical_elements_total": 763205315794,
+        "scope": "Derived from 48 safetensors headers. Unpack MXFP4 and exclude E8M0 scales. Includes the DSpark draft and vision weights.",
+        "source_ids": [
+          "deepseek-v4.1-flash-1017-HEADERS",
+          "deepseek-v4.1-flash-1017-CARD"
+        ]
+      }
     },
     {
       "key": "qwen3.8-27b",
@@ -5205,7 +5265,14 @@
         "q27",
         "q27-amd",
         "q27-rh"
-      ]
+      ],
+      "family_total_b": 27,
+      "family_active_b": null,
+      "family_parameter_scope": "Publisher size of the dense model. No separate per-token count is given.",
+      "family_parameter_source_ids": [
+        "qwen3.8-27b-CARD"
+      ],
+      "parameter_count_note": "The publisher lists a 27B dense model. The legacy active_b field repeats that rounded size as a dense-model shorthand. The card does not supply a separately measured active count."
     },
     {
       "key": "qwen3.8-flash-next",
@@ -6000,7 +6067,22 @@
           },
           "tested_on_target": false
         }
-      ]
+      ],
+      "family_total_b": 125,
+      "family_active_b": 6,
+      "family_parameter_scope": "Main model only. The n-gram embedding table and MTP are reported separately.",
+      "family_parameter_source_ids": [
+        "qwen3.8-flash-next-CARD"
+      ],
+      "parameter_count_note": "Rounded card components sum to 180B across the 125B main model, 51B n-gram table and 4B MTP. The 6B active headline applies to the main model. The sum is not an exact tensor census.",
+      "parameter_accounting": {
+        "rounded_main_b": 125,
+        "rounded_ngram_b": 51,
+        "rounded_mtp_b": 4,
+        "source_ids": [
+          "qwen3.8-flash-next-CARD"
+        ]
+      }
     },
     {
       "key": "gemma-4-31b-it",
@@ -6861,6 +6943,12 @@
         "gem-dyn",
         "gem-red",
         "gem-rh"
+      ],
+      "family_total_b": 30.7,
+      "family_active_b": null,
+      "family_parameter_scope": "Publisher table for the 31B Dense column. The card lists vision parameters separately.",
+      "family_parameter_source_ids": [
+        "gemma-4-31b-it-CARD"
       ]
     },
     {
@@ -7619,6 +7707,12 @@
       },
       "mi355x_checkpoint_keys": [
         "mm35"
+      ],
+      "family_total_b": 128,
+      "family_active_b": null,
+      "family_parameter_scope": "Dense family size. The card does not provide a separate active count.",
+      "family_parameter_source_ids": [
+        "mistral-medium-3.5-CARD"
       ]
     },
     {
@@ -8292,6 +8386,12 @@
       "mi355x_checkpoint_keys": [
         "ml4",
         "ml4-quark"
+      ],
+      "family_total_b": 1000,
+      "family_active_b": 52,
+      "family_parameter_scope": "Approximate 1T and 52B in the model card. Other documentation uses a different scope.",
+      "family_parameter_source_ids": [
+        "mistral-large-4-CARD"
       ]
     },
     {
@@ -9026,6 +9126,12 @@
           },
           "tested_on_target": false
         }
+      ],
+      "family_total_b": 29.6,
+      "family_active_b": null,
+      "family_parameter_scope": "Approximate total in the publisher table. The indexed tensor count is separate.",
+      "family_parameter_source_ids": [
+        "muse-glimmer-30b-CARD"
       ]
     },
     {
@@ -9283,7 +9389,13 @@
           "D09-AA-METHOD",
           "inkling-2-mini-AA-V502"
         ]
-      }
+      },
+      "family_total_b": 26.4,
+      "family_active_b": 3.4,
+      "family_parameter_scope": "Card headline. Extra passes through shared layers add computation without duplicating weights.",
+      "family_parameter_source_ids": [
+        "inkling-2-mini-CARD"
+      ]
     },
     {
       "key": "qwen4-35b-a3b",
@@ -9549,7 +9661,21 @@
         "q4-amd",
         "q4-nv",
         "q4-rh"
-      ]
+      ],
+      "family_total_b": 35,
+      "family_active_b": 3,
+      "family_parameter_scope": "Main model only. The card lists the n-gram table and MTP separately.",
+      "family_parameter_source_ids": [
+        "qwen4-35b-a3b-CARD"
+      ],
+      "parameter_accounting": {
+        "rounded_main_b": 35,
+        "rounded_ngram_b": 20,
+        "rounded_mtp_b": 2,
+        "source_ids": [
+          "qwen4-35b-a3b-CARD"
+        ]
+      }
     },
     {
       "key": "mistral-small-4",
@@ -10008,6 +10134,15 @@
       },
       "mi355x_checkpoint_keys": [
         "ms4"
+      ],
+      "family_total_b": 119,
+      "family_active_b": 6.5,
+      "family_parameter_scope": "Card body gives 6.5B activated per token. The A6B label is rounded.",
+      "family_parameter_source_ids": [
+        "mistral-small-4-CARD"
+      ],
+      "lookup_aliases": [
+        "mistral-small-2603"
       ]
     },
     {
@@ -10352,7 +10487,13 @@
           "AA-WB-MODEL-GPT-OSS-120B-20261120191509",
           "AA-WB-MODEL-GPT-OSS-120B-20261124010048"
         ]
-      }
+      },
+      "family_total_b": 117,
+      "family_active_b": 5.1,
+      "family_parameter_scope": "Rounded model-card figures. The logical count unpacks the MXFP4 expert tensors.",
+      "family_parameter_source_ids": [
+        "gpt-oss-120b-CARD"
+      ]
     },
     {
       "key": "nemotron-3-super-120b-a12b",
@@ -10703,7 +10844,13 @@
           "AA-WB-MODEL-NVIDIA-NEMOTRON-3-SUPER-120B-A12B-20261120191448",
           "AA-WB-MODEL-NVIDIA-NEMOTRON-3-SUPER-120B-A12B-20261124010031"
         ]
-      }
+      },
+      "family_total_b": 120,
+      "family_active_b": 12,
+      "family_parameter_scope": "Rounded card values for the Super release.",
+      "family_parameter_source_ids": [
+        "nemotron-3-super-CARD"
+      ]
     },
     {
       "key": "nemotron-3-ultra-550b-a55b",
@@ -11006,7 +11153,13 @@
           "AA-WB-MODEL-NEMOTRON-3-ULTRA-550B-A55B-20261120191513",
           "AA-WB-MODEL-NEMOTRON-3-ULTRA-550B-A55B-20261124010051"
         ]
-      }
+      },
+      "family_total_b": 550,
+      "family_active_b": 55,
+      "family_parameter_scope": "Rounded card values for the Ultra release.",
+      "family_parameter_source_ids": [
+        "nemotron-3-ultra-CARD"
+      ]
     },
     {
       "key": "muse-glimmer-1.5-30b",
@@ -11339,6 +11492,12 @@
         "muse-glimmer-1.5-30b.nvfp4.vllm.baseline",
         "muse-glimmer-1.5-30b.bf16.vllm.dflash2",
         "muse-glimmer-1.5-30b.nvfp4.vllm.dflash2"
+      ],
+      "family_total_b": 29.6,
+      "family_active_b": null,
+      "family_parameter_scope": "Approximate total in the 1.5 card. Assistant weights are separate.",
+      "family_parameter_source_ids": [
+        "MI355-D20-GLIMMER-15-CARD"
       ]
     },
     {
@@ -11497,7 +11656,13 @@
         "text",
         "image"
       ],
-      "platform_scope": "B300 references follow the NVIDIA path. MI355X links identify a separate ROCm port and archived experiments. No upstream AMD qualification follows."
+      "platform_scope": "B300 references follow the NVIDIA path. MI355X links identify a separate ROCm port and archived experiments. No upstream AMD qualification follows.",
+      "family_total_b": 95.2,
+      "family_active_b": 6.7,
+      "family_parameter_scope": "Nano Preview publisher table.",
+      "family_parameter_source_ids": [
+        "MI355-D20-NEMO-NANO-CARD"
+      ]
     },
     {
       "key": "nemochonk-flash-422b-a24b-preview",
@@ -11642,7 +11807,13 @@
         "text",
         "image"
       ],
-      "platform_scope": "B300 references follow the NVIDIA path. MI355X links identify a separate ROCm port and archived experiments. No upstream AMD qualification follows."
+      "platform_scope": "B300 references follow the NVIDIA path. MI355X links identify a separate ROCm port and archived experiments. No upstream AMD qualification follows.",
+      "family_total_b": 422.1,
+      "family_active_b": 24.1,
+      "family_parameter_scope": "Flash Preview publisher table.",
+      "family_parameter_source_ids": [
+        "MI355-D20-NEMO-FLASH-CARD"
+      ]
     },
     {
       "key": "ergo",
@@ -11712,6 +11883,12 @@
       "configuration_ids": [
         "ergo.mxfp4.sglang.mi355x.tp4",
         "ergo.mxfp4.vllm.mi355x.tp4"
+      ],
+      "family_total_b": 1100,
+      "family_active_b": 55,
+      "family_parameter_scope": "The publisher gives 1.1T total and 55B active per token.",
+      "family_parameter_source_ids": [
+        "MI355-D20-ERGO-CARD"
       ]
     },
     {
@@ -11830,7 +12007,7 @@
       "evidence_status": "December 21 configuration and source inspection. No local B300 qualification. MI355X measurements are linked by exact revision in the separate results release.",
       "source_projection_is_complete_original_config": false,
       "config_projection_source_note": "Selected target fields from config.json. See the pinned configuration for the full model.",
-      "parameter_count_note": "No single comparable parameter figure asserted in this record.",
+      "parameter_count_note": "The LightSeek MXFP4 card describes the export but does not establish a comparable parameter pair.",
       "weight_file_bytes_note": "Sum of listed safetensors files in each export. Runtime residency is separate.",
       "reference_platforms": [
         "amd-mi355x"
@@ -11841,6 +12018,12 @@
       "configuration_ids": [
         "inkling.lightseek-mxfp4.vllm.mi355x.tp4",
         "inkling.lightseek-mxfp4.sglang.mi355x.tp4"
+      ],
+      "family_total_b": null,
+      "family_active_b": null,
+      "family_parameter_scope": "The LightSeek MXFP4 card describes the export but does not establish a comparable parameter pair.",
+      "family_parameter_source_ids": [
+        "MI355-D20-INKLING-MX-CARD"
       ]
     },
     {
@@ -11972,7 +12155,7 @@
       "evidence_status": "December 21 configuration and source inspection. No local B300 qualification. MI355X measurements are linked by exact revision in the separate results release.",
       "source_projection_is_complete_original_config": false,
       "config_projection_source_note": "Selected target fields from config.json. See the pinned configuration for the full model.",
-      "parameter_count_note": "No single comparable parameter figure asserted in this record.",
+      "parameter_count_note": "The 1214 publisher card gives no parameter pair. No earlier release is used as a proxy.",
       "weight_file_bytes_note": "Sum of listed safetensors files in each export. Runtime residency is separate.",
       "reference_platforms": [
         "amd-mi355x"
@@ -11984,6 +12167,12 @@
         "deepseek-v4.1-flash-1214.native.vllm.mi355x.tp4.target",
         "deepseek-v4.1-flash-1214.native.vllm.mi355x.tp4.dspark5",
         "deepseek-v4.1-flash-1214.native.sglang.mi355x.tp4.target"
+      ],
+      "family_total_b": null,
+      "family_active_b": null,
+      "family_parameter_scope": "The 1214 publisher card gives no parameter pair. No earlier release is used as a proxy.",
+      "family_parameter_source_ids": [
+        "MI355-D20-DS-1214-CARD"
       ]
     },
     {
@@ -12128,7 +12317,7 @@
       "evidence_status": "December 21 configuration and source inspection. No local B300 qualification. MI355X measurements are linked by exact revision in the separate results release.",
       "source_projection_is_complete_original_config": false,
       "config_projection_source_note": "Selected target fields from config.json. See the pinned configuration for the full model.",
-      "parameter_count_note": "No single comparable parameter figure asserted in this record.",
+      "parameter_count_note": "The release card lists 552B backbone, 196B Engram, 8B active at prefill and 16B active at decode. These are separate scopes. The draft and vision tower prevent using the component sum as a whole-checkpoint census.",
       "weight_file_bytes_note": "Sum of listed safetensors files in each export. Runtime residency is separate.",
       "reference_platforms": [
         "amd-mi355x"
@@ -12137,7 +12326,23 @@
         "ds-0909",
         "ds-quark"
       ],
-      "configuration_ids": []
+      "configuration_ids": [],
+      "family_total_b": null,
+      "family_active_b": null,
+      "family_parameter_scope": "The September card reports a backbone, conditional memory and two activation phases. None is a whole-checkpoint total or a single active count.",
+      "family_parameter_source_ids": [
+        "MI355-D20-DS-0909-CARD"
+      ],
+      "parameter_accounting": {
+        "backbone_b": 552,
+        "engram_b": 196,
+        "active_prefill_b": 8,
+        "active_decode_b": 16,
+        "source_ids": [
+          "MI355-D20-DS-0909-CARD"
+        ],
+        "scope": "Publisher statements for the September release only."
+      }
     }
   ],
   "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately). December 11, 2026 UTC expands the catalog to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4, each reviewed against vLLM v0.35.0 and SGLang v1.0.0 by source inspection only), adds the Gemma 4 31B IT fp8-dynamic and Inkling 2 Mini redhat variants, records Artificial Analysis v5.0.2 summaries for the four new families, refreshes the Qwen4 35B A3B AA summary with three new v5.0.2 variants, and records identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 variants and the Red Hat Kimi K3.1 Pro DSpark draft. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 21 adds release-specific records and cross-references all MI355X exports. reference_platforms on new records describes research coverage. Older entries retain their dated B300 scope. baseline_tp is platform-specific and may be null for historical evidence.",
@@ -13428,5 +13633,13 @@
         "publisher_context_label": null
       }
     ]
+  },
+  "parameter_fields": {
+    "unit": "decimal billions unless a field explicitly counts elements",
+    "family_total_b": "Rounded target or family figure with the scope stated in family_parameter_scope.",
+    "family_active_b": "Separately reported per-token headline. Missing or phase-dependent counts stay null, including dense shortcuts.",
+    "total_b": "Existing model-specific accounting. Read parameter_count_note before comparing.",
+    "active_b": "Existing model-specific comparison value. Dense shorthand and estimates are identified in the note.",
+    "lookup_aliases": "Name resolution only. Never transfer measured results or revisions on an alias match."
   }
 }

@@ -11721,5 +11721,274 @@
         ]
       }
     }
+  },
+  "parameter_review_2026_12_21": {
+    "checked_on": "2026-12-21",
+    "scope": "Publisher parameter claims and immutable target configuration checks only. Current Hub heads are observations, not substitutions.",
+    "targets": {
+      "kimi-k3": {
+        "revision": "f831ab66814297da540d832a5235f8e904f29d06",
+        "observed_head": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
+        "source_ids": [
+          "kimi-k3-CARD",
+          "kimi-k3-CFG",
+          "TOPK-BASE-API"
+        ]
+      },
+      "kimi-k3.1-pro": {
+        "revision": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
+        "observed_head": "c51ef0766d2cef8b78c972f97710245f9866c939",
+        "source_ids": [
+          "kimi-k3.1-pro-CARD",
+          "kimi-k3.1-pro-CFG",
+          "kimi-k3.1-pro-API"
+        ]
+      },
+      "glm-5.3": {
+        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "observed_head": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "source_ids": [
+          "glm-5.3-CARD",
+          "glm-5.3-CFG",
+          "TOPG-GLM-MAIN"
+        ]
+      },
+      "glm-5.3-flash": {
+        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "observed_head": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "source_ids": [
+          "glm-5.3-flash-CARD",
+          "glm-5.3-flash-CFG",
+          "TOPG-FLASH-MAIN"
+        ]
+      },
+      "deepseek-v4-flash-0731": {
+        "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+        "observed_head": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+        "source_ids": [
+          "deepseek-v4-flash-0731-CARD",
+          "deepseek-v4-flash-0731-CFG",
+          "RR-KD-DEEPSEEK-API"
+        ]
+      },
+      "deepseek-v4.1-flash-1017": {
+        "revision": "1bae0e1088993b9b82de08f59de5be5a34e42170",
+        "observed_head": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "source_ids": [
+          "deepseek-v4.1-flash-1017-CARD",
+          "deepseek-v4.1-flash-1017-CFG",
+          "deepseek-v4.1-flash-1017-API"
+        ]
+      },
+      "qwen3.8-27b": {
+        "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+        "observed_head": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "source_ids": [
+          "qwen3.8-27b-CARD",
+          "qwen3.8-27b-CFG",
+          "RR-QWEN-27-API"
+        ]
+      },
+      "qwen3.8-flash-next": {
+        "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540",
+        "observed_head": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+        "source_ids": [
+          "qwen3.8-flash-next-CARD",
+          "qwen3.8-flash-next-CFG",
+          "TOPQ-NEXT-API"
+        ]
+      },
+      "gemma-4-31b-it": {
+        "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "observed_head": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "source_ids": [
+          "gemma-4-31b-it-CARD",
+          "gemma-4-31b-it-CFG",
+          "TOPM-GEMMA-BASE-META"
+        ]
+      },
+      "mistral-medium-3.5": {
+        "revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab",
+        "observed_head": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "source_ids": [
+          "mistral-medium-3.5-CARD",
+          "mistral-medium-3.5-CFG",
+          "V032-KM-API-MISTRALAI--MISTRAL-MEDIUM-3.5-128B"
+        ]
+      },
+      "mistral-large-4": {
+        "revision": "af26e7869af601441d5cdf75a1272469ddc3d059",
+        "observed_head": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "source_ids": [
+          "mistral-large-4-CARD",
+          "mistral-large-4-CFG",
+          "PARAM21-MISTRAL-LARGE-4-LIVE"
+        ]
+      },
+      "muse-glimmer-30b": {
+        "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+        "observed_head": "1b461a261934254dc8f8a1cdce71687c72498b50",
+        "source_ids": [
+          "muse-glimmer-30b-CARD",
+          "muse-glimmer-30b-CFG",
+          "muse-glimmer-30b-API"
+        ]
+      },
+      "inkling-2-mini": {
+        "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "observed_head": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+        "source_ids": [
+          "inkling-2-mini-CARD",
+          "inkling-2-mini-CFG",
+          "PARAM21-INKLING-2-MINI-LIVE"
+        ]
+      },
+      "qwen4-35b-a3b": {
+        "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "observed_head": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "source_ids": [
+          "qwen4-35b-a3b-CARD",
+          "qwen4-35b-a3b-CFG",
+          "PARAM21-QWEN4-35B-A3B-LIVE"
+        ]
+      },
+      "mistral-small-4": {
+        "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "observed_head": "7ecb947bde3885a67436a956c76681660eb32456",
+        "source_ids": [
+          "mistral-small-4-CARD",
+          "mistral-small-4-CFG",
+          "mistral-small-4-API"
+        ]
+      },
+      "gpt-oss-120b": {
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "observed_head": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "source_ids": [
+          "gpt-oss-120b-CARD",
+          "gpt-oss-120b-CFG",
+          "PARAM21-GPT-OSS-120B-LIVE"
+        ]
+      },
+      "nemotron-3-super-120b-a12b": {
+        "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+        "observed_head": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+        "source_ids": [
+          "nemotron-3-super-CARD",
+          "nemotron-3-super-CFG",
+          "PARAM21-NEMOTRON-3-SUPER-120B-A12B-LIVE"
+        ]
+      },
+      "nemotron-3-ultra-550b-a55b": {
+        "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "observed_head": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+        "source_ids": [
+          "nemotron-3-ultra-CARD",
+          "nemotron-3-ultra-CFG",
+          "nemotron-3-ultra-API"
+        ]
+      },
+      "muse-glimmer-1.5-30b": {
+        "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "observed_head": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "source_ids": [
+          "MI355-D20-GLIMMER-15-CARD",
+          "MI355-D20-GLIMMER-15-CFG",
+          "PARAM21-MUSE-GLIMMER-1.5-30B-LIVE"
+        ]
+      },
+      "nemochonk-nano-95b-a7b-preview": {
+        "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+        "observed_head": "001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+        "source_ids": [
+          "MI355-D20-NEMO-NANO-CARD",
+          "MI355-D20-NEMO-NANO-CFG",
+          "PARAM21-NEMOCHONK-NANO-95B-A7B-PREVIEW-LIVE"
+        ]
+      },
+      "nemochonk-flash-422b-a24b-preview": {
+        "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
+        "observed_head": "5941d164b2d55751022d52304750b9878eafac29",
+        "source_ids": [
+          "MI355-D20-NEMO-FLASH-CARD",
+          "MI355-D20-NEMO-FLASH-CFG",
+          "PARAM21-NEMOCHONK-FLASH-422B-A24B-PREVIEW-LIVE"
+        ]
+      },
+      "ergo": {
+        "revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+        "observed_head": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+        "source_ids": [
+          "MI355-D20-ERGO-CARD",
+          "MI355-D20-ERGO-CFG",
+          "PARAM21-ERGO-LIVE"
+        ]
+      },
+      "inkling": {
+        "revision": "bc3fdef230dd1432e8ae769159c16d893d3020ed",
+        "observed_head": "bc3fdef230dd1432e8ae769159c16d893d3020ed",
+        "source_ids": [
+          "MI355-D20-INKLING-MX-CARD",
+          "MI355-D20-INKLING-MX-CFG",
+          "PARAM21-INKLING-LIVE"
+        ]
+      },
+      "deepseek-v4.1-flash-1214": {
+        "revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+        "observed_head": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+        "source_ids": [
+          "MI355-D20-DS-1214-CARD",
+          "MI355-D20-DS-1214-CFG",
+          "PARAM21-DEEPSEEK-V4.1-FLASH-1214-LIVE"
+        ]
+      },
+      "deepseek-v4.1-flash-0909": {
+        "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "observed_head": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "source_ids": [
+          "MI355-D20-DS-0909-CARD",
+          "MI355-D20-DS-0909-CFG",
+          "PARAM21-DEEPSEEK-V4.1-FLASH-0909-LIVE"
+        ]
+      }
+    },
+    "channels": {
+      "vllm-latest": {
+        "tag_name": "v0.35.0",
+        "source_id": "RR-GM-VLLM-RELEASE"
+      },
+      "sglang-latest": {
+        "tag_name": "v1.0.0",
+        "source_id": "RR-GM-SGLANG-RELEASE"
+      },
+      "kserve-latest": {
+        "tag_name": "v0.21.0",
+        "source_id": "ATTR-K-RELEASE"
+      },
+      "vllm-main": {
+        "sha": "8cd19a63a633757e18c60091d4e7573e7bfcfb31",
+        "source_id": "RR-GM-VLLM-MAIN"
+      },
+      "sglang-main": {
+        "sha": "c070e1276fecf31228eee57b3a059e61de252c58",
+        "source_id": "RR-GM-SGLANG-MAIN"
+      },
+      "kserve-master": {
+        "sha": "5bd8bd48ed19a13213d7078ba6dbf59fb189203c",
+        "source_id": "RR-GM-KSERVE-MAIN"
+      },
+      "VL-nightly": {
+        "digest": "sha256:4e7e3f07a5375eec055616e994157291656b5f87bbd008ad6d7c248901db4086",
+        "source_id": "V034-NIGHTLY-IMAGE"
+      },
+      "DEC21-SG-IMAGE": {
+        "digest": "sha256:b3bf08e765265b5e5e49a33d1f04e3d335a04dc5b46076f66043c7ab0383e587",
+        "source_id": "DEC21-SG-IMAGE"
+      },
+      "SG-main-pr": {
+        "state": "open",
+        "source_id": "DEC21-PR59635"
+      }
+    }
   }
 }

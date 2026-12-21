@@ -1,5 +1,7 @@
 # Technical scope and repository navigation
 
+**Importing the catalog.** Start with [parameter definitions and identity checks](reports/parameter-accounting.md). Keep the 25 release records, 32 reviewed MI355X weight pins and 156 serving references as distinct collections. Match by repository and full revision before associating an experiment.
+
 The [model directory](README.md#model-families) has 25 release records. The B300 console covers 21. The 18 illustrated Academy lessons retain their December 12 scope. KServe is the deployment layer for vLLM and SGLang.
 
 ## December 21 release directory

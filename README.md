@@ -1,5 +1,7 @@
 # Superstorm · Blackwell model atlas
 
+**Comparing parameter counts** · [Publisher sizes, active paths and checkpoint totals](reports/parameter-accounting.md). All 25 entries explain their accounting. Twenty have a family size and 15 have a separately reported active count.
+
 The atlas indexes **25 model and release records**, including 21 with B300 references. The MI355X index maps 32 distinct weight revisions to their model records. Use the architecture reports for memory and precision questions, and the platform-specific references for KServe runtime choices.
 
 **New release guides** · [Muse Glimmer 1.5 30B](companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)

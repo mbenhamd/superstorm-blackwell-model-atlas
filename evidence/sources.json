@@ -325,10 +325,10 @@
       "verification": "Immutable card retrieved successfully; architecture, parameter headlines, QAT and conversation protocol checked. No training or benchmark result reproduced.",
       "capture": "Read through web or GitHub connector; original bytes not archived",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:06.312921+00:00",
+        "retrieved_at": "2026-12-21T12:40:23.962305+00:00",
         "response_sha256": "57de265b5842dfa465c6e73b368b0e15a89b8793b5450528dad577da202cc6fe",
-        "revision": "f831ab66814297da540d832a5235f8e904f29d06",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity.",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3/raw/f831ab66814297da540d832a5235f8e904f29d06/README.md"
       },
       "prior_rechecks": [
         {
@@ -343,6 +343,12 @@
           "response_sha256": "57de265b5842dfa465c6e73b368b0e15a89b8793b5450528dad577da202cc6fe",
           "scope": "Selected immutable source/model metadata review for 8xB300 and vLLM v0.31.0; no weights, installed engine, runtime validation or benchmark.",
           "claim": "Publisher native MXFP4 artifact and serving context; target model has no native MTP block."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:06.312921+00:00",
+          "response_sha256": "57de265b5842dfa465c6e73b368b0e15a89b8793b5450528dad577da202cc6fe",
+          "revision": "f831ab66814297da540d832a5235f8e904f29d06",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ],
       "local_snapshot": {
@@ -363,10 +369,9 @@
       "verification": "Parsed immutable JSON; curated dimensions and 69 KDA / 24 MLA counts checked. Vocabulary is 163840; attention/shared/dense exclusions and unset activation quantization are explicit.",
       "capture": "Read through web or GitHub connector; original bytes not archived",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:06.708595+00:00",
+        "retrieved_at": "2026-12-21T12:40:23.947623+00:00",
         "response_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
-        "revision": "f831ab66814297da540d832a5235f8e904f29d06",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -395,6 +400,12 @@
           "evidence_type": "publisher-artifact",
           "scope": "Fresh immutable model card/config retrieval and selected configuration/recipe inspection.",
           "accessed_on": "2026-10-19"
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:06.708595+00:00",
+          "response_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+          "revision": "f831ab66814297da540d832a5235f8e904f29d06",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ]
     },
@@ -410,10 +421,9 @@
       "verification": "HTTP 200; pinned contents inspected; no GPU execution",
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:06.299806+00:00",
+        "retrieved_at": "2026-12-21T12:39:44.774371+00:00",
         "response_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
-        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -433,6 +443,12 @@
           "response_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
           "scope": "Selected immutable source/model metadata review for 8xB300 and vLLM v0.31.0; no weights, installed engine, runtime validation or benchmark.",
           "claim": "Publisher GLM 5.3 FP8 baseline and model serving guidance."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:06.299806+00:00",
+          "response_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
+          "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ],
       "local_snapshot": {
@@ -455,10 +471,9 @@
       "verification": "HTTP 200; pinned contents inspected; no GPU execution",
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:06.719157+00:00",
+        "retrieved_at": "2026-12-21T12:39:44.784158+00:00",
         "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
-        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -486,6 +501,12 @@
           "accessed_on": "2026-10-18",
           "capture": "Retrieved by HTTPS during this selected-source review; SHA-256 covers returned bytes. No GPU execution.",
           "scope": "Fresh retrieval of the referenced primary artifact for selected v0.32 source/model applicability; no runtime qualification."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:06.719157+00:00",
+          "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+          "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ]
     },
@@ -501,10 +522,9 @@
       "verification": "HTTP 200; pinned contents inspected; no GPU execution",
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:08.626170+00:00",
+        "retrieved_at": "2026-12-21T12:39:44.781641+00:00",
         "response_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
-        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -532,6 +552,12 @@
           "accessed_on": "2026-10-18",
           "capture": "Retrieved by HTTPS during this selected-source review; SHA-256 covers returned bytes. No GPU execution.",
           "scope": "Fresh retrieval of the referenced primary artifact for selected v0.32 source/model applicability; no runtime qualification."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:08.626170+00:00",
+          "response_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
+          "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ],
       "local_snapshot": {
@@ -554,10 +580,9 @@
       "verification": "HTTP 200; pinned contents inspected; no GPU execution",
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:09.051088+00:00",
+        "retrieved_at": "2026-12-21T12:39:44.790969+00:00",
         "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
-        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -585,6 +610,12 @@
           "accessed_on": "2026-10-18",
           "capture": "Retrieved by HTTPS during this selected-source review; SHA-256 covers returned bytes. No GPU execution.",
           "scope": "Fresh retrieval of the referenced primary artifact for selected v0.32 source/model applicability; no runtime qualification."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:09.051088+00:00",
+          "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+          "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ]
     },
@@ -598,10 +629,10 @@
       "verification": "Exact official release, bundled DSpark, both engine examples, encoding helpers, 384K output recommendation and MIT scope checked.",
       "capture": "Read through web or GitHub connector; original bytes not archived",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:08.814332+00:00",
+        "retrieved_at": "2026-12-21T12:39:44.923760+00:00",
         "response_sha256": "252acafdc9204d0dba3fde1b0a93d71cd1664a4ceadfe222b60117ed0ccc56ff",
-        "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity.",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/7872f01b1d1fe23eabc4c98b48bffcef5a386062/README.md"
       },
       "prior_rechecks": [
         {
@@ -616,6 +647,12 @@
           "response_sha256": "252acafdc9204d0dba3fde1b0a93d71cd1664a4ceadfe222b60117ed0ccc56ff",
           "claim": "Exact0731 native 4GB300 DP4/TP1+EP MegaMoE, bundledDSpark k7 greedy; historical indexer field needs stable schema adaptation.",
           "scope": "Source/document inspection only; no engine execution, model weights, tests or B300 measurements."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:08.814332+00:00",
+          "response_sha256": "252acafdc9204d0dba3fde1b0a93d71cd1664a4ceadfe222b60117ed0ccc56ff",
+          "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ],
       "local_snapshot": {
@@ -636,10 +673,9 @@
       "verification": "Parsed immutable JSON; dimensions and all 46 compression entries verified. Root nextn metadata 1 differs from 3 reference DSpark stages.",
       "capture": "Read through web or GitHub connector; original bytes not archived",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:09.247195+00:00",
+        "retrieved_at": "2026-12-21T12:39:44.923783+00:00",
         "response_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
-        "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
-        "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -662,6 +698,12 @@
           "accessed_on": "2026-10-18",
           "capture": "Retrieved by HTTPS during this selected-source review; SHA-256 covers returned bytes. No GPU execution.",
           "scope": "Fresh retrieval of the referenced primary artifact for selected v0.32 source/model applicability; no runtime qualification."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:09.247195+00:00",
+          "response_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+          "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+          "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
         }
       ]
     },
@@ -676,14 +718,9 @@
       "verification": "Publisher-owned repository API and immutable raw metadata retrieved successfully; no model weights downloaded.",
       "capture": "Immutable metadata bytes retrieved during audit; only retrieval hashes and observations are retained in the repository audit ledger.",
       "last_recheck": {
-        "url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:18.343334+00:00",
+        "retrieved_at": "2026-12-21T12:39:45.161744+00:00",
         "response_sha256": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
-        "response_bytes": 65012,
-        "claim": "Retained README fetched and compared to the checked-in snapshot.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -698,6 +735,16 @@
           "response_sha256": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
           "scope": "Qwen3.8-27B precision evidence and selected vLLM v0.31.0 source review; no weights downloaded, engine installed/executed, runtime test or benchmark.",
           "claim": "Quality reference artifact and publisher recommended thinking/sampling settings; no local reproduction."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:18.343334+00:00",
+          "response_sha256": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
+          "response_bytes": 65012,
+          "claim": "Retained README fetched and compared to the checked-in snapshot.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
         }
       ],
       "local_snapshot": {
@@ -719,14 +766,9 @@
       "verification": "Publisher-owned repository API and immutable raw metadata retrieved successfully; no model weights downloaded.",
       "capture": "Immutable metadata bytes retrieved during audit; only retrieval hashes and observations are retained in the repository audit ledger.",
       "last_recheck": {
-        "url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/config.json",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:18.633622+00:00",
+        "retrieved_at": "2026-12-21T12:39:45.148705+00:00",
         "response_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
-        "response_bytes": 4312,
-        "claim": "Retained model or draft configuration at the specified revision.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -754,6 +796,16 @@
           "response_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
           "scope": "Qwen3.8-27B precision evidence and selected vLLM v0.31.0 source review; no weights downloaded, engine installed/executed, runtime test or benchmark.",
           "claim": "Dense qwen3_5_text backbone with hidden5120/intermediate17408, 64 layers including 16 full-attention layers; BF16 text dtype."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/config.json",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:18.633622+00:00",
+          "response_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+          "response_bytes": 4312,
+          "claim": "Retained model or draft configuration at the specified revision.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
         }
       ]
     },
@@ -768,14 +820,9 @@
       "verification": "Publisher-owned repository API and immutable raw metadata retrieved successfully; no model weights downloaded.",
       "capture": "Immutable metadata bytes retrieved during audit; only retrieval hashes and observations are retained in the repository audit ledger.",
       "last_recheck": {
-        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/raw/de4b8e4d43b917e7706784d8bb445c9af86a3540/README.md",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:18.437503+00:00",
+        "retrieved_at": "2026-12-21T12:39:45.161780+00:00",
         "response_sha256": "35ca37ccc366f1ba478dab33841a2c0c18ce53fd62f291ca05341f7728b225b2",
-        "response_bytes": 65155,
-        "claim": "Retained README fetched and compared to the checked-in snapshot.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540"
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -784,6 +831,16 @@
           "verification": "targeted-source-or-metadata-inspected",
           "claim": "Publisher125B main+51B n-gram+4B MTP, 6B active main, QSA/GDN and thinking/context policies rechecked; no benchmark reproduction.",
           "scope": "Qwen family documentation review; no model tensors downloaded, no engine installed/run, no measured serving result."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/raw/de4b8e4d43b917e7706784d8bb445c9af86a3540/README.md",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:18.437503+00:00",
+          "response_sha256": "35ca37ccc366f1ba478dab33841a2c0c18ce53fd62f291ca05341f7728b225b2",
+          "response_bytes": 65155,
+          "claim": "Retained README fetched and compared to the checked-in snapshot.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540"
         }
       ],
       "local_snapshot": {
@@ -805,14 +862,9 @@
       "verification": "Publisher-owned repository API and immutable raw metadata retrieved successfully; no model weights downloaded.",
       "capture": "Immutable metadata bytes retrieved during audit; only retrieval hashes and observations are retained in the repository audit ledger.",
       "last_recheck": {
-        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/raw/de4b8e4d43b917e7706784d8bb445c9af86a3540/config.json",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:18.720445+00:00",
+        "retrieved_at": "2026-12-21T12:39:45.148771+00:00",
         "response_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
-        "response_bytes": 4745,
-        "claim": "Retained model or draft configuration at the specified revision.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540"
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -827,6 +879,16 @@
           "response_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
           "scope": "Immutable publisher metadata; no weight payload download",
           "claim": "Main experts have intermediate width 640; native MTP metadata and PLE dimensions; index_share_for_mtp_iteration absent from pinned text configuration"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/raw/de4b8e4d43b917e7706784d8bb445c9af86a3540/config.json",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:18.720445+00:00",
+          "response_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+          "response_bytes": 4745,
+          "claim": "Retained model or draft configuration at the specified revision.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540"
         }
       ]
     },
@@ -842,14 +904,9 @@
       "verification": "Publisher identifies dense 31B family, text/image modalities without audio for this variant, 256K context and Apache-2.0.",
       "capture": "Retrieved with Python urllib; metadata/text snapshot held in temporary audit cache, no weight tensors fetched",
       "last_recheck": {
-        "url": "https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/README.md",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:18.623822+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.088700+00:00",
         "response_sha256": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b",
-        "response_bytes": 27963,
-        "claim": "Retained README fetched and compared to the checked-in snapshot.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -858,6 +915,16 @@
           "verification": "retrieved-and-content-inspected",
           "claim": "Pinned base card identifies dense 31B text/image model; current revision retains target. Tool-turn thinking-history advice differs from older supplied card.",
           "scope": "Gemma/Mistral review; no GPU execution"
+        },
+        {
+          "url": "https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/README.md",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:18.623822+00:00",
+          "response_sha256": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b",
+          "response_bytes": 27963,
+          "claim": "Retained README fetched and compared to the checked-in snapshot.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
         }
       ],
       "local_snapshot": {
@@ -880,14 +947,9 @@
       "verification": "All existing normalized config fields matched; 60 layer types count as 50 sliding and 10 full attention; audio_config is explicitly null.",
       "capture": "Retrieved with Python urllib; metadata/text snapshot held in temporary audit cache, no weight tensors fetched",
       "last_recheck": {
-        "url": "https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/config.json",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:18.770912+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.087746+00:00",
         "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
-        "response_bytes": 4621,
-        "claim": "Retained model or draft configuration at the specified revision.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -902,6 +964,16 @@
           "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
           "scope": "Immutable artifact metadata or source; no weight payloads or runtime execution.",
           "claim": "Dense 60-layer target: no MoE, local/global attention heads 256/512, num_kv_shared_layers=0, audio_config=null; no bundled NextN-layer declaration."
+        },
+        {
+          "url": "https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/config.json",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:18.770912+00:00",
+          "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+          "response_bytes": 4621,
+          "claim": "Retained model or draft configuration at the specified revision.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
         }
       ]
     },
@@ -917,14 +989,9 @@
       "verification": "Confirms dense128B/text-image, reasoning none/high, vLLM recommendation and explicit SGLang TP8 recipe, plus correction commit link.",
       "capture": "Retrieved with Python urllib; metadata/text snapshot held in temporary audit cache, no weight tensors fetched",
       "last_recheck": {
-        "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/README.md",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:19.480718+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.110977+00:00",
         "response_sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465",
-        "response_bytes": 21872,
-        "claim": "Retained README fetched and compared to the checked-in snapshot.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab"
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -954,6 +1021,16 @@
           "evidence_type": "publisher-artifact",
           "scope": "Fresh immutable model card/config retrieval and selected configuration/recipe inspection.",
           "accessed_on": "2026-10-19"
+        },
+        {
+          "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/README.md",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:19.480718+00:00",
+          "response_sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465",
+          "response_bytes": 21872,
+          "claim": "Retained README fetched and compared to the checked-in snapshot.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab"
         }
       ],
       "local_snapshot": {
@@ -976,14 +1053,9 @@
       "verification": "All prior projection fields matched; corrected mscale_all_dim=0.0, mscale=1.0, beta_fast=4.0 and beta_slow=1.0 added to projection.",
       "capture": "Retrieved with Python urllib; metadata/text snapshot held in temporary audit cache, no weight tensors fetched",
       "last_recheck": {
-        "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/config.json",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:19.771301+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.222979+00:00",
         "response_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
-        "response_bytes": 1923,
-        "claim": "Retained model or draft configuration at the specified revision.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab"
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
       },
       "prior_rechecks": [
         {
@@ -1013,6 +1085,16 @@
           "evidence_type": "publisher-artifact",
           "scope": "Fresh immutable model card/config retrieval and selected configuration/recipe inspection.",
           "accessed_on": "2026-10-19"
+        },
+        {
+          "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/config.json",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:19.771301+00:00",
+          "response_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
+          "response_bytes": 1923,
+          "claim": "Retained model or draft configuration at the specified revision.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab"
         }
       ]
     },
@@ -1337,7 +1419,13 @@
       "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
       "immutable_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/README.md",
       "verification": "284B/13B is a preview-family claim; it is not transferred to the exact 0731 checkpoint count.",
-      "capture": "Read through web or GitHub connector; original bytes not archived"
+      "capture": "Read through web or GitHub connector; original bytes not archived",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:41:54.123399+00:00",
+        "response_sha256": "c4d714818a4d3333542edc7d38ea065825a0cf7aa8fea3605bbd1d1c18e4a610",
+        "scope": "Independent parameter-scope check against the pinned source.",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/raw/60d8d70770c6776ff598c94bb586a859a38244f1/README.md"
+      }
     },
     "qwen3.8-27b-FP8": {
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B-FP8/raw/017b9c7af6b5689d5dd426a76e0bc077eb5ca20a/README.md",
@@ -2345,12 +2433,9 @@
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "notes": "Index metadata total_size is serialized tensor bytes, not peak memory.",
       "last_recheck": {
-        "retrieved_at": "2026-10-17T10:03:50.998548+00:00",
-        "response_sha256": "8cdb45ca2c0fc843d960edfac3f7c3e04f65a643e64b842dc364b89274772cc8",
-        "scope": "Selected immutable source/model metadata review for 8xB300 and vLLM v0.31.0; no weights, installed engine, runtime validation or benchmark.",
-        "claim": "First8192 index bytes report metadata.total_size=328326771576 bytes. Serialized tensor payload only; not resident memory or uniform per-rank allocation.",
-        "range_requested": "bytes=0-8191",
-        "captured_bytes": 8192
+        "retrieved_at": "2026-12-21T12:39:45.864361+00:00",
+        "response_sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05",
+        "scope": "Independent parameter-scope check against the pinned source."
       },
       "prior_rechecks": [
         {
@@ -2364,6 +2449,14 @@
           "retrieved_at": "2026-10-16T10:13:15.253102+00:00",
           "response_sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05",
           "scope": "Fresh retrieval of the same existing cited metadata/source URL; no serving execution or weight payload retrieval."
+        },
+        {
+          "retrieved_at": "2026-10-17T10:03:50.998548+00:00",
+          "response_sha256": "8cdb45ca2c0fc843d960edfac3f7c3e04f65a643e64b842dc364b89274772cc8",
+          "scope": "Selected immutable source/model metadata review for 8xB300 and vLLM v0.31.0; no weights, installed engine, runtime validation or benchmark.",
+          "claim": "First8192 index bytes report metadata.total_size=328326771576 bytes. Serialized tensor payload only; not resident memory or uniform per-rank allocation.",
+          "range_requested": "bytes=0-8191",
+          "captured_bytes": 8192
         }
       ]
     },
@@ -2628,12 +2721,19 @@
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "notes": "Hub metadata is not an independent full checkpoint census.",
       "last_recheck": {
-        "retrieved_at": "2026-10-16T08:58:12.850758+00:00",
-        "response_sha256": "19b707062bf8d08215cad64d246e469bdd7847df4b1edf6c9d291bc5074b093f",
-        "verification": "parsed Hub repository metadata and revision; no tensor payload identity claim",
-        "claim": "repository=zai-org/GLM-5.3-Flash; sha=46a050bec13002ad29ee795c16e61cf4fa3c4a9c; lastModified=2026-10-15T06:32:52.000Z; safetensors reported total=321323031390; packed derivative totals are not original parameter census",
-        "scope": "metadata or documentation only; no weights or runtime execution"
-      }
+        "retrieved_at": "2026-12-21T12:39:45.687622+00:00",
+        "response_sha256": "80261f11484c41c38376813ceeed5c7bb0360a88f88d3b54e4a75f5efaa9e1ec",
+        "scope": "Independent parameter-scope check against the pinned source."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-10-16T08:58:12.850758+00:00",
+          "response_sha256": "19b707062bf8d08215cad64d246e469bdd7847df4b1edf6c9d291bc5074b093f",
+          "verification": "parsed Hub repository metadata and revision; no tensor payload identity claim",
+          "claim": "repository=zai-org/GLM-5.3-Flash; sha=46a050bec13002ad29ee795c16e61cf4fa3c4a9c; lastModified=2026-10-15T06:32:52.000Z; safetensors reported total=321323031390; packed derivative totals are not original parameter census",
+          "scope": "metadata or documentation only; no weights or runtime execution"
+        }
+      ]
     },
     "qwen3.8-27b-FP8-CFG": {
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B-FP8/raw/017b9c7af6b5689d5dd426a76e0bc077eb5ca20a/config.json",
@@ -4927,9 +5027,9 @@
       "claim": "Official latest-release API returns v0.31.0, published2026-10-05T06:44:55Z.",
       "scope": "Gemma/Mistral review; no GPU execution",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T11:23:51.402347+00:00",
-        "response_sha256": "635adc3c9bcb577621f1006143c5b50e53fa00c3ddd0ba40da6608bff2b4fa51",
-        "scope": "Latest release selected by the GitHub API."
+        "retrieved_at": "2026-12-21T12:39:45.928674+00:00",
+        "response_sha256": "26ed2be23610af2e233ad957015cff03552d82d5a599f3a0fe936d0fe2288581",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
       },
       "prior_rechecks": [
         {
@@ -4985,6 +5085,11 @@
           "prerelease": false,
           "draft": false,
           "resolved_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0"
+        },
+        {
+          "retrieved_at": "2026-12-21T11:23:51.402347+00:00",
+          "response_sha256": "635adc3c9bcb577621f1006143c5b50e53fa00c3ddd0ba40da6608bff2b4fa51",
+          "scope": "Latest release selected by the GitHub API."
         }
       ]
     },
@@ -4999,9 +5104,9 @@
       "claim": "Official latest-release API returns v0.5.21, published2026-10-02T01:09:04Z.",
       "scope": "Gemma/Mistral review; no GPU execution",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T11:23:51.415172+00:00",
+        "retrieved_at": "2026-12-21T12:39:45.918290+00:00",
         "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
-        "scope": "Latest release selected by the GitHub API."
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
       },
       "prior_rechecks": [
         {
@@ -5056,6 +5161,11 @@
           "response_sha256": "37a2e4723c63b408a176b3ea4be4d273f338ec43470d464794dae7382468d9d7",
           "response_bytes": 107494,
           "scope": "November 20 selected release/channel or model-compatibility check in reports/sglang-2026-11-20.md. See the cited row for the exact claim. No inference execution."
+        },
+        {
+          "retrieved_at": "2026-12-21T11:23:51.415172+00:00",
+          "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
+          "scope": "Latest release selected by the GitHub API."
         }
       ]
     },
@@ -5108,12 +5218,9 @@
       "claim": "No claim verified from this endpoint: HTTP Error 403: rate limit exceeded",
       "scope": "Attempted fresh main/nightly metadata; HTTP403 rate limit; no fallback identity invented.",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T18:00:13.442Z",
-        "content_sha256": "1f8907cea83d8e3eec07701865767cc36d51a2c136f6e997b9fb5f5546027ce5",
-        "method": "GitHub connector UTF-8 response",
-        "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
-        "commit": "4135590ffe0119dab806d78a7eee6dff3be2618e",
-        "commit_date": "2026-10-26T17:59:24Z"
+        "retrieved_at": "2026-12-21T12:39:46.028300+00:00",
+        "response_sha256": "41663c8ac8215bcb91e20803906ea8e401389a5191e6f2ce7b076e97986988d2",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
       },
       "prior_rechecks": [
         {
@@ -5143,6 +5250,14 @@
           "scope": "Release/branch metadata only; no whole-tree or binary qualification.",
           "commit": "ffcabb8c7ab3e066e1c77b55d7673e5d08cf26cc",
           "commit_date": "2026-10-26T10:51:30Z"
+        },
+        {
+          "retrieved_at": "2026-10-26T18:00:13.442Z",
+          "content_sha256": "1f8907cea83d8e3eec07701865767cc36d51a2c136f6e997b9fb5f5546027ce5",
+          "method": "GitHub connector UTF-8 response",
+          "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
+          "commit": "4135590ffe0119dab806d78a7eee6dff3be2618e",
+          "commit_date": "2026-10-26T17:59:24Z"
         }
       ]
     },
@@ -5156,11 +5271,9 @@
       "claim": "No claim verified from this endpoint: HTTP Error 403: rate limit exceeded",
       "scope": "Attempted fresh main/nightly metadata; HTTP403 rate limit; no fallback identity invented.",
       "last_recheck": {
-        "retrieved_at": "2026-11-20T19:01:08+00:00",
-        "http_status": 200,
-        "response_sha256": "4b45ceaee2c208ef577ab61266ed9ec0bb19b30860ad62c01a3e5de72caef710",
-        "response_bytes": 20091,
-        "scope": "November 20 selected release/channel or model-compatibility check in reports/sglang-2026-11-20.md. See the cited row for the exact claim. No inference execution."
+        "retrieved_at": "2026-12-21T12:39:45.999335+00:00",
+        "response_sha256": "89cf64c5c445c8cde04a7633b1207741c534474ade82c360bcacf5032e65029b",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
       },
       "prior_rechecks": [
         {
@@ -5206,6 +5319,13 @@
           "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
           "commit": "911693e3f816b32c40ee1cd8a98f390da3a18297",
           "commit_date": "2026-10-26T17:20:15Z"
+        },
+        {
+          "retrieved_at": "2026-11-20T19:01:08+00:00",
+          "http_status": 200,
+          "response_sha256": "4b45ceaee2c208ef577ab61266ed9ec0bb19b30860ad62c01a3e5de72caef710",
+          "response_bytes": 20091,
+          "scope": "November 20 selected release/channel or model-compatibility check in reports/sglang-2026-11-20.md. See the cited row for the exact claim. No inference execution."
         }
       ]
     },
@@ -5219,12 +5339,9 @@
       "claim": "No claim verified from this endpoint: HTTP Error 403: rate limit exceeded",
       "scope": "Attempted fresh main/nightly metadata; HTTP403 rate limit; no fallback identity invented.",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T18:00:13.122Z",
-        "content_sha256": "bc940f6e0c6a230f4e7dd1c087e904c2d1d9ae737203d25e730c59f20f9df189",
-        "method": "GitHub connector UTF-8 response",
-        "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
-        "commit": "ca395ed7580acb63558a5e840acefe5a1a9c153b",
-        "commit_date": "2026-10-26T16:53:51Z"
+        "retrieved_at": "2026-12-21T12:40:25.852554+00:00",
+        "response_sha256": "d116d0bcaa4255e2ed1ac86957f16980656093e56aa6459a99f8a2d9d64ed14b",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
       },
       "prior_rechecks": [
         {
@@ -5254,6 +5371,14 @@
           "scope": "Release/branch metadata only; no whole-tree or binary qualification.",
           "commit": "57d2e8e83a5d42f1c70eb75051c363e348fd6f8c",
           "commit_date": "2026-10-26T10:48:48Z"
+        },
+        {
+          "retrieved_at": "2026-10-26T18:00:13.122Z",
+          "content_sha256": "bc940f6e0c6a230f4e7dd1c087e904c2d1d9ae737203d25e730c59f20f9df189",
+          "method": "GitHub connector UTF-8 response",
+          "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
+          "commit": "ca395ed7580acb63558a5e840acefe5a1a9c153b",
+          "commit_date": "2026-10-26T16:53:51Z"
         }
       ]
     },
@@ -5551,11 +5676,9 @@
       "claim": "Current repository API SHA 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0 matches retained atlas pin; metadata-only observation.",
       "scope": "Qwen family documentation review; no model tensors downloaded, no engine installed/run, no measured serving result.",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:08.444108+00:00",
-        "response_sha256": "e6621bc58f624104c950eb13bcc64d4e3d0a9b7f3c976ee5d416677e4457e7f4",
-        "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
-        "matches_retained_pin": true,
-        "scope": "Current repository head only; no weight download or runtime test."
+        "retrieved_at": "2026-12-21T12:39:45.148902+00:00",
+        "response_sha256": "136119af978629a59c96d0d60e9441ba4a7ba6c4dc4815d438a938f11de0220f",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -5579,6 +5702,13 @@
           "kind": "primary publisher head metadata",
           "title": "Qwen/Qwen3.8-27B head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:08.444108+00:00",
+          "response_sha256": "e6621bc58f624104c950eb13bcc64d4e3d0a9b7f3c976ee5d416677e4457e7f4",
+          "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+          "matches_retained_pin": true,
+          "scope": "Current repository head only; no weight download or runtime test."
         }
       ]
     },
@@ -6464,11 +6594,9 @@
       "claim": "Current main SHA7872f01b1d1fe23eabc4c98b48bffcef5a386062.",
       "scope": "Research evidence only. No model tensors downloaded, no inference engines installed/run, no GPU/quality measurements, no nightly image tested.",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:08.399744+00:00",
-        "response_sha256": "030c67dffdb8098153a0d1677945c30d3b6697446298dfdd939542cf2d15fc28",
-        "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
-        "matches_retained_pin": true,
-        "scope": "Current repository head only; no weight download or runtime test."
+        "retrieved_at": "2026-12-21T12:39:44.924398+00:00",
+        "response_sha256": "d0e8c6f014bf75da251b7d835a4856b0eba91120d5842c928c921b6545bcde12",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -6480,6 +6608,13 @@
           "kind": "primary publisher head metadata",
           "title": "deepseek-ai/DeepSeek-V4-Flash-0731 head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:08.399744+00:00",
+          "response_sha256": "030c67dffdb8098153a0d1677945c30d3b6697446298dfdd939542cf2d15fc28",
+          "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+          "matches_retained_pin": true,
+          "scope": "Current repository head only; no weight download or runtime test."
         }
       ]
     },
@@ -6959,9 +7094,9 @@
       "observed_tag": "v0.21.0",
       "scope": "Attention and precision knowledge review; no reproduced serving performance or quality result",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T11:23:51.876755+00:00",
-        "response_sha256": "6f777a67f431d49405d996c4d252baba7448896de3b2c03e6703cb11dd56d24f",
-        "scope": "Latest release selected by the GitHub API."
+        "retrieved_at": "2026-12-21T12:39:46.007474+00:00",
+        "response_sha256": "f54100afa26338809fd2b66622e54077051ae6edb70ffd7a79085963178fcf1c",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
       },
       "prior_rechecks": [
         {
@@ -7017,6 +7152,11 @@
           "prerelease": false,
           "draft": false,
           "resolved_release_url": "https://github.com/kserve/kserve/releases/tag/v0.21.0"
+        },
+        {
+          "retrieved_at": "2026-12-21T11:23:51.876755+00:00",
+          "response_sha256": "6f777a67f431d49405d996c4d252baba7448896de3b2c03e6703cb11dd56d24f",
+          "scope": "Latest release selected by the GitHub API."
         }
       ]
     },
@@ -9516,11 +9656,9 @@
       "scope": "Mutable repository head observed; no weight payload downloaded.",
       "kind": "primary documentation or artifact metadata",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:08.203511+00:00",
-        "response_sha256": "07e02ef144733ae0b301b5b4ea3584cd0ffe27df49c63b2b9d86040492f12812",
-        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
-        "matches_retained_pin": true,
-        "scope": "Current repository head only; no weight download or runtime test."
+        "retrieved_at": "2026-12-21T12:39:44.809800+00:00",
+        "response_sha256": "dab75b2cb6a39d701f72e25b6eb06d6a6fafcca2093f479e470fd7bb009c911b",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -9538,6 +9676,13 @@
           "kind": "primary publisher head metadata",
           "title": "zai-org/GLM-5.3-Flash head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:08.203511+00:00",
+          "response_sha256": "07e02ef144733ae0b301b5b4ea3584cd0ffe27df49c63b2b9d86040492f12812",
+          "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+          "matches_retained_pin": true,
+          "scope": "Current repository head only; no weight download or runtime test."
         }
       ]
     },
@@ -9637,11 +9782,9 @@
       "scope": "Mutable repository head observed; no weight payload downloaded.",
       "kind": "primary documentation or artifact metadata",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:05.340359+00:00",
-        "response_sha256": "e9bd7d20dc3e7fcb98ab3da3d3dc31aade00e457400b6423e5586ec3bf155c4f",
-        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
-        "matches_retained_pin": true,
-        "scope": "Current repository head only; no weight download or runtime test."
+        "retrieved_at": "2026-12-21T12:39:44.796516+00:00",
+        "response_sha256": "88d5e2178e15df2bf22bb5db7c1810a83907494ed1007e94778b34fe80a55d92",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -9659,6 +9802,13 @@
           "kind": "primary publisher head metadata",
           "title": "zai-org/GLM-5.3 head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:05.340359+00:00",
+          "response_sha256": "e9bd7d20dc3e7fcb98ab3da3d3dc31aade00e457400b6423e5586ec3bf155c4f",
+          "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+          "matches_retained_pin": true,
+          "scope": "Current repository head only; no weight download or runtime test."
         }
       ]
     },
@@ -9756,11 +9906,9 @@
       "scope": "Hugging Face metadata response only.",
       "kind": "primary documentation or artifact metadata",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:05.317122+00:00",
-        "response_sha256": "7cc77a6c7e54ff5c0f68c2401b8980275a3df055f0c1b5b3d1c8071ae50c7210",
-        "revision": "f831ab66814297da540d832a5235f8e904f29d06",
-        "matches_retained_pin": true,
-        "scope": "Current repository head only; no weight download or runtime test."
+        "retrieved_at": "2026-12-21T12:40:23.945898+00:00",
+        "response_sha256": "486ff0713f409ea53e5095509add7f0072cceea5a37c11af0bc4085cd0bb0778",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -9796,6 +9944,13 @@
           "kind": "primary publisher head metadata",
           "title": "moonshotai/Kimi-K3 head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:05.317122+00:00",
+          "response_sha256": "7cc77a6c7e54ff5c0f68c2401b8980275a3df055f0c1b5b3d1c8071ae50c7210",
+          "revision": "f831ab66814297da540d832a5235f8e904f29d06",
+          "matches_retained_pin": true,
+          "scope": "Current repository head only; no weight download or runtime test."
         }
       ]
     },
@@ -10040,11 +10195,9 @@
       "scope": "Mutable Hub metadata; no model tensors retrieved.",
       "kind": "primary documentation or artifact metadata",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:12.097005+00:00",
-        "response_sha256": "8528947e47ae6dcd9587197d8a1f02ff6e4266be84c6172b5acf4c3798d1c6e6",
-        "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
-        "matches_retained_pin": true,
-        "scope": "Current repository head only; no weight download or runtime test."
+        "retrieved_at": "2026-12-21T12:40:24.105400+00:00",
+        "response_sha256": "22a90017ace2b9b29d5e4bdb092b8d30765ec767fda1d3443217b719fa20412b",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -10070,6 +10223,13 @@
           "kind": "primary publisher head metadata",
           "title": "google/gemma-4-31B-it head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:12.097005+00:00",
+          "response_sha256": "8528947e47ae6dcd9587197d8a1f02ff6e4266be84c6172b5acf4c3798d1c6e6",
+          "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+          "matches_retained_pin": true,
+          "scope": "Current repository head only; no weight download or runtime test."
         }
       ]
     },
@@ -10981,11 +11141,9 @@
       "scope": "Mutable publisher API",
       "kind": "primary documentation or artifact metadata",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T11:24:11.613683+00:00",
-        "response_sha256": "62a929f9fa9275ce9df9299e16972cc8696c08f2257c28da2e2677f8b41151c0",
-        "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540",
-        "matches_retained_pin": true,
-        "scope": "Current repository head only; no weight download or runtime test."
+        "retrieved_at": "2026-12-21T12:39:45.149108+00:00",
+        "response_sha256": "ccecad383e8ef6885e0e079d325775bf22990c8128d973de6b983bc97834f6f0",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -11011,6 +11169,13 @@
           "kind": "primary publisher head metadata",
           "title": "Qwen/Qwen3.8-Flash-Next head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-10-26T11:24:11.613683+00:00",
+          "response_sha256": "62a929f9fa9275ce9df9299e16972cc8696c08f2257c28da2e2677f8b41151c0",
+          "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540",
+          "matches_retained_pin": true,
+          "scope": "Current repository head only; no weight download or runtime test."
         }
       ]
     },
@@ -14438,11 +14603,9 @@
       "response_bytes": 17388,
       "title": "V032-KM-API-MISTRALAI--MISTRAL-MEDIUM-3.5-128B",
       "last_recheck": {
-        "retrieved_at": "2026-11-06T08:29:18.309784+00:00",
-        "url": "https://huggingface.co/api/models/mistralai/Mistral-Medium-3.5-128B",
-        "http_status": 200,
-        "response_sha256": "439753da0e3ef864c43331ac1a9bae311a16f41ea40ce2c2230f6188cf228ce1",
-        "scope": "November 6 identity recheck; head unchanged and content hash differs only by API counters; sha field equals the retained pin."
+        "retrieved_at": "2026-12-21T12:40:24.469974+00:00",
+        "response_sha256": "e1c8836b2e909d8a805a15d0b0e7ada4266d2d124e47880f5e72551191129217",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
       },
       "prior_rechecks": [
         {
@@ -14470,6 +14633,13 @@
           "kind": "primary publisher head metadata",
           "title": "mistralai/Mistral-Medium-3.5-128B head identity",
           "scope": "Current head identity only; no new weight/export/runtime qualification. Existing immutable model pins retained."
+        },
+        {
+          "retrieved_at": "2026-11-06T08:29:18.309784+00:00",
+          "url": "https://huggingface.co/api/models/mistralai/Mistral-Medium-3.5-128B",
+          "http_status": 200,
+          "response_sha256": "439753da0e3ef864c43331ac1a9bae311a16f41ea40ce2c2230f6188cf228ce1",
+          "scope": "November 6 identity recheck; head unchanged and content hash differs only by API counters; sha field equals the retained pin."
         }
       ]
     },
@@ -17956,6 +18126,12 @@
         "sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a",
         "retrieved_at": "2026-11-06T08:21:29.414093+00:00",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:44.934597+00:00",
+        "response_sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity.",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/1bae0e1088993b9b82de08f59de5be5a34e42170/README.md"
       }
     },
     "deepseek-v4.1-flash-1017-CFG": {
@@ -17970,7 +18146,12 @@
       "capture": "Retrieved by HTTPS on 2026-11-06; SHA-256 covers returned bytes. No model weights loaded, no engine executed, no B300 measurement.",
       "verification": "Retrieved and inspected; scope described in claim. Not executed or independently benchmarked.",
       "claim": "DeepseekV41ForCausalLM/deepseek_v41; text_config 40 layers, hidden 5120, 384 routed experts top-6 + 1 shared, moe_intermediate 2304, q_lora 1280, 43-entry compress_ratios (0,0, 18x2, 20x1, 0,0,0), kv_source 2/8/14/20, index_source 8 layers, candidate source 20 (2048x8), Engram layers 1/14, num_nextn_predict_layers 3, DSpark block 5 / targets 37-39 / 128 experts top-3; vision_config 32-layer ViT; quantization fp8 dynamic, weight_block_size [32,32], ue8m0, expert_dtype fp4; max_position_embeddings 1048576 (YaRN 16 x 65536). Bytes identical to deepseek-ai/DeepSeek-V4.1-Flash@314113f8.",
-      "scope": "Model-family research evidence only; no runtime qualification."
+      "scope": "Model-family research evidence only; no runtime qualification.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:44.929724+00:00",
+        "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "deepseek-v4.1-flash-1017-LICENSE": {
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/LICENSE",
@@ -18026,7 +18207,12 @@
       "capture": "Retrieved by HTTPS on 2026-11-06; SHA-256 covers returned bytes. No model weights loaded, no engine executed, no B300 measurement.",
       "verification": "Retrieved and inspected; scope described in claim. Not executed or independently benchmarked.",
       "claim": "sha and /revision/main = 1bae0e1088993b9b82de08f59de5be5a34e42170 (lastModified 2026-10-17T05:46:55Z, createdAt 2026-10-17T02:40:38Z); commits: initial 50aa60c7, upload 73e1d8e9, gitattributes dfbc4a7d, 'Release DeepSeek-V4.1-Flash-1017' 1bae0e10; pipeline_tag image-text-to-text; license mit; HF safetensors parameters total 763,205,315,794 (I8 reported as 557,171,343,360); no generation_config.json or chat_template.jinja in siblings. SHA-256 covers the model API body only.",
-      "scope": "Model-family research evidence only; no runtime qualification."
+      "scope": "Model-family research evidence only; no runtime qualification.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:44.961000+00:00",
+        "response_sha256": "424a894dcd79bf1da8b344c7c4623a61d31ebd6acda91c27d2a84ee234f5dbdf",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+      }
     },
     "deepseek-v4.1-flash-1017-TREE": {
       "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/1bae0e1088993b9b82de08f59de5be5a34e42170?recursive=true",
@@ -18253,6 +18439,11 @@
         "sha256": "bd44536eedd91c803e81a06e72436dd4a2c3a34cd402b244014714a6e66f121f",
         "retrieved_at": "2026-11-06T08:24:18.015644+00:00",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:41:54.259816+00:00",
+        "response_sha256": "bd44536eedd91c803e81a06e72436dd4a2c3a34cd402b244014714a6e66f121f",
+        "scope": "Independent parameter-scope check against the pinned source."
       }
     },
     "deepseek-v4.1-flash-1017-NV-CFG": {
@@ -18607,7 +18798,12 @@
           "revision": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
           "scope": "First head retrieval of this review."
         }
-      ]
+      ],
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.088720+00:00",
+        "response_sha256": "8e25d97992cdeccfd4d081e9903e7a4850521e2e6c159107c086889341fb0ce6",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+      }
     },
     "kimi-k3.1-pro-COMMITS": {
       "url": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro/commits/main",
@@ -18638,6 +18834,12 @@
         "sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
         "retrieved_at": "2026-11-06T08:21:21+00:00",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:23.956387+00:00",
+        "response_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity.",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/README.md"
       }
     },
     "kimi-k3.1-pro-CFG": {
@@ -18651,7 +18853,12 @@
       "immutable_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/config.json",
       "verification": "Parsed immutable JSON (7,303 bytes) and diffed field by field against kimi-k3-CFG at the retained K3 pin.",
       "claim": "KimiK31ForConditionalGeneration / model_type kimi_k31; text KimiLinearForCausalLM; dsa_config on 1-based layers 4..92 step 4 plus 93 (24 layers), index_topk 2048, index_num_heads 32, index_head_dim 128, index_rope_dim 0, layernorm k-norm, index_topk_freq 1, index_skip_topk_offset 1. All other text/vision dimensions equal the K3 pin. Compressed-tensors mxfp4-pack-quantized group 32, uint8 scales, input_activations null; ignore list adds block_sparse_moe.gate and routed_expert_(up|down)_proj patterns. num_nextn_predict_layers 0.",
-      "scope": "No weights downloaded beyond index/header metadata; no engine run, GPU load or benchmark."
+      "scope": "No weights downloaded beyond index/header metadata; no engine run, GPU load or benchmark.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:23.948120+00:00",
+        "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "kimi-k3.1-pro-GENCFG": {
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/generation_config.json",
@@ -19218,15 +19425,22 @@
         "byte_identical_to_upstream": true
       },
       "last_recheck": {
-        "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/README.md",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:19.613962+00:00",
+        "retrieved_at": "2026-12-21T12:39:45.298446+00:00",
         "response_sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c",
-        "response_bytes": 19174,
-        "claim": "Retained README fetched and compared to the checked-in snapshot.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "af26e7869af601441d5cdf75a1272469ddc3d059"
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/README.md",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:19.613962+00:00",
+          "response_sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c",
+          "response_bytes": 19174,
+          "claim": "Retained README fetched and compared to the checked-in snapshot.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "af26e7869af601441d5cdf75a1272469ddc3d059"
+        }
+      ]
     },
     "mistral-large-4-CFG": {
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/config.json",
@@ -19244,15 +19458,22 @@
       "scope": "Immutable publisher artifact retrieved over HTTPS; selected fields inspected. No weight payload, engine execution or B300 measurement.",
       "capture": "Python urllib; response body hashed; no weight tensors fetched",
       "last_recheck": {
-        "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/config.json",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:19.759632+00:00",
+        "retrieved_at": "2026-12-21T12:39:45.294680+00:00",
         "response_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
-        "response_bytes": 8220,
-        "claim": "Retained model or draft configuration at the specified revision.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "af26e7869af601441d5cdf75a1272469ddc3d059"
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/config.json",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:19.759632+00:00",
+          "response_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+          "response_bytes": 8220,
+          "claim": "Retained model or draft configuration at the specified revision.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "af26e7869af601441d5cdf75a1272469ddc3d059"
+        }
+      ]
     },
     "mistral-large-4-PARAMS": {
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/params.json",
@@ -20452,11 +20673,18 @@
       "claim": "Head cec94fcfd6512f2cfe708138c32533b346ea4f69; createdAt 2026-08-09T17:51:35Z; lastModified 2026-10-22T02:06:52Z; not gated; library transformers; license tag apache-2.0; safetensors parameters BF16 29,776,626,688; tags cite arXiv 2504.13181, 2602.06036, 2610.24628.",
       "scope": "Hub metadata response only.",
       "last_recheck": {
-        "retrieved_at": "2026-11-06T08:52:32.670278+00:00",
-        "response_sha256": "1d22028a7a17d5ced6316e6bd7dc457ff6c5505a4557cccf25f3c20e2b731ddb",
-        "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
-        "scope": "Head re-resolved at end of review; identical response body."
-      }
+        "retrieved_at": "2026-12-21T12:40:24.251841+00:00",
+        "response_sha256": "159a00c16da786f6262faebfdc35aa97a4465b1da7b444ac923e43e89adbed5a",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-11-06T08:52:32.670278+00:00",
+          "response_sha256": "1d22028a7a17d5ced6316e6bd7dc457ff6c5505a4557cccf25f3c20e2b731ddb",
+          "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+          "scope": "Head re-resolved at end of review; identical response body."
+        }
+      ]
     },
     "muse-glimmer-30b-DRAFT-API": {
       "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-30B-assistant",
@@ -20637,15 +20865,22 @@
         "byte_identical_to_upstream": true
       },
       "last_recheck": {
-        "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/README.md",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:20.179450+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.227668+00:00",
         "response_sha256": "2ba646dcbe5b3b97daedc59e64ef19505312fa99b6598cacc0b82d93f4d74163",
-        "response_bytes": 17266,
-        "claim": "Retained README fetched and compared to the checked-in snapshot.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69"
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/README.md",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:20.179450+00:00",
+          "response_sha256": "2ba646dcbe5b3b97daedc59e64ef19505312fa99b6598cacc0b82d93f4d74163",
+          "response_bytes": 17266,
+          "claim": "Retained README fetched and compared to the checked-in snapshot.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69"
+        }
+      ]
     },
     "muse-glimmer-30b-CFG": {
       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/config.json",
@@ -20660,15 +20895,22 @@
       "claim": "MuseGlimmerForConditionalGeneration / muse_glimmer; text 52 layers (39 sliding_attention, 13 full_attention at zero-based 3,7,...,51); hidden 6656; intermediate 19968; silu; heads 32, KV 2, head_dim 128; sliding_window 2048; layer_rope_theta 500000 on sliding and 0 on full layers; max_position_embeddings 131072; vocab 202048; untied; final_logit_softcapping 20.0; output_multiplier 0.19611613513818404; qk_scale_factor 3.87; rms_norm_eps 1e-5; post_norm_eps 1e-8; image_token_id 200092; video_token_id 200091; vision 50 layers (37 window, 13 full), hidden 1536, heads 16, intermediate 8960, patch 14, merge 2, temporal 2; no MoE, gate or QK-norm fields; transformers_version 5.15.0.dev0.",
       "scope": "No weights downloaded beyond index/header metadata; no engine run, GPU load or benchmark.",
       "last_recheck": {
-        "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/config.json",
-        "accessed_on": "2026-11-20",
-        "retrieved_at": "2026-11-20T19:02:20.457715+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.251802+00:00",
         "response_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
-        "response_bytes": 5109,
-        "claim": "Retained model or draft configuration at the specified revision.",
-        "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
-        "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69"
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/config.json",
+          "accessed_on": "2026-11-20",
+          "retrieved_at": "2026-11-20T19:02:20.457715+00:00",
+          "response_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+          "response_bytes": 5109,
+          "claim": "Retained model or draft configuration at the specified revision.",
+          "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
+          "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69"
+        }
+      ]
     },
     "muse-glimmer-30b-GENCFG": {
       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/generation_config.json",
@@ -25281,10 +25523,17 @@
       "claim": "Registry-reported nightly index and platform manifests.",
       "scope": "vLLM November 20 release and channel review. Source and metadata only.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T11:28:33.557204+00:00",
-        "response_sha256": "e677c44c72650b0a25b71986bf3e3111a17a1c21eb8c61ae81ca1dca11d36f80",
-        "scope": "Linux amd64 child digest at observation time. No container extraction or execution."
-      }
+        "retrieved_at": "2026-12-21T12:40:25.710114+00:00",
+        "response_sha256": "800fc4c5aa448c42d979df2c34f5673e30ddb5e32a59f38d409056059a1d6b75",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T11:28:33.557204+00:00",
+          "response_sha256": "e677c44c72650b0a25b71986bf3e3111a17a1c21eb8c61ae81ca1dca11d36f80",
+          "scope": "Linux amd64 child digest at observation time. No container extraction or execution."
+        }
+      ]
     },
     "V034-TAG": {
       "url": "https://api.github.com/repos/vllm-project/vllm/git/tags/0c57b4195da4a6b69a7725908e428053e51e51b8",
@@ -35608,6 +35857,11 @@
         "sha256": "275cf5967a1633d7dfd1d0891fb117999870ec6e7ac4e08cafbd65f022d7c610",
         "retrieved_at": "2026-12-09T15:30:00Z",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.481206+00:00",
+        "response_sha256": "275cf5967a1633d7dfd1d0891fb117999870ec6e7ac4e08cafbd65f022d7c610",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       }
     },
     "inkling-2-mini-CFG": {
@@ -35616,7 +35870,12 @@
       "kind": "model configuration",
       "retrieved_at": "2026-12-09T15:30:00+00:00",
       "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
-      "claim": "Inkling2LoopForConditionalGeneration: 24 physical layers (20 local sliding W=1024 + 4 global at indices 5,11,17,23), hidden_size 2304, 24 Q / 8 KV heads, head_dim 128, sconv_kernel_size 4, n_layers_per_attn_res_block 6, 128 routed experts top-8 (intermediate_size 1152, 0 shared), loop_config core [6,18) x 3 passes (48 logical visits, gate_rank 64), 23-layer ViT, 3-layer DSpark MTP (block_size 8, target_layer_ids [5,23,41,48]), max length 1,048,576."
+      "claim": "Inkling2LoopForConditionalGeneration: 24 physical layers (20 local sliding W=1024 + 4 global at indices 5,11,17,23), hidden_size 2304, 24 Q / 8 KV heads, head_dim 128, sconv_kernel_size 4, n_layers_per_attn_res_block 6, 128 routed experts top-8 (intermediate_size 1152, 0 shared), loop_config core [6,18) x 3 passes (48 logical visits, gate_rank 64), 23-layer ViT, 3-layer DSpark MTP (block_size 8, target_layer_ids [5,23,41,48]), max length 1,048,576.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.469933+00:00",
+        "response_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "inkling-2-mini-QCFG": {
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/hf_quant_config.json",
@@ -35674,6 +35933,11 @@
         "sha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
         "retrieved_at": "2026-12-09T15:30:00Z",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:45.294616+00:00",
+        "response_sha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       }
     },
     "qwen4-35b-a3b-CFG": {
@@ -35682,7 +35946,12 @@
       "kind": "model configuration",
       "retrieved_at": "2026-12-09T15:30:00+00:00",
       "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
-      "claim": "Qwen4MoeForConditionalGeneration: 40 text layers (30 GDN linear_attention + 10 QSA full_attention at interval 4), hidden_size 2048, QSA 16 Q / 2 KV heads (head_dim 256, partial_rotary_factor 0.25, mRoPE [11,11,10], indexer 4 Q / 1 KV head_dim 128, compress_ratio 4, budget 2048), GDN 16 K / 32 V heads (dim 128, conv 4, mamba_ssm_dtype float32), 256 experts top-8 + 1 shared (intermediate 512), hc_count 4 / hc_lowrank 256, PLE layer 2 (ngram_size 3, 8 heads/ngram, vocab base 10M), 1 hybrid MTP layer, 27-layer ViT."
+      "claim": "Qwen4MoeForConditionalGeneration: 40 text layers (30 GDN linear_attention + 10 QSA full_attention at interval 4), hidden_size 2048, QSA 16 Q / 2 KV heads (head_dim 256, partial_rotary_factor 0.25, mRoPE [11,11,10], indexer 4 Q / 1 KV head_dim 128, compress_ratio 4, budget 2048), GDN 16 K / 32 V heads (dim 128, conv 4, mamba_ssm_dtype float32), 256 experts top-8 + 1 shared (intermediate 512), hc_count 4 / hc_lowrank 256, PLE layer 2 (ngram_size 3, 8 heads/ngram, vocab base 10M), 1 hybrid MTP layer, 27-layer ViT.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:45.304926+00:00",
+        "response_sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "qwen4-35b-a3b-TREE": {
       "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8",
@@ -38325,6 +38594,11 @@
         "sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
         "retrieved_at": "2026-12-11T09:23:11+00:00",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:45.427899+00:00",
+        "response_sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       }
     },
     "mistral-small-4-CFG": {
@@ -38335,7 +38609,12 @@
       "revision": "7ecb947bde3885a67436a956c76681660eb32456",
       "claim": "Mistral3ForConditionalGeneration (model_type mistral3, dtype bfloat16); text_config model_type mistral4: 36 layers, hidden 4096, 32 heads, 32 KV heads, q_lora_rank 1024, kv_lora_rank 256, qk_nope 64, qk_rope 64, qk_head_dim 128, v_head_dim 128, n_routed_experts 128, num_experts_per_tok 4, n_shared_experts 1, moe_intermediate_size 2048, first_k_dense_replace 0, n_group 1, topk_group 1, norm_topk_prob true, routed_scaling_factor 1.0, intermediate_size 12288, vocab 131072, untied, max_position_embeddings 1048576, rope yarn factor 128 / original 8192 / beta 32,1 / mscale 1.0 / mscale_all_dim 1.0 / llama_4_scaling_beta 0.1, rope_interleave true; pixtral vision 24 layers, hidden 1024, 16 heads x 64, intermediate 4096, image 1540, patch 14; spatial_merge_size 2, projector gelu, image_token_index 10; quantization fp8 static, weight_block_size null, excluding model.vision_tower, model.multi_modal_projector, lm_head.",
       "response_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
-      "http_status": 200
+      "http_status": 200,
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:45.435033+00:00",
+        "response_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "mistral-small-4-PARAMS": {
       "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/7ecb947bde3885a67436a956c76681660eb32456/params.json",
@@ -38395,7 +38674,12 @@
       "revision": "7ecb947bde3885a67436a956c76681660eb32456",
       "claim": "Head sha 7ecb947bde3885a67436a956c76681660eb32456; createdAt 2026-01-23T13:14:14Z; lastModified 2026-11-24T08:50:09Z; license apache-2.0; not gated; safetensors parameters BF16 1,521,452,032 and F8_E4M3 117,879,865,344 (total 119,401,317,376).",
       "response_sha256": "2817a5efe36dbe25cfc7a31ad36bf47a52c68fb6d211f63cb3be49dbce6bdda8",
-      "http_status": 200
+      "http_status": 200,
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:39:45.436920+00:00",
+        "response_sha256": "de2867dcf74e662fba9400c8cf7a332844874ea79c81ecc675436bd388048ca9",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+      }
     },
     "mistral-small-4-TREE": {
       "url": "https://huggingface.co/api/models/mistralai/Mistral-Small-4-119B-2603/tree/7ecb947bde3885a67436a956c76681660eb32456?recursive=true&expand=false",
@@ -39323,6 +39607,11 @@
         "sha256": "92b0408cf5dce04e4c5e4e5f2be0361da710d3650baefd7d7519badd1c687919",
         "retrieved_at": "2026-12-11T09:23:05+00:00",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.596953+00:00",
+        "response_sha256": "92b0408cf5dce04e4c5e4e5f2be0361da710d3650baefd7d7519badd1c687919",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       }
     },
     "gpt-oss-120b-CFG": {
@@ -39332,7 +39621,12 @@
       "retrieved_at": "2026-12-11T09:23:05+00:00",
       "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
       "response_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
-      "claim": "2,089 B. architectures [GptOssForCausalLM], model_type gpt_oss, num_hidden_layers 36, layer_types alternating sliding_attention (even indices) / full_attention (odd indices), sliding_window 128, hidden_size 2880, intermediate_size 2880, num_attention_heads 64, num_key_value_heads 8, head_dim 64, attention_bias true, num_local_experts 128, num_experts_per_tok 4 (experts_per_token 4), hidden_act silu, swiglu_limit 7.0, rope_theta 150000, rope_scaling {rope_type yarn, factor 32.0, original_max_position_embeddings 4096, beta_fast 32.0, beta_slow 1.0, truncate false}, initial_context_length 4096, max_position_embeddings 131072, vocab_size 201088, tie_word_embeddings false, rms_norm_eps 1e-05, eos_token_id 200002, pad_token_id 199999, router_aux_loss_coef 0.9, quantization_config {quant_method mxfp4, modules_to_not_convert [model.layers.*.self_attn, model.layers.*.mlp.router, model.embed_tokens, lm_head]}."
+      "claim": "2,089 B. architectures [GptOssForCausalLM], model_type gpt_oss, num_hidden_layers 36, layer_types alternating sliding_attention (even indices) / full_attention (odd indices), sliding_window 128, hidden_size 2880, intermediate_size 2880, num_attention_heads 64, num_key_value_heads 8, head_dim 64, attention_bias true, num_local_experts 128, num_experts_per_tok 4 (experts_per_token 4), hidden_act silu, swiglu_limit 7.0, rope_theta 150000, rope_scaling {rope_type yarn, factor 32.0, original_max_position_embeddings 4096, beta_fast 32.0, beta_slow 1.0, truncate false}, initial_context_length 4096, max_position_embeddings 131072, vocab_size 201088, tie_word_embeddings false, rms_norm_eps 1e-05, eos_token_id 200002, pad_token_id 199999, router_aux_loss_coef 0.9, quantization_config {quant_method mxfp4, modules_to_not_convert [model.layers.*.self_attn, model.layers.*.mlp.router, model.embed_tokens, lm_head]}.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.601481+00:00",
+        "response_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "gpt-oss-120b-ORIG-CFG": {
       "url": "https://huggingface.co/openai/gpt-oss-120b/raw/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/original/config.json",
@@ -39901,6 +40195,11 @@
         "sha256": "cade76c064eda90d4f53e12614f45816ae6cfe43dacc8a9410abcc2fc7a17e59",
         "retrieved_at": "2026-12-11T09:22:17+00:00",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.632742+00:00",
+        "response_sha256": "cade76c064eda90d4f53e12614f45816ae6cfe43dacc8a9410abcc2fc7a17e59",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       }
     },
     "nemotron-3-super-CFG": {
@@ -39912,7 +40211,12 @@
       "http_status": 200,
       "response_sha256": "699f34f0fc645d29ebffa5767fb59e6ae6ec98e3a4605485eb9913256d0df7e6",
       "response_bytes": 1924,
-      "claim": "NemotronHForCausalLM: hidden 4096, 88 layers via hybrid_override_pattern (40 M, 40 E, 8 attention at 7,16,25,36,47,58,69,78), 32 heads / 2 KV heads / head_dim 128, Mamba 128 heads x 64, n_groups 8, ssm_state_size 128, conv_kernel 4, mamba_ssm_cache_dtype float32, 512 routed experts top-22, moe_latent_size 1024, moe_intermediate_size 2688, 1 shared expert (5376), relu2, routed_scaling_factor 5.0, num_nextn_predict_layers 1, mtp_hybrid_override_pattern \"*E\", max_position_embeddings 262144, vocab 131072, untied embeddings, transformers_version 4.57.6."
+      "claim": "NemotronHForCausalLM: hidden 4096, 88 layers via hybrid_override_pattern (40 M, 40 E, 8 attention at 7,16,25,36,47,58,69,78), 32 heads / 2 KV heads / head_dim 128, Mamba 128 heads x 64, n_groups 8, ssm_state_size 128, conv_kernel 4, mamba_ssm_cache_dtype float32, 512 routed experts top-22, moe_latent_size 1024, moe_intermediate_size 2688, 1 shared expert (5376), relu2, routed_scaling_factor 5.0, num_nextn_predict_layers 1, mtp_hybrid_override_pattern \"*E\", max_position_embeddings 262144, vocab 131072, untied embeddings, transformers_version 4.57.6.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.733521+00:00",
+        "response_sha256": "699f34f0fc645d29ebffa5767fb59e6ae6ec98e3a4605485eb9913256d0df7e6",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "nemotron-3-super-GENCFG": {
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/raw/2dc98e2afe4face0e4ce40972a915c45368bd34a/generation_config.json",
@@ -41057,6 +41361,11 @@
         "sha256": "8ac2780e2662ac579b68f2a228f566839f8b1608ac39ee6bde29f2580a08dcec",
         "retrieved_at": "2026-12-11T09:22:58+00:00",
         "byte_identical_to_upstream": true
+      },
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.773253+00:00",
+        "response_sha256": "8ac2780e2662ac579b68f2a228f566839f8b1608ac39ee6bde29f2580a08dcec",
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
       }
     },
     "nemotron-3-ultra-CFG": {
@@ -41067,7 +41376,12 @@
       "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
       "response_sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
       "http_status": 200,
-      "claim": "NemotronHForCausalLM / nemotron_h: 108 layers_block_type entries = 48 mamba, 48 moe, 12 attention (attention at 7,14,23,32,39,48,57,64,73,82,89,98); hidden 8192; 64 Q / 2 KV heads, head_dim 128, sliding_window null; Mamba-2 256 heads x 64, n_groups 8, ssm_state_size 128, conv_kernel 4, expand 2, chunk_size 128, mamba_ssm_cache_dtype float32; 512 routed experts top-22, moe_intermediate_size 5120, moe_latent_size 2048, 1 shared expert (10240), relu2, n_group 1, topk_group 1, norm_topk_prob true, routed_scaling_factor 5.0; num_nextn_predict_layers 1, mtp_layers_block_type [attention, moe]; max_position_embeddings 262144; vocab 131072, untied; rope_theta 10000 and partial_rotary_factor 1.0 present; no auto_map; transformers_version 4.57.6."
+      "claim": "NemotronHForCausalLM / nemotron_h: 108 layers_block_type entries = 48 mamba, 48 moe, 12 attention (attention at 7,14,23,32,39,48,57,64,73,82,89,98); hidden 8192; 64 Q / 2 KV heads, head_dim 128, sliding_window null; Mamba-2 256 heads x 64, n_groups 8, ssm_state_size 128, conv_kernel 4, expand 2, chunk_size 128, mamba_ssm_cache_dtype float32; 512 routed experts top-22, moe_intermediate_size 5120, moe_latent_size 2048, 1 shared expert (10240), relu2, n_group 1, topk_group 1, norm_topk_prob true, routed_scaling_factor 5.0; num_nextn_predict_layers 1, mtp_layers_block_type [attention, moe]; max_position_embeddings 262144; vocab 131072, untied; rope_theta 10000 and partial_rotary_factor 1.0 present; no auto_map; transformers_version 4.57.6.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.757186+00:00",
+        "response_sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      }
     },
     "nemotron-3-ultra-TREE": {
       "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/tree/77df655d5e9f8362164ed14dd8b48f8bce657498?recursive=true",
@@ -41087,7 +41401,12 @@
       "response_sha256": "dc509075adae91a643adf2acd04a594bcf4daa650641e593b132abc0030c2440",
       "http_status": 200,
       "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498",
-      "claim": "Head sha 77df655d5e9f (unchanged at 2026-12-11T09:46:45Z), createdAt 2026-06-03T14:50:04Z, lastModified 2026-08-24T23:47:18Z, license_name openmdw-1.1, not gated; safetensors per-dtype breakdown BF16 560,524,578,816 and F32 25,088; its total field (560,524,578,816) omits the 25,088 F32 router-bias elements."
+      "claim": "Head sha 77df655d5e9f (unchanged at 2026-12-11T09:46:45Z), createdAt 2026-06-03T14:50:04Z, lastModified 2026-08-24T23:47:18Z, license_name openmdw-1.1, not gated; safetensors per-dtype breakdown BF16 560,524,578,816 and F32 25,088; its total field (560,524,578,816) omits the 25,088 F32 router-bias elements.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:24.768218+00:00",
+        "response_sha256": "983c6e82251d127a303d37a9c44ec45d538d93476db9947263cca49a5af8b0b1",
+        "scope": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+      }
     },
     "nemotron-3-ultra-INDEX": {
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/raw/77df655d5e9f8362164ed14dd8b48f8bce657498/model.safetensors.index.json",
@@ -43916,10 +44235,17 @@
       "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.584256+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.275659+00:00",
         "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.584256+00:00",
+          "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-DS-1214-CARD": {
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 model card",
@@ -43930,10 +44256,17 @@
       "response_sha256": "9afb50d448fbd94d31d23001e567a54957e7f45e6056e8459766ef60ec5577fb",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.620555+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.271509+00:00",
         "response_sha256": "9afb50d448fbd94d31d23001e567a54957e7f45e6056e8459766ef60ec5577fb",
-        "scope": "Pinned model card content and scope of declared format."
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.620555+00:00",
+          "response_sha256": "9afb50d448fbd94d31d23001e567a54957e7f45e6056e8459766ef60ec5577fb",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ]
     },
     "MI355-D20-DS-1214-HEAD-CARD": {
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 card at observed head",
@@ -44000,10 +44333,17 @@
       "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:01.649241+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.994187+00:00",
         "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:01.649241+00:00",
+          "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-NEMO-NANO-CARD": {
       "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview model card",
@@ -44014,10 +44354,17 @@
       "response_sha256": "e0154e6d46eaadeaeb678c11364ee9ca4e4741974ba978ea6de687a3ef592208",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.761970+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.994031+00:00",
         "response_sha256": "e0154e6d46eaadeaeb678c11364ee9ca4e4741974ba978ea6de687a3ef592208",
-        "scope": "Pinned model card content and scope of declared format."
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.761970+00:00",
+          "response_sha256": "e0154e6d46eaadeaeb678c11364ee9ca4e4741974ba978ea6de687a3ef592208",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ]
     },
     "MI355-D20-NEMO-NANO-HEAD-CARD": {
       "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview card at observed head",
@@ -44079,10 +44426,17 @@
       "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:01.831161+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.136062+00:00",
         "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:01.831161+00:00",
+          "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-NEMO-FLASH-CARD": {
       "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview model card",
@@ -44093,10 +44447,17 @@
       "response_sha256": "cb44a49e3d4743c5cca3ad3e7a9f27804527608e18c3cba523b4605be25d69c3",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.002121+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.993911+00:00",
         "response_sha256": "cb44a49e3d4743c5cca3ad3e7a9f27804527608e18c3cba523b4605be25d69c3",
-        "scope": "Pinned model card content and scope of declared format."
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.002121+00:00",
+          "response_sha256": "cb44a49e3d4743c5cca3ad3e7a9f27804527608e18c3cba523b4605be25d69c3",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ]
     },
     "MI355-D20-NEMO-FLASH-HEAD-CARD": {
       "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview card at observed head",
@@ -44163,10 +44524,17 @@
       "response_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.029711+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.993808+00:00",
         "response_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.029711+00:00",
+          "response_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-GLIMMER-15-CARD": {
       "title": "meta-models/Muse-Glimmer-1.5-30B model card",
@@ -44177,10 +44545,17 @@
       "response_sha256": "3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.144765+00:00",
+        "retrieved_at": "2026-12-21T12:40:24.993891+00:00",
         "response_sha256": "3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6",
-        "scope": "Pinned model card content and scope of declared format."
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.144765+00:00",
+          "response_sha256": "3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ]
     },
     "MI355-D20-ERGO-TREE": {
       "title": "Amazon-FMR/Ergo pinned file tree",
@@ -44233,10 +44608,17 @@
       "response_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.177248+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.130387+00:00",
         "response_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.177248+00:00",
+          "response_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-ERGO-CARD": {
       "title": "Amazon-FMR/Ergo model card",
@@ -44247,10 +44629,17 @@
       "response_sha256": "0e247a6b066f34a3b5372bd020c21df321e1582943f6bc4e479ae3a403eb130d",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.177405+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.139530+00:00",
         "response_sha256": "0e247a6b066f34a3b5372bd020c21df321e1582943f6bc4e479ae3a403eb130d",
-        "scope": "Pinned model card content and scope of declared format."
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.177405+00:00",
+          "response_sha256": "0e247a6b066f34a3b5372bd020c21df321e1582943f6bc4e479ae3a403eb130d",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ]
     },
     "MI355-D20-Q4-AMD-TREE": {
       "title": "amd/Qwen4-35B-A3B-Quark-MXFP4 pinned file tree",
@@ -44415,10 +44804,17 @@
       "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:02.497428+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.286173+00:00",
         "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:02.497428+00:00",
+          "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-INKLING-MX-CARD": {
       "title": "lightseekorg/Inkling-MXFP4 model card",
@@ -44429,10 +44825,17 @@
       "response_sha256": "d888b6e74638ef16ee560a266edff09e6046d3cb5f7d7df1073af44f3690b165",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.549946+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.135969+00:00",
         "response_sha256": "d888b6e74638ef16ee560a266edff09e6046d3cb5f7d7df1073af44f3690b165",
-        "scope": "Pinned model card content and scope of declared format."
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.549946+00:00",
+          "response_sha256": "d888b6e74638ef16ee560a266edff09e6046d3cb5f7d7df1073af44f3690b165",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ]
     },
     "MI355-D20-ML4-QUARK-TREE": {
       "title": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4 pinned file tree",
@@ -44716,10 +45119,17 @@
       "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.327808+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.519275+00:00",
         "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Pinned model configuration checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:14.327808+00:00",
+          "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-DS-0909-CARD": {
       "title": "deepseek-ai/DeepSeek-V4.1-Flash model card",
@@ -44730,10 +45140,17 @@
       "response_sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.376465+00:00",
+        "retrieved_at": "2026-12-21T12:40:25.519253+00:00",
         "response_sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
-        "scope": "Pinned model card content and scope of declared format."
-      }
+        "scope": "Pinned publisher or exporter card checked for parameter scope and model identity."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:14.376465+00:00",
+          "response_sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ]
     },
     "MI355-D20-DS-QUARK-TREE": {
       "title": "amd/DeepSeek-V4.1-Flash-Quark-MXFP4 pinned file tree",
@@ -46461,7 +46878,12 @@
       "url": "https://hub.docker.com/v2/repositories/lmsysorg/sglang/tags/dev-muse-glimmer-15",
       "retrieved_at": "2026-12-21T11:28:33.526084+00:00",
       "response_sha256": "5e6b9cb4b6df8b93ca515fb980caf78d1a213cf83798d070a94915dbc24c9cee",
-      "claim": "Linux amd64 child digest at observation time. No container extraction or execution."
+      "claim": "Linux amd64 child digest at observation time. No container extraction or execution.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:41:54.423857+00:00",
+        "response_sha256": "914f917356400f6a563546d9d06b9c27a73d5bfb45fc2384eeb0e30f6b678ef4",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+      }
     },
     "DEC21-PR75326": {
       "title": "vllm-project/vllm change 75326",
@@ -46911,7 +47333,12 @@
       "url": "https://api.github.com/repos/sgl-project/sglang/pulls/59635",
       "retrieved_at": "2026-12-21T11:47:55.369508+00:00",
       "response_sha256": "9611cbb4394f47b559ab5ece2cfb64f52f285f13b68a6928c580f8502089246f",
-      "claim": "Target branch, scope and status of the proposed change."
+      "claim": "Target branch, scope and status of the proposed change.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T12:40:25.885958+00:00",
+        "response_sha256": "adcaeeefe7010717d4930ccfad55d07ffca2a12cd4b186136505fb4da5b5cb93",
+        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+      }
     },
     "DEC21-PR59497": {
       "title": "SGLang change 59497",
@@ -47146,6 +47573,114 @@
       "retrieved_at": "2026-12-21T11:24:25.426826+00:00",
       "response_sha256": "c4cbdb9bf590cb2b7223f120a72258cee35c98c300f2111e4fb949c8dab7a89b",
       "claim": "Observed repository revision for comparison with the immutable export."
+    },
+    "PARAM21-MISTRAL-LARGE-4-LIVE": {
+      "title": "mistral-large-4-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
+      "retrieved_at": "2026-12-21T12:39:45.290081+00:00",
+      "response_sha256": "8bb56de920a1d606f27be451d00f87af95819204012f5c300b6dbd89ab8c0ae8",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-INKLING-2-MINI-LIVE": {
+      "title": "inkling-2-mini-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
+      "retrieved_at": "2026-12-21T12:40:24.599222+00:00",
+      "response_sha256": "6e6befae636e67b6bb79e2b248b39f049b8fce54fc5a51c5bd20a4677bb202ce",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-QWEN4-35B-A3B-LIVE": {
+      "title": "qwen4-35b-a3b-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "retrieved_at": "2026-12-21T12:39:45.298540+00:00",
+      "response_sha256": "a6931e27a3932a29116bba145a71ffd683367bcbb14d017e64c9546a59f82ecc",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-GPT-OSS-120B-LIVE": {
+      "title": "gpt-oss-120b-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/openai/gpt-oss-120b",
+      "retrieved_at": "2026-12-21T12:40:24.615348+00:00",
+      "response_sha256": "8f5937dec86dd162905584acf83ece138454a0be9e085a3fbea60d5fd7f595dc",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-NEMOTRON-3-SUPER-120B-A12B-LIVE": {
+      "title": "nemotron-3-super-120b-a12b-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "retrieved_at": "2026-12-21T12:40:24.734460+00:00",
+      "response_sha256": "057a6f7172458f6f3588f6f959936a054f2007d4060ea076d2eb44a13944f1e4",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-MUSE-GLIMMER-1.5-30B-LIVE": {
+      "title": "muse-glimmer-1.5-30b-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-21T12:39:45.672062+00:00",
+      "response_sha256": "eaa367add7a4ba4416da804136b4c268fccf637d1a4d9b41999ea3ae9316ef8d",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-NEMOCHONK-NANO-95B-A7B-PREVIEW-LIVE": {
+      "title": "nemochonk-nano-95b-a7b-preview-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "retrieved_at": "2026-12-21T12:39:45.434985+00:00",
+      "response_sha256": "7674e8602c7ec7254ff9930eb448021e996a6100b81a425ab73fe389799b7173",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-NEMOCHONK-FLASH-422B-A24B-PREVIEW-LIVE": {
+      "title": "nemochonk-flash-422b-a24b-preview-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "retrieved_at": "2026-12-21T12:39:45.432363+00:00",
+      "response_sha256": "b3588ba936fc80d5ec62badcbcfdf6b97e67b6bab7f575e64c04713bc1e21eb7",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-ERGO-LIVE": {
+      "title": "ergo-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/Amazon-FMR/Ergo",
+      "retrieved_at": "2026-12-21T12:40:25.130326+00:00",
+      "response_sha256": "e046ffddadff1bb95cec0783a998c7c8dd780bf9a689ed08aa4975e99e90b4e2",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-INKLING-LIVE": {
+      "title": "inkling-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/lightseekorg/Inkling-MXFP4",
+      "retrieved_at": "2026-12-21T12:40:25.271491+00:00",
+      "response_sha256": "7b18e4c6a7d71f4eb13239f39bcdcd4d85ca6b945bdf9263249d632186b56447",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-DEEPSEEK-V4.1-FLASH-1214-LIVE": {
+      "title": "deepseek-v4.1-flash-1214-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "retrieved_at": "2026-12-21T12:40:25.280762+00:00",
+      "response_sha256": "f74596b3da9ac74535e78e23413aff772bdb10c604dfee77c1bafce6b670bf6f",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "PARAM21-DEEPSEEK-V4.1-FLASH-0909-LIVE": {
+      "title": "deepseek-v4.1-flash-0909-LIVE · metadata recheck",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash",
+      "retrieved_at": "2026-12-21T12:40:25.519335+00:00",
+      "response_sha256": "255c6dd9193b8e92e21a15ceef4be723ba6eb540981252d29f5daf3e0bb8e6d4",
+      "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
     }
   }
 }

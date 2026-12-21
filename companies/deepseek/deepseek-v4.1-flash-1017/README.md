@@ -1,5 +1,7 @@
 # DeepSeek V4.1 Flash 1017
 
+**Parameter scope · December 21.** The [1017 card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/README.md) provides no comparable total and active pair. The catalog exposes the logical checkpoint census in `parameter_accounting.logical_elements`. It keeps the 551,566,180,464-element backbone distinct from the Engram, DSpark and vision tensors. The [September release](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/README.md) and [NVIDIA derivative](https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4/raw/3ae9c0d3fbbea5370bd06e679d22044db15883f1/README.md) distinguish prefill from decode. Their values remain attributed to those artifacts. [Parameter definitions](../../../reports/parameter-accounting.md)
+
 [December 1214 checkpoint and comparison controls](../deepseek-v4.1-flash-1214/README.md)
 
 **December 20, 2026.** This page covers October. The [December MI355X comparison](../../../amd/inference/mi355x.md) uses the separate 1214 snapshot, with TP4 target-only controls and a vLLM DSpark K5 arm. Keep September, October, December and the AMD derivative distinct.
