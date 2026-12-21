@@ -1,5 +1,13 @@
 # Mistral AI
 
+## Mistral 5 · NemoChonk previews
+
+- [NemoChonk Nano 95B A7B Preview](nemochonk-nano-95b-a7b-preview/README.md) covers the 40 decoder blocks, 768-wide expert input and B300 TP1 starting point.
+- [NemoChonk Flash 422B A24B Preview](nemochonk-flash-422b-a24b-preview/README.md) covers the 52 decoder blocks, 1,536-wide expert input and B300 TP4 starting point.
+
+[Compare the two releases](nemochonk/README.md) before choosing a build. The open ROCm work has a different scope from the merged NVIDIA implementation.
+
+
 **December 21, 2026.** [NemoChonk expert storage and loader constraints](nemochonk/README.md) distinguish the two previews. The [MI355X comparison](../../amd/inference/mi355x.md) covers the NemoChonk Nano and Flash previews, their distinct trunks and packed MXFP4 experts, the proposed gfx950 backends and the independent Large 4 HIP restriction. Follow the source commits in the [lock](../../evidence/upstreams.lock.json) before building.
 
 ## [Mistral Medium 3.5](mistral-medium-3.5/README.md)

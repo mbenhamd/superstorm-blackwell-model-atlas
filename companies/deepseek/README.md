@@ -1,5 +1,12 @@
 # DeepSeek
 
+## Flash release identities
+
+[DeepSeek V4.1 Flash 1214](deepseek-v4.1-flash-1214/README.md) · [DeepSeek V4.1 Flash · September](deepseek-v4.1-flash-0909/README.md) · [October 1017](deepseek-v4.1-flash-1017/README.md)
+
+Match the exact revision and source of any derivative before grouping results.
+
+
 ## [DeepSeek V4 Flash 0731](deepseek-v4-flash-0731/README.md)
 
 The exact July 31 release combines compressed/sparse attention, mHC and a bundled DSpark module. Preview-family parameter headlines are kept separate from unresolved exact checkpoint accounting.

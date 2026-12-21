@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 362" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif">
+<title id="title">How do 92 sublayers form 52 Flash blocks?</title><desc id="desc">40 linear mixers and 12 sparse mixers start 52 blocks. 36 routed sublayers and four dense sublayers attach to their preceding mixers.</desc>
+<rect width="960" height="362" rx="14" fill="#f3f6fa"/>
+<text x="32" y="42" font-size="25" font-weight="700" fill="#182837" >How do 92 sublayers form 52 Flash blocks?</text>
+<text x="32" y="69" font-size="14" font-weight="500" fill="#465d71" >NemoChonk Flash 422B A24B Preview   /   bc99044e7a</text>
+<g id="region-1"><title>Linear mixers</title><desc>The ratio counts only token mixers. Each starts a new decoder block.</desc>
+<rect x="30" y="90" width="284" height="179" rx="11" fill="#ffffff" stroke="#cad6df"/>
+<text x="48" y="121" font-size="16" font-weight="650" fill="#182837" >01   Linear mixers</text>
+<text x="48" y="168" font-size="30" font-weight="750" fill="#98531f" >40 / 52</text>
+<text x="48" y="200" font-size="15" font-weight="600" fill="#182837" >12 sparse attention blocks</text>
+<text x="48" y="226" font-size="14" font-weight="450" fill="#465d71" >Three updates per GDP mixer</text>
+<rect x="48" y="244" width="248" height="6" rx="3" fill="#e1e9ef"/><rect x="48" y="244" width="190.77" height="6" rx="3" fill="#98531f"/></g>
+<g id="region-2"><title>Routed experts</title><desc>A small routed subset is active for this token. Other experts may be needed on the next token.</desc>
+<rect x="338" y="90" width="284" height="179" rx="11" fill="#ffffff" stroke="#cad6df"/>
+<text x="356" y="121" font-size="16" font-weight="650" fill="#182837" >02   Routed experts</text>
+<text x="356" y="168" font-size="30" font-weight="750" fill="#98531f" >10 / 512</text>
+<text x="356" y="200" font-size="15" font-weight="600" fill="#182837" >36 routed sublayers</text>
+<text x="356" y="226" font-size="14" font-weight="450" fill="#465d71" >Plus one shared expert</text>
+<rect x="356" y="244" width="248" height="6" rx="3" fill="#e1e9ef"/><rect x="356" y="244" width="4.84" height="6" rx="3" fill="#98531f"/></g>
+<g id="region-3"><title>Packed input</title><desc>The sampled expert input has two four-bit values per byte plus one scale byte for each group of 32.</desc>
+<rect x="646" y="90" width="284" height="179" rx="11" fill="#ffffff" stroke="#cad6df"/>
+<text x="664" y="121" font-size="16" font-weight="650" fill="#182837" >03   Packed input</text>
+<text x="664" y="168" font-size="30" font-weight="750" fill="#98531f" >768 / 1,536</text>
+<text x="664" y="200" font-size="15" font-weight="600" fill="#182837" >Bytes per logical row</text>
+<text x="664" y="226" font-size="14" font-weight="450" fill="#465d71" >48 additional scale bytes</text>
+<rect x="664" y="244" width="248" height="6" rx="3" fill="#e1e9ef"/><rect x="664" y="244" width="124.00" height="6" rx="3" fill="#98531f"/></g>
+<text x="32" y="306" font-size="18" font-weight="650" fill="#182837" >52 mixers  +  36 MoE sublayers  +  4 dense sublayers  =  92 sublayers</text>
+<text x="32" y="334" font-size="14" font-weight="500" fill="#465d71" >The sampled width counts weight bytes only. Draft depth and vision are separate.</text>
+</svg>

@@ -1,12 +1,22 @@
 # Superstorm · Blackwell model atlas
 
-Technical reference for eighteen model families on one **8×NVIDIA B300** node: architecture, memory, precision, inference engines and optimization tradeoffs, with dated sources and explicit applicability limits.
+The atlas indexes **25 model and release records**, including 21 with B300 references. The MI355X index maps 32 distinct weight revisions to their model records. Use the architecture reports for memory and precision questions, and the platform-specific references for KServe runtime choices.
 
-**MI355X · December 21, 2026.** [Browse all 32 checkpoint revisions](reports/mi355x-checkpoints.md) by publisher, weight format, context and engine reference. [Download the public benchmark database and recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2) for PostgreSQL, SQLite or CSV. The release preserves measured settings separately from the [KServe qualification guide](amd/inference/mi355x.md). The eighteen B300 families retain their own review dates.
+**New release guides** · [Muse Glimmer 1.5 30B](companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
+
+| Release | What changed | Where to start |
+|---|---|---|
+| Muse Glimmer 1.5 | 1,048,576 text positions, revised image coordinates and video compression | [Eight official repositories](companies/meta/muse-glimmer-1.5-30b/precision.md) · [Stable versus development engines](companies/meta/muse-glimmer-1.5-30b/serving.md) |
+| NemoChonk Nano | 40 decoder blocks, 95.2B total and 6.7B active by publisher report | [Expert packing](companies/mistral-ai/nemochonk-nano-95b-a7b-preview/precision.md) · [TP1 on B300, TP2 on MI355X](companies/mistral-ai/nemochonk-nano-95b-a7b-preview/serving.md) |
+| NemoChonk Flash | 52 decoder blocks, 422.1B total and 24.1B active by publisher report | [Architecture](companies/mistral-ai/nemochonk-flash-422b-a24b-preview/architecture.md) · [TP4 and MTP3 controls](companies/mistral-ai/nemochonk-flash-422b-a24b-preview/serving.md) |
+
+The listed widths identify starting configurations. Compare [release and engine coverage](reports/december-21-serving.md) before choosing a build.
+
+**MI355X · December 21, 2026.** [Browse all 32 checkpoint revisions](reports/mi355x-checkpoints.md) by publisher, weight format, context and engine reference. [Download the public benchmark database and recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2) for PostgreSQL, SQLite or CSV. The release preserves measured settings separately from the [KServe qualification guide](amd/inference/mi355x.md). The [model directory](#model-families) includes checkpoints with AMD-only coverage.
 
 [Superstorm Académie](frontend-academie/README.md) is the illustrated French companion. Follow an image to a detection, a prompt to its next token, a Git revision to a KServe service, or a container image from IBM Cloud Container Registry to an OpenShift worker. Two further paths trace a request through vLLM, SGLang and NVIDIA Dynamo and an operation from model tensors to a GPU kernel. Each lesson and paper includes a step-by-step illustrated example.
 
-The **December 12, 2026** [Academy update](frontend-academie/README.md) includes all eighteen model families. The new diagrams trace attention windows in gpt-oss-120b, latent KV in Mistral Small 4 and the distinct block schedules of Nemotron 3 Super and Ultra. The [upstream record](evidence/upstreams.lock.json) tracks configuration comparisons and separates stable releases from development channels.
+The **December 12, 2026** [Academy update](frontend-academie/README.md) covers the eighteen model families in its December 12 curriculum. The new diagrams trace attention windows in gpt-oss-120b, latent KV in Mistral Small 4 and the distinct block schedules of Nemotron 3 Super and Ultra. The [upstream record](evidence/upstreams.lock.json) tracks configuration comparisons and separates stable releases from development channels.
 
 Two illustrated French learning paths cover self-supervised vision (MAE, DINOv2 and DINOv3) and graph inference (ONNX Runtime on NVIDIA and Intel hardware, including TensorRT and OpenVINO). The original paper dossiers link controlled comparisons to the corresponding PDF pages. [French lesson guide](frontend-academie/README.md#préentraînement-visuel-et-inférence-onnx).
 
@@ -61,7 +71,7 @@ Choose the [workload and quality comparison](reports/optimization.md#nvfp4-compa
 
 ## Model families
 
-The table reflects the **December 9, 2026** verification across all fourteen catalog families against **vLLM v0.35.0**, **SGLang v1.0.0**, and live **Artificial Analysis Intelligence Index v5.0.2** (`Terminal-Bench 4.1` + regraded `FrontierCode-AA 2.0`; historical v5.0 / v5.0.1 values are preserved separately in [`catalog/aa-intelligence-index.json`](catalog/aa-intelligence-index.json)). [December 9 refresh](reports/dec-2026-engine-and-model-refresh.md) · [Upstream channel observations](evidence/upstreams.lock.json). The four rows added on December 11, 2026 were reviewed on that date against the same engine releases and AA v5.0.2.
+The December 9 and 11 rows retain their historical scores and scope. The seven December 21 records below have no new Artificial Analysis score assigned here. A score for an earlier model or effort setting cannot establish quality on a newer checkpoint. [Score provenance](reports/intelligence-index.md)
 
 | Company | Model | Main systems question | [AA Intelligence Index v5.0.2](reports/intelligence-index.md) |
 | --- | --- | --- | --- |
@@ -83,8 +93,15 @@ The table reflects the **December 9, 2026** verification across all fourteen cat
 | NVIDIA | [Nemotron 3 Ultra 550B A55B](companies/nvidia/nemotron-3-ultra-550b-a55b/README.md) | 560.5B hybrid Mamba-2 / LatentMoE / GQA: NVFP4 TP4 + EP residency, FP32 Mamba state per request, bundled MTP (k=5); BF16 only at TP8 | 11.759 (reasoning) |
 | OpenAI | [gpt-oss-120b](companies/openai/gpt-oss-120b/README.md) | Native MXFP4 experts with BF16 versus MXFP8 activations, 128-token sliding window with learned sinks, Harmony parsing, TP1 replication and EAGLE3 | 3.820 (High) |
 | Mistral | [Small 4](companies/mistral-ai/mistral-small-4/README.md) | MLA (320-element cache per layer) + 128-expert MoE with Pixtral vision: Mistral-native load format, FP8 TP1 versus TP2, official NVFP4, EAGLE | 4.297 (reasoning) |
+| Meta | [Muse Glimmer 1.5 30B](companies/meta/muse-glimmer-1.5-30b/README.md) | 52 text layers, 39 local and 13 global. Updated image positions, video compression and separate DFlash2 assistants. | Unassigned |
+| Mistral | [NemoChonk Nano 95B A7B Preview](companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) | Mistral 5 Nano Preview with 32 GDP and eight sparse mixers, 28 latent MoE sublayers and a 768-wide expert input. | Unassigned |
+| Mistral | [NemoChonk Flash 422B A24B Preview](companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md) | Mistral 5 Flash Preview with 40 GDP and 12 sparse mixers, 36 latent MoE sublayers and a 1,536-wide expert input. | Unassigned |
+| Amazon | [Ergo](companies/amazon/ergo/README.md) | 64 layers, alternating local and global attention at a 3 to 1 ratio. MXFP4 experts and an optional external DSpark draft. | Unassigned |
+| Thinking Machines | [Inkling · LightSeek MXFP4](companies/thinking-machines/inkling/README.md) | LightSeek export of the original Inkling model with 66 layers, 55 local attention layers and Quark routed experts. | Unassigned |
+| DeepSeek | [DeepSeek V4.1 Flash 1214](companies/deepseek/deepseek-v4.1-flash-1214/README.md) | December Flash checkpoint with compressed attention, Engram layers and an embedded speculative path. | Unassigned |
+| DeepSeek | [DeepSeek V4.1 Flash · September](companies/deepseek/deepseek-v4.1-flash-0909/README.md) | Historical Flash checkpoint with 40 target layers and a separate AMD Quark derivative. | Unassigned |
 
-The eighteen family directories link **95 revision-pinned Hugging Face README snapshots** for the 67 concrete catalog exports and recorded additional artifacts. Their source IDs, retrieval times and SHA-256 hashes are recorded in the existing registry and catalogs. Upstream relative assets are not mirrored; each copy has a pinned upstream viewing link in the family overview.
+The original eighteen family directories link **95 revision-pinned Hugging Face README snapshots** for the 67 concrete catalog exports and recorded additional artifacts. Their source IDs, retrieval times and SHA-256 hashes are recorded in the existing registry and catalogs. Upstream relative assets are not mirrored; each copy has a pinned upstream viewing link in the family overview.
 
 [GLOSSARY](GLOSSARY.md) explains the terminology. The [model catalog](catalog/models.json) and [configuration catalog](catalog/configurations.json) hold the consolidated machine-readable records. Read `latest_stable_review` for the latest model-specific assessment recorded here and `huggingface_readme` for each card's provenance.
 

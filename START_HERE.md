@@ -1,6 +1,12 @@
 # Technical scope and repository navigation
 
-This atlas documents eighteen model families on an 8×NVIDIA B300 reference node, with vLLM or SGLang executing inference inside the required KServe platform. Analysis separates architecture, checkpoint representation, runtime implementation, hardware constraints and workload objectives. Recommendations require an explicit connection between those layers and supporting evidence.
+The [model directory](README.md#model-families) has 25 release records. The B300 console covers 21. The 18 illustrated Academy lessons retain their December 12 scope. KServe is the deployment layer for vLLM and SGLang.
+
+## December 21 release directory
+
+[Muse Glimmer 1.5 30B](companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
+
+Start with the [serving comparison](reports/december-21-serving.md). In [models.json](catalog/models.json), match `models[].mi355x_checkpoint_keys` to `mi355x_checkpoints.records[].key`. Then use the record’s full repository, revision and exact configuration IDs. This separates three DeepSeek Flash generations, the original and 1.5 Glimmer targets, and the two NemoChonk widths. A missing configuration leaves the checkpoint available for lookup.
 
 ## Retrieval map
 

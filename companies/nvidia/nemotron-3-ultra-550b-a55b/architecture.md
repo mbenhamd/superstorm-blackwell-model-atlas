@@ -14,6 +14,8 @@
 6. `backbone.norm_f` and an untied `lm_head` (131,072 × 8,192) produce logits.
 7. **MTP:** one `mtp` module (`num_nextn_predict_layers: 1`) holds two blocks, `mtp_layers_block_type: ["attention", "moe"]`. It concatenates the normalized token embedding (`enorm`) and the normalized previous hidden state (`hnorm`), in that order (vLLM `nemotron_h_mtp.py:113–120`, SGLang `nemotron_h_mtp.py:96–102`), projects 16,384 → 8,192 (`eh_proj`), and runs one attention block and one LatentMoE block with its own 512 experts (configuration + header). vLLM's `NemotronHMTP` takes `embed_tokens` and `lm_head` from the target (`nemotron_h_mtp.py:262–311, 385–446`). SGLang's `NemotronHForCausalLMMTP` takes the embedding from the target and keeps its own head only when a standalone MTP checkpoint ships `lm_head.*` (`nemotron_h_mtp.py:231–278, 332–413`); the bundled `mtp.*` tensors contain no `lm_head` (header) (source). The card describes MTP as "a shared-weight design across prediction heads" that "supports more stable autoregressive drafting at longer draft lengths" (publisher). With `num_nextn_predict_layers: 1`, drafting more than one token reapplies this single module autoregressively (derived).
 
+See the [publisher configuration](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/blob/77df655d5e9f8362164ed14dd8b48f8bce657498/config.json) for the recorded layer dimensions and attention settings.
+
 ## Why does a 550B-parameter model carry only 12 KiB of KV per token?
 
 Only 12 of 108 blocks are attention blocks, and they use 2 KV heads. The other 96 blocks keep either no sequence state (MoE) or a fixed-size recurrent state (Mamba-2). The pattern string (`M` Mamba-2, `E` LatentMoE, `*` attention) is:

@@ -1,0 +1,40 @@
+{
+  "diagram": {
+    "file": "architecture-flow.svg",
+    "title": "Where does the KV cache grow?",
+    "alt": "39 local layers cap history at 2,048 positions. The 13 global layers account for 13 GiB of the 13.076 GiB ideal BF16 payload at one million binary positions.",
+    "caption": "One sequence with local eviction. Excludes paging, replication and the perception encoder.",
+    "regions": [
+      {
+        "label": "Local layers",
+        "explanation": "Three of every four layers keep only the local window in this calculation.",
+        "box": [
+          3.12,
+          24.8,
+          29.6,
+          49.6
+        ]
+      },
+      {
+        "label": "Global layers",
+        "explanation": "Every fourth text layer can attend across the entire preceding context.",
+        "box": [
+          35.21,
+          24.8,
+          29.6,
+          49.6
+        ]
+      },
+      {
+        "label": "Global KV share",
+        "explanation": "At the position cap, the global layers account for over 99 percent of the ideal retained KV bytes.",
+        "box": [
+          67.29,
+          24.8,
+          29.6,
+          49.6
+        ]
+      }
+    ]
+  }
+}

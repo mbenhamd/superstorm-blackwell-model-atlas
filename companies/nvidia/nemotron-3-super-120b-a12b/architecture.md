@@ -10,6 +10,8 @@ Scope: configuration extraction from `config.json` at the three pinned post-trai
 
 For example, the first eight blocks follow `MEMEMEM*`. Four Mamba-2 blocks update their recurrent states, three LatentMoE blocks route tokens, and block 7 adds the first attention KV entry. The full backbone has eight such attention blocks. At BF16, each token adds `8 × 2 (K, V) × 2 heads × 128 × 2 bytes = 8,192 bytes` of attention history, before allocation overhead and excluding recurrent states and MTP.
 
+See the [publisher configuration](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/config.json) for the recorded layer dimensions and attention settings.
+
 ## Mixer positions and prediction head
 
 Each block contains exactly one mixer, selected by one character of `hybrid_override_pattern`:

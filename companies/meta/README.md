@@ -1,5 +1,10 @@
 # Meta
 
+## [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b/README.md)
+
+The December 18 release expands configured text positions to 1,048,576 and changes vision position handling. Follow the [eight official repositories](muse-glimmer-1.5-30b/precision.md) and [vLLM and SGLang compatibility checks](muse-glimmer-1.5-30b/serving.md). Keep the original Glimmer model, scores and drafts separate.
+
+
 ## [Muse Glimmer 30B](muse-glimmer-30b/README.md)
 
 Dense multimodal model: 52 layers, hidden size 6656, three sliding-window (2,048) layers per global layer with no positional encoding on the global layers, 32 query / 2 KV heads, logit soft-cap 20; 29.78B BF16 parameters in the weight-file headers (card: about 29.6B), 131,072-token context. A separate DFlash drafter (`meta-models/Muse-Glimmer-30B-assistant`) is published for speculative decoding.

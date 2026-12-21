@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 362" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif">
+<title id="title">Where does the KV cache grow?</title><desc id="desc">39 local layers cap history at 2,048 positions. The 13 global layers account for 13 GiB of the 13.076 GiB ideal BF16 payload at one million binary positions.</desc>
+<rect width="960" height="362" rx="14" fill="#f3f6fa"/>
+<text x="32" y="42" font-size="25" font-weight="700" fill="#182837" >Where does the KV cache grow?</text>
+<text x="32" y="69" font-size="14" font-weight="500" fill="#465d71" >Muse Glimmer 1.5 30B   /   4bc2b4050e</text>
+<g id="region-1"><title>Local layers</title><desc>Three of every four layers keep only the local window in this calculation.</desc>
+<rect x="30" y="90" width="284" height="179" rx="11" fill="#ffffff" stroke="#cad6df"/>
+<text x="48" y="121" font-size="16" font-weight="650" fill="#182837" >01   Local layers</text>
+<text x="48" y="168" font-size="30" font-weight="750" fill="#126558" >39 / 52</text>
+<text x="48" y="200" font-size="15" font-weight="600" fill="#182837" >2,048 positions each</text>
+<text x="48" y="226" font-size="14" font-weight="450" fill="#465d71" >78 MiB with local eviction</text>
+<rect x="48" y="244" width="248" height="6" rx="3" fill="#e1e9ef"/><rect x="48" y="244" width="186.00" height="6" rx="3" fill="#126558"/></g>
+<g id="region-2"><title>Global layers</title><desc>Every fourth text layer can attend across the entire preceding context.</desc>
+<rect x="338" y="90" width="284" height="179" rx="11" fill="#ffffff" stroke="#cad6df"/>
+<text x="356" y="121" font-size="16" font-weight="650" fill="#182837" >02   Global layers</text>
+<text x="356" y="168" font-size="30" font-weight="750" fill="#126558" >13 / 52</text>
+<text x="356" y="200" font-size="15" font-weight="600" fill="#182837" >1,048,576 positions each</text>
+<text x="356" y="226" font-size="14" font-weight="450" fill="#465d71" >13 GiB at the cap</text>
+<rect x="356" y="244" width="248" height="6" rx="3" fill="#e1e9ef"/><rect x="356" y="244" width="62.00" height="6" rx="3" fill="#126558"/></g>
+<g id="region-3"><title>Global KV share</title><desc>At the position cap, the global layers account for over 99 percent of the ideal retained KV bytes.</desc>
+<rect x="646" y="90" width="284" height="179" rx="11" fill="#ffffff" stroke="#cad6df"/>
+<text x="664" y="121" font-size="16" font-weight="650" fill="#182837" >03   Global KV share</text>
+<text x="664" y="168" font-size="30" font-weight="750" fill="#126558" >99.4%</text>
+<text x="664" y="200" font-size="15" font-weight="600" fill="#182837" >13 GiB of 13.076 GiB</text>
+<text x="664" y="226" font-size="14" font-weight="450" fill="#465d71" >BF16 logical payload</text>
+<rect x="664" y="244" width="248" height="6" rx="3" fill="#e1e9ef"/><rect x="664" y="244" width="246.56" height="6" rx="3" fill="#126558"/></g>
+<text x="32" y="306" font-size="18" font-weight="650" fill="#182837" >1,024 bytes per layer-position  ×  (39 × 2,048  +  13 × 1,048,576)</text>
+<text x="32" y="334" font-size="14" font-weight="500" fill="#465d71" >One sequence with local eviction. Excludes paging, replication and the perception encoder.</text>
+</svg>

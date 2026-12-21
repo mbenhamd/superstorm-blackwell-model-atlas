@@ -1,5 +1,17 @@
 # NemoChonk Nano and Flash on MI355X
 
+| Property | [NemoChonk Nano 95B A7B Preview](../nemochonk-nano-95b-a7b-preview/README.md) | [NemoChonk Flash 422B A24B Preview](../nemochonk-flash-422b-a24b-preview/README.md) |
+|---|---:|---:|
+| Publisher total / active parameters | 95.2B / 6.7B | 422.1B / 24.1B |
+| Raw sublayers / decoder blocks | 72 / 40 | 92 / 52 |
+| GDP / sparse MQA mixers | 32 / 8 | 40 / 12 |
+| Dense / expert sublayers | 4 / 28 | 4 / 36 |
+| Upstream vLLM default on B300 | TP1 | TP4 |
+| Separate MI355X vLLM proposal | TP2 | TP4 |
+
+The [native pattern parser](https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/common/layer_pattern.py) groups a mixer and its optional feed-forward sublayer. The [Nano](https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/recipes/models/mistralai/NemoChonk-Nano-95B-A7B-Preview.yaml) and [Flash](https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/recipes/models/mistralai/NemoChonk-Flash-422B-A24B-Preview.yaml) recipes require development builds. Each target has a separate architecture diagram and a pair of KServe candidates in the [configuration catalog](../../../catalog/configurations.json).
+
+
 Both preview configurations declare 512 routed experts and select ten per token. They set `moe.experts_fake_quant` to `mxfp4`. The [Nano parameters](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/9cd610c3f4de49ebdaed5ca745acee74757713d6/params.json) additionally configure FP8 E4M3 weights and dynamic FP8 E4M3 activations with 1 × 32 blocks and UE8M0 scales. The flags select attention projections and the indexer query projection and exclude `kv_a`. The [Flash parameters](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/bc99044e7a0f40f04f349437a65aa4d4677124fc/params.json) omit the corresponding top-level quantization object. Training precision alone cannot resolve the stored trunk format.
 
 | Sample from layer 12, expert 0, w1 | Logical input | U8 weight shape | U8 scale shape |

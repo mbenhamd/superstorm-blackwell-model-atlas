@@ -1,5 +1,8 @@
 # Muse Glimmer 30B
 
+**Looking for the December release?** Open [Muse Glimmer 1.5 30B](../muse-glimmer-1.5-30b/README.md) for the new weights, supported formats and engine changes.
+
+
 **December 20, 2026.** The [MI355X comparison](../../../amd/inference/mi355x.md) records Muse Glimmer 1.5 as a separate BF16 checkpoint. The original weights, export formats and performance assumptions on this page do not carry over to 1.5.
 
 **December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`, adding anchor-first DFlash2 speculative decoding) and **SGLang v1.0.0** (`168f85b3a1`, strict flag validation and `--admin-api-key`) under mandatory KServe. Under live **Artificial Analysis Intelligence Index v5.0.2**, Muse Glimmer High scores **6.310** (v5.0.1 `6.341`). B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)

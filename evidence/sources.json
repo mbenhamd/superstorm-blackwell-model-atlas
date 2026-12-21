@@ -4927,15 +4927,9 @@
       "claim": "Official latest-release API returns v0.31.0, published2026-10-05T06:44:55Z.",
       "scope": "Gemma/Mistral review; no GPU execution",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T18:00:13.245Z",
-        "content_sha256": "1bebf90116a0ccfe9c6eb2c2a9367eb00ed25f30f317d9d291483468fc004d44",
-        "method": "GitHub connector UTF-8 response",
-        "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
-        "release": "v0.32.0",
-        "published_at": "2026-10-18T06:50:48Z",
-        "prerelease": false,
-        "draft": false,
-        "resolved_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0"
+        "retrieved_at": "2026-12-21T11:23:51.402347+00:00",
+        "response_sha256": "635adc3c9bcb577621f1006143c5b50e53fa00c3ddd0ba40da6608bff2b4fa51",
+        "scope": "Latest release selected by the GitHub API."
       },
       "prior_rechecks": [
         {
@@ -4980,6 +4974,17 @@
           "prerelease": false,
           "draft": false,
           "resolved_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0"
+        },
+        {
+          "retrieved_at": "2026-10-26T18:00:13.245Z",
+          "content_sha256": "1bebf90116a0ccfe9c6eb2c2a9367eb00ed25f30f317d9d291483468fc004d44",
+          "method": "GitHub connector UTF-8 response",
+          "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
+          "release": "v0.32.0",
+          "published_at": "2026-10-18T06:50:48Z",
+          "prerelease": false,
+          "draft": false,
+          "resolved_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0"
         }
       ]
     },
@@ -4994,11 +4999,9 @@
       "claim": "Official latest-release API returns v0.5.21, published2026-10-02T01:09:04Z.",
       "scope": "Gemma/Mistral review; no GPU execution",
       "last_recheck": {
-        "retrieved_at": "2026-11-20T19:02:15+00:00",
-        "http_status": 200,
-        "response_sha256": "37a2e4723c63b408a176b3ea4be4d273f338ec43470d464794dae7382468d9d7",
-        "response_bytes": 107494,
-        "scope": "November 20 selected release/channel or model-compatibility check in reports/sglang-2026-11-20.md. See the cited row for the exact claim. No inference execution."
+        "retrieved_at": "2026-12-21T11:23:51.415172+00:00",
+        "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
+        "scope": "Latest release selected by the GitHub API."
       },
       "prior_rechecks": [
         {
@@ -5046,6 +5049,13 @@
           "prerelease": false,
           "draft": false,
           "resolved_release_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.22"
+        },
+        {
+          "retrieved_at": "2026-11-20T19:02:15+00:00",
+          "http_status": 200,
+          "response_sha256": "37a2e4723c63b408a176b3ea4be4d273f338ec43470d464794dae7382468d9d7",
+          "response_bytes": 107494,
+          "scope": "November 20 selected release/channel or model-compatibility check in reports/sglang-2026-11-20.md. See the cited row for the exact claim. No inference execution."
         }
       ]
     },
@@ -6949,15 +6959,9 @@
       "observed_tag": "v0.21.0",
       "scope": "Attention and precision knowledge review; no reproduced serving performance or quality result",
       "last_recheck": {
-        "retrieved_at": "2026-10-26T18:00:13.120Z",
-        "content_sha256": "09c767f464d451580e7708d96028a16a218a8e51a9e227ce06a02550bdf685a9",
-        "method": "GitHub connector UTF-8 response",
-        "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
-        "release": "v0.21.0",
-        "published_at": "2026-09-25T17:04:20Z",
-        "prerelease": false,
-        "draft": false,
-        "resolved_release_url": "https://github.com/kserve/kserve/releases/tag/v0.21.0"
+        "retrieved_at": "2026-12-21T11:23:51.876755+00:00",
+        "response_sha256": "6f777a67f431d49405d996c4d252baba7448896de3b2c03e6703cb11dd56d24f",
+        "scope": "Latest release selected by the GitHub API."
       },
       "prior_rechecks": [
         {
@@ -6997,6 +7001,17 @@
           "content_sha256": "4581ec374b8480d578c48d2f22ce0d7d03ef139530f7df6f7b4f63219222c15d",
           "method": "Fresh official GitHub API for optimization follow-up",
           "scope": "Release/branch metadata only; no whole-tree or binary qualification.",
+          "release": "v0.21.0",
+          "published_at": "2026-09-25T17:04:20Z",
+          "prerelease": false,
+          "draft": false,
+          "resolved_release_url": "https://github.com/kserve/kserve/releases/tag/v0.21.0"
+        },
+        {
+          "retrieved_at": "2026-10-26T18:00:13.120Z",
+          "content_sha256": "09c767f464d451580e7708d96028a16a218a8e51a9e227ce06a02550bdf685a9",
+          "method": "GitHub connector UTF-8 response",
+          "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
           "release": "v0.21.0",
           "published_at": "2026-09-25T17:04:20Z",
           "prerelease": false,
@@ -18172,7 +18187,12 @@
       "capture": "Retrieved by HTTPS on 2026-11-06; SHA-256 covers returned bytes. No model weights loaded, no engine executed, no B300 measurement.",
       "verification": "Retrieved and inspected; scope described in claim. Not executed or independently benchmarked.",
       "claim": "Byte-identical to 1017 config; also identical at launch commit 517ef625 and NVIDIA source revision dba1be0a.",
-      "scope": "Model-family research evidence only; no runtime qualification."
+      "scope": "Model-family research evidence only; no runtime qualification.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T11:23:54.764924+00:00",
+        "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      }
     },
     "deepseek-v4.1-flash-1017-V41-TREE": {
       "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6?recursive=true",
@@ -25259,7 +25279,12 @@
       "response_sha256": "12f3bec72009b392624de898fb81ecf3b91ada01c12dc6c7254d7975450a79ba",
       "response_bytes": 1150,
       "claim": "Registry-reported nightly index and platform manifests.",
-      "scope": "vLLM November 20 release and channel review. Source and metadata only."
+      "scope": "vLLM November 20 release and channel review. Source and metadata only.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T11:28:33.557204+00:00",
+        "response_sha256": "e677c44c72650b0a25b71986bf3e3111a17a1c21eb8c61ae81ca1dca11d36f80",
+        "scope": "Linux amd64 child digest at observation time. No container extraction or execution."
+      }
     },
     "V034-TAG": {
       "url": "https://api.github.com/repos/vllm-project/vllm/git/tags/0c57b4195da4a6b69a7725908e428053e51e51b8",
@@ -35504,7 +35529,12 @@
       "kind": "primary source code",
       "retrieved_at": "2026-12-09T15:30:00+00:00",
       "revision": "168f85b3a1d85935da845cef2dd7fdd777329db1",
-      "claim": "Verified directly: stable v1.0.0 contains inkling.py (v1) and qwen4_exp.py (EntryClass=[Qwen4ExpForConditionalGeneration]), and does NOT contain inkling2.py or Qwen4MoeForConditionalGeneration. December 11, 2026 recheck (same pinned listing, 273 entries; response SHA-256 703221ae340dbe3f6823048af464b0a0d7b22506f0b37e6958006bef46bedf0b): contains gpt_oss.py, llama_eagle3.py, mistral.py, mistral_eagle.py, mistral_large_3.py, mistral_large_3_eagle.py, pixtral.py, nemotron_h.py, nemotron_h_mtp.py, nemotron_h_nvfp4_layout.py, nemotron_h_utils.py and gemma4_audio/causal/diffusion/mm/mtp/unified/vision.py."
+      "claim": "Verified directly: stable v1.0.0 contains inkling.py (v1) and qwen4_exp.py (EntryClass=[Qwen4ExpForConditionalGeneration]), and does NOT contain inkling2.py or Qwen4MoeForConditionalGeneration. December 11, 2026 recheck (same pinned listing, 273 entries; response SHA-256 703221ae340dbe3f6823048af464b0a0d7b22506f0b37e6958006bef46bedf0b): contains gpt_oss.py, llama_eagle3.py, mistral.py, mistral_eagle.py, mistral_large_3.py, mistral_large_3_eagle.py, pixtral.py, nemotron_h.py, nemotron_h_mtp.py, nemotron_h_nvfp4_layout.py, nemotron_h_utils.py and gemma4_audio/causal/diffusion/mm/mtp/unified/vision.py.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T11:26:52.467913+00:00",
+        "response_sha256": "0dad9d7bb7d639c16f97303e99c78d81d420ac82e3300f016ee9ef17261c5508",
+        "scope": "SGLang stable model directory at the selected tag. No dedicated Mistral 5 module in the listing."
+      }
     },
     "D09-SGLANG-V100-IMG": {
       "url": "https://hub.docker.com/v2/repositories/lmsysorg/sglang/tags/v1.0.0",
@@ -37503,7 +37533,12 @@
       "accessed_on": "2026-12-11",
       "retrieved_at": "2026-12-11T10:19:46.284018+00:00",
       "response_sha256": "8198f6ba56a21383d8e9b2b28c623e50226ac0a1679d3ac7f0ba539594314349",
-      "claim": "Pinned Hub identity, repository file sizes and object IDs."
+      "claim": "Pinned Hub identity, repository file sizes and object IDs.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T11:23:54.764877+00:00",
+        "response_sha256": "32bd304019d26cb55cf100a3c863f13974f08a4e36459cb424058f767ea72290",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      }
     },
     "MI355-CARD-DS-0909": {
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/314113f8a7dadb388215396ba5fbee2c610a04d6/README.md",
@@ -37512,7 +37547,12 @@
       "accessed_on": "2026-12-11",
       "retrieved_at": "2026-12-11T10:19:46.184185+00:00",
       "response_sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
-      "claim": "Immutable publisher or exporter card for the exact artifact."
+      "claim": "Immutable publisher or exporter card for the exact artifact.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T11:23:54.890976+00:00",
+        "response_sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      }
     },
     "MI355-HUB-DS-QUARK": {
       "url": "https://huggingface.co/api/models/amd/DeepSeek-V4.1-Flash-Quark-MXFP4/revision/49d59dac4847146bb83631950e3a30faf1fa4387?blobs=true",
@@ -43104,15 +43144,20 @@
       "response_sha256": "d5a5c97ee03ac9a4b9b8b0e84a9b138b03a4f143b24b78c7623821edb72d203e",
       "claim": "Branch tip at retrieval. Build contents require separate verification.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:32:57.635728+00:00",
-        "response_sha256": "4b90db48aedeb039dca559f9f2096f3369cd57a7719ca882f6c95a70b49b8b2a",
-        "scope": "Follow-up observation of the branch head for the pinned registry inspection."
+        "retrieved_at": "2026-12-21T11:23:51.388958+00:00",
+        "response_sha256": "6949d0866dfa9458409ae49c8854a61f5322c8e9b65d8512bf5db7dfb14a91f0",
+        "scope": "Development snapshot observed independently of the stable selection."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:10.018993+00:00",
           "response_sha256": "f0d4666931fe84f49067666c33cae1f4914ab74f8e7a7acdb1ed623a9f06f8ab",
           "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        },
+        {
+          "retrieved_at": "2026-12-21T10:32:57.635728+00:00",
+          "response_sha256": "4b90db48aedeb039dca559f9f2096f3369cd57a7719ca882f6c95a70b49b8b2a",
+          "scope": "Follow-up observation of the branch head for the pinned registry inspection."
         }
       ]
     },
@@ -43162,10 +43207,17 @@
       "response_sha256": "f72c1c08b6520b40d74a1dcd7b226963e7a7b87134ab04f0c5487d3bb8b5b6f7",
       "claim": "Branch tip at retrieval. Build contents require separate verification.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:09.946971+00:00",
-        "response_sha256": "81228dfcc784d9fad78c34e465ce1bbea88cd87c9e01f286158ce57fa4d9f27b",
-        "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
-      }
+        "retrieved_at": "2026-12-21T11:23:51.857757+00:00",
+        "response_sha256": "bcf2044cbb2f49d83aa308cdedef245a315a71985c7e9d8c4d30e3b4da3cb708",
+        "scope": "Development snapshot observed independently of the stable selection."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:09.946971+00:00",
+          "response_sha256": "81228dfcc784d9fad78c34e465ce1bbea88cd87c9e01f286158ce57fa4d9f27b",
+          "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        }
+      ]
     },
     "MI355-D20-SG-LIST2": {
       "title": "sgl-project/sglang recent releases",
@@ -43333,10 +43385,17 @@
       "response_sha256": "aa8e9acfda5ef92fe0cd40c78d76bf7914f90992049525e521a20004f7f617e3",
       "claim": "Pull request head and author-reported scope. Results do not transfer to a different workload or processor.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:11.582876+00:00",
-        "response_sha256": "7e6b7dc964c012743dc2d83e3dd763ca6a496482e210c8c1ceef7de6e44ba6da",
-        "scope": "Pull request scope and merge status at retrieval."
-      }
+        "retrieved_at": "2026-12-21T11:26:14.038884+00:00",
+        "response_sha256": "7aaf6e4ae2a259b7fa0118cbaab125e3af4b981d5b60e1ddccc9779a96769165",
+        "scope": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:11.582876+00:00",
+          "response_sha256": "7e6b7dc964c012743dc2d83e3dd763ca6a496482e210c8c1ceef7de6e44ba6da",
+          "scope": "Pull request scope and merge status at retrieval."
+        }
+      ]
     },
     "MI355-D20-SG59290": {
       "title": "[Feat] mistral_large_5: Support Mistral 5 NemoChonk (Nano and Flash)",
@@ -43347,10 +43406,17 @@
       "response_sha256": "fda22be92176b28702c2443272956b1cec67f480d426ff84cfdc8e391064196e",
       "claim": "Pull request head and author-reported scope. Results do not transfer to a different workload or processor.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:11.598614+00:00",
-        "response_sha256": "46424a8d56ae986c3f5167b1ed6c2caf087b6e2323ac3b668452e9af45c9958d",
-        "scope": "Pull request scope and merge status at retrieval."
-      }
+        "retrieved_at": "2026-12-21T11:26:13.543840+00:00",
+        "response_sha256": "83013920c67ad0ff1c16dc87d44943a941e993ff573fbdfc071777b31272dea1",
+        "scope": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:11.598614+00:00",
+          "response_sha256": "46424a8d56ae986c3f5167b1ed6c2caf087b6e2323ac3b668452e9af45c9958d",
+          "scope": "Pull request scope and merge status at retrieval."
+        }
+      ]
     },
     "MI355-D20-VL75400": {
       "title": "[Model][ROCm] Mistral5 nemochonk gfx950",
@@ -43361,10 +43427,17 @@
       "response_sha256": "6aaaa993c9f66960a8d5a27825603536b302b1d17e2b3f51e4532a9a73dca38e",
       "claim": "Pull request head and author-reported scope. Results do not transfer to a different workload or processor.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:11.709539+00:00",
-        "response_sha256": "5db6169bdc74342216c30873b2a24972325953f6ba28702d6e8bd99d3b4aaadd",
-        "scope": "Pull request scope and merge status at retrieval."
-      }
+        "retrieved_at": "2026-12-21T11:26:13.466381+00:00",
+        "response_sha256": "dc0838749386fd214a24f6f889500566f8a8296928630dd667a36a7698a682ce",
+        "scope": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:11.709539+00:00",
+          "response_sha256": "5db6169bdc74342216c30873b2a24972325953f6ba28702d6e8bd99d3b4aaadd",
+          "scope": "Pull request scope and merge status at retrieval."
+        }
+      ]
     },
     "MI355-D20-SG55182": {
       "title": "[Feat] model: Qwen4 day-0 support",
@@ -43668,7 +43741,12 @@
       "url": "https://raw.githubusercontent.com/sgl-project/sglang/168f85b3a1d85935da845cef2dd7fdd777329db1/python/sglang/srt/models/muse_glimmer.py",
       "retrieved_at": "2026-12-20T01:29:33.298623+00:00",
       "response_sha256": "ad98c8e96a77905e8027d890b38fea2c7b136502ef9e1439333d133462c0f35d",
-      "claim": "Muse Glimmer class in the released SGLang tree. Version 1.5 requires separate qualification."
+      "claim": "Muse Glimmer class in the released SGLang tree. Version 1.5 requires separate qualification.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T11:26:52.180383+00:00",
+        "response_sha256": "ad98c8e96a77905e8027d890b38fea2c7b136502ef9e1439333d133462c0f35d",
+        "scope": "SGLang stable Glimmer implementation before the 1.5 vision changes."
+      }
     },
     "MI355-D20-VL-REG": {
       "title": "vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/model_executor/models/registry.py",
@@ -43796,10 +43874,17 @@
       "response_sha256": "8a5fb8285fe413a1b5b6290e80e9224e70c5baacbeaaf7c437d745ff03c59a5d",
       "claim": "Snapshot file identities, sizes and available LFS metadata.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.475915+00:00",
-        "response_sha256": "68704ddc40d399ce2ab0fc716471d28202a27a121e39a111bcdcb59f7b6c2b56",
-        "scope": "Immutable revision, file identities and serialized safetensors total."
-      }
+        "retrieved_at": "2026-12-21T11:23:53.594630+00:00",
+        "response_sha256": "3ecd5a11ad949c9108b5e93a738746a0b15bf100e3d2a82ccf9704777e8c03a6",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.475915+00:00",
+          "response_sha256": "68704ddc40d399ce2ab0fc716471d28202a27a121e39a111bcdcb59f7b6c2b56",
+          "scope": "Immutable revision, file identities and serialized safetensors total."
+        }
+      ]
     },
     "MI355-D20-DS-1214-HEAD": {
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 current file tree",
@@ -43810,10 +43895,17 @@
       "response_sha256": "27fd0eab5f8092514bc5c499c409511eea3fddf557e39f5ac58ec9d80ea543e5",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.603200+00:00",
-        "response_sha256": "ebfb505b89ce668155f69489ab99c73b6000667d6bbb00613dfe5460e6f18961",
-        "scope": "Observed Hub head and path comparison against the retained revision."
-      }
+        "retrieved_at": "2026-12-21T11:23:53.728844+00:00",
+        "response_sha256": "e21d6055d1e37f5dd8037fd1da7cddc62407beef18330dd8a0762467e254315e",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.603200+00:00",
+          "response_sha256": "ebfb505b89ce668155f69489ab99c73b6000667d6bbb00613dfe5460e6f18961",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ]
     },
     "MI355-D20-DS-1214-CFG": {
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 configuration",
@@ -43866,10 +43958,17 @@
       "response_sha256": "c1842b44a6c8cf36ba16c09531d7dd8861caf9cf081d49edf9cb09220decc04a",
       "claim": "Snapshot file identities, sizes and available LFS metadata.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.677611+00:00",
-        "response_sha256": "e9ad618a3b0ac200ed812fcbdb83ae8c149ddf37b5be9e8b9b41b9fa45307b1f",
-        "scope": "Immutable revision, file identities and serialized safetensors total."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.095558+00:00",
+        "response_sha256": "9659ce5b74253551b303d4c1d9bcdb4cae27a8c92e9f28ddf9cf8d561f5bcdcf",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.677611+00:00",
+          "response_sha256": "e9ad618a3b0ac200ed812fcbdb83ae8c149ddf37b5be9e8b9b41b9fa45307b1f",
+          "scope": "Immutable revision, file identities and serialized safetensors total."
+        }
+      ]
     },
     "MI355-D20-NEMO-NANO-HEAD": {
       "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview current file tree",
@@ -43880,10 +43979,17 @@
       "response_sha256": "736a4e43399ff51a094c291ffb74260d046605e9269a6e780bc8b9f53f2b9792",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.697068+00:00",
-        "response_sha256": "bdba2c54e11f5400d0f09573f2bb5ddb5751bd8cc9b2eab24f53a2808d2b4a7e",
-        "scope": "Observed Hub head and path comparison against the retained revision."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.075239+00:00",
+        "response_sha256": "0111abf76cf62bc46dc803ca16b211efd9cc70c64019d0f0dedb542fe0f590b7",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.697068+00:00",
+          "response_sha256": "bdba2c54e11f5400d0f09573f2bb5ddb5751bd8cc9b2eab24f53a2808d2b4a7e",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ]
     },
     "MI355-D20-NEMO-NANO-CFG": {
       "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview configuration",
@@ -43931,10 +44037,17 @@
       "response_sha256": "05e08e0fdb8174de026f792a4a5c0bbf8f3c6a9b52608cdfb35bd3510151afb5",
       "claim": "Snapshot file identities, sizes and available LFS metadata.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.862578+00:00",
-        "response_sha256": "07f3306674e221be7ee9678136cf9bc129cd7fcc6830bcca9e15496a34194311",
-        "scope": "Immutable revision, file identities and serialized safetensors total."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.219227+00:00",
+        "response_sha256": "51dc5e061170304f9529f7706903fdcbe2de00a2f6f773741528b569e3150226",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.862578+00:00",
+          "response_sha256": "07f3306674e221be7ee9678136cf9bc129cd7fcc6830bcca9e15496a34194311",
+          "scope": "Immutable revision, file identities and serialized safetensors total."
+        }
+      ]
     },
     "MI355-D20-NEMO-FLASH-HEAD": {
       "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview current file tree",
@@ -43945,10 +44058,17 @@
       "response_sha256": "9e6198607e088f713a3e6734dad7013237c700a6a8cd39a0d474456548c8c3ff",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.921135+00:00",
-        "response_sha256": "bf572832ab3f6f9b68edfacc5805e0cf0a4d220e7ac86195adba765ffcdc8737",
-        "scope": "Observed Hub head and path comparison against the retained revision."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.243974+00:00",
+        "response_sha256": "d67e2da64b7ed2b71cc8437c930980b9ca7a72ca8680b8b359bc0c4c5116c088",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.921135+00:00",
+          "response_sha256": "bf572832ab3f6f9b68edfacc5805e0cf0a4d220e7ac86195adba765ffcdc8737",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ]
     },
     "MI355-D20-NEMO-FLASH-CFG": {
       "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview configuration",
@@ -44001,10 +44121,17 @@
       "response_sha256": "42191054b5a213d7ade3cf7f084e2be4f2dc53bbc72c1837770dfa219428199b",
       "claim": "Snapshot file identities, sizes and available LFS metadata.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.003458+00:00",
-        "response_sha256": "b258aa604d3a9d8bb9c5b1431ee6517166b234ecb73c2b7510aeec854b5f2edf",
-        "scope": "Immutable revision, file identities and serialized safetensors total."
-      }
+        "retrieved_at": "2026-12-21T11:24:25.675406+00:00",
+        "response_sha256": "e35893dcb5f2c64b4c7a6363a866ac7ec628b967446860e71984db0574aef546",
+        "scope": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.003458+00:00",
+          "response_sha256": "b258aa604d3a9d8bb9c5b1431ee6517166b234ecb73c2b7510aeec854b5f2edf",
+          "scope": "Immutable revision, file identities and serialized safetensors total."
+        }
+      ]
     },
     "MI355-D20-GLIMMER-15-HEAD": {
       "title": "meta-models/Muse-Glimmer-1.5-30B current file tree",
@@ -44015,10 +44142,17 @@
       "response_sha256": "42191054b5a213d7ade3cf7f084e2be4f2dc53bbc72c1837770dfa219428199b",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.029641+00:00",
-        "response_sha256": "b258aa604d3a9d8bb9c5b1431ee6517166b234ecb73c2b7510aeec854b5f2edf",
-        "scope": "Observed Hub head and path comparison against the retained revision."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.452721+00:00",
+        "response_sha256": "e35893dcb5f2c64b4c7a6363a866ac7ec628b967446860e71984db0574aef546",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.029641+00:00",
+          "response_sha256": "b258aa604d3a9d8bb9c5b1431ee6517166b234ecb73c2b7510aeec854b5f2edf",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ]
     },
     "MI355-D20-GLIMMER-15-CFG": {
       "title": "meta-models/Muse-Glimmer-1.5-30B configuration",
@@ -44057,10 +44191,17 @@
       "response_sha256": "5c0e503ce7d056c295fbb00c0c4ef8c002753b9230466cdba22a440cc20da8ce",
       "claim": "Snapshot file identities, sizes and available LFS metadata.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.184164+00:00",
-        "response_sha256": "3d3f2403660c8c3c4222672386d2e4f52a06c47a18de880d009f2ba0404f4014",
-        "scope": "Immutable revision, file identities and serialized safetensors total."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.452972+00:00",
+        "response_sha256": "6cb449fadc561b0378fd065b29332b2dcd4b319fff287ab0f9be5f8f243404a3",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.184164+00:00",
+          "response_sha256": "3d3f2403660c8c3c4222672386d2e4f52a06c47a18de880d009f2ba0404f4014",
+          "scope": "Immutable revision, file identities and serialized safetensors total."
+        }
+      ]
     },
     "MI355-D20-ERGO-HEAD": {
       "title": "Amazon-FMR/Ergo current file tree",
@@ -44071,10 +44212,17 @@
       "response_sha256": "5c0e503ce7d056c295fbb00c0c4ef8c002753b9230466cdba22a440cc20da8ce",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.182121+00:00",
-        "response_sha256": "3d3f2403660c8c3c4222672386d2e4f52a06c47a18de880d009f2ba0404f4014",
-        "scope": "Observed Hub head and path comparison against the retained revision."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.609865+00:00",
+        "response_sha256": "6cb449fadc561b0378fd065b29332b2dcd4b319fff287ab0f9be5f8f243404a3",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.182121+00:00",
+          "response_sha256": "3d3f2403660c8c3c4222672386d2e4f52a06c47a18de880d009f2ba0404f4014",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ]
     },
     "MI355-D20-ERGO-CFG": {
       "title": "Amazon-FMR/Ergo configuration",
@@ -44225,10 +44373,17 @@
       "response_sha256": "f20b3d562b930e5971f4c33a58091094f37d29c674b334f907e0e8b5f21fc5f1",
       "claim": "Snapshot file identities, sizes and available LFS metadata.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.520810+00:00",
-        "response_sha256": "867179d2bf19e80719e5a29b8e389624d86726e2c6b99f77fed47060f6b053ef",
-        "scope": "Immutable revision, file identities and serialized safetensors total."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.630306+00:00",
+        "response_sha256": "04b6be2cb01cf9dc1e46eb2c08215c67480a1424d2e56dab17846583e010dd7a",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.520810+00:00",
+          "response_sha256": "867179d2bf19e80719e5a29b8e389624d86726e2c6b99f77fed47060f6b053ef",
+          "scope": "Immutable revision, file identities and serialized safetensors total."
+        }
+      ]
     },
     "MI355-D20-INKLING-MX-HEAD": {
       "title": "lightseekorg/Inkling-MXFP4 current file tree",
@@ -44239,10 +44394,17 @@
       "response_sha256": "f20b3d562b930e5971f4c33a58091094f37d29c674b334f907e0e8b5f21fc5f1",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.557723+00:00",
-        "response_sha256": "867179d2bf19e80719e5a29b8e389624d86726e2c6b99f77fed47060f6b053ef",
-        "scope": "Observed Hub head and path comparison against the retained revision."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.621906+00:00",
+        "response_sha256": "04b6be2cb01cf9dc1e46eb2c08215c67480a1424d2e56dab17846583e010dd7a",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.557723+00:00",
+          "response_sha256": "867179d2bf19e80719e5a29b8e389624d86726e2c6b99f77fed47060f6b053ef",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ]
     },
     "MI355-D20-INKLING-MX-CFG": {
       "title": "lightseekorg/Inkling-MXFP4 configuration",
@@ -44533,10 +44695,17 @@
       "response_sha256": "7cfe37380b792ca8e367e65c5fb20d073c0b0c22527c0e8ad1385b44c8f87e75",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.359545+00:00",
-        "response_sha256": "c09f12b038c68a186495c28004548d0fd4c6cbcb5424a12d1e532e174260660f",
-        "scope": "Observed Hub head and path comparison against the retained revision."
-      }
+        "retrieved_at": "2026-12-21T11:23:54.799072+00:00",
+        "response_sha256": "32bd304019d26cb55cf100a3c863f13974f08a4e36459cb424058f767ea72290",
+        "scope": "Pinned release and current publisher metadata checked separately for the model directory."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:14.359545+00:00",
+          "response_sha256": "c09f12b038c68a186495c28004548d0fd4c6cbcb5424a12d1e532e174260660f",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ]
     },
     "MI355-D20-DS-0909-CFG": {
       "title": "deepseek-ai/DeepSeek-V4.1-Flash configuration",
@@ -46266,6 +46435,717 @@
       "retrieved_at": "2026-12-21T10:33:46.545207+00:00",
       "response_sha256": "2d005cbf08232e99332fe50a1b95bb96e43433841bc2ec63efad4c2022c8a946",
       "claim": "Exact Qwen4MoeForConditionalGeneration and ErgoForCausalLM mappings. A registry entry alone cannot establish ROCm execution."
+    },
+    "DEC21-VL-IMAGE": {
+      "title": "vllm/vllm-openai:muse-glimmer-15 registry manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://hub.docker.com/v2/repositories/vllm/vllm-openai/tags/muse-glimmer-15",
+      "retrieved_at": "2026-12-21T11:28:33.532433+00:00",
+      "response_sha256": "7fef45f5370dffe50dcdad709ae22933bbd0d28b621b0729c53a78c640b91bc4",
+      "claim": "Linux amd64 child digest at observation time. No container extraction or execution."
+    },
+    "DEC21-VLAMD-IMAGE": {
+      "title": "vllm/vllm-openai-rocm:muse-glimmer-15 registry manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://hub.docker.com/v2/repositories/vllm/vllm-openai-rocm/tags/muse-glimmer-15",
+      "retrieved_at": "2026-12-21T11:28:33.536681+00:00",
+      "response_sha256": "f527a3b37aa6af9b572a3c5911244f679e87dc2bad72d6c1ccb074bda7911d82",
+      "claim": "Linux amd64 child digest at observation time. No container extraction or execution."
+    },
+    "DEC21-SG-IMAGE": {
+      "title": "lmsysorg/sglang:dev-muse-glimmer-15 registry manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://hub.docker.com/v2/repositories/lmsysorg/sglang/tags/dev-muse-glimmer-15",
+      "retrieved_at": "2026-12-21T11:28:33.526084+00:00",
+      "response_sha256": "5e6b9cb4b6df8b93ca515fb980caf78d1a213cf83798d070a94915dbc24c9cee",
+      "claim": "Linux amd64 child digest at observation time. No container extraction or execution."
+    },
+    "DEC21-PR75326": {
+      "title": "vllm-project/vllm change 75326",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/vllm-project/vllm/pulls/75326",
+      "retrieved_at": "2026-12-21T11:26:12.975945+00:00",
+      "response_sha256": "6c8f503212aa10a2a18928da034f197ef2d3a69a03f9fbf28fd582b0784cf3f1",
+      "claim": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+    },
+    "DEC21-PR75696": {
+      "title": "vllm-project/vllm change 75696",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/vllm-project/vllm/pulls/75696",
+      "retrieved_at": "2026-12-21T11:26:12.997884+00:00",
+      "response_sha256": "04115ac459a723a4081c3f400ccd07de4237c2b6ae4abf14494dfce8428c7a19",
+      "claim": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+    },
+    "DEC21-PR59492": {
+      "title": "sgl-project/sglang change 59492",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/sgl-project/sglang/pulls/59492",
+      "retrieved_at": "2026-12-21T11:26:13.048864+00:00",
+      "response_sha256": "3c68daa9aba05b14aed8acd6d682e7b786bacac0e15a4617cc580e4163b41934",
+      "claim": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+    },
+    "DEC21-PR75716": {
+      "title": "vllm-project/vllm change 75716",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/vllm-project/vllm/pulls/75716",
+      "retrieved_at": "2026-12-21T11:28:33.805686+00:00",
+      "response_sha256": "133e0edc3f1a711c3b0e08a658418a733a6fffa20930cc8843bdc8c662fbc516",
+      "claim": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+    },
+    "DEC21-PR75718": {
+      "title": "vllm-project/vllm change 75718",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/vllm-project/vllm/pulls/75718",
+      "retrieved_at": "2026-12-21T11:28:33.946795+00:00",
+      "response_sha256": "2bc6ec96fcb2674d03aa57deaffad6279e795c5f9ba02f0dabaec8b6955bfa45",
+      "claim": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+    },
+    "DEC21-PR75680": {
+      "title": "vllm-project/vllm change 75680",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/vllm-project/vllm/pulls/75680",
+      "retrieved_at": "2026-12-21T11:28:34.034702+00:00",
+      "response_sha256": "a3ba5dabf02bca7094ed82e94e8b8f423b771d88191a9cf2c8a38302915ea529",
+      "claim": "Pull request status and exact head or merge identity. Descriptions and performance are upstream reports."
+    },
+    "DEC21-SPEC-ROOT": {
+      "title": "vLLM speculative.py · SPEC-ROOT",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/config/speculative.py",
+      "retrieved_at": "2026-12-21T11:37:38.663851+00:00",
+      "response_sha256": "30cd10ac99d23ed8d302bff55f6c992b37e06d4fb69d8f05597a36207d935f29",
+      "claim": "SpeculativeConfig has an independent revision field with a null default."
+    },
+    "DEC21-SPEC-CONFIG": {
+      "title": "vLLM speculator_config.py · SPEC-CONFIG",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/v1/worker/gpu/spec_decode/speculator_config.py",
+      "retrieved_at": "2026-12-21T11:37:38.650615+00:00",
+      "response_sha256": "1aa032c722c11769c5a8877f88de87744ff090711ea46f6b60a4c968448221e4",
+      "claim": "Draft construction reads spec.revision separately from the target."
+    },
+    "DEC21-SPEC-MTP": {
+      "title": "vLLM config.py · SPEC-MTP",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/v1/worker/gpu/spec_decode/mtp/config.py",
+      "retrieved_at": "2026-12-21T11:37:38.647953+00:00",
+      "response_sha256": "d2cca74ad10940ab87c7648ab03e3a7c3f9fba10064944bb1cca868fc9837a3c",
+      "claim": "MTP derives the target path independently of its revision."
+    },
+    "DEC21-VL-REG": {
+      "title": "vLLM registry.py · VL-REG",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/model_executor/models/registry.py",
+      "retrieved_at": "2026-12-21T11:26:51.959274+00:00",
+      "response_sha256": "2d005cbf08232e99332fe50a1b95bb96e43433841bc2ec63efad4c2022c8a946",
+      "claim": "Development model name mappings, including Mistral5."
+    },
+    "DEC21-VL-M5-__init__": {
+      "title": "vLLM __init__.py · VL-M5-__init__",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/mistral5/__init__.py",
+      "retrieved_at": "2026-12-21T11:26:52.559836+00:00",
+      "response_sha256": "5877d7722dde52daabf2c9934c92cb1459ff2df8b8395f209f4cf936597ac258",
+      "claim": "Mistral 5 lazy dispatch selects the NVIDIA module."
+    },
+    "DEC21-M5-PATTERN": {
+      "title": "vLLM layer_pattern.py · M5-PATTERN",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/common/layer_pattern.py",
+      "retrieved_at": "2026-12-21T11:28:04.449923+00:00",
+      "response_sha256": "ac31b215a054ad2fc1c93c6c9bc11892baca59308d050ac730caf828e4e83955",
+      "claim": "Hybrid sublayer grammar and grouping into decoder blocks."
+    },
+    "DEC21-NV-model": {
+      "title": "vLLM model.py · NV-model",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/mistral5/nvidia/model.py",
+      "retrieved_at": "2026-12-21T11:27:21.573199+00:00",
+      "response_sha256": "fd8de6a47b1d15a23b7059880f5635835e5f6f591d0dd17ba13c527d25911da1",
+      "claim": "Mistral 5 NVIDIA implementation, sparse MQA and linear mixers, latent experts, and on-load conversion."
+    },
+    "DEC21-NV-gdp": {
+      "title": "vLLM gdp.py · NV-gdp",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/mistral5/nvidia/gdp.py",
+      "retrieved_at": "2026-12-21T11:27:21.290388+00:00",
+      "response_sha256": "cef36c6200da492f8518715db6d1ad4d52cb73a47423656b09d9804e85f1d4d2",
+      "claim": "Gated DeltaProduct mapping and Householder updates in the NVIDIA implementation."
+    },
+    "DEC21-NV-mtp": {
+      "title": "vLLM mtp.py · NV-mtp",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/mistral5/nvidia/mtp.py",
+      "retrieved_at": "2026-12-21T11:27:21.578116+00:00",
+      "response_sha256": "dae33a5f2d74d1e32033bbb661f6f316550df2fb4b2cad7f941749ab2582117c",
+      "claim": "Current Mistral 5 NVIDIA draft residual handling. Compare the open change."
+    },
+    "DEC21-AMD-MTP": {
+      "title": "vLLM mtp.py · AMD-MTP",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/919c834a40ab60d3bdc01af405db95fe61b37b2d/vllm/models/mistral/mistral_large5/amd/mtp.py",
+      "retrieved_at": "2026-12-21T11:28:33.404752+00:00",
+      "response_sha256": "22615a458cb0bb50eaf87130a7c3d9d66f9c3d9f4ae0f88e84e67a08e5b1ea8d",
+      "claim": "Functional normalization of the shortcut on the separate ROCm proposal."
+    },
+    "DEC21-NV-sparse_mqa": {
+      "title": "vLLM sparse_mqa.py · NV-sparse_mqa",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/mistral5/nvidia/sparse_mqa.py",
+      "retrieved_at": "2026-12-21T11:27:21.585563+00:00",
+      "response_sha256": "0d64c21d4fe6ba769c42255355e7a66412b8746c796c161d95366083ede21f1e",
+      "claim": "Backend selection depends on compiled symbols. A source branch alone cannot establish dispatch."
+    },
+    "DEC21-VL-NEMO-NANO-YAML": {
+      "title": "vLLM NemoChonk-Nano-95B-A7B-Preview.yaml · VL-NEMO-NANO-YAML",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/recipes/models/mistralai/NemoChonk-Nano-95B-A7B-Preview.yaml",
+      "retrieved_at": "2026-12-21T11:26:52.223492+00:00",
+      "response_sha256": "0b2d736f722eeb7b0f5df393cf0c3ea96bf0b095f84aeac4bf7ce13315ae5ad7",
+      "claim": "NVIDIA default TP1, Mistral config and tokenizer handling and optional MTP3 for Nano."
+    },
+    "DEC21-VL-NEMO-FLASH-YAML": {
+      "title": "vLLM NemoChonk-Flash-422B-A24B-Preview.yaml · VL-NEMO-FLASH-YAML",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/recipes/models/mistralai/NemoChonk-Flash-422B-A24B-Preview.yaml",
+      "retrieved_at": "2026-12-21T11:26:52.420849+00:00",
+      "response_sha256": "ae8b4761491724c1e2f8add16b3910f38296fca8c842f24babb305da2d1daaf5",
+      "claim": "NVIDIA default TP4, Mistral config and tokenizer handling and optional MTP3 for Flash."
+    },
+    "DEC21-VL-MUSE-YAML": {
+      "title": "vLLM Muse-Glimmer-1.5-30B.yaml · VL-MUSE-YAML",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/recipes/models/meta-models/Muse-Glimmer-1.5-30B.yaml",
+      "retrieved_at": "2026-12-21T11:26:51.946215+00:00",
+      "response_sha256": "b129acf0762346cae4314ff58cb0a2cfbe14fbbb391100fff6ce7c050b7780ab",
+      "claim": "Glimmer 1.5 dedicated images, hardware eligibility, base flags, cache choices and optional DFlash2."
+    },
+    "DEC21-SG-MUSE-RECIPE": {
+      "title": "SGLang muse-glimmer-1.5.jsx · SG-MUSE-RECIPE",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/1fea1ec933b56b1e2fe91f930b309f893dd641b6/docs/src/snippets/configs/meta-models/muse-glimmer-1.5.jsx",
+      "retrieved_at": "2026-12-21T11:28:33.404887+00:00",
+      "response_sha256": "b1ea0ab477e6156c926c229dd1c1af368e8e3a5679e803836baf3b6c590d3f77",
+      "claim": "SGLang Glimmer 1.5 development image, NVIDIA hardware list and modality options."
+    },
+    "DEC21-VLS-MUSE": {
+      "title": "vLLM muse_glimmer.py · VLS-MUSE",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/4cc0dd4cb95e7cbe783e2532778520cfda95b914/vllm/model_executor/models/muse_glimmer.py",
+      "retrieved_at": "2026-12-21T11:26:52.005297+00:00",
+      "response_sha256": "31570e7b0666a976402b23aa80a464a49eab90dfb7b905c4476d8f04fe88e85b",
+      "claim": "vLLM stable Glimmer implementation predates explicit 1.5 positional and video changes."
+    },
+    "DEC21-SG101-MUSE": {
+      "title": "SGLang muse_glimmer.py · SG101-MUSE",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/models/muse_glimmer.py",
+      "retrieved_at": "2026-12-21T11:26:51.992282+00:00",
+      "response_sha256": "0523d9917a46eca4686090a6f1a682c9cec3a6d6e9e8d0af05a69567ab39bc85",
+      "claim": "SGLang 1.0.1 tag still uses the older vision position lookup."
+    },
+    "DEC21-VL-MUSE": {
+      "title": "vLLM muse_glimmer.py · VL-MUSE",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/model_executor/models/muse_glimmer.py",
+      "retrieved_at": "2026-12-21T11:26:52.049094+00:00",
+      "response_sha256": "0692e9ef38108f4bd8526ab90203eea17a5e8f4d2b4d1fa5f9440149585e0f73",
+      "claim": "Development Glimmer vision position handling at the selected vLLM revision."
+    },
+    "DEC21-SG-MUSE": {
+      "title": "SGLang muse_glimmer.py · SG-MUSE",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/1fea1ec933b56b1e2fe91f930b309f893dd641b6/python/sglang/srt/models/muse_glimmer.py",
+      "retrieved_at": "2026-12-21T11:26:52.180528+00:00",
+      "response_sha256": "a79946952fb37b930a773cea0a8677cd07683a556a1b22df55c2fcbafe9f4f8c",
+      "claim": "The selected SGLang main file lacks the 1.5 IJ flag and video pooling present in the feature branch."
+    },
+    "META15-GET": {
+      "title": "Meta Muse Glimmer 1.5 Getting Started",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/GETTING_STARTED.md",
+      "retrieved_at": "2026-12-21T11:23:49.626412+00:00",
+      "response_sha256": "72dd5157704a9face1ceb07de48c77264b283911b7d73aed3705e9391d5cf278",
+      "claim": "Publisher target, assistant, packaging and engine combinations. PR status checked independently."
+    },
+    "META15-COLLECTION": {
+      "title": "Meta Muse Glimmer 1.5 collection",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/collections/meta-models/muse-glimmer-15",
+      "retrieved_at": "2026-12-21T11:23:49.629532+00:00",
+      "response_sha256": "d1b2589daa40987ee084728a023a41e21086fd0f00bff866d2eef4359db07b5a",
+      "claim": "Eight repositories at retrieval, including three separate assistants and two packaged formats."
+    },
+    "DEC21-GLIMMER15-INT4-TREE": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4 immutable file list",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-INT4/revision/a40eef960bfbb0afd41ced4ba1fc168f46d968bf?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.819052+00:00",
+      "response_sha256": "f362152bd11c6244a04e365e9a1638bc326daa8b70c13dc7c3f5ca15fa3dc265",
+      "claim": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+    },
+    "DEC21-GLIMMER15-INT4-CARD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4 release card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4/raw/a40eef960bfbb0afd41ced4ba1fc168f46d968bf/README.md",
+      "retrieved_at": "2026-12-21T11:24:25.810446+00:00",
+      "response_sha256": "55c83ad5da45e9824a60fd99d86aca1cd255a137717f616bed3e48099972f05c",
+      "claim": "Declared format and role in the Muse Glimmer 1.5 collection."
+    },
+    "DEC21-GLIMMER15-INT4-CFG": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4 release configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4/raw/a40eef960bfbb0afd41ced4ba1fc168f46d968bf/config.json",
+      "retrieved_at": "2026-12-21T11:24:25.806292+00:00",
+      "response_sha256": "b528fab55c1add21d3620bd6cb65b5e84d132db9930d1be86ad51563885f2711",
+      "claim": "Configuration and declared quantization method at this revision."
+    },
+    "DEC21-GLIMMER15-NVFP4-TREE": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4 immutable file list",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-NVFP4/revision/10be8b0abc62ea899ac715f7d9ad29517b203604?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:26.028338+00:00",
+      "response_sha256": "29a00c03ee6e179b7685d43afa43f55f2376f46cc3f103facb9342fd396b9068",
+      "claim": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+    },
+    "DEC21-GLIMMER15-NVFP4-CARD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4 release card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4/raw/10be8b0abc62ea899ac715f7d9ad29517b203604/README.md",
+      "retrieved_at": "2026-12-21T11:24:26.020431+00:00",
+      "response_sha256": "341fc6ee5b4c0e707aac3893b02a668926624e358d8ae3fb81488993ab64b6bf",
+      "claim": "Declared format and role in the Muse Glimmer 1.5 collection."
+    },
+    "DEC21-GLIMMER15-NVFP4-CFG": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4 release configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4/raw/10be8b0abc62ea899ac715f7d9ad29517b203604/config.json",
+      "retrieved_at": "2026-12-21T11:24:26.103664+00:00",
+      "response_sha256": "9d3946613433099a0ef754071e75d04ffec69cc844d839bd2c91602bc9fa869e",
+      "claim": "Configuration and declared quantization method at this revision."
+    },
+    "DEC21-GLIMMER15-GGUF-TREE": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-GGUF immutable file list",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-GGUF/revision/916bf4e6737f6e99751310a7d4c569f21da516aa?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:26.169323+00:00",
+      "response_sha256": "d9979fc51350b00833b53bd3e5cf0d6e8d78444dca79e52570eb98d3dda7299c",
+      "claim": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+    },
+    "DEC21-GLIMMER15-GGUF-CARD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-GGUF release card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/raw/916bf4e6737f6e99751310a7d4c569f21da516aa/README.md",
+      "retrieved_at": "2026-12-21T11:24:26.154401+00:00",
+      "response_sha256": "333487b16f53ce0c97e250fc5b65b042eef59436ad79ffdac7e853c51328531f",
+      "claim": "Declared format and role in the Muse Glimmer 1.5 collection."
+    },
+    "DEC21-GLIMMER15-INT4-ASSISTANT-TREE": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant immutable file list",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant/revision/1966a87abdb368b106ae19d1382667ecf6d0b928?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:26.172383+00:00",
+      "response_sha256": "3e1ac1b204f9219a5c9c80e7487c76ad2dbab70fa2611672d19fcbbba39f5ec4",
+      "claim": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+    },
+    "DEC21-GLIMMER15-INT4-ASSISTANT-CARD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant release card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant/raw/1966a87abdb368b106ae19d1382667ecf6d0b928/README.md",
+      "retrieved_at": "2026-12-21T11:24:26.271926+00:00",
+      "response_sha256": "801b8d43e959f79812c3264a656b6c481e23f6e6b27eeb183a86b58522b71c1b",
+      "claim": "Declared format and role in the Muse Glimmer 1.5 collection."
+    },
+    "DEC21-GLIMMER15-INT4-ASSISTANT-CFG": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant release configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant/raw/1966a87abdb368b106ae19d1382667ecf6d0b928/config.json",
+      "retrieved_at": "2026-12-21T11:24:26.251764+00:00",
+      "response_sha256": "f513e471699003d152b5bebebe8c79eae13847deb014818500339fa0d6b6cf34",
+      "claim": "Configuration and declared quantization method at this revision."
+    },
+    "DEC21-GLIMMER15-NVFP4-ASSISTANT-TREE": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant immutable file list",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant/revision/29586efd3008f8df8f0c6fd573ec283e3cd85e43?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:26.295590+00:00",
+      "response_sha256": "c4cbdb9bf590cb2b7223f120a72258cee35c98c300f2111e4fb949c8dab7a89b",
+      "claim": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+    },
+    "DEC21-GLIMMER15-NVFP4-ASSISTANT-CARD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant release card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant/raw/29586efd3008f8df8f0c6fd573ec283e3cd85e43/README.md",
+      "retrieved_at": "2026-12-21T11:24:26.310525+00:00",
+      "response_sha256": "98fd0b062bd5634243d4f2cdd85ef9665f120e8cccc30e0795f36114a1fedddd",
+      "claim": "Declared format and role in the Muse Glimmer 1.5 collection."
+    },
+    "DEC21-GLIMMER15-NVFP4-ASSISTANT-CFG": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant release configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant/raw/29586efd3008f8df8f0c6fd573ec283e3cd85e43/config.json",
+      "retrieved_at": "2026-12-21T11:24:26.303987+00:00",
+      "response_sha256": "f9fc7c8777e92da5c9802b34b0940f57500080cb78f413ac59a867b2c6e45b53",
+      "claim": "Configuration and declared quantization method at this revision."
+    },
+    "DEC21-GLIMMER15-ASSISTANT-TREE": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-assistant immutable file list",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-assistant/revision/f8417c127ef82fd30337acd210ea2a89c9f9f65c?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:26.433230+00:00",
+      "response_sha256": "41b8082d2e2f292259d4542fce7d4dca3efdd595ba409d4eab9c7ac72d162123",
+      "claim": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+    },
+    "DEC21-GLIMMER15-ASSISTANT-CARD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-assistant release card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant/raw/f8417c127ef82fd30337acd210ea2a89c9f9f65c/README.md",
+      "retrieved_at": "2026-12-21T11:24:26.433255+00:00",
+      "response_sha256": "b471febdabe52420ba5c0cc9e346cba31eff3977e51ab4f1d32906bb37f88af6",
+      "claim": "Declared format and role in the Muse Glimmer 1.5 collection."
+    },
+    "DEC21-GLIMMER15-ASSISTANT-CFG": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-assistant release configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant/raw/f8417c127ef82fd30337acd210ea2a89c9f9f65c/config.json",
+      "retrieved_at": "2026-12-21T11:24:26.443909+00:00",
+      "response_sha256": "95cc5118840ab82671bce4f68b05d670b27794a1c7eedc4fdfe15e39a404f92c",
+      "claim": "Configuration and declared quantization method at this revision."
+    },
+    "DEC21-GLIMMER15-EXECUTORCH-TREE": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-ExecuTorch immutable file list",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-ExecuTorch/revision/e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:26.455855+00:00",
+      "response_sha256": "1440885511550143295c3660dbe44453d1c1b4dad256358b84e66ca97f1f3739",
+      "claim": "Pinned file identity and byte sizes. File storage alone does not determine device residency."
+    },
+    "DEC21-GLIMMER15-EXECUTORCH-CARD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-ExecuTorch release card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-ExecuTorch/raw/e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9/README.md",
+      "retrieved_at": "2026-12-21T11:24:26.453729+00:00",
+      "response_sha256": "02125bdb65b03b44a54e13ea9f56318cb1453aa9fc4e8a1c39363ccfc4d4df73",
+      "claim": "Declared format and role in the Muse Glimmer 1.5 collection."
+    },
+    "DEC21-GLIMMER-15-HISTORY": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B pinned history",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B/commits/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+      "retrieved_at": "2026-12-21T11:24:26.571129+00:00",
+      "response_sha256": "c3ff50f3baf60c012b5577a78e29cd5c3a4db2b57b4cd7f26e3b7e427eac11d7",
+      "claim": "Dates of repository changes through the selected revision. Repository creation is distinct from release."
+    },
+    "DEC21-NEMO-FLASH-HISTORY": {
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview pinned history",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview/commits/bc99044e7a0f40f04f349437a65aa4d4677124fc",
+      "retrieved_at": "2026-12-21T11:24:26.633781+00:00",
+      "response_sha256": "6020c377565fe82e8c76e699eded16891ce541eebd4dabc1478b03f0171c717a",
+      "claim": "Dates of repository changes through the selected revision. Repository creation is distinct from release."
+    },
+    "DEC21-NEMO-NANO-HISTORY": {
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview pinned history",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Nano-95B-A7B-Preview/commits/9cd610c3f4de49ebdaed5ca745acee74757713d6",
+      "retrieved_at": "2026-12-21T11:24:26.638168+00:00",
+      "response_sha256": "1f3d6302aeec215a39a1b66cdbf9e682a6eee55b9ae7f801623311442410b1dd",
+      "claim": "Dates of repository changes through the selected revision. Repository creation is distinct from release."
+    },
+    "DEC21-PR59635": {
+      "title": "SGLang change 59635",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/sgl-project/sglang/pulls/59635",
+      "retrieved_at": "2026-12-21T11:47:55.369508+00:00",
+      "response_sha256": "9611cbb4394f47b559ab5ece2cfb64f52f285f13b68a6928c580f8502089246f",
+      "claim": "Target branch, scope and status of the proposed change."
+    },
+    "DEC21-PR59497": {
+      "title": "SGLang change 59497",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/sgl-project/sglang/pulls/59497",
+      "retrieved_at": "2026-12-21T11:47:55.158968+00:00",
+      "response_sha256": "45d671a95149e3a2b70c49f6886e775148fae6738de68ce75a97ad38d2f8f0c5",
+      "claim": "Target branch, scope and status of the proposed change."
+    },
+    "DEC21-PR60105": {
+      "title": "SGLang change 60105",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/sgl-project/sglang/pulls/60105",
+      "retrieved_at": "2026-12-21T11:47:55.401528+00:00",
+      "response_sha256": "002a850602a02ecc0f06520f5f722fb1aae4298b729cab72caf58e8095f55667",
+      "claim": "Target branch, scope and status of the proposed change."
+    },
+    "DEC21-PR59520": {
+      "title": "SGLang change 59520",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://api.github.com/repos/sgl-project/sglang/pulls/59520",
+      "retrieved_at": "2026-12-21T11:47:55.419374+00:00",
+      "response_sha256": "1670a68a74ae0f057c5e26eb4c9f7872adcd7beddd258ade23fb46edbe7b3256",
+      "claim": "Target branch, scope and status of the proposed change."
+    },
+    "DEC21-SG-BRANCH": {
+      "title": "SGLang Glimmer feature branch",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/fe4a794aaf700b3800eaa78a699262dc09740e81/python/sglang/srt/models/muse_glimmer.py",
+      "retrieved_at": "2026-12-21T11:47:41.263116+00:00",
+      "response_sha256": "c6164e22d12bd4385ef1ec09db25db74a8897eb63d6a055c79117fdb5b4332b8",
+      "claim": "IJ positions and video pooling at the merge into muse-glimmer-1.5."
+    },
+    "DEC21-VL-OCI-MANIFESTS": {
+      "title": "vllm/vllm-openai VL · Linux amd64 manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai/manifests/sha256:1a7d0f29f832f7fe83f6aeb45602da389ec12bf4b310f939f99edfe7fb300e82",
+      "retrieved_at": "2026-12-21T11:43:39.830327+00:00",
+      "response_sha256": "1a7d0f29f832f7fe83f6aeb45602da389ec12bf4b310f939f99edfe7fb300e82",
+      "claim": "Parent manifest pins the image configuration by digest."
+    },
+    "DEC21-VL-OCI-BLOBS": {
+      "title": "vllm/vllm-openai VL · image configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai/blobs/sha256:f59ad35e16042a53cabe9346fe9e709465df3dd1d2ebd7b99223d741fbc27b28",
+      "retrieved_at": "2026-12-21T11:43:40.175393+00:00",
+      "response_sha256": "f59ad35e16042a53cabe9346fe9e709465df3dd1d2ebd7b99223d741fbc27b28",
+      "claim": "OCI revision label where present. No inference about installed package versions or kernel availability."
+    },
+    "DEC21-VL-OBS-VL-MUSE": {
+      "title": "Source at OCI label · VL · VL-MUSE",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/07131eeac966f1314b7e05caf4acea36fcc6f020/vllm/model_executor/models/muse_glimmer.py",
+      "retrieved_at": "2026-12-21T11:46:35.183856+00:00",
+      "response_sha256": "c34c2ba0b44c83d5ae13054b2b475a511894e5cf10a4ad6e85924fcec402fa38",
+      "claim": "Static file at the labeled source revision. The packaged filesystem can differ."
+    },
+    "DEC21-VL-OBS-SPEC-CONFIG": {
+      "title": "Source at OCI label · VL · SPEC-CONFIG",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/07131eeac966f1314b7e05caf4acea36fcc6f020/vllm/v1/worker/gpu/spec_decode/speculator_config.py",
+      "retrieved_at": "2026-12-21T11:46:35.120808+00:00",
+      "response_sha256": "4a88c9098c3d67104c9bd7b17d4f9c05a3545ada6f31562f70ec6d8771399983",
+      "claim": "Static file at the labeled source revision. The packaged filesystem can differ."
+    },
+    "DEC21-VLAMD-OCI-MANIFESTS": {
+      "title": "vllm/vllm-openai-rocm VLAMD · Linux amd64 manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/manifests/sha256:b95f8460ec3dd030fa0a9cbc9d74cf2aa1cf9d790a201c381eef64def50ed64a",
+      "retrieved_at": "2026-12-21T11:43:39.830670+00:00",
+      "response_sha256": "b95f8460ec3dd030fa0a9cbc9d74cf2aa1cf9d790a201c381eef64def50ed64a",
+      "claim": "Parent manifest pins the image configuration by digest."
+    },
+    "DEC21-VLAMD-OCI-BLOBS": {
+      "title": "vllm/vllm-openai-rocm VLAMD · image configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/blobs/sha256:c556bad1e8552ba0177910596e9799606867f75571bd01e4dfc99e7f0b8de28c",
+      "retrieved_at": "2026-12-21T11:43:40.354284+00:00",
+      "response_sha256": "c556bad1e8552ba0177910596e9799606867f75571bd01e4dfc99e7f0b8de28c",
+      "claim": "OCI revision label where present. No inference about installed package versions or kernel availability."
+    },
+    "DEC21-SG-OCI-MANIFESTS": {
+      "title": "lmsysorg/sglang SG · Linux amd64 manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang/manifests/sha256:3c14a714894f8e6b16ab529ed1093b5e2ff4c7cb0256b1444058638e5c951445",
+      "retrieved_at": "2026-12-21T11:43:39.916680+00:00",
+      "response_sha256": "3c14a714894f8e6b16ab529ed1093b5e2ff4c7cb0256b1444058638e5c951445",
+      "claim": "Parent manifest pins the image configuration by digest."
+    },
+    "DEC21-SG-OCI-BLOBS": {
+      "title": "lmsysorg/sglang SG · image configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang/blobs/sha256:f7e4e68b299591a953330c5d6f8105883109347791c86479cb9c140e8fa7bcf2",
+      "retrieved_at": "2026-12-21T11:43:40.403260+00:00",
+      "response_sha256": "f7e4e68b299591a953330c5d6f8105883109347791c86479cb9c140e8fa7bcf2",
+      "claim": "OCI revision label where present. No inference about installed package versions or kernel availability."
+    },
+    "DEC21-SG-OBS-SG-MUSE": {
+      "title": "Source at OCI label · SG · SG-MUSE",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/871b8b40bbc70334b8384e1d7f8f60dcc05a7b00/python/sglang/srt/models/muse_glimmer.py",
+      "retrieved_at": "2026-12-21T11:46:35.198742+00:00",
+      "response_sha256": "c6164e22d12bd4385ef1ec09db25db74a8897eb63d6a055c79117fdb5b4332b8",
+      "claim": "Static file at the labeled source revision. The packaged filesystem can differ."
+    },
+    "DEC21-VLN-OCI-MANIFESTS": {
+      "title": "vllm/vllm-openai VLN · Linux amd64 manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai/manifests/sha256:f0c97be473128998c07e70b85dc8afb30dd36654637087d7900a3d96908faabf",
+      "retrieved_at": "2026-12-21T11:43:40.877822+00:00",
+      "response_sha256": "f0c97be473128998c07e70b85dc8afb30dd36654637087d7900a3d96908faabf",
+      "claim": "Parent manifest pins the image configuration by digest."
+    },
+    "DEC21-VLN-OCI-BLOBS": {
+      "title": "vllm/vllm-openai VLN · image configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai/blobs/sha256:5a4e438e46bc44bade8094262a0a877029d4b197fb865682e8db890ab9baa33e",
+      "retrieved_at": "2026-12-21T11:43:41.217872+00:00",
+      "response_sha256": "5a4e438e46bc44bade8094262a0a877029d4b197fb865682e8db890ab9baa33e",
+      "claim": "OCI revision label where present. No inference about installed package versions or kernel availability."
+    },
+    "DEC21-VLN-OBS-VL-M5-__init__": {
+      "title": "Source at OCI label · VLN · VL-M5-__init__",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/5abeebdb5b181f4c625f00d58ae0cabb58c179d0/vllm/models/mistral/mistral5/__init__.py",
+      "retrieved_at": "2026-12-21T11:46:34.943009+00:00",
+      "response_sha256": "5877d7722dde52daabf2c9934c92cb1459ff2df8b8395f209f4cf936597ac258",
+      "claim": "Static file at the labeled source revision. The packaged filesystem can differ."
+    },
+    "DEC21-VLN-OBS-SPEC-CONFIG": {
+      "title": "Source at OCI label · VLN · SPEC-CONFIG",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/5abeebdb5b181f4c625f00d58ae0cabb58c179d0/vllm/v1/worker/gpu/spec_decode/speculator_config.py",
+      "retrieved_at": "2026-12-21T11:46:34.949913+00:00",
+      "response_sha256": "1aa032c722c11769c5a8877f88de87744ff090711ea46f6b60a4c968448221e4",
+      "claim": "Static file at the labeled source revision. The packaged filesystem can differ."
+    },
+    "DEC21-VLN-OBS-VL-NEMO-NANO-YAML": {
+      "title": "Source at OCI label · VLN · VL-NEMO-NANO-YAML",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/5abeebdb5b181f4c625f00d58ae0cabb58c179d0/recipes/models/mistralai/NemoChonk-Nano-95B-A7B-Preview.yaml",
+      "retrieved_at": "2026-12-21T11:46:35.139616+00:00",
+      "response_sha256": "0b2d736f722eeb7b0f5df393cf0c3ea96bf0b095f84aeac4bf7ce13315ae5ad7",
+      "claim": "Static file at the labeled source revision. The packaged filesystem can differ."
+    },
+    "DEC21-VLN-OBS-VL-NEMO-FLASH-YAML": {
+      "title": "Source at OCI label · VLN · VL-NEMO-FLASH-YAML",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/5abeebdb5b181f4c625f00d58ae0cabb58c179d0/recipes/models/mistralai/NemoChonk-Flash-422B-A24B-Preview.yaml",
+      "retrieved_at": "2026-12-21T11:46:34.943389+00:00",
+      "response_sha256": "ae8b4761491724c1e2f8add16b3910f38296fca8c842f24babb305da2d1daaf5",
+      "claim": "Static file at the labeled source revision. The packaged filesystem can differ."
+    },
+    "DEC21-GLIMMER15-NVFP4-HEAD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4 · current HEAD",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-NVFP4?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.295505+00:00",
+      "response_sha256": "29a00c03ee6e179b7685d43afa43f55f2376f46cc3f103facb9342fd396b9068",
+      "claim": "Observed repository revision for comparison with the immutable export."
+    },
+    "DEC21-GLIMMER15-INT4-HEAD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4 · current HEAD",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-INT4?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.295601+00:00",
+      "response_sha256": "f362152bd11c6244a04e365e9a1638bc326daa8b70c13dc7c3f5ca15fa3dc265",
+      "claim": "Observed repository revision for comparison with the immutable export."
+    },
+    "DEC21-GLIMMER15-ASSISTANT-HEAD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-assistant · current HEAD",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-assistant?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.501023+00:00",
+      "response_sha256": "41b8082d2e2f292259d4542fce7d4dca3efdd595ba409d4eab9c7ac72d162123",
+      "claim": "Observed repository revision for comparison with the immutable export."
+    },
+    "DEC21-GLIMMER15-EXECUTORCH-HEAD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-ExecuTorch · current HEAD",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-ExecuTorch?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.522768+00:00",
+      "response_sha256": "1440885511550143295c3660dbe44453d1c1b4dad256358b84e66ca97f1f3739",
+      "claim": "Observed repository revision for comparison with the immutable export."
+    },
+    "DEC21-GLIMMER15-GGUF-HEAD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-GGUF · current HEAD",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-GGUF?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.288809+00:00",
+      "response_sha256": "d9979fc51350b00833b53bd3e5cf0d6e8d78444dca79e52570eb98d3dda7299c",
+      "claim": "Observed repository revision for comparison with the immutable export."
+    },
+    "DEC21-GLIMMER15-INT4-ASSISTANT-HEAD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant · current HEAD",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.282430+00:00",
+      "response_sha256": "3e1ac1b204f9219a5c9c80e7487c76ad2dbab70fa2611672d19fcbbba39f5ec4",
+      "claim": "Observed repository revision for comparison with the immutable export."
+    },
+    "DEC21-GLIMMER15-NVFP4-ASSISTANT-HEAD": {
+      "title": "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant · current HEAD",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant?blobs=true",
+      "retrieved_at": "2026-12-21T11:24:25.426826+00:00",
+      "response_sha256": "c4cbdb9bf590cb2b7223f120a72258cee35c98c300f2111e4fb949c8dab7a89b",
+      "claim": "Observed repository revision for comparison with the immutable export."
     }
   }
 }

@@ -1,0 +1,5 @@
+# DeepSeek V4.1 Flash · September checkpoint
+
+This historical target is pinned at `314113f8a7dadb388215396ba5fbee2c610a04d6`. The [native configuration](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json) records 40 target layers and three next-token prediction layers. Compression ratios in the tail belong to the draft path. Separate the 128-token local window from compressed history, index reuse and Engram placement.
+
+The [Quark derivative](https://huggingface.co/amd/DeepSeek-V4.1-Flash-Quark-MXFP4) is tied to this generation. Keep the original and the derivative as separate artifacts when filtering the [MI355X release](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2). Neither represents the [October](../deepseek-v4.1-flash-1017/README.md) or [December](../deepseek-v4.1-flash-1214/README.md) weights. There is no exact KServe candidate in the current catalog for either September record.

@@ -11309,5 +11309,417 @@
         ]
       }
     }
+  },
+  "december_21_model_directory": {
+    "checked_on": "2026-12-21",
+    "scope": "New release records, selected upstream recipes and implementation checks. Source and registry observations are independent of measured image contents.",
+    "artifacts": {
+      "meta-models/Muse-Glimmer-1.5-30B": {
+        "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "role": "target",
+        "source_ids": [
+          "MI355-D20-GLIMMER-15-TREE",
+          "MI355-D20-GLIMMER-15-CARD",
+          "MI355-D20-GLIMMER-15-CFG"
+        ],
+        "config_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
+        "safetensors_bytes": 59553432752,
+        "observed_head": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "head_source_id": "MI355-D20-GLIMMER-15-HEAD"
+      },
+      "meta-models/Muse-Glimmer-1.5-30B-INT4": {
+        "revision": "a40eef960bfbb0afd41ced4ba1fc168f46d968bf",
+        "role": "target",
+        "source_ids": [
+          "DEC21-GLIMMER15-INT4-TREE",
+          "DEC21-GLIMMER15-INT4-CARD",
+          "DEC21-GLIMMER15-INT4-CFG"
+        ],
+        "config_sha256": "b528fab55c1add21d3620bd6cb65b5e84d132db9930d1be86ad51563885f2711",
+        "safetensors_bytes": 16020236592,
+        "observed_head": "a40eef960bfbb0afd41ced4ba1fc168f46d968bf",
+        "head_source_id": "DEC21-GLIMMER15-INT4-HEAD"
+      },
+      "meta-models/Muse-Glimmer-1.5-30B-NVFP4": {
+        "revision": "10be8b0abc62ea899ac715f7d9ad29517b203604",
+        "role": "target",
+        "source_ids": [
+          "DEC21-GLIMMER15-NVFP4-TREE",
+          "DEC21-GLIMMER15-NVFP4-CARD",
+          "DEC21-GLIMMER15-NVFP4-CFG"
+        ],
+        "config_sha256": "9d3946613433099a0ef754071e75d04ffec69cc844d839bd2c91602bc9fa869e",
+        "safetensors_bytes": 17401429896,
+        "observed_head": "10be8b0abc62ea899ac715f7d9ad29517b203604",
+        "head_source_id": "DEC21-GLIMMER15-NVFP4-HEAD"
+      },
+      "meta-models/Muse-Glimmer-1.5-30B-GGUF": {
+        "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        "role": "packaged",
+        "source_ids": [
+          "DEC21-GLIMMER15-GGUF-TREE",
+          "DEC21-GLIMMER15-GGUF-CARD",
+          "DEC21-GLIMMER15-GGUF-HEAD"
+        ],
+        "selected_files_bytes": {
+          "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": 15686273440,
+          "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": 1883980192,
+          "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf": 1664293760
+        },
+        "observed_head": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        "head_source_id": "DEC21-GLIMMER15-GGUF-HEAD"
+      },
+      "meta-models/Muse-Glimmer-1.5-30B-INT4-assistant": {
+        "revision": "1966a87abdb368b106ae19d1382667ecf6d0b928",
+        "role": "assistant",
+        "source_ids": [
+          "DEC21-GLIMMER15-INT4-ASSISTANT-TREE",
+          "DEC21-GLIMMER15-INT4-ASSISTANT-CARD",
+          "DEC21-GLIMMER15-INT4-ASSISTANT-CFG",
+          "DEC21-GLIMMER15-INT4-ASSISTANT-HEAD"
+        ],
+        "config_sha256": "f513e471699003d152b5bebebe8c79eae13847deb014818500339fa0d6b6cf34",
+        "safetensors_bytes": 1750416504,
+        "observed_head": "1966a87abdb368b106ae19d1382667ecf6d0b928",
+        "head_source_id": "DEC21-GLIMMER15-INT4-ASSISTANT-HEAD"
+      },
+      "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant": {
+        "revision": "29586efd3008f8df8f0c6fd573ec283e3cd85e43",
+        "role": "assistant",
+        "source_ids": [
+          "DEC21-GLIMMER15-NVFP4-ASSISTANT-TREE",
+          "DEC21-GLIMMER15-NVFP4-ASSISTANT-CARD",
+          "DEC21-GLIMMER15-NVFP4-ASSISTANT-CFG",
+          "DEC21-GLIMMER15-NVFP4-ASSISTANT-HEAD"
+        ],
+        "config_sha256": "f9fc7c8777e92da5c9802b34b0940f57500080cb78f413ac59a867b2c6e45b53",
+        "safetensors_bytes": 1870223840,
+        "observed_head": "29586efd3008f8df8f0c6fd573ec283e3cd85e43",
+        "head_source_id": "DEC21-GLIMMER15-NVFP4-ASSISTANT-HEAD"
+      },
+      "meta-models/Muse-Glimmer-1.5-30B-assistant": {
+        "revision": "f8417c127ef82fd30337acd210ea2a89c9f9f65c",
+        "role": "assistant",
+        "source_ids": [
+          "DEC21-GLIMMER15-ASSISTANT-TREE",
+          "DEC21-GLIMMER15-ASSISTANT-CARD",
+          "DEC21-GLIMMER15-ASSISTANT-CFG",
+          "DEC21-GLIMMER15-ASSISTANT-HEAD"
+        ],
+        "config_sha256": "95cc5118840ab82671bce4f68b05d670b27794a1c7eedc4fdfe15e39a404f92c",
+        "safetensors_bytes": 5544328424,
+        "observed_head": "f8417c127ef82fd30337acd210ea2a89c9f9f65c",
+        "head_source_id": "DEC21-GLIMMER15-ASSISTANT-HEAD"
+      },
+      "meta-models/Muse-Glimmer-1.5-30B-ExecuTorch": {
+        "revision": "e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9",
+        "role": "packaged",
+        "source_ids": [
+          "DEC21-GLIMMER15-EXECUTORCH-TREE",
+          "DEC21-GLIMMER15-EXECUTORCH-CARD",
+          "DEC21-GLIMMER15-EXECUTORCH-HEAD"
+        ],
+        "selected_files_bytes": {
+          "cuda-int4-text-vision/aoti_cuda_blob.ptd": 17782477696,
+          "cuda-int4-text-vision/model.pte": 419317792,
+          "cuda-int4-text-vision/pos_embed.bin": 6291456,
+          "cuda-int4-text/aoti_cuda_blob.ptd": 16130275456,
+          "cuda-int4-text/model.pte": 341855424,
+          "cuda-nvfp4-text-vision/aoti_cuda_blob.ptd": 19195897600,
+          "cuda-nvfp4-text-vision/model.pte": 122523120,
+          "cuda-nvfp4-text-vision/pos_embed.bin": 6291456,
+          "cuda-nvfp4-text/aoti_cuda_blob.ptd": 17543695488,
+          "cuda-nvfp4-text/model.pte": 101060720,
+          "metal-int4-text-vision/model.pte": 17942371072,
+          "metal-int4-text-vision/pos_embed.bin": 6291456,
+          "metal-int4-text/model.pte": 16239454976
+        },
+        "observed_head": "e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9",
+        "head_source_id": "DEC21-GLIMMER15-EXECUTORCH-HEAD"
+      }
+    },
+    "channels": {
+      "vllm-project/vllm": {
+        "stable_selection": "v0.35.0",
+        "main": "ef9f40679a9f1aaf1393b18fe13c320a0651b3b3",
+        "source_ids": [
+          "RR-GM-VLLM-RELEASE",
+          "MI355-D20-VL-MAIN"
+        ]
+      },
+      "sgl-project/sglang": {
+        "stable_selection": "v1.0.0",
+        "main": "1fea1ec933b56b1e2fe91f930b309f893dd641b6",
+        "source_ids": [
+          "RR-GM-SGLANG-RELEASE",
+          "MI355-D20-SG-MAIN"
+        ]
+      },
+      "kserve/kserve": {
+        "stable_selection": "v0.21.0",
+        "main": "5bd8bd48ed19a13213d7078ba6dbf59fb189203c",
+        "source_ids": [
+          "ATTR-K-RELEASE",
+          "MI355-D20-KS-MAIN"
+        ]
+      }
+    },
+    "images": {
+      "vllm/vllm-openai:muse-glimmer-15": {
+        "tag_digest": "sha256:fe4b7680937b391c393e30c72324cb7cf16e1c2e8955d1989d52c5aee1aaa92f",
+        "linux_amd64_digest": "sha256:1a7d0f29f832f7fe83f6aeb45602da389ec12bf4b310f939f99edfe7fb300e82",
+        "source_id": "DEC21-VL-IMAGE",
+        "tag_last_updated": "2026-12-19T21:41:19.157599Z",
+        "linux_amd64_last_pushed": "2026-12-19T21:41:02.317426565Z",
+        "config_digest": "sha256:f59ad35e16042a53cabe9346fe9e709465df3dd1d2ebd7b99223d741fbc27b28",
+        "oci_revision_label": "07131eeac966f1314b7e05caf4acea36fcc6f020",
+        "source_ids": [
+          "DEC21-VL-IMAGE",
+          "DEC21-VL-OCI-MANIFESTS",
+          "DEC21-VL-OCI-BLOBS",
+          "DEC21-VL-OBS-VL-MUSE",
+          "DEC21-VL-OBS-SPEC-CONFIG"
+        ],
+        "source_comparisons": {
+          "DEC21-VL-OBS-VL-MUSE": {
+            "compared_with": "DEC21-VL-MUSE",
+            "byte_equal": false
+          },
+          "DEC21-VL-OBS-SPEC-CONFIG": {
+            "compared_with": "DEC21-SPEC-CONFIG",
+            "byte_equal": false
+          }
+        },
+        "scope": "Registry metadata and source at the labeled revision only. No layer inspection, package version check or execution."
+      },
+      "vllm/vllm-openai-rocm:muse-glimmer-15": {
+        "tag_digest": "sha256:b95f8460ec3dd030fa0a9cbc9d74cf2aa1cf9d790a201c381eef64def50ed64a",
+        "linux_amd64_digest": "sha256:b95f8460ec3dd030fa0a9cbc9d74cf2aa1cf9d790a201c381eef64def50ed64a",
+        "source_id": "DEC21-VLAMD-IMAGE",
+        "tag_last_updated": "2026-12-19T21:41:14.140967Z",
+        "linux_amd64_last_pushed": "2026-12-19T21:41:13.87153846Z",
+        "config_digest": "sha256:c556bad1e8552ba0177910596e9799606867f75571bd01e4dfc99e7f0b8de28c",
+        "oci_revision_label": null,
+        "source_ids": [
+          "DEC21-VLAMD-IMAGE",
+          "DEC21-VLAMD-OCI-MANIFESTS",
+          "DEC21-VLAMD-OCI-BLOBS"
+        ],
+        "source_comparisons": {},
+        "scope": "Registry metadata and source at the labeled revision only. No layer inspection, package version check or execution."
+      },
+      "lmsysorg/sglang:dev-muse-glimmer-15": {
+        "tag_digest": "sha256:b3bf08e765265b5e5e49a33d1f04e3d335a04dc5b46076f66043c7ab0383e587",
+        "linux_amd64_digest": "sha256:3c14a714894f8e6b16ab529ed1093b5e2ff4c7cb0256b1444058638e5c951445",
+        "source_id": "DEC21-SG-IMAGE",
+        "tag_last_updated": "2026-12-18T23:28:33.423643Z",
+        "linux_amd64_last_pushed": "2026-12-18T23:27:29.608289154Z",
+        "config_digest": "sha256:f7e4e68b299591a953330c5d6f8105883109347791c86479cb9c140e8fa7bcf2",
+        "oci_revision_label": "871b8b40bbc70334b8384e1d7f8f60dcc05a7b00",
+        "source_ids": [
+          "DEC21-SG-IMAGE",
+          "DEC21-SG-OCI-MANIFESTS",
+          "DEC21-SG-OCI-BLOBS",
+          "DEC21-SG-OBS-SG-MUSE"
+        ],
+        "source_comparisons": {
+          "DEC21-SG-OBS-SG-MUSE": {
+            "compared_with": "DEC21-SG-MUSE",
+            "byte_equal": false
+          }
+        },
+        "scope": "Registry metadata and source at the labeled revision only. No layer inspection, package version check or execution."
+      },
+      "vllm/vllm-openai:nightly": {
+        "tag_digest": "sha256:4e7e3f07a5375eec055616e994157291656b5f87bbd008ad6d7c248901db4086",
+        "linux_amd64_digest": "sha256:f0c97be473128998c07e70b85dc8afb30dd36654637087d7900a3d96908faabf",
+        "source_id": "V034-NIGHTLY-IMAGE",
+        "tag_last_updated": "2026-12-21T07:11:32.597744Z",
+        "linux_amd64_last_pushed": "2026-12-21T06:59:08.951021958Z",
+        "config_digest": "sha256:5a4e438e46bc44bade8094262a0a877029d4b197fb865682e8db890ab9baa33e",
+        "oci_revision_label": "5abeebdb5b181f4c625f00d58ae0cabb58c179d0",
+        "source_ids": [
+          "V034-NIGHTLY-IMAGE",
+          "DEC21-VLN-OCI-MANIFESTS",
+          "DEC21-VLN-OCI-BLOBS",
+          "DEC21-VLN-OBS-VL-M5-__init__",
+          "DEC21-VLN-OBS-SPEC-CONFIG",
+          "DEC21-VLN-OBS-VL-NEMO-NANO-YAML",
+          "DEC21-VLN-OBS-VL-NEMO-FLASH-YAML"
+        ],
+        "source_comparisons": {
+          "DEC21-VLN-OBS-VL-M5-__init__": {
+            "compared_with": "DEC21-VL-M5-__init__",
+            "byte_equal": true
+          },
+          "DEC21-VLN-OBS-SPEC-CONFIG": {
+            "compared_with": "DEC21-SPEC-CONFIG",
+            "byte_equal": true
+          },
+          "DEC21-VLN-OBS-VL-NEMO-NANO-YAML": {
+            "compared_with": "DEC21-VL-NEMO-NANO-YAML",
+            "byte_equal": true
+          },
+          "DEC21-VLN-OBS-VL-NEMO-FLASH-YAML": {
+            "compared_with": "DEC21-VL-NEMO-FLASH-YAML",
+            "byte_equal": true
+          }
+        },
+        "scope": "Registry metadata and source at the labeled revision only. No layer inspection, package version check or execution."
+      }
+    },
+    "changes": {
+      "75326": {
+        "state": "merged",
+        "head": "b4ba5f85324f7a54149b031723a347f2f3c0199f",
+        "merge": "ca8a384c54e9f6dd680e9c79d8026667dd28de05",
+        "source_id": "DEC21-PR75326",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": "2026-12-18T17:29:55Z"
+      },
+      "75400": {
+        "state": "open",
+        "head": "919c834a40ab60d3bdc01af405db95fe61b37b2d",
+        "merge": null,
+        "source_id": "MI355-D20-VL75400",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": null
+      },
+      "59290": {
+        "state": "open",
+        "head": "fefdb1a4ff90191beb7ca1f2de8ea7bfa7321b48",
+        "merge": null,
+        "source_id": "MI355-D20-SG59290",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": null
+      },
+      "59396": {
+        "state": "open",
+        "head": "b02066c6eed6a8b52e54ad7b7504bfe82a69dc5d",
+        "merge": null,
+        "source_id": "MI355-D20-SG59396",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": null
+      },
+      "75696": {
+        "state": "merged",
+        "head": "ae66c5ee7d040930988c1c7800337533844d34e1",
+        "merge": "db427dc2d09f1f655bbf4bd5ef5b84e1c4cdd6d9",
+        "source_id": "DEC21-PR75696",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": "2026-12-21T00:31:57Z"
+      },
+      "59492": {
+        "state": "merged",
+        "head": "a26effc9423dcee4bdf79bcda1b3936c2cdc8ff2",
+        "merge": "fe4a794aaf700b3800eaa78a699262dc09740e81",
+        "source_id": "DEC21-PR59492",
+        "base_branch": "muse-glimmer-1.5",
+        "draft": false,
+        "merged_at": "2026-12-19T10:53:22Z"
+      },
+      "75716": {
+        "state": "merged",
+        "head": "2c4f0238d60ae8b7c3b81c6aeb01ce54a9468525",
+        "merge": "f29d4b85cbd206a23d36fe7f145f739351011f82",
+        "source_id": "DEC21-PR75716",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": "2026-12-19T02:53:31Z"
+      },
+      "75718": {
+        "state": "open",
+        "head": "f5e88b482011b9e8a5fac873d566cca28ae79104",
+        "merge": null,
+        "source_id": "DEC21-PR75718",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": null
+      },
+      "75680": {
+        "state": "open",
+        "head": "be062f761fa854ee0b35b09b3bb90b58f1a439b3",
+        "merge": null,
+        "source_id": "DEC21-PR75680",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": null
+      },
+      "59635": {
+        "state": "open",
+        "head": "cc2621c0102a5607e2e67def0bd9bbcd75ab2164",
+        "merge": null,
+        "source_id": "DEC21-PR59635",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": null
+      },
+      "59497": {
+        "state": "merged",
+        "head": "402271b128cd971f213fdb372a3dfebb65473c27",
+        "merge": "17682c446e5fc56beeacf317f2f71f70f1e80628",
+        "source_id": "DEC21-PR59497",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": "2026-12-19T04:48:38Z"
+      },
+      "60105": {
+        "state": "open",
+        "head": "e47e4403b4abd516e1a0edc29dedd9fb7e9b3aed",
+        "merge": null,
+        "source_id": "DEC21-PR60105",
+        "base_branch": "main",
+        "draft": false,
+        "merged_at": null
+      },
+      "59520": {
+        "state": "open",
+        "head": "299855a3dd9567ad12b61dc7a4bba19a0c36933f",
+        "merge": null,
+        "source_id": "DEC21-PR59520",
+        "base_branch": "main",
+        "draft": true,
+        "merged_at": null
+      }
+    },
+    "collection_source_ids": [
+      "META15-GET",
+      "META15-COLLECTION"
+    ],
+    "history": {
+      "glimmer-15": {
+        "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "timestamp": "2026-12-18T21:19:44.000Z",
+        "source_id": "DEC21-GLIMMER-15-HISTORY",
+        "observed_head": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "head_source_id": "MI355-D20-GLIMMER-15-HEAD",
+        "changed_files": []
+      },
+      "nemo-flash": {
+        "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
+        "timestamp": "2026-12-17T17:29:31.000Z",
+        "source_id": "DEC21-NEMO-FLASH-HISTORY",
+        "observed_head": "5941d164b2d55751022d52304750b9878eafac29",
+        "head_source_id": "MI355-D20-NEMO-FLASH-HEAD",
+        "changed_files": [
+          "README.md"
+        ]
+      },
+      "nemo-nano": {
+        "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+        "timestamp": "2026-12-17T16:29:35.000Z",
+        "source_id": "DEC21-NEMO-NANO-HISTORY",
+        "observed_head": "001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+        "head_source_id": "MI355-D20-NEMO-NANO-HEAD",
+        "changed_files": [
+          "README.md"
+        ]
+      }
+    }
   }
 }

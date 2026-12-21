@@ -1,5 +1,8 @@
 # Cross-model comparison
 
+**December 21, 2026.** [Glimmer 1.5 and Mistral 5 engine comparison](../reports/december-21-serving.md) distinguishes stable releases, merged code, model-specific images and the open NemoChonk ROCm ports. [Muse Glimmer 1.5 30B](../companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](../companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](../companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
+
+
 **December 9, 2026 (re-verified 17:51 UTC).** All **fourteen catalog families** — including [Inkling 2 Mini](../companies/thinking-machines/inkling-2-mini/README.md) and [Qwen4 35B A3B](../companies/alibaba-qwen/qwen4-35b-a3b/README.md) — are aligned to the [vLLM v0.35.0 and SGLang v1.0.0 refresh](dec-2026-engine-and-model-refresh.md) and live **Artificial Analysis Intelligence Index v5.0.2** (`Terminal-Bench 4.1` + regraded `FrontierCode-AA 2.0`). Historical v5.0 / v5.0.1 values remain separately recorded in [`catalog/aa-intelligence-index.json`](../catalog/aa-intelligence-index.json).
 
 **November 20, 2026 (historical baseline).** The [vLLM v0.34.0 release review](vllm-v034-upgrade.md) and [SGLang v0.5.23 and development review](sglang-2026-11-20.md) document the prior engine baseline. The installed KServe integration and performance on the target B300 node remain unknown.
