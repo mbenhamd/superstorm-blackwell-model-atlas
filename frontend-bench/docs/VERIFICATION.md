@@ -1,5 +1,13 @@
 # Verification record
 
+## December 21, 2026 · MI355X revision 3 catalog
+
+The atlas importer at `882848c` resolves all 33 MI355X pins before filtering by platform. The console keeps 21 B300 model records, 72 exports and 106 configuration references. Only the source commit changed in the generated snapshot. The public measurements remain [separate release assets](../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer).
+
+- Bun 1.4.5 verified the frozen install. Both import checks and both TypeScript projects passed. The external check validated 610 records from 182 sources without a regeneration comparison.
+- Bun 1.4.4 passed 224 unit tests with 3,118 assertions. The build regenerated the portable preview. All 87 Chromium tests passed with 1,696 assertions. Design lint returned one informational summary and no errors or warnings.
+- Five PostgreSQL tests passed with 24 assertions after migration and seeding in an isolated PostgreSQL 18.6 database. A separate restore checked the archive against the benchmark application and the catalog. The console seed contains no benchmark runs.
+
 ## December 21, 2026 · Platform-specific variants
 
 The console at catalog revision `fb1341e` still imports 21 B300 models, 72 concrete exports and 106 B300 references. The only snapshot change is the source revision. The catalog check resolves 32 MI355X weight pins independently. It rejects duplicate or ambiguous identities, broken reverse links, references on the wrong platform and unsupported B300 engine labels. Two historical Flash Next references are isolated by ID, repository and revision.
