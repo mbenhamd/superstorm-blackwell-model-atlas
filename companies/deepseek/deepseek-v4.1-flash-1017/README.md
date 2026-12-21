@@ -1,5 +1,9 @@
 # DeepSeek V4.1 Flash 1017
 
+[December 1214 checkpoint and comparison controls](../deepseek-v4.1-flash-1214/README.md)
+
+**December 20, 2026.** This page covers October. The [December MI355X comparison](../../../amd/inference/mi355x.md) uses the separate 1214 snapshot, with TP4 target-only controls and a vLLM DSpark K5 arm. Keep September, October, December and the AMD derivative distinct.
+
 **December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`, adding cross-engine NVLink/RDMA Engram pooling `#67539` for TP2+/TP4; note `#68685` Grace EGM applies to GB200/GB300 only, not x86 B300) and **SGLang v1.0.0** (`168f85b3a1`, highlighting GB300 PD and B300 long-prefix improvements) under mandatory KServe. Under live **Artificial Analysis Intelligence Index v5.0.2**, DeepSeek V4.1 Flash 1017 scores **32.404** (Max, v5.0.1 `32.590`), **28.745** (High, v5.0.1 `28.644`, v5.0 `28.544`), and **18.513** (non-reasoning). B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
 
 **November 20, 2026 (prior baseline).** The native head 08c8657f adds a chat template, the only path changed from serving pin 1bae0e10. The two revisions share weights, tokenizer files and config. A different default serialization can still change application behavior. Prior engine references were vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)

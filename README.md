@@ -2,6 +2,8 @@
 
 Technical reference for eighteen model families on one **8×NVIDIA B300** node: architecture, memory, precision, inference engines and optimization tradeoffs, with dated sources and explicit applicability limits.
 
+**MI355X · December 21, 2026.** [Browse all 32 checkpoint revisions](reports/mi355x-checkpoints.md) by publisher, weight format, context and engine reference. [Download the public benchmark database and recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21) for PostgreSQL, SQLite or CSV. The release preserves measured settings separately from the [KServe qualification guide](amd/inference/mi355x.md). The eighteen B300 families retain their own review dates.
+
 [Superstorm Académie](frontend-academie/README.md) is the illustrated French companion. Follow an image to a detection, a prompt to its next token, a Git revision to a KServe service, or a container image from IBM Cloud Container Registry to an OpenShift worker. Two further paths trace a request through vLLM, SGLang and NVIDIA Dynamo and an operation from model tensors to a GPU kernel. Each lesson and paper includes a step-by-step illustrated example.
 
 The **December 12, 2026** [Academy update](frontend-academie/README.md) includes all eighteen model families. The new diagrams trace attention windows in gpt-oss-120b, latent KV in Mistral Small 4 and the distinct block schedules of Nemotron 3 Super and Ultra. The [upstream record](evidence/upstreams.lock.json) tracks configuration comparisons and separates stable releases from development channels.
@@ -32,7 +34,7 @@ Choose the [workload and quality comparison](reports/optimization.md#nvfp4-compa
 
 | Area | Read |
 | --- | --- |
-| AMD MI355X | [ROCm model recipes, checkpoint identity and single-user coding controls](amd/inference/mi355x.md) |
+| AMD MI355X | [ROCm, 32 reviewed checkpoint revisions and 50 engine references for coding and shared serving](amd/inference/mi355x.md) |
 | Hardware | [B300 memory, topology and bandwidth](hardware/B300-8GPU.md) |
 | Architecture | [Follow the next token through seven pairs of models](reports/comparison.md#follow-one-more-token-through-two-models). Each linked report includes an annotated diagram and a worked example. |
 | Memory | [Weights, KV, recurrent state and workspaces](reports/memory-math.md) |

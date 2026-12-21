@@ -1,5 +1,7 @@
 # Mistral AI
 
+**December 21, 2026.** [NemoChonk expert storage and loader constraints](nemochonk/README.md) distinguish the two previews. The [MI355X comparison](../../amd/inference/mi355x.md) covers the NemoChonk Nano and Flash previews, their distinct trunks and packed MXFP4 experts, the proposed gfx950 backends and the independent Large 4 HIP restriction. Follow the source commits in the [lock](../../evidence/upstreams.lock.json) before building.
+
 ## [Mistral Medium 3.5](mistral-medium-3.5/README.md)
 Dense 128B; 88 language layers, GQA, Pixtral vision; static FP8 export. The [model report](mistral-medium-3.5/README.md) pins the corrected configuration and distinguishes publisher recipes from unmeasured B300 experiments.
 

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-21",
   "upstreams": [
     {
       "key": "vllm",
@@ -6634,7 +6634,7 @@
       }
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2. December 11, 2026 UTC expands the lockfile to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4 with their exporter and draft artifacts) and records the Red Hat Gemma 4 31B IT FP8-dynamic and Inkling 2 Mini artifacts plus identity rechecks of the Gemma FP8-block, Gemma NVFP4 and Red Hat Kimi K3.1 Pro DSpark pins. December 12 UTC adds the Academy channel and 18 native model metadata comparison. Older snapshots retain their dated scope.",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2. December 11, 2026 UTC expands the lockfile to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4 with their exporter and draft artifacts) and records the Red Hat Gemma 4 31B IT FP8-dynamic and Inkling 2 Mini artifacts plus identity rechecks of the Gemma FP8-block, Gemma NVFP4 and Red Hat Kimi K3.1 Pro DSpark pins. December 12 UTC adds the Academy channel and 18 native model metadata comparison. Older snapshots retain their dated scope. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21 UTC adds checkpoint tree comparisons and separate channel observations under mi355x_december_21. The previous observations retain their original dates.",
   "development_controller_metadata_observations": [
     {
       "id": "KEXP-DEVIMAGE",
@@ -9817,6 +9817,1400 @@
         "checked_at": "2026-12-12T13:02:46Z",
         "config_sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
         "readme_sha256": "8ac2780e2662ac579b68f2a228f566839f8b1608ac39ee6bde29f2580a08dcec"
+      }
+    }
+  },
+  "mi355x_december_review": {
+    "reviewed_on": "2026-12-20",
+    "scope": "Public artifact identities and configuration hypotheses for AMD Instinct MI355X. No deployment or measurement evidence.",
+    "engines": {
+      "vllm-project/vllm": {
+        "release_endpoint": "v0.35.0",
+        "published_at": "2026-12-08T11:07:57Z",
+        "release_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+        "default_branch_commit": "4ad0b8659f1b8583722b5b0ca9e1d2fc05e669af",
+        "default_branch_commit_date": "2026-12-19T23:16:37Z",
+        "source_ids": [
+          "MI355-D20-VL-REL",
+          "MI355-D20-VL-TAG",
+          "MI355-D20-VL-MAIN",
+          "MI355-D20-VL-LIST2"
+        ]
+      },
+      "sgl-project/sglang": {
+        "release_endpoint": "v1.0.0",
+        "published_at": "2026-12-04T22:25:32Z",
+        "release_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+        "default_branch_commit": "7426a5df5d8c196ae01bf743b7cdeb84cd044709",
+        "default_branch_commit_date": "2026-12-20T01:08:00Z",
+        "source_ids": [
+          "MI355-D20-SG-REL",
+          "MI355-D20-SG-TAG",
+          "MI355-D20-SG-MAIN",
+          "MI355-D20-SG-LIST2"
+        ]
+      },
+      "kserve/kserve": {
+        "release_endpoint": "v0.21.0",
+        "published_at": "2026-09-25T17:04:20Z",
+        "release_commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+        "default_branch_commit": "5bd8bd48ed19a13213d7078ba6dbf59fb189203c",
+        "default_branch_commit_date": "2026-12-18T17:52:35Z",
+        "source_ids": [
+          "MI355-D20-KS-REL",
+          "MI355-D20-KS-TAG",
+          "MI355-D20-KS-MAIN",
+          "MI355-D20-KS-LIST2"
+        ]
+      },
+      "ROCm/ATOM": {
+        "release_endpoint": "v0.1.12",
+        "published_at": "2026-12-14T06:42:03Z",
+        "release_commit": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+        "default_branch_commit": "09f0f52ccf2df4613d0f2b57f520c30ed9b04f08",
+        "default_branch_commit_date": "2026-12-18T14:35:39Z",
+        "source_ids": [
+          "MI355-D20-ATOM-REL",
+          "MI355-D20-ATOM-TAG",
+          "MI355-D20-ATOM-MAIN",
+          "MI355-D20-ATOM-LIST2"
+        ]
+      },
+      "ROCm/aiter": {
+        "release_endpoint": "v0.1.32",
+        "published_at": "2026-12-13T10:26:01Z",
+        "release_commit": "3ac62c8c470be1bb19582c351044d36311e043cf",
+        "default_branch_commit": "a889e06685e7ecb13cb1d57d416f6f2dd1d34652",
+        "default_branch_commit_date": "2026-12-19T11:38:28Z",
+        "source_ids": [
+          "MI355-D20-AITER-REL",
+          "MI355-D20-AITER-TAG",
+          "MI355-D20-AITER-MAIN",
+          "MI355-D20-AITER-LIST2"
+        ]
+      }
+    },
+    "changes": {
+      "sgl-project/sglang/pull/59396": {
+        "head": "b02066c6eed6a8b52e54ad7b7504bfe82a69dc5d",
+        "state": "open",
+        "merged": false,
+        "source_ids": [
+          "MI355-D20-SG59396"
+        ]
+      },
+      "sgl-project/sglang/pull/59290": {
+        "head": "fefdb1a4ff90191beb7ca1f2de8ea7bfa7321b48",
+        "state": "open",
+        "merged": false,
+        "source_ids": [
+          "MI355-D20-SG59290"
+        ]
+      },
+      "vllm-project/vllm/pull/75400": {
+        "head": "919c834a40ab60d3bdc01af405db95fe61b37b2d",
+        "state": "open",
+        "merged": false,
+        "source_ids": [
+          "MI355-D20-VL75400"
+        ]
+      },
+      "sgl-project/sglang/pull/55182": {
+        "head": "0fb274ffb3492ffb2ea3acd1ffe60aa79d0a35f8",
+        "state": "closed",
+        "merged": false,
+        "source_ids": [
+          "MI355-D20-SG55182"
+        ]
+      },
+      "SG-TAG-v1.0.1": {
+        "commit": "48602b700b00aab999a28a1925c8012bec4c604a",
+        "source_ids": [
+          "MI355-D20-SG-TAG-v1.0.1",
+          "MI355-D20-SG-101-ERGO",
+          "MI355-D20-SG-101-ML4",
+          "MI355-D20-SG-101-INK",
+          "MI355-D20-SG-101-QWEN4"
+        ],
+        "inspected_modules": [
+          "Ergo ROCm override",
+          "Mistral Large 4 HIP guard",
+          "Inkling model class",
+          "Qwen4 dispatch alias"
+        ]
+      },
+      "S-SNAP": {
+        "commit": "a01b39a4334fa4056d83922da6143483445165b7",
+        "source_ids": [
+          "MI355-D20-S-SNAP"
+        ]
+      },
+      "S-DSREV": {
+        "commit": "6be0d75ae060699396a6cab5f356ef499b90de5a",
+        "source_ids": [
+          "MI355-D20-S-DSREV"
+        ]
+      },
+      "V-ERGO-REF": {
+        "commit": "124544149d2b97548cbac09ded95dbe51da9255f",
+        "source_ids": [
+          "MI355-D20-V-ERGO-REF"
+        ]
+      },
+      "ATOM-DEC": {
+        "commit": "26e8b7186f5458de5821da3408f7ba63794def8f",
+        "source_ids": [
+          "MI355-D20-ATOM-DEC",
+          "MI355-D20-ATOM-DEC-REG",
+          "MI355-D20-ATOM-DEC-CONFIG",
+          "MI355-D20-ATOM-DEC-RUNTIME",
+          "MI355-D20-ATOM-DEC-CLI",
+          "MI355-D20-ATOM-DEC-ARG",
+          "MI355-D20-ATOM-DEC-API"
+        ]
+      }
+    },
+    "images": {
+      "v35": {
+        "tag": "vllm/vllm-openai-rocm:v0.35.0",
+        "tag_digest": "sha256:6735b43d690efc66934ccd55485913b68350de626b832b07cd27f53763256ea7",
+        "linux_amd64_digest": "sha256:f31ea27127652b73551196363a2f25b6622f4415b63a9f004e23da0063c1ee5c",
+        "source_id": "MI355-D20-EXT-V35"
+      },
+      "v-q4": {
+        "tag": "vllm/vllm-openai-rocm:qwen4",
+        "tag_digest": "sha256:f0b1907a237ba8c7b62e537297ed8944944cb94c97496500107182318c57ad5a",
+        "linux_amd64_digest": "sha256:f0b1907a237ba8c7b62e537297ed8944944cb94c97496500107182318c57ad5a",
+        "source_id": "MI355-D20-EXT-VQ"
+      },
+      "v-ergo": {
+        "tag": "vllm/vllm-openai-rocm:amazon-fmr-ergo-92248b2d",
+        "tag_digest": "sha256:34f36389e563d228eba6ac325eab1d61bb826b55cdd83f60f8e55cd407d0eb3d",
+        "linux_amd64_digest": "sha256:1f3ee78956b7aa8d92563eef2773732ea0a70971edad2743e6bb07de92d112f2",
+        "source_id": "MI355-D20-EXT-ERGO"
+      },
+      "s-q4": {
+        "tag": "lmsysorg/sglang-rocm:v1.0.0-rocm10-mi35x-20261213",
+        "tag_digest": "sha256:d55e4997c9e3ef596ead1cabec657363f840aa33a2ad60cf2bee1dbde5225e18",
+        "linux_amd64_digest": "sha256:086400639979768020529bc0ab74f59ad7b6d587dc8cc9753acfd804bcc4a6c3",
+        "source_id": "MI355-D20-EXT-SG"
+      },
+      "s-101": {
+        "tag": "lmsysorg/sglang-rocm:v1.0.1-rocm10-mi35x",
+        "tag_digest": "sha256:4e9eb683dd1ae06943b672474f01cdd34941a6b4ead0c9829ee38104d15775dd",
+        "linux_amd64_digest": "sha256:137b89f13a41667aa444721259a7a0a5dd273f200f39f9d719880dbbd02c9584",
+        "source_id": "MI355-D20-EXT-SGNEW"
+      },
+      "s-ds": {
+        "tag": "lmsysorg/sglang-rocm:v0.5.23-rocm10-mi35x-20261111",
+        "tag_digest": "sha256:190c60d49255f084121606f63728265c27dfd98acbfa3eb4996928c128b57a1c",
+        "linux_amd64_digest": "sha256:190c60d49255f084121606f63728265c27dfd98acbfa3eb4996928c128b57a1c",
+        "source_id": "MI355-D20-EXT-SGDS"
+      },
+      "s-st": {
+        "tag": "lmsysorg/sglang:v1.0.0-rocm10-mi35x",
+        "tag_digest": "sha256:d7a39c6a632637e2a058ee96125deda3bc2972596bb2639cc0d101f68f3b366e",
+        "linux_amd64_digest": "sha256:d7a39c6a632637e2a058ee96125deda3bc2972596bb2639cc0d101f68f3b366e",
+        "source_id": "MI355-D20-TAG-SGST-v1.0.0-rocm10-mi35x"
+      },
+      "atom-agentx": {
+        "tag": "rocm/atom-dev:nightly_202611101510",
+        "tag_digest": "sha256:160a4ec49379e7f1980a4e783254366b1d5c643b012abca57a21c0bcbbfe83a7",
+        "linux_amd64_digest": "sha256:160a4ec49379e7f1980a4e783254366b1d5c643b012abca57a21c0bcbbfe83a7",
+        "source_id": "MI355-D20-EXT-ATOM"
+      },
+      "v-nightly": {
+        "tag": "vllm/vllm-openai-rocm:nightly",
+        "tag_digest": "sha256:790e75b14185907f23a69575398c4f1e98acf5adecfaa0fe0978ac86c7fb7aa3",
+        "linux_amd64_digest": "sha256:bc55347237fca5aaf8a6f049c3d4335a04b49709e611c237e8dd023945963c10",
+        "source_id": "MI355-D20-EXT-VL"
+      },
+      "s-dated": {
+        "tag": "lmsysorg/sglang-rocm:v1.0.0-rocm10-mi35x-20261215",
+        "tag_digest": "sha256:3253337e29c11ca625fa673ee10dcb17644259b974747d2d9cc7b49f1179e8ef",
+        "linux_amd64_digest": "sha256:24eb96441281edbd8485dd8ca551f6c27cc4608ee06232275d3b1c88ae028b56",
+        "source_id": "MI355-D20-EXT-SGN"
+      },
+      "atom-dev": {
+        "tag": "rocm/atom-dev:latest",
+        "tag_digest": "sha256:1c9773d864988a2c7ac84e1062258508885d67fb2741a2921b09b5e5204d0016",
+        "linux_amd64_digest": "sha256:1c9773d864988a2c7ac84e1062258508885d67fb2741a2921b09b5e5204d0016",
+        "source_id": "MI355-D20-TAG-ATOM-latest"
+      },
+      "atom-december": {
+        "tag": "rocm/atom-dev:nightly_202612180811",
+        "tag_digest": "sha256:1c9773d864988a2c7ac84e1062258508885d67fb2741a2921b09b5e5204d0016",
+        "linux_amd64_digest": "sha256:1c9773d864988a2c7ac84e1062258508885d67fb2741a2921b09b5e5204d0016",
+        "source_id": "MI355-D20-ATOM-NIGHTLY"
+      }
+    },
+    "models": {
+      "ds-1214": {
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+        "observed_head": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+        "changed_files": [
+          "README.md"
+        ],
+        "safetensors_files": 48,
+        "safetensors_bytes": 510296712944,
+        "config_file": "config.json",
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "card_sha256": "9afb50d448fbd94d31d23001e567a54957e7f45e6056e8459766ef60ec5577fb",
+        "source_ids": [
+          "MI355-D20-DS-1214-TREE",
+          "MI355-D20-DS-1214-HEAD",
+          "MI355-D20-DS-1214-CFG",
+          "MI355-D20-DS-1214-CARD",
+          "MI355-D20-DS-1214-HEAD-CARD"
+        ]
+      },
+      "nemo-nano": {
+        "hf_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+        "observed_head": "8b1fcd46eae2d962c3ccdab0d1dc929990ac2a07",
+        "changed_files": [
+          "README.md"
+        ],
+        "safetensors_files": 4,
+        "safetensors_bytes": 63290582542,
+        "config_file": "params.json",
+        "config_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
+        "card_sha256": "e0154e6d46eaadeaeb678c11364ee9ca4e4741974ba978ea6de687a3ef592208",
+        "source_ids": [
+          "MI355-D20-NEMO-NANO-TREE",
+          "MI355-D20-NEMO-NANO-HEAD",
+          "MI355-D20-NEMO-NANO-CFG",
+          "MI355-D20-NEMO-NANO-CARD",
+          "MI355-D20-NEMO-NANO-HEAD-CARD"
+        ]
+      },
+      "nemo-flash": {
+        "hf_id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
+        "observed_head": "5941d164b2d55751022d52304750b9878eafac29",
+        "changed_files": [
+          "README.md"
+        ],
+        "safetensors_files": 13,
+        "safetensors_bytes": 258266030870,
+        "config_file": "params.json",
+        "config_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
+        "card_sha256": "cb44a49e3d4743c5cca3ad3e7a9f27804527608e18c3cba523b4605be25d69c3",
+        "source_ids": [
+          "MI355-D20-NEMO-FLASH-TREE",
+          "MI355-D20-NEMO-FLASH-HEAD",
+          "MI355-D20-NEMO-FLASH-CFG",
+          "MI355-D20-NEMO-FLASH-CARD",
+          "MI355-D20-NEMO-FLASH-HEAD-CARD"
+        ]
+      },
+      "glimmer-15": {
+        "hf_id": "meta-models/Muse-Glimmer-1.5-30B",
+        "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "observed_head": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "changed_files": [],
+        "safetensors_files": 12,
+        "safetensors_bytes": 59553432752,
+        "config_file": "config.json",
+        "config_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
+        "card_sha256": "3b95f2f4f54dddb7096d71d6218dcf711b7c1f815610d5baa50c3ec329ca42d6",
+        "source_ids": [
+          "MI355-D20-GLIMMER-15-TREE",
+          "MI355-D20-GLIMMER-15-HEAD",
+          "MI355-D20-GLIMMER-15-CFG",
+          "MI355-D20-GLIMMER-15-CARD"
+        ]
+      },
+      "ergo": {
+        "hf_id": "Amazon-FMR/Ergo",
+        "revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+        "observed_head": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+        "changed_files": [],
+        "safetensors_files": 65,
+        "safetensors_bytes": 626061868552,
+        "config_file": "config.json",
+        "config_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
+        "card_sha256": "0e247a6b066f34a3b5372bd020c21df321e1582943f6bc4e479ae3a403eb130d",
+        "source_ids": [
+          "MI355-D20-ERGO-TREE",
+          "MI355-D20-ERGO-HEAD",
+          "MI355-D20-ERGO-CFG",
+          "MI355-D20-ERGO-CARD"
+        ]
+      },
+      "q4-amd": {
+        "hf_id": "amd/Qwen4-35B-A3B-Quark-MXFP4",
+        "revision": "3a6923b99623cdad0d42ad68935a7fbc7d85cce5",
+        "observed_head": "3a6923b99623cdad0d42ad68935a7fbc7d85cce5",
+        "changed_files": [],
+        "safetensors_files": 33,
+        "safetensors_bytes": 66343513232,
+        "config_file": "config.json",
+        "config_sha256": "4854b584c25e9cad5e417a0660e1d4ba3734a8fb5febef7a33a89c6ff4e260dd",
+        "card_sha256": "69770add7e9e0b16257f266a298e9b4c37c1eb4e7f006713a9fb8aaffb76e1b3",
+        "source_ids": [
+          "MI355-D20-Q4-AMD-TREE",
+          "MI355-D20-Q4-AMD-HEAD",
+          "MI355-D20-Q4-AMD-CFG",
+          "MI355-D20-Q4-AMD-CARD"
+        ]
+      },
+      "q4-rh": {
+        "hf_id": "RedHatAI/Qwen4-35B-A3B-MXFP4xFP8",
+        "revision": "fa36a09fd02a09c152f7fc65798fccab83b9e4ac",
+        "observed_head": "fa36a09fd02a09c152f7fc65798fccab83b9e4ac",
+        "changed_files": [],
+        "safetensors_files": 4,
+        "safetensors_bytes": 63041723232,
+        "config_file": "config.json",
+        "config_sha256": "e85c625ec66ac064982d11df85bc9e7e28beeab44e42517f06c6fe154ffa02cc",
+        "card_sha256": "22e7f5bd735547b056240d9c54d6ee182a4718fea45826446d4408c9a02e5732",
+        "source_ids": [
+          "MI355-D20-Q4-RH-TREE",
+          "MI355-D20-Q4-RH-HEAD",
+          "MI355-D20-Q4-RH-CFG",
+          "MI355-D20-Q4-RH-CARD"
+        ]
+      },
+      "inkling-mx": {
+        "hf_id": "lightseekorg/Inkling-MXFP4",
+        "revision": "bc3fdef230dd1432e8ae769159c16d893d3020ed",
+        "observed_head": "bc3fdef230dd1432e8ae769159c16d893d3020ed",
+        "changed_files": [],
+        "safetensors_files": 110,
+        "safetensors_bytes": 566159494788,
+        "config_file": "config.json",
+        "config_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
+        "card_sha256": "d888b6e74638ef16ee560a266edff09e6046d3cb5f7d7df1073af44f3690b165",
+        "source_ids": [
+          "MI355-D20-INKLING-MX-TREE",
+          "MI355-D20-INKLING-MX-HEAD",
+          "MI355-D20-INKLING-MX-CFG",
+          "MI355-D20-INKLING-MX-CARD"
+        ]
+      },
+      "ml4-quark": {
+        "hf_id": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4",
+        "revision": "793c850b6b8104a5c65ae86a28fb8e7fb877b975",
+        "observed_head": "e38443c119ce7dbbd98c7d5a5857fc5f283a59c2",
+        "changed_files": [
+          ".gitattributes",
+          "EVALUATION.md",
+          "README.md",
+          "pass_at_1_by_benchmark.png"
+        ],
+        "safetensors_files": 54,
+        "safetensors_bytes": 577874517752,
+        "config_file": "params.json",
+        "config_sha256": "9695819b92298a644c9f59fe21f8b8e2a68ac7455e1593c7abe6a49ea21d140c",
+        "card_sha256": "dec6af3ffef3e5eca4c676aadfeb2169612108ab8fa7888a13f5d4b1000fa2f4",
+        "source_ids": [
+          "MI355-D20-ML4-QUARK-TREE",
+          "MI355-D20-ML4-QUARK-HEAD",
+          "MI355-D20-ML4-QUARK-CFG",
+          "MI355-D20-ML4-QUARK-CARD",
+          "MI355-D20-ML4-QUARK-HEAD-CARD"
+        ]
+      },
+      "ms4": {
+        "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+        "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "observed_head": "7ecb947bde3885a67436a956c76681660eb32456",
+        "changed_files": [],
+        "safetensors_files": 10,
+        "safetensors_bytes": 241850185032,
+        "config_file": "params.json",
+        "config_sha256": "d18e00ba8bd5722364cb629ea541c56b3b49ff0780f35a203b04c87291fbd535",
+        "card_sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+        "source_ids": [
+          "MI355-D20-MS4-TREE",
+          "MI355-D20-MS4-HEAD",
+          "MI355-D20-MS4-CFG",
+          "MI355-D20-MS4-CARD"
+        ]
+      },
+      "q4": {
+        "hf_id": "Qwen/Qwen4-35B-A3B-FP8",
+        "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+        "observed_head": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+        "changed_files": [],
+        "safetensors_files": 33,
+        "safetensors_bytes": 60165780266,
+        "config_file": "config.json",
+        "config_sha256": "fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f",
+        "card_sha256": "0d324de58a8376448b1c65e13dc3a8032e1e1a31b45180d284053f6fb99b7727",
+        "source_ids": [
+          "MI355-D20-Q4-TREE",
+          "MI355-D20-Q4-HEAD",
+          "MI355-D20-Q4-CFG",
+          "MI355-D20-Q4-CARD"
+        ]
+      },
+      "ds": {
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "observed_head": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "changed_files": [],
+        "safetensors_files": 48,
+        "safetensors_bytes": 510296708312,
+        "config_file": "config.json",
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "card_sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a",
+        "source_ids": [
+          "MI355-D20-DS-TREE",
+          "MI355-D20-DS-HEAD",
+          "MI355-D20-DS-CFG",
+          "MI355-D20-DS-CARD"
+        ]
+      },
+      "ds-0909": {
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "observed_head": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "changed_files": [],
+        "safetensors_files": 48,
+        "safetensors_bytes": 510296708312,
+        "config_file": "config.json",
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+        "card_sha256": "347c9db4e5506acb531cbc3b724407ab88e9af8781679152f0823d7bac16d251",
+        "source_ids": [
+          "MI355-D20-DS-0909-TREE",
+          "MI355-D20-DS-0909-HEAD",
+          "MI355-D20-DS-0909-CFG",
+          "MI355-D20-DS-0909-CARD"
+        ]
+      },
+      "ds-quark": {
+        "hf_id": "amd/DeepSeek-V4.1-Flash-Quark-MXFP4",
+        "revision": "49d59dac4847146bb83631950e3a30faf1fa4387",
+        "observed_head": "49d59dac4847146bb83631950e3a30faf1fa4387",
+        "changed_files": [],
+        "safetensors_files": 48,
+        "safetensors_bytes": 509582097952,
+        "config_file": "config.json",
+        "config_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7",
+        "card_sha256": "ca67140b09eaf5f9c4f168dd09cb81b1bfbb770fc034b25a684c00616e575546",
+        "source_ids": [
+          "MI355-D20-DS-QUARK-TREE",
+          "MI355-D20-DS-QUARK-HEAD",
+          "MI355-D20-DS-QUARK-CFG",
+          "MI355-D20-DS-QUARK-CARD"
+        ]
+      },
+      "q27-rh": {
+        "hf_id": "RedHatAI/Qwen3.8-27B-MXFP4",
+        "revision": "827157c687e48f7b7e69002465cad08a7ad6b7e9",
+        "observed_head": "827157c687e48f7b7e69002465cad08a7ad6b7e9",
+        "changed_files": [],
+        "safetensors_files": 2,
+        "safetensors_bytes": 19832841464,
+        "config_file": "config.json",
+        "config_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c",
+        "card_sha256": "0a7db21def54fcab85b1d33daaf9b9bb4dfa8066f9db35072b8ab00c2bde6fed",
+        "source_ids": [
+          "MI355-D20-Q27-RH-TREE",
+          "MI355-D20-Q27-RH-HEAD",
+          "MI355-D20-Q27-RH-CFG",
+          "MI355-D20-Q27-RH-CARD"
+        ]
+      },
+      "q27-amd": {
+        "hf_id": "amd/Qwen3.8-27B-Quark-AWQ-MXFP4",
+        "revision": "93245f7c00f1a8964b66a97c6e02e2fd09080be4",
+        "observed_head": "93245f7c00f1a8964b66a97c6e02e2fd09080be4",
+        "changed_files": [],
+        "safetensors_files": 1,
+        "safetensors_bytes": 19798196184,
+        "config_file": "config.json",
+        "config_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e",
+        "card_sha256": "acfbd8c9a14c5b69fee7cedc38c05c509b9db9b9e4dc52ea508929edb17ddaaa",
+        "source_ids": [
+          "MI355-D20-Q27-AMD-TREE",
+          "MI355-D20-Q27-AMD-HEAD",
+          "MI355-D20-Q27-AMD-CFG",
+          "MI355-D20-Q27-AMD-CARD"
+        ]
+      },
+      "q27": {
+        "hf_id": "Qwen/Qwen3.8-27B-FP8",
+        "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+        "observed_head": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+        "changed_files": [],
+        "safetensors_files": 66,
+        "safetensors_bytes": 30866866928,
+        "config_file": "config.json",
+        "config_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc",
+        "card_sha256": "a247d876f5398eed9ae898f32a984083552de57237b5e20714657e1675e26d2e",
+        "source_ids": [
+          "MI355-D20-Q27-TREE",
+          "MI355-D20-Q27-HEAD",
+          "MI355-D20-Q27-CFG",
+          "MI355-D20-Q27-CARD"
+        ]
+      },
+      "gem": {
+        "hf_id": "google/gemma-4-31B-it",
+        "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "observed_head": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "changed_files": [],
+        "safetensors_files": 2,
+        "safetensors_bytes": 62546338248,
+        "config_file": "config.json",
+        "config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "card_sha256": "e209f5c435b1e66055bd6d7c29185103ae8d2027a03a96b359335154f206b82b",
+        "source_ids": [
+          "MI355-D20-GEM-TREE",
+          "MI355-D20-GEM-HEAD",
+          "MI355-D20-GEM-CFG",
+          "MI355-D20-GEM-CARD"
+        ]
+      },
+      "gem-rh": {
+        "hf_id": "RedHatAI/gemma-4-31B-it-FP8-block",
+        "revision": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+        "observed_head": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+        "changed_files": [],
+        "safetensors_files": 2,
+        "safetensors_bytes": 33263238928,
+        "config_file": "config.json",
+        "config_sha256": "f83680dca1680f7dcc507bc801549a99f5b4346aa3fdf2a48b549b782a8ca999",
+        "card_sha256": "4c9e4e3440cd22cb702d5f638bb595ffe6437fbe4bd84cd7208390bb51c17c99",
+        "source_ids": [
+          "MI355-D20-GEM-RH-TREE",
+          "MI355-D20-GEM-RH-HEAD",
+          "MI355-D20-GEM-RH-CFG",
+          "MI355-D20-GEM-RH-CARD"
+        ]
+      },
+      "gem-dyn": {
+        "hf_id": "RedHatAI/gemma-4-31B-it-FP8-dynamic",
+        "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+        "observed_head": "260f2143947c491ee6c2885706df5564d80473b7",
+        "changed_files": [],
+        "safetensors_files": 2,
+        "safetensors_bytes": 33268122536,
+        "config_file": "config.json",
+        "config_sha256": "ffc8a810f1d2e11dfd90756582ca5dee820e4f535ddf4423ec6d2c03256fc321",
+        "card_sha256": "61792c089e54f8ff500567b0ce1a6bafb499546319ef3c3d176c4db091aee6c9",
+        "source_ids": [
+          "MI355-D20-GEM-DYN-TREE",
+          "MI355-D20-GEM-DYN-HEAD",
+          "MI355-D20-GEM-DYN-CFG",
+          "MI355-D20-GEM-DYN-CARD"
+        ]
+      },
+      "gem-red": {
+        "hf_id": "RedHatAI/gemma-4-31B-it",
+        "revision": "5c938b552ab24cfe30e4247108fcb407a781b9a6",
+        "observed_head": "5c938b552ab24cfe30e4247108fcb407a781b9a6",
+        "changed_files": [],
+        "safetensors_files": 2,
+        "safetensors_bytes": 62546338248,
+        "config_file": "config.json",
+        "config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "card_sha256": "b608cd4c8b4de4c1f069242e08f803846f84afbaef0cc627e38eda4ada7af870",
+        "source_ids": [
+          "MI355-D20-GEM-RED-TREE",
+          "MI355-D20-GEM-RED-HEAD",
+          "MI355-D20-GEM-RED-CFG",
+          "MI355-D20-GEM-RED-CARD"
+        ]
+      },
+      "flash-z": {
+        "hf_id": "zai-org/GLM-5.3-Flash",
+        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "observed_head": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "changed_files": [],
+        "safetensors_files": 62,
+        "safetensors_bytes": 328337455672,
+        "config_file": "config.json",
+        "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "card_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
+        "source_ids": [
+          "MI355-D20-FLASH-Z-TREE",
+          "MI355-D20-FLASH-Z-HEAD",
+          "MI355-D20-FLASH-Z-CFG",
+          "MI355-D20-FLASH-Z-CARD"
+        ]
+      },
+      "flash": {
+        "hf_id": "RedHatAI/GLM-5.3-Flash",
+        "revision": "bfdaec046373aa7ef8056fd44d9206da8fe5cd09",
+        "observed_head": "bfdaec046373aa7ef8056fd44d9206da8fe5cd09",
+        "changed_files": [],
+        "safetensors_files": 62,
+        "safetensors_bytes": 328337455672,
+        "config_file": "config.json",
+        "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "card_sha256": "7d6163aa9c0511235c53d058204eab322729bafefb409c2dea4ff70a7ffb9975",
+        "source_ids": [
+          "MI355-D20-FLASH-TREE",
+          "MI355-D20-FLASH-HEAD",
+          "MI355-D20-FLASH-CFG",
+          "MI355-D20-FLASH-CARD"
+        ]
+      },
+      "flash-amd": {
+        "hf_id": "amd/GLM-5.3-Flash-Quark-MXFP4",
+        "revision": "fc676278b68ba33f6b4724be286af9d7f6c814c2",
+        "observed_head": "b5688f25491202978c19c4d036eef579f61bbe07",
+        "changed_files": [
+          "README.md"
+        ],
+        "safetensors_files": 62,
+        "safetensors_bytes": 185077182400,
+        "config_file": "config.json",
+        "config_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
+        "card_sha256": "19cf6dbdaecf39730f63cfa96fb3d8cb95091757879ead45c06e89447263de9c",
+        "source_ids": [
+          "MI355-D20-FLASH-AMD-TREE",
+          "MI355-D20-FLASH-AMD-HEAD",
+          "MI355-D20-FLASH-AMD-CFG",
+          "MI355-D20-FLASH-AMD-CARD",
+          "MI355-D20-FLASH-AMD-HEAD-CARD"
+        ]
+      },
+      "glm-z": {
+        "hf_id": "zai-org/GLM-5.3",
+        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "observed_head": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "changed_files": [],
+        "safetensors_files": 141,
+        "safetensors_bytes": 755632050320,
+        "config_file": "config.json",
+        "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "card_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
+        "source_ids": [
+          "MI355-D20-GLM-Z-TREE",
+          "MI355-D20-GLM-Z-HEAD",
+          "MI355-D20-GLM-Z-CFG",
+          "MI355-D20-GLM-Z-CARD"
+        ]
+      },
+      "glm": {
+        "hf_id": "RedHatAI/GLM-5.3",
+        "revision": "221286e748713369a22e6ce847d7453bc68a12be",
+        "observed_head": "221286e748713369a22e6ce847d7453bc68a12be",
+        "changed_files": [],
+        "safetensors_files": 141,
+        "safetensors_bytes": 755632050320,
+        "config_file": "config.json",
+        "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "card_sha256": "aae553be847cdec1135d5f086f9ed98b2fcf4842c60594eee7c57718cb51eece",
+        "source_ids": [
+          "MI355-D20-GLM-TREE",
+          "MI355-D20-GLM-HEAD",
+          "MI355-D20-GLM-CFG",
+          "MI355-D20-GLM-CARD"
+        ]
+      },
+      "glm-rh": {
+        "hf_id": "RedHatAI/GLM-5.3-MXFP4",
+        "revision": "e99d41ff15d589966729a52556e53670e902a5d1",
+        "observed_head": "e99d41ff15d589966729a52556e53670e902a5d1",
+        "changed_files": [],
+        "safetensors_files": 141,
+        "safetensors_bytes": 403337136288,
+        "config_file": "config.json",
+        "config_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d",
+        "card_sha256": "4d5330a46b3834ff665f7d8af694ea255370a808b9c3e101b6ca6f3e79499d8f",
+        "source_ids": [
+          "MI355-D20-GLM-RH-TREE",
+          "MI355-D20-GLM-RH-HEAD",
+          "MI355-D20-GLM-RH-CFG",
+          "MI355-D20-GLM-RH-CARD"
+        ]
+      },
+      "glm-amd": {
+        "hf_id": "amd/GLM-5.3-Quark-MXFP4-AttnFP8",
+        "revision": "3710dfe1d0df5f6f001f2fa173db57ab7b8755aa",
+        "observed_head": "6d884236d374188085584333d8672ec534afdc27",
+        "changed_files": [
+          ".eval_results/deep-swe.yaml",
+          ".eval_results/hle.yaml",
+          ".eval_results/terminal-bench-2.1.yaml",
+          ".eval_results/terminal-bench-3.0.yaml"
+        ],
+        "safetensors_files": 141,
+        "safetensors_bytes": 409520061992,
+        "config_file": "config.json",
+        "config_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
+        "card_sha256": "0668f6d6da3583561e05bd5a220732b1cb84b96c26eed2aa954206471ff3d821",
+        "source_ids": [
+          "MI355-D20-GLM-AMD-TREE",
+          "MI355-D20-GLM-AMD-HEAD",
+          "MI355-D20-GLM-AMD-CFG",
+          "MI355-D20-GLM-AMD-CARD",
+          "MI355-D20-GLM-AMD-HEAD-CARD"
+        ]
+      },
+      "kimi": {
+        "hf_id": "moonshotai/Kimi-K3.1-Pro",
+        "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+        "observed_head": "c51ef0766d2cef8b78c972f97710245f9866c939",
+        "changed_files": [
+          "encoding_k3.py"
+        ],
+        "safetensors_files": 96,
+        "safetensors_bytes": 1561293160568,
+        "config_file": "config.json",
+        "config_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+        "card_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
+        "source_ids": [
+          "MI355-D20-KIMI-TREE",
+          "MI355-D20-KIMI-HEAD",
+          "MI355-D20-KIMI-CFG",
+          "MI355-D20-KIMI-CARD",
+          "MI355-D20-KIMI-HEAD-CARD"
+        ]
+      },
+      "mm35": {
+        "hf_id": "mistralai/Mistral-Medium-3.5-128B",
+        "revision": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "observed_head": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "changed_files": [],
+        "safetensors_files": 6,
+        "safetensors_bytes": 267212267176,
+        "config_file": "params.json",
+        "config_sha256": "a645d362851c5f60fe3d91309e8c0dcba79c781b29bdd812efe2ad864ec84e81",
+        "card_sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465",
+        "source_ids": [
+          "MI355-D20-MM35-TREE",
+          "MI355-D20-MM35-HEAD",
+          "MI355-D20-MM35-CFG",
+          "MI355-D20-MM35-CARD"
+        ]
+      },
+      "ml4": {
+        "hf_id": "mistralai/Mistral-Large-4-1T-A52B",
+        "revision": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "observed_head": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "changed_files": [],
+        "safetensors_files": 54,
+        "safetensors_bytes": 1060554587912,
+        "config_file": "params.json",
+        "config_sha256": "dc6617d800bacc9d3caa41570f885467f733a7cee25f8eef3a60e01c1ff98343",
+        "card_sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c",
+        "source_ids": [
+          "MI355-D20-ML4-TREE",
+          "MI355-D20-ML4-HEAD",
+          "MI355-D20-ML4-CFG",
+          "MI355-D20-ML4-CARD"
+        ]
+      },
+      "q4-nv": {
+        "hf_id": "nvidia/Qwen4-35B-A3B-NVFP4",
+        "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
+        "observed_head": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
+        "changed_files": [],
+        "safetensors_files": 4,
+        "safetensors_bytes": 46877949588,
+        "config_file": "config.json",
+        "config_sha256": "1066b73057d266cc59c722ba2c0372f79c9928e9a0b95d15c91bdf78e9ad4e79",
+        "card_sha256": "6567f9d072eb43e107e0bcd7eae5e9e960a1627886e688b47f19541e3f4af576",
+        "source_ids": [
+          "MI355-D20-Q4-NV-TREE",
+          "MI355-D20-Q4-NV-HEAD",
+          "MI355-D20-Q4-NV-CFG",
+          "MI355-D20-Q4-NV-CARD"
+        ]
+      }
+    },
+    "qwen4_loader": {
+      "checkpoint_keys": [
+        "q4",
+        "q4-amd",
+        "q4-rh"
+      ],
+      "python_sha256": {
+        "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+        "processing_qwen4.py": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8",
+        "qwen4_detector.py": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05",
+        "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18"
+      },
+      "source_ids": [
+        "MI355-D20-Q4-LOADER-ENCODING",
+        "MI355-D20-Q4-LOADER-PROCESSING",
+        "MI355-D20-Q4-LOADER-QWEN4",
+        "MI355-D20-Q4-LOADER-TOKENIZATION"
+      ],
+      "scope": "Python file equality only. The tokenizer configuration and quantized weights require independent checks."
+    }
+  },
+  "mi355x_december_21": {
+    "reviewed_on": "2026-12-21",
+    "scope": "Public model metadata, selected source paths and distribution channels. No installed version, deployability, quality or performance claim. The earlier review retains its original observations.",
+    "channels": {
+      "vllm-project/vllm": {
+        "latest_release": "v0.35.0",
+        "release_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+        "default_branch_commit": "9ecae9917cf9f15f2c465032afd4ff64ee70d55b",
+        "default_branch_commit_date": "2026-12-21T09:44:15Z",
+        "source_ids": [
+          "MI355-D20-VL-REL",
+          "MI355-D20-VL-MAIN",
+          "MI355-D20-VL-TAG"
+        ],
+        "development_image": {
+          "tag": "nightly",
+          "index_digest": "sha256:d11cf0e06e2136552711ac3895beba0f489ce3ff362ced83a055d33b40d73c5a",
+          "source_id": "MI355-D20-EXT-VL"
+        },
+        "development_wheel": {
+          "name": "vllm-0.36.0rc1.dev481+g5abeebdb5.rocm101-cp314-cp314-manylinux_2_34_x86_64.whl",
+          "source_id": "MI355-NIGHTLY-V"
+        }
+      },
+      "sgl-project/sglang": {
+        "latest_release": "v1.0.0",
+        "release_commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+        "default_branch_commit": "ce02f5d0b64dac5766847a537df5bef2680aeedf",
+        "default_branch_commit_date": "2026-12-21T08:53:03Z",
+        "source_ids": [
+          "MI355-D20-SG-REL",
+          "MI355-D20-SG-MAIN",
+          "MI355-D20-SG-TAG",
+          "MI355-D20-SG-TAG-v1.0.1",
+          "MI355-D20-EXT-SGNEW"
+        ],
+        "development_image": {
+          "tag": "v1.0.0-rocm10-mi35x-20261215",
+          "index_digest": "sha256:3253337e29c11ca625fa673ee10dcb17644259b974747d2d9cc7b49f1179e8ef",
+          "source_id": "MI355-D20-EXT-SGN"
+        },
+        "additional_tag": {
+          "tag": "v1.0.1",
+          "commit": "48602b700b00aab999a28a1925c8012bec4c604a",
+          "rocm_index_digest": "sha256:4e9eb683dd1ae06943b672474f01cdd34941a6b4ead0c9829ee38104d15775dd"
+        }
+      },
+      "kserve/kserve": {
+        "latest_release": "v0.21.0",
+        "release_commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+        "default_branch_commit": "5bd8bd48ed19a13213d7078ba6dbf59fb189203c",
+        "default_branch_commit_date": "2026-12-18T17:52:35Z",
+        "source_ids": [
+          "MI355-D20-KS-REL",
+          "MI355-D20-KS-MAIN",
+          "MI355-D20-KS-TAG"
+        ]
+      },
+      "ROCm/ATOM": {
+        "latest_release": "v0.1.12",
+        "release_commit": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+        "default_branch_commit": "7b880d08fabfe0bdb208ccc2877d48aad3698088",
+        "default_branch_commit_date": "2026-12-21T09:33:08Z",
+        "source_ids": [
+          "MI355-D20-ATOM-REL",
+          "MI355-D20-ATOM-MAIN",
+          "MI355-D20-ATOM-TAG"
+        ],
+        "development_image": {
+          "tag": "nightly_202612180811",
+          "index_digest": "sha256:1c9773d864988a2c7ac84e1062258508885d67fb2741a2921b09b5e5204d0016",
+          "source_id": "MI355-D20-ATOM-NIGHTLY"
+        }
+      },
+      "ROCm/aiter": {
+        "latest_release": "v0.1.33",
+        "release_commit": "04fea636d4b324b90309d156760992f7c2435a42",
+        "default_branch_commit": "5523189437867e1ff80cddfba7792046f58d6c59",
+        "default_branch_commit_date": "2026-12-21T09:30:03Z",
+        "source_ids": [
+          "MI355-D20-AITER-REL",
+          "MI355-D20-AITER-MAIN",
+          "MI355-D21-AITER-TAG"
+        ]
+      }
+    },
+    "source_checks": {
+      "SG59396": {
+        "state": "open",
+        "merged": false,
+        "head": "b02066c6eed6a8b52e54ad7b7504bfe82a69dc5d",
+        "merged_commit": null,
+        "source_ids": [
+          "MI355-D20-SG59396"
+        ]
+      },
+      "SG59290": {
+        "state": "open",
+        "merged": false,
+        "head": "fefdb1a4ff90191beb7ca1f2de8ea7bfa7321b48",
+        "merged_commit": null,
+        "source_ids": [
+          "MI355-D20-SG59290"
+        ]
+      },
+      "VL75400": {
+        "state": "open",
+        "merged": false,
+        "head": "919c834a40ab60d3bdc01af405db95fe61b37b2d",
+        "merged_commit": null,
+        "source_ids": [
+          "MI355-D20-VL75400"
+        ]
+      },
+      "SG55182": {
+        "state": "closed",
+        "merged": false,
+        "head": "0fb274ffb3492ffb2ea3acd1ffe60aa79d0a35f8",
+        "merged_commit": null,
+        "source_ids": [
+          "MI355-D20-SG55182"
+        ]
+      },
+      "SG58076": {
+        "state": "closed",
+        "merged": true,
+        "head": "e534ec2f2ba3784a51ae589c35b2eb81f60dbed2",
+        "merged_commit": "082b0cfaaeb5d321ecbe589900294ebcd2ba6b63",
+        "source_ids": [
+          "MI355-D21-SG58076"
+        ]
+      },
+      "registry": {
+        "observation": "vLLM v0.35.0 lists Qwen4Exp and MuseGlimmerForConditionalGeneration. The inspected default branch additionally maps Qwen4MoeForConditionalGeneration and ErgoForCausalLM. Registry presence alone does not validate an export or a backend.",
+        "source_ids": [
+          "D09-VLLM-V035-REG",
+          "MI355-D21-VL-HEAD-MODELS"
+        ]
+      },
+      "qsa": {
+        "observation": "The inspected SGLang v1.0.1 file selects three stages on gfx950. The merged change and inspected main file select one stage for HIP in both QSA prefill paths.",
+        "source_ids": [
+          "MI355-D21-SG-101-QSA",
+          "MI355-D21-SG-PINNED-QSA",
+          "MI355-D21-SG-HEAD-QSA"
+        ]
+      },
+      "sglang_rocm": {
+        "observation": "The inspected main tree retains the HIP KV-sharing guard for Large 4 and the gfx950 check for Ergo.",
+        "source_ids": [
+          "MI355-D21-SG-HEAD-HIP",
+          "MI355-D21-SG-HEAD-ERGO"
+        ]
+      },
+      "kserve": {
+        "observation": "Release listing distinguishes the v0.22.0-rc1 prerelease. No independently pinned nightly was identified from the reviewed workflow listing.",
+        "source_ids": [
+          "MI355-D21-KS-RELEASES",
+          "MI355-D21-KS-PUBLISH"
+        ]
+      },
+      "rocm_images": {
+        "observation": "The SGLang ROCm tag listing includes dated MI35x builds and a v1.0.1 MI35x build. Tag publication does not identify every included source change.",
+        "source_ids": [
+          "MI355-D21-SG-TAGS"
+        ]
+      }
+    },
+    "model_heads": {
+      "ds": {
+        "observed_head": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-DS-TREE",
+          "MI355-D20-DS-HEAD",
+          "MI355-D20-DS-CFG",
+          "MI355-D20-DS-CARD"
+        ]
+      },
+      "ds-0909": {
+        "observed_head": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-DS-0909-TREE",
+          "MI355-D20-DS-0909-HEAD",
+          "MI355-D20-DS-0909-CFG",
+          "MI355-D20-DS-0909-CARD"
+        ]
+      },
+      "ds-1214": {
+        "observed_head": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+        "changed_files": [
+          "README.md"
+        ],
+        "source_ids": [
+          "MI355-D20-DS-1214-TREE",
+          "MI355-D20-DS-1214-HEAD",
+          "MI355-D20-DS-1214-CFG",
+          "MI355-D20-DS-1214-CARD",
+          "MI355-D20-DS-1214-HEAD-CARD",
+          "MI355-D21-DS-1214-INDEX"
+        ],
+        "index_entries": 96085,
+        "referenced_shards": 48
+      },
+      "ds-quark": {
+        "observed_head": "49d59dac4847146bb83631950e3a30faf1fa4387",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-DS-QUARK-TREE",
+          "MI355-D20-DS-QUARK-HEAD",
+          "MI355-D20-DS-QUARK-CFG",
+          "MI355-D20-DS-QUARK-CARD"
+        ]
+      },
+      "ergo": {
+        "observed_head": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-ERGO-TREE",
+          "MI355-D20-ERGO-HEAD",
+          "MI355-D20-ERGO-CFG",
+          "MI355-D20-ERGO-CARD",
+          "MI355-D21-ERGO-INDEX"
+        ],
+        "index_entries": 1275,
+        "referenced_shards": 65
+      },
+      "flash": {
+        "observed_head": "bfdaec046373aa7ef8056fd44d9206da8fe5cd09",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-FLASH-TREE",
+          "MI355-D20-FLASH-HEAD",
+          "MI355-D20-FLASH-CFG",
+          "MI355-D20-FLASH-CARD"
+        ]
+      },
+      "flash-amd": {
+        "observed_head": "b5688f25491202978c19c4d036eef579f61bbe07",
+        "changed_files": [
+          "README.md"
+        ],
+        "source_ids": [
+          "MI355-D20-FLASH-AMD-TREE",
+          "MI355-D20-FLASH-AMD-HEAD",
+          "MI355-D20-FLASH-AMD-CFG",
+          "MI355-D20-FLASH-AMD-CARD",
+          "MI355-D20-FLASH-AMD-HEAD-CARD"
+        ]
+      },
+      "flash-z": {
+        "observed_head": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-FLASH-Z-TREE",
+          "MI355-D20-FLASH-Z-HEAD",
+          "MI355-D20-FLASH-Z-CFG",
+          "MI355-D20-FLASH-Z-CARD"
+        ]
+      },
+      "gem": {
+        "observed_head": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GEM-TREE",
+          "MI355-D20-GEM-HEAD",
+          "MI355-D20-GEM-CFG",
+          "MI355-D20-GEM-CARD"
+        ]
+      },
+      "gem-dyn": {
+        "observed_head": "260f2143947c491ee6c2885706df5564d80473b7",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GEM-DYN-TREE",
+          "MI355-D20-GEM-DYN-HEAD",
+          "MI355-D20-GEM-DYN-CFG",
+          "MI355-D20-GEM-DYN-CARD"
+        ]
+      },
+      "gem-red": {
+        "observed_head": "5c938b552ab24cfe30e4247108fcb407a781b9a6",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GEM-RED-TREE",
+          "MI355-D20-GEM-RED-HEAD",
+          "MI355-D20-GEM-RED-CFG",
+          "MI355-D20-GEM-RED-CARD"
+        ]
+      },
+      "gem-rh": {
+        "observed_head": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GEM-RH-TREE",
+          "MI355-D20-GEM-RH-HEAD",
+          "MI355-D20-GEM-RH-CFG",
+          "MI355-D20-GEM-RH-CARD"
+        ]
+      },
+      "glimmer-15": {
+        "observed_head": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GLIMMER-15-TREE",
+          "MI355-D20-GLIMMER-15-HEAD",
+          "MI355-D20-GLIMMER-15-CFG",
+          "MI355-D20-GLIMMER-15-CARD",
+          "MI355-D21-GLIMMER-15-INDEX"
+        ],
+        "index_entries": 1436,
+        "referenced_shards": 12
+      },
+      "glm": {
+        "observed_head": "221286e748713369a22e6ce847d7453bc68a12be",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GLM-TREE",
+          "MI355-D20-GLM-HEAD",
+          "MI355-D20-GLM-CFG",
+          "MI355-D20-GLM-CARD"
+        ]
+      },
+      "glm-amd": {
+        "observed_head": "6d884236d374188085584333d8672ec534afdc27",
+        "changed_files": [
+          ".eval_results/deep-swe.yaml",
+          ".eval_results/hle.yaml",
+          ".eval_results/terminal-bench-2.1.yaml",
+          ".eval_results/terminal-bench-3.0.yaml"
+        ],
+        "source_ids": [
+          "MI355-D20-GLM-AMD-TREE",
+          "MI355-D20-GLM-AMD-HEAD",
+          "MI355-D20-GLM-AMD-CFG",
+          "MI355-D20-GLM-AMD-CARD",
+          "MI355-D20-GLM-AMD-HEAD-CARD"
+        ]
+      },
+      "glm-rh": {
+        "observed_head": "e99d41ff15d589966729a52556e53670e902a5d1",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GLM-RH-TREE",
+          "MI355-D20-GLM-RH-HEAD",
+          "MI355-D20-GLM-RH-CFG",
+          "MI355-D20-GLM-RH-CARD"
+        ]
+      },
+      "glm-z": {
+        "observed_head": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-GLM-Z-TREE",
+          "MI355-D20-GLM-Z-HEAD",
+          "MI355-D20-GLM-Z-CFG",
+          "MI355-D20-GLM-Z-CARD"
+        ]
+      },
+      "inkling-mx": {
+        "observed_head": "bc3fdef230dd1432e8ae769159c16d893d3020ed",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-INKLING-MX-TREE",
+          "MI355-D20-INKLING-MX-HEAD",
+          "MI355-D20-INKLING-MX-CFG",
+          "MI355-D20-INKLING-MX-CARD",
+          "MI355-D21-INKLING-MX-INDEX"
+        ],
+        "index_entries": 4554,
+        "referenced_shards": 110
+      },
+      "kimi": {
+        "observed_head": "c51ef0766d2cef8b78c972f97710245f9866c939",
+        "changed_files": [
+          "encoding_k3.py"
+        ],
+        "source_ids": [
+          "MI355-D20-KIMI-TREE",
+          "MI355-D20-KIMI-HEAD",
+          "MI355-D20-KIMI-CFG",
+          "MI355-D20-KIMI-CARD",
+          "MI355-D20-KIMI-HEAD-CARD"
+        ]
+      },
+      "ml4": {
+        "observed_head": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-ML4-TREE",
+          "MI355-D20-ML4-HEAD",
+          "MI355-D20-ML4-CFG",
+          "MI355-D20-ML4-CARD"
+        ]
+      },
+      "ml4-quark": {
+        "observed_head": "e38443c119ce7dbbd98c7d5a5857fc5f283a59c2",
+        "changed_files": [
+          ".gitattributes",
+          "EVALUATION.md",
+          "README.md",
+          "pass_at_1_by_benchmark.png"
+        ],
+        "source_ids": [
+          "MI355-D20-ML4-QUARK-TREE",
+          "MI355-D20-ML4-QUARK-HEAD",
+          "MI355-D20-ML4-QUARK-CFG",
+          "MI355-D20-ML4-QUARK-CARD",
+          "MI355-D20-ML4-QUARK-HEAD-CARD"
+        ]
+      },
+      "mm35": {
+        "observed_head": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-MM35-TREE",
+          "MI355-D20-MM35-HEAD",
+          "MI355-D20-MM35-CFG",
+          "MI355-D20-MM35-CARD"
+        ]
+      },
+      "ms4": {
+        "observed_head": "7ecb947bde3885a67436a956c76681660eb32456",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-MS4-TREE",
+          "MI355-D20-MS4-HEAD",
+          "MI355-D20-MS4-CFG",
+          "MI355-D20-MS4-CARD"
+        ]
+      },
+      "nemo-flash": {
+        "observed_head": "5941d164b2d55751022d52304750b9878eafac29",
+        "changed_files": [
+          "README.md"
+        ],
+        "source_ids": [
+          "MI355-D20-NEMO-FLASH-TREE",
+          "MI355-D20-NEMO-FLASH-HEAD",
+          "MI355-D20-NEMO-FLASH-CFG",
+          "MI355-D20-NEMO-FLASH-CARD",
+          "MI355-D20-NEMO-FLASH-HEAD-CARD",
+          "MI355-D21-NEMO-FLASH-INDEX",
+          "MI355-D21-NEMO-FLASH-HEADER"
+        ],
+        "index_entries": 77432,
+        "referenced_shards": 13,
+        "sample": {
+          "tensor": "layers.12.experts.0.w1.weight",
+          "storage": "U8",
+          "shape": [
+            7168,
+            768
+          ],
+          "scale_tensor": "layers.12.experts.0.w1.weight_scale",
+          "scale_storage": "U8",
+          "scale_shape": [
+            7168,
+            48
+          ],
+          "logical_input_width": 1536,
+          "scope": "One routed expert projection. Two four-bit values per byte and one scale byte per 32 values are consistent with the MXFP4 declaration."
+        }
+      },
+      "nemo-nano": {
+        "observed_head": "001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+        "changed_files": [
+          "README.md"
+        ],
+        "source_ids": [
+          "MI355-D20-NEMO-NANO-TREE",
+          "MI355-D20-NEMO-NANO-HEAD",
+          "MI355-D20-NEMO-NANO-CFG",
+          "MI355-D20-NEMO-NANO-CARD",
+          "MI355-D21-NEMO-NANO-HEAD-CARD",
+          "MI355-D21-NEMO-NANO-INDEX",
+          "MI355-D21-NEMO-NANO-HEADER"
+        ],
+        "index_entries": 60861,
+        "referenced_shards": 4,
+        "sample": {
+          "tensor": "layers.12.experts.0.w1.weight",
+          "storage": "U8",
+          "shape": [
+            4096,
+            384
+          ],
+          "scale_tensor": "layers.12.experts.0.w1.weight_scale",
+          "scale_storage": "U8",
+          "scale_shape": [
+            4096,
+            24
+          ],
+          "logical_input_width": 768,
+          "scope": "One routed expert projection. Two four-bit values per byte and one scale byte per 32 values are consistent with the MXFP4 declaration."
+        }
+      },
+      "q27": {
+        "observed_head": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-Q27-TREE",
+          "MI355-D20-Q27-HEAD",
+          "MI355-D20-Q27-CFG",
+          "MI355-D20-Q27-CARD"
+        ]
+      },
+      "q27-amd": {
+        "observed_head": "93245f7c00f1a8964b66a97c6e02e2fd09080be4",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-Q27-AMD-TREE",
+          "MI355-D20-Q27-AMD-HEAD",
+          "MI355-D20-Q27-AMD-CFG",
+          "MI355-D20-Q27-AMD-CARD"
+        ]
+      },
+      "q27-rh": {
+        "observed_head": "827157c687e48f7b7e69002465cad08a7ad6b7e9",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-Q27-RH-TREE",
+          "MI355-D20-Q27-RH-HEAD",
+          "MI355-D20-Q27-RH-CFG",
+          "MI355-D20-Q27-RH-CARD"
+        ]
+      },
+      "q4": {
+        "observed_head": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-Q4-TREE",
+          "MI355-D20-Q4-HEAD",
+          "MI355-D20-Q4-CFG",
+          "MI355-D20-Q4-CARD"
+        ]
+      },
+      "q4-amd": {
+        "observed_head": "3a6923b99623cdad0d42ad68935a7fbc7d85cce5",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-Q4-AMD-TREE",
+          "MI355-D20-Q4-AMD-HEAD",
+          "MI355-D20-Q4-AMD-CFG",
+          "MI355-D20-Q4-AMD-CARD",
+          "MI355-D21-Q4-AMD-INDEX"
+        ],
+        "index_entries": 63592,
+        "referenced_shards": 33
+      },
+      "q4-nv": {
+        "observed_head": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-Q4-NV-TREE",
+          "MI355-D20-Q4-NV-HEAD",
+          "MI355-D20-Q4-NV-CFG",
+          "MI355-D20-Q4-NV-CARD"
+        ]
+      },
+      "q4-rh": {
+        "observed_head": "fa36a09fd02a09c152f7fc65798fccab83b9e4ac",
+        "changed_files": [],
+        "source_ids": [
+          "MI355-D20-Q4-RH-TREE",
+          "MI355-D20-Q4-RH-HEAD",
+          "MI355-D20-Q4-RH-CFG",
+          "MI355-D20-Q4-RH-CARD",
+          "MI355-D21-Q4-RH-INDEX"
+        ],
+        "index_entries": 64682,
+        "referenced_shards": 4
       }
     }
   }

@@ -33,7 +33,9 @@ The **October 26 refresh** covers latest stable identities, all 23 concrete cata
 
 The October 18 [vLLM v0.32 review](reports/vllm-v032-upgrade.md) compares selected source paths with v0.31 and proposes experiments. The v0.32 registry index/platform digests are recorded; image contents, runtime behavior and installed KServe integration remain unqualified. Older configuration arrays retain their reviewed releases; none was automatically promoted by the new release.
 
-The [MI355X recipe assessment](amd/inference/mi355x.md) checks public model trees, image metadata and platform-specific recipes. All AMD catalog points are unmeasured candidates. KServe admission, the installed ROCm driver and kernel selection require runtime evidence.
+The [December 21 checkpoint index](reports/mi355x-checkpoints.md) separates historical model aliases, exact revisions and engineering controls. The public results release records specific engine runs. It cannot certify a candidate with a different image, arguments or deployment path.
+
+The [MI355X recipe assessment](amd/inference/mi355x.md) checks public model trees, image metadata and platform-specific recipes. The public atlas contains 44 untested MI355X compatibility probes and six blocked references. Five of the latter have a source commit and no image. A separate native ATOM control is restricted to laboratory qualification. The inventory includes distinct 1214 and 1017 snapshots and does not infer a production ranking or code quality from published throughput. KServe admission, the installed ROCm driver and kernel selection require runtime evidence.
 
 ## Evidence boundaries
 

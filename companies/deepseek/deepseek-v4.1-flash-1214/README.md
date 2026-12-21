@@ -1,0 +1,9 @@
+# DeepSeek V4.1 Flash 1214 on MI355X
+
+The [December checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/8108c1f477ea07125394e8be834696f6f9b13cfe/config.json) declares 40 layers, 384 routed experts with six selected per token, a shared expert, a 128-token local window, compressed-history settings and a DSpark block size of five. Its quantization configuration names FP8, 32 × 32 blocks, UE8M0 scales and FP4 experts. Preserve those fields together. A global dtype or the word “FP8” omits the expert format.
+
+The [October checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json) and the [September checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json) have separate revisions. The [AMD Quark derivative](https://huggingface.co/amd/DeepSeek-V4.1-Flash-Quark-MXFP4/blob/49d59dac4847146bb83631950e3a30faf1fa4387/README.md) belongs to the earlier lineage. Keep draft settings, Engram placement, index precision and tokenizer fixed before attributing a difference to the December revision.
+
+The serialized 1214 safetensors total approximately 475.3 GiB. Dividing by four gives 118.8 GiB per rank under perfect sharding. Replication, CPU placement, loaded subsets and KV allocation can change the actual footprint. For a KServe qualification, start with TP4 target-only and verify loader compatibility, deterministic text and tool completion. Then test natural DSpark acceptance at the same width. Measure queueing, time to first token and output per active user for each workload. An older image must pass the same checks before its throughput is comparable.
+
+[Checkpoint index](../../../reports/mi355x-checkpoints.md) · [KServe controls](../../../amd/inference/mi355x.md)

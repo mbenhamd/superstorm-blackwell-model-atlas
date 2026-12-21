@@ -1,5 +1,9 @@
 # Qwen4 35B A3B
 
+[December 21 dispatch, precision and SGLang HIP checks](../../../reports/mi355x-checkpoints.md#engine-and-runtime-checks)
+
+**December 20, 2026.** The [MI355X comparison](../../../amd/inference/mi355x.md) crosses two engines with two independent 4-bit checkpoints at TP1. Match the exact AMD Quark or Red Hat compressed-tensors revision before attributing an effect to the runtime. NVIDIA NVFP4 requires its own loader and kernel evidence.
+
 **December 9, 2026 review.** Alibaba Qwen released `Qwen/Qwen4-35B-A3B` and `Qwen/Qwen4-35B-A3B-FP8` on December 4, 2026 under Apache-2.0 (with an MTP-head speed update on December 7 leaving main weights unchanged). The architecture brings Qwen3.8 Flash Next's hybrid **3:1 Gated DeltaNet (GDN) + Qwen Sparse Attention (QSA)** + **PLE N-gram embedding** design down to a **single-GPU TP1** footprint (`~39.7 GB` GPU-resident + `~20.5 GB` host-RAM PLE in FP8) while adding **native 1,048,576 context** and a **QAT-trained native NVFP4 KV cache** (~3.56× smaller than BF16 KV). Crucially, `Qwen4MoeForConditionalGeneration` is **absent from both stable vLLM v0.35.0 and stable SGLang v1.0.0** as of December 9: vLLM support is merged on **`main`** (PR `#71659`, commit `937ab3837e`, and `vllm/vllm-openai:qwen4`), while SGLang support remains in **open PR `#55182`** (head `0603a611f8`, updated `2026-12-09T15:56Z`) and `lmsysorg/sglang:qwen4`. All deployment recommendations require KServe. [Serving decisions](serving.md).
 
 **As of 2026-12-09.** Publisher language-model accounting: `35B` main (`3B` activated) + `20B` n-gram embedding + `2B` MTP (`858.6M` / `0.86B` unique serialized `mtp.*` parameters; publisher's rounded `2B` reflects shared `embed_tokens` + `lm_head`; `56,823,261,843` total safetensors parameters); 40 layers = `10 × (3 GDN + 1 QSA)`; 256 routed experts (top-8) + 1 shared; 4-branch gated residual (`hc_count=4`, `hc_lowrank=256`); 27-layer ViT (image + long video).

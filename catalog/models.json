@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-21",
   "models": [
     {
       "key": "kimi-k3",
@@ -10965,5 +10965,952 @@
       }
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately). December 11, 2026 UTC expands the catalog to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4, each reviewed against vLLM v0.35.0 and SGLang v1.0.0 by source inspection only), adds the Gemma 4 31B IT fp8-dynamic and Inkling 2 Mini redhat variants, records Artificial Analysis v5.0.2 summaries for the four new families, refreshes the Qwen4 35B A3B AA summary with three new v5.0.2 variants, and records identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 variants and the Red Hat Kimi K3.1 Pro DSpark draft."
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately). December 11, 2026 UTC expands the catalog to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4, each reviewed against vLLM v0.35.0 and SGLang v1.0.0 by source inspection only), adds the Gemma 4 31B IT fp8-dynamic and Inkling 2 Mini redhat variants, records Artificial Analysis v5.0.2 summaries for the four new families, refreshes the Qwen4 35B A3B AA summary with three new v5.0.2 variants, and records identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 variants and the Red Hat Kimi K3.1 Pro DSpark draft. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates.",
+  "mi355x_checkpoints": {
+    "reviewed_on": "2026-12-21",
+    "scope": "Pinned exports independent of the B300 family count. Fields describe the language stack when present. A null value means no projection. Storage format does not determine execution precision. The precision notes summarize configuration and card declarations, with selected tensor-header checks recorded in the lock. The outer architecture controls dispatch. A missing architecture or type means the corresponding configuration field was absent. A configuration ID refers only to the same repository and revision.",
+    "records": [
+      {
+        "key": "ds",
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "architectures": [
+          "DeepseekV41ForCausalLM"
+        ],
+        "model_type": "deepseek_v41_text",
+        "hidden_size": 5120,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 in 32 × 32 blocks with UE8M0 scales and FP4 experts. October revision.",
+        "source_ids": [
+          "MI355-D20-DS-TREE",
+          "MI355-D20-DS-HEAD",
+          "MI355-D20-DS-CFG",
+          "MI355-D20-DS-CARD"
+        ],
+        "configuration_ids": [
+          "deepseek-v4.1-flash-1017.native.vllm.mi355x.tp8",
+          "deepseek-v4.1-flash-1017.native.sglang.mi355x.tp8"
+        ],
+        "assessment": "Historical October comparison. Use the independent 1214 snapshot for new work.",
+        "config_file": "config.json",
+        "safetensors_files": 48,
+        "safetensors_bytes": 510296708312,
+        "outer_model_type": "deepseek_v41",
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+      },
+      {
+        "key": "ds-0909",
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "architectures": [
+          "DeepseekV41ForCausalLM"
+        ],
+        "model_type": "deepseek_v41_text",
+        "hidden_size": 5120,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 in 32 × 32 blocks with UE8M0 scales and FP4 experts. September revision.",
+        "source_ids": [
+          "MI355-D20-DS-0909-TREE",
+          "MI355-D20-DS-0909-HEAD",
+          "MI355-D20-DS-0909-CFG",
+          "MI355-D20-DS-0909-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "Original September checkpoint. Preserve for historical comparisons only.",
+        "config_file": "config.json",
+        "safetensors_files": 48,
+        "safetensors_bytes": 510296708312,
+        "outer_model_type": "deepseek_v41",
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+      },
+      {
+        "key": "ds-1214",
+        "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+        "architectures": [
+          "DeepseekV41ForCausalLM"
+        ],
+        "model_type": "deepseek_v41_text",
+        "hidden_size": 5120,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8, 32 × 32 blocks, UE8M0 scales and FP4 experts",
+        "source_ids": [
+          "MI355-D20-DS-1214-TREE",
+          "MI355-D20-DS-1214-HEAD",
+          "MI355-D20-DS-1214-CFG",
+          "MI355-D20-DS-1214-CARD",
+          "MI355-D20-DS-1214-HEAD-CARD",
+          "MI355-D21-DS-1214-INDEX"
+        ],
+        "configuration_ids": [
+          "deepseek-v4.1-flash-1214.native.vllm.mi355x.tp4.target",
+          "deepseek-v4.1-flash-1214.native.vllm.mi355x.tp4.dspark5",
+          "deepseek-v4.1-flash-1214.native.sglang.mi355x.tp4.target"
+        ],
+        "assessment": "Keep the draft, indexer precision and Engram placement fixed across TP comparisons.",
+        "config_file": "config.json",
+        "safetensors_files": 48,
+        "safetensors_bytes": 510296712944,
+        "outer_model_type": "deepseek_v41",
+        "config_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+      },
+      {
+        "key": "ds-quark",
+        "hf_id": "amd/DeepSeek-V4.1-Flash-Quark-MXFP4",
+        "revision": "49d59dac4847146bb83631950e3a30faf1fa4387",
+        "architectures": [
+          "DeepseekV41ForCausalLM"
+        ],
+        "model_type": "deepseek_v41_text",
+        "hidden_size": 5120,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "quark",
+        "precision_note": "Quark MXFP4 routed and shared experts. Derived from the September checkpoint.",
+        "source_ids": [
+          "MI355-D20-DS-QUARK-TREE",
+          "MI355-D20-DS-QUARK-HEAD",
+          "MI355-D20-DS-QUARK-CFG",
+          "MI355-D20-DS-QUARK-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "The AMD derivative uses the earlier Flash lineage. It cannot represent 1214.",
+        "config_file": "config.json",
+        "safetensors_files": 48,
+        "safetensors_bytes": 509582097952,
+        "outer_model_type": "deepseek_v41",
+        "config_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7"
+      },
+      {
+        "key": "ergo",
+        "hf_id": "Amazon-FMR/Ergo",
+        "revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+        "architectures": [
+          "ErgoForCausalLM"
+        ],
+        "model_type": "ergo",
+        "hidden_size": 8192,
+        "layers": 64,
+        "declared_context": 1048576,
+        "quantization_method": "mxfp4",
+        "precision_note": "Static MXFP4 checkpoint. BF16 compute on the SGLang ROCm path",
+        "source_ids": [
+          "MI355-D20-ERGO-TREE",
+          "MI355-D20-ERGO-HEAD",
+          "MI355-D20-ERGO-CFG",
+          "MI355-D20-ERGO-CARD",
+          "MI355-D21-ERGO-INDEX"
+        ],
+        "configuration_ids": [
+          "ergo.mxfp4.sglang.mi355x.tp4",
+          "ergo.mxfp4.vllm.mi355x.tp4"
+        ],
+        "assessment": "Validate the gfx950 expert path and independent attention backend before increasing EP.",
+        "config_file": "config.json",
+        "safetensors_files": 65,
+        "safetensors_bytes": 626061868552,
+        "outer_model_type": "ergo",
+        "config_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5"
+      },
+      {
+        "key": "flash",
+        "hf_id": "RedHatAI/GLM-5.3-Flash",
+        "revision": "bfdaec046373aa7ef8056fd44d9206da8fe5cd09",
+        "architectures": [
+          "Glm5NextForConditionalGeneration"
+        ],
+        "model_type": "glm5_next_text",
+        "hidden_size": 4096,
+        "layers": 45,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 E4M3 with explicit exclusions in the Red Hat configuration.",
+        "source_ids": [
+          "MI355-D20-FLASH-TREE",
+          "MI355-D20-FLASH-HEAD",
+          "MI355-D20-FLASH-CFG",
+          "MI355-D20-FLASH-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "Separate Red Hat identity. Git blobs at the two inspected pins match the Z.ai counterpart except README.md and .eval_results/agents-last-exam.yaml. Preserve the exact revision and verify serialization.",
+        "config_file": "config.json",
+        "safetensors_files": 62,
+        "safetensors_bytes": 328337455672,
+        "outer_model_type": "glm5_next",
+        "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f"
+      },
+      {
+        "key": "flash-amd",
+        "hf_id": "amd/GLM-5.3-Flash-Quark-MXFP4",
+        "revision": "fc676278b68ba33f6b4724be286af9d7f6c814c2",
+        "architectures": [
+          "Glm5NextForConditionalGeneration"
+        ],
+        "model_type": "glm5_next_text",
+        "hidden_size": 4096,
+        "layers": 45,
+        "declared_context": 1048576,
+        "quantization_method": "quark",
+        "precision_note": "Quark MXFP4 MoE including shared experts. Dynamic MXFP4 activations in the MoE.",
+        "source_ids": [
+          "MI355-D20-FLASH-AMD-TREE",
+          "MI355-D20-FLASH-AMD-HEAD",
+          "MI355-D20-FLASH-AMD-CFG",
+          "MI355-D20-FLASH-AMD-CARD",
+          "MI355-D20-FLASH-AMD-HEAD-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "Requires the precise Quark loader and a separate expert-kernel check.",
+        "config_file": "config.json",
+        "safetensors_files": 62,
+        "safetensors_bytes": 185077182400,
+        "outer_model_type": "glm5_next",
+        "config_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f"
+      },
+      {
+        "key": "flash-z",
+        "hf_id": "zai-org/GLM-5.3-Flash",
+        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+        "architectures": [
+          "Glm5NextForConditionalGeneration"
+        ],
+        "model_type": "glm5_next_text",
+        "hidden_size": 4096,
+        "layers": 45,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 E4M3 with excluded projections and state parameters.",
+        "source_ids": [
+          "MI355-D20-FLASH-Z-TREE",
+          "MI355-D20-FLASH-Z-HEAD",
+          "MI355-D20-FLASH-Z-CFG",
+          "MI355-D20-FLASH-Z-CARD"
+        ],
+        "configuration_ids": [
+          "glm-5.3-flash.fp8.vllm.mi355x.tp4",
+          "glm-5.3-flash.fp8.sglang.mi355x.tp4"
+        ],
+        "assessment": "Validate the hybrid recurrent state and draft rollback at each width.",
+        "config_file": "config.json",
+        "safetensors_files": 62,
+        "safetensors_bytes": 328337455672,
+        "outer_model_type": "glm5_next",
+        "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f"
+      },
+      {
+        "key": "gem",
+        "hf_id": "google/gemma-4-31B-it",
+        "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+        "architectures": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "model_type": "gemma4_text",
+        "hidden_size": 5376,
+        "layers": 60,
+        "declared_context": 262144,
+        "quantization_method": null,
+        "precision_note": "BF16 reference with no declared quantization method.",
+        "source_ids": [
+          "MI355-D20-GEM-TREE",
+          "MI355-D20-GEM-HEAD",
+          "MI355-D20-GEM-CFG",
+          "MI355-D20-GEM-CARD"
+        ],
+        "configuration_ids": [
+          "gemma-4-31b-it.bf16.vllm.mi355x.tp1",
+          "gemma-4-31b-it.bf16.sglang.mi355x.tp1"
+        ],
+        "assessment": "Use the original tokenizer and template as the control for derivative comparisons.",
+        "config_file": "config.json",
+        "safetensors_files": 2,
+        "safetensors_bytes": 62546338248,
+        "outer_model_type": "gemma4",
+        "config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1"
+      },
+      {
+        "key": "gem-dyn",
+        "hf_id": "RedHatAI/gemma-4-31B-it-FP8-dynamic",
+        "revision": "260f2143947c491ee6c2885706df5564d80473b7",
+        "architectures": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "model_type": "gemma4_text",
+        "hidden_size": 5376,
+        "layers": 60,
+        "declared_context": 262144,
+        "quantization_method": "compressed-tensors",
+        "precision_note": "Compressed tensors FP8 dynamic scheme. Compare scale granularity with the block export.",
+        "source_ids": [
+          "MI355-D20-GEM-DYN-TREE",
+          "MI355-D20-GEM-DYN-HEAD",
+          "MI355-D20-GEM-DYN-CFG",
+          "MI355-D20-GEM-DYN-CARD"
+        ],
+        "configuration_ids": [
+          "gemma-4-31b-it.fp8-dynamic.vllm.mi355x.tp1"
+        ],
+        "assessment": "Keep the template identical to the block variant before timing.",
+        "config_file": "config.json",
+        "safetensors_files": 2,
+        "safetensors_bytes": 33268122536,
+        "outer_model_type": "gemma4",
+        "config_sha256": "ffc8a810f1d2e11dfd90756582ca5dee820e4f535ddf4423ec6d2c03256fc321"
+      },
+      {
+        "key": "gem-red",
+        "hf_id": "RedHatAI/gemma-4-31B-it",
+        "revision": "5c938b552ab24cfe30e4247108fcb407a781b9a6",
+        "architectures": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "model_type": "gemma4_text",
+        "hidden_size": 5376,
+        "layers": 60,
+        "declared_context": 262144,
+        "quantization_method": null,
+        "precision_note": "BF16 redistribution. Check the separate chat template and tokenizer configuration.",
+        "source_ids": [
+          "MI355-D20-GEM-RED-TREE",
+          "MI355-D20-GEM-RED-HEAD",
+          "MI355-D20-GEM-RED-CFG",
+          "MI355-D20-GEM-RED-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "Full-precision reference. Do not equate its packaging with either FP8 export.",
+        "config_file": "config.json",
+        "safetensors_files": 2,
+        "safetensors_bytes": 62546338248,
+        "outer_model_type": "gemma4",
+        "config_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1"
+      },
+      {
+        "key": "gem-rh",
+        "hf_id": "RedHatAI/gemma-4-31B-it-FP8-block",
+        "revision": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+        "architectures": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "model_type": "gemma4_text",
+        "hidden_size": 5376,
+        "layers": 60,
+        "declared_context": 262144,
+        "quantization_method": "compressed-tensors",
+        "precision_note": "Compressed tensors FP8 block scheme. Check the exact scale shapes before loading.",
+        "source_ids": [
+          "MI355-D20-GEM-RH-TREE",
+          "MI355-D20-GEM-RH-HEAD",
+          "MI355-D20-GEM-RH-CFG",
+          "MI355-D20-GEM-RH-CARD"
+        ],
+        "configuration_ids": [
+          "gemma-4-31b-it.fp8-block.vllm.mi355x.tp1"
+        ],
+        "assessment": "Validate tool completion at long context before timing.",
+        "config_file": "config.json",
+        "safetensors_files": 2,
+        "safetensors_bytes": 33263238928,
+        "outer_model_type": "gemma4",
+        "config_sha256": "f83680dca1680f7dcc507bc801549a99f5b4346aa3fdf2a48b549b782a8ca999"
+      },
+      {
+        "key": "glimmer-15",
+        "hf_id": "meta-models/Muse-Glimmer-1.5-30B",
+        "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "architectures": [
+          "MuseGlimmerForConditionalGeneration"
+        ],
+        "model_type": "muse_glimmer_text",
+        "hidden_size": 6656,
+        "layers": 52,
+        "declared_context": 1048576,
+        "quantization_method": null,
+        "precision_note": "BF16 reference, no quantization method declared",
+        "source_ids": [
+          "MI355-D20-GLIMMER-15-TREE",
+          "MI355-D20-GLIMMER-15-HEAD",
+          "MI355-D20-GLIMMER-15-CFG",
+          "MI355-D20-GLIMMER-15-CARD",
+          "MI355-D21-GLIMMER-15-INDEX"
+        ],
+        "configuration_ids": [
+          "muse-glimmer-1.5-30b.bf16.vllm.mi355x.tp1",
+          "muse-glimmer-1.5-30b.bf16.sglang.mi355x.tp1",
+          "muse-glimmer-1.5-30b.bf16.vllm.mi355x.tp2",
+          "muse-glimmer-1.5-30b.bf16.sglang.mi355x.tp2",
+          "muse-glimmer-1.5-30b.bf16.vllm.mi355x.tp4",
+          "muse-glimmer-1.5-30b.bf16.sglang.mi355x.tp4"
+        ],
+        "assessment": "Use the 1.5 tokenizer and template. Compare TP1 replicas with TP2 and TP4 under the same request mix.",
+        "config_file": "config.json",
+        "safetensors_files": 12,
+        "safetensors_bytes": 59553432752,
+        "outer_model_type": "muse_glimmer",
+        "config_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e"
+      },
+      {
+        "key": "glm",
+        "hf_id": "RedHatAI/GLM-5.3",
+        "revision": "221286e748713369a22e6ce847d7453bc68a12be",
+        "architectures": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "model_type": "glm_moe_dsa",
+        "hidden_size": 6144,
+        "layers": 78,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 E4M3, 128 × 128 blocks with excluded modules. Red Hat revision.",
+        "source_ids": [
+          "MI355-D20-GLM-TREE",
+          "MI355-D20-GLM-HEAD",
+          "MI355-D20-GLM-CFG",
+          "MI355-D20-GLM-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "Separate Red Hat identity. Git blobs at the two inspected pins match the Z.ai counterpart except README.md and .eval_results/agents-last-exam.yaml. Preserve the exact revision and verify serialization.",
+        "config_file": "config.json",
+        "safetensors_files": 141,
+        "safetensors_bytes": 755632050320,
+        "outer_model_type": "glm_moe_dsa",
+        "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69"
+      },
+      {
+        "key": "glm-amd",
+        "hf_id": "amd/GLM-5.3-Quark-MXFP4-AttnFP8",
+        "revision": "3710dfe1d0df5f6f001f2fa173db57ab7b8755aa",
+        "architectures": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "model_type": "glm_moe_dsa",
+        "hidden_size": 6144,
+        "layers": 78,
+        "declared_context": 1048576,
+        "quantization_method": "quark",
+        "precision_note": "Quark MXFP4 routed and shared experts with block FP8 attention.",
+        "source_ids": [
+          "MI355-D20-GLM-AMD-TREE",
+          "MI355-D20-GLM-AMD-HEAD",
+          "MI355-D20-GLM-AMD-CFG",
+          "MI355-D20-GLM-AMD-CARD",
+          "MI355-D20-GLM-AMD-HEAD-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "Verify attention precision separately from routed expert precision.",
+        "config_file": "config.json",
+        "safetensors_files": 141,
+        "safetensors_bytes": 409520061992,
+        "outer_model_type": "glm_moe_dsa",
+        "config_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143"
+      },
+      {
+        "key": "glm-rh",
+        "hf_id": "RedHatAI/GLM-5.3-MXFP4",
+        "revision": "e99d41ff15d589966729a52556e53670e902a5d1",
+        "architectures": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "model_type": "glm_moe_dsa",
+        "hidden_size": 6144,
+        "layers": 78,
+        "declared_context": 1048576,
+        "quantization_method": "compressed-tensors",
+        "precision_note": "Compressed tensors with an MXFP4 packed group. Inspect the retained layers separately.",
+        "source_ids": [
+          "MI355-D20-GLM-RH-TREE",
+          "MI355-D20-GLM-RH-HEAD",
+          "MI355-D20-GLM-RH-CFG",
+          "MI355-D20-GLM-RH-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "A compressed-tensors loader must handle the exact export and retained layers.",
+        "config_file": "config.json",
+        "safetensors_files": 141,
+        "safetensors_bytes": 403337136288,
+        "outer_model_type": "glm_moe_dsa",
+        "config_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d"
+      },
+      {
+        "key": "glm-z",
+        "hf_id": "zai-org/GLM-5.3",
+        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "architectures": [
+          "GlmMoeDsaForCausalLM"
+        ],
+        "model_type": "glm_moe_dsa",
+        "hidden_size": 6144,
+        "layers": 78,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 E4M3, 128 × 128 blocks with excluded modules. Publisher revision.",
+        "source_ids": [
+          "MI355-D20-GLM-Z-TREE",
+          "MI355-D20-GLM-Z-HEAD",
+          "MI355-D20-GLM-Z-CFG",
+          "MI355-D20-GLM-Z-CARD"
+        ],
+        "configuration_ids": [
+          "glm-5.3.fp8.vllm.mi355x.tp8",
+          "glm-5.3.fp8.sglang.mi355x.tp8"
+        ],
+        "assessment": "Check the sparse attention path and draft acceptance on each engine.",
+        "config_file": "config.json",
+        "safetensors_files": 141,
+        "safetensors_bytes": 755632050320,
+        "outer_model_type": "glm_moe_dsa",
+        "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69"
+      },
+      {
+        "key": "inkling-mx",
+        "hf_id": "lightseekorg/Inkling-MXFP4",
+        "revision": "bc3fdef230dd1432e8ae769159c16d893d3020ed",
+        "architectures": [
+          "InklingForConditionalGeneration"
+        ],
+        "model_type": null,
+        "hidden_size": 6144,
+        "layers": 66,
+        "declared_context": 1048576,
+        "quantization_method": "quark",
+        "precision_note": "LightSeek Quark MXFP4 routed experts. Confirm the Quark loader and recurrent state handling.",
+        "source_ids": [
+          "MI355-D20-INKLING-MX-TREE",
+          "MI355-D20-INKLING-MX-HEAD",
+          "MI355-D20-INKLING-MX-CFG",
+          "MI355-D20-INKLING-MX-CARD",
+          "MI355-D21-INKLING-MX-INDEX"
+        ],
+        "configuration_ids": [
+          "inkling.lightseek-mxfp4.vllm.mi355x.tp4",
+          "inkling.lightseek-mxfp4.sglang.mi355x.tp4"
+        ],
+        "assessment": "Distinguish this export from Inkling 2 Mini. Check for Quark parameter and scale handling before testing throughput.",
+        "config_file": "config.json",
+        "safetensors_files": 110,
+        "safetensors_bytes": 566159494788,
+        "outer_model_type": "inkling_mm_model",
+        "config_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f"
+      },
+      {
+        "key": "kimi",
+        "hf_id": "moonshotai/Kimi-K3.1-Pro",
+        "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+        "architectures": [
+          "KimiK31ForConditionalGeneration"
+        ],
+        "model_type": "kimi_linear",
+        "hidden_size": 7168,
+        "layers": 93,
+        "declared_context": 1048576,
+        "quantization_method": "compressed-tensors",
+        "precision_note": "Publisher describes MXFP4 weights and MXFP8 activations. Confirm the selected activation path.",
+        "source_ids": [
+          "MI355-D20-KIMI-TREE",
+          "MI355-D20-KIMI-HEAD",
+          "MI355-D20-KIMI-CFG",
+          "MI355-D20-KIMI-CARD",
+          "MI355-D20-KIMI-HEAD-CARD"
+        ],
+        "configuration_ids": [
+          "kimi-k3.1-pro.native.vllm.mi355x.tp8",
+          "kimi-k3.1-pro.native.sglang.mi355x.tp8"
+        ],
+        "assessment": "Keep checkpoint encoding code pinned with the weights.",
+        "config_file": "config.json",
+        "safetensors_files": 96,
+        "safetensors_bytes": 1561293160568,
+        "outer_model_type": "kimi_k31",
+        "config_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202"
+      },
+      {
+        "key": "ml4",
+        "hf_id": "mistralai/Mistral-Large-4-1T-A52B",
+        "revision": "6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+        "architectures": null,
+        "model_type": null,
+        "hidden_size": 6144,
+        "layers": 72,
+        "declared_context": 1048576,
+        "quantization_method": "fp8_e4m3",
+        "precision_note": "FP8 E4M3 with block scaling. Runtime conversion of the experts is a separate choice.",
+        "source_ids": [
+          "MI355-D20-ML4-TREE",
+          "MI355-D20-ML4-HEAD",
+          "MI355-D20-ML4-CFG",
+          "MI355-D20-ML4-CARD"
+        ],
+        "configuration_ids": [
+          "mistral-large-4.fp8.vllm.mi355x.tp4",
+          "mistral-large-4.fp8.sglang.mi355x.tp8"
+        ],
+        "assessment": "Track the on-load expert conversion separately from serialized FP8.",
+        "config_file": "params.json",
+        "safetensors_files": 54,
+        "safetensors_bytes": 1060554587912,
+        "outer_model_type": null,
+        "config_sha256": "dc6617d800bacc9d3caa41570f885467f733a7cee25f8eef3a60e01c1ff98343"
+      },
+      {
+        "key": "ml4-quark",
+        "hf_id": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4",
+        "revision": "793c850b6b8104a5c65ae86a28fb8e7fb877b975",
+        "architectures": null,
+        "model_type": null,
+        "hidden_size": 6144,
+        "layers": 72,
+        "declared_context": 1048576,
+        "quantization_method": "quark",
+        "precision_note": "Quark MXFP4 routed experts with dynamic MXFP4 activations.",
+        "source_ids": [
+          "MI355-D20-ML4-QUARK-TREE",
+          "MI355-D20-ML4-QUARK-HEAD",
+          "MI355-D20-ML4-QUARK-CFG",
+          "MI355-D20-ML4-QUARK-CARD",
+          "MI355-D20-ML4-QUARK-HEAD-CARD"
+        ],
+        "configuration_ids": [
+          "mistral-large-4.quark-mxfp4.vllm.mi355x.tp4"
+        ],
+        "assessment": "Check prequantized expert scales and engine KV-sharing support.",
+        "config_file": "params.json",
+        "safetensors_files": 54,
+        "safetensors_bytes": 577874517752,
+        "outer_model_type": null,
+        "config_sha256": "9695819b92298a644c9f59fe21f8b8e2a68ac7455e1593c7abe6a49ea21d140c"
+      },
+      {
+        "key": "mm35",
+        "hf_id": "mistralai/Mistral-Medium-3.5-128B",
+        "revision": "ff62230e1c990bdf05bbf6efa1c73fefe094ebf4",
+        "architectures": null,
+        "model_type": null,
+        "hidden_size": 12288,
+        "layers": 88,
+        "declared_context": 262144,
+        "quantization_method": "fp8_e4m3",
+        "precision_note": "FP8 E4M3 with tensor activation scaling in params.json.",
+        "source_ids": [
+          "MI355-D20-MM35-TREE",
+          "MI355-D20-MM35-HEAD",
+          "MI355-D20-MM35-CFG",
+          "MI355-D20-MM35-CARD"
+        ],
+        "configuration_ids": [
+          "mistral-medium-3.5.fp8.vllm.mi355x.tp1",
+          "mistral-medium-3.5.fp8.sglang.mi355x.tp1"
+        ],
+        "assessment": "Check per-rank headroom for the long-context cache after loading the dense weights.",
+        "config_file": "params.json",
+        "safetensors_files": 6,
+        "safetensors_bytes": 267212267176,
+        "outer_model_type": null,
+        "config_sha256": "a645d362851c5f60fe3d91309e8c0dcba79c781b29bdd812efe2ad864ec84e81"
+      },
+      {
+        "key": "ms4",
+        "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+        "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+        "architectures": null,
+        "model_type": null,
+        "hidden_size": 4096,
+        "layers": 36,
+        "declared_context": 1048576,
+        "quantization_method": "fp8_e4m3",
+        "precision_note": "FP8 E4M3 with tensor activation scaling in params.json.",
+        "source_ids": [
+          "MI355-D20-MS4-TREE",
+          "MI355-D20-MS4-HEAD",
+          "MI355-D20-MS4-CFG",
+          "MI355-D20-MS4-CARD"
+        ],
+        "configuration_ids": [
+          "mistral-small-4.fp8.vllm.mi355x.tp2"
+        ],
+        "assessment": "Check the MLA latent and rotary dimensions on the target backend.",
+        "config_file": "params.json",
+        "safetensors_files": 10,
+        "safetensors_bytes": 241850185032,
+        "outer_model_type": null,
+        "config_sha256": "d18e00ba8bd5722364cb629ea541c56b3b49ff0780f35a203b04c87291fbd535"
+      },
+      {
+        "key": "nemo-flash",
+        "hf_id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
+        "architectures": null,
+        "model_type": null,
+        "hidden_size": 5632,
+        "layers": 92,
+        "declared_context": 1048576,
+        "quantization_method": null,
+        "precision_note": "Packed MXFP4 routed experts. Trunk compute depends on the implementation",
+        "source_ids": [
+          "MI355-D20-NEMO-FLASH-TREE",
+          "MI355-D20-NEMO-FLASH-HEAD",
+          "MI355-D20-NEMO-FLASH-CFG",
+          "MI355-D20-NEMO-FLASH-CARD",
+          "MI355-D20-NEMO-FLASH-HEAD-CARD",
+          "MI355-D21-NEMO-FLASH-INDEX",
+          "MI355-D21-NEMO-FLASH-HEADER"
+        ],
+        "configuration_ids": [
+          "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.mtp3",
+          "nemochonk-flash-422b-a24b-preview.packed-mxfp4.sglang.mi355x.tp4.short",
+          "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.target"
+        ],
+        "assessment": "Check the Flash loader and tool parser before adopting a long context.",
+        "config_file": "params.json",
+        "safetensors_files": 13,
+        "safetensors_bytes": 258266030870,
+        "outer_model_type": null,
+        "config_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65"
+      },
+      {
+        "key": "nemo-nano",
+        "hf_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+        "architectures": null,
+        "model_type": null,
+        "hidden_size": 3072,
+        "layers": 72,
+        "declared_context": 1048576,
+        "quantization_method": "fp8_e4m3",
+        "precision_note": "Packed MXFP4 routed experts. FP8 E4M3 weight configuration",
+        "source_ids": [
+          "MI355-D20-NEMO-NANO-TREE",
+          "MI355-D20-NEMO-NANO-HEAD",
+          "MI355-D20-NEMO-NANO-CFG",
+          "MI355-D20-NEMO-NANO-CARD",
+          "MI355-D20-NEMO-NANO-HEAD-CARD",
+          "MI355-D21-NEMO-NANO-HEAD-CARD",
+          "MI355-D21-NEMO-NANO-INDEX",
+          "MI355-D21-NEMO-NANO-HEADER"
+        ],
+        "configuration_ids": [
+          "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.mtp3",
+          "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.target"
+        ],
+        "assessment": "Verify the Nano loader and expert scales independently of Flash.",
+        "config_file": "params.json",
+        "safetensors_files": 4,
+        "safetensors_bytes": 63290582542,
+        "outer_model_type": null,
+        "config_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297"
+      },
+      {
+        "key": "q27",
+        "hf_id": "Qwen/Qwen3.8-27B-FP8",
+        "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+        "architectures": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "model_type": "qwen3_5_text",
+        "hidden_size": 5120,
+        "layers": 64,
+        "declared_context": 262144,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 E4M3, 128 × 128 blocks. Check exclusions for the vision component.",
+        "source_ids": [
+          "MI355-D20-Q27-TREE",
+          "MI355-D20-Q27-HEAD",
+          "MI355-D20-Q27-CFG",
+          "MI355-D20-Q27-CARD"
+        ],
+        "configuration_ids": [
+          "qwen3.8-27b.fp8.vllm.mi355x.tp1",
+          "qwen3.8-27b.fp8.sglang.mi355x.tp1"
+        ],
+        "assessment": "Keep cache precision and template fixed when testing MXFP4 alternatives.",
+        "config_file": "config.json",
+        "safetensors_files": 66,
+        "safetensors_bytes": 30866866928,
+        "outer_model_type": "qwen3_5",
+        "config_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc"
+      },
+      {
+        "key": "q27-amd",
+        "hf_id": "amd/Qwen3.8-27B-Quark-AWQ-MXFP4",
+        "revision": "93245f7c00f1a8964b66a97c6e02e2fd09080be4",
+        "architectures": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "model_type": "qwen3_5_text",
+        "hidden_size": 5120,
+        "layers": 64,
+        "declared_context": 262144,
+        "quantization_method": "quark",
+        "precision_note": "Quark AWQ MXFP4 weights and MXFP4 activations for selected layers.",
+        "source_ids": [
+          "MI355-D20-Q27-AMD-TREE",
+          "MI355-D20-Q27-AMD-HEAD",
+          "MI355-D20-Q27-AMD-CFG",
+          "MI355-D20-Q27-AMD-CARD"
+        ],
+        "configuration_ids": [
+          "qwen3.8-27b.quark-awq-mxfp4.vllm.mi355x.tp1"
+        ],
+        "assessment": "Check the AWQ scaling and the list of excluded modules.",
+        "config_file": "config.json",
+        "safetensors_files": 1,
+        "safetensors_bytes": 19798196184,
+        "outer_model_type": "qwen3_5",
+        "config_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e"
+      },
+      {
+        "key": "q27-rh",
+        "hf_id": "RedHatAI/Qwen3.8-27B-MXFP4",
+        "revision": "827157c687e48f7b7e69002465cad08a7ad6b7e9",
+        "architectures": [
+          "Qwen3_5ForConditionalGeneration"
+        ],
+        "model_type": "qwen3_5_text",
+        "hidden_size": 5120,
+        "layers": 64,
+        "declared_context": 262144,
+        "quantization_method": "compressed-tensors",
+        "precision_note": "Compressed tensors with an MXFP4 packed group.",
+        "source_ids": [
+          "MI355-D20-Q27-RH-TREE",
+          "MI355-D20-Q27-RH-HEAD",
+          "MI355-D20-Q27-RH-CFG",
+          "MI355-D20-Q27-RH-CARD"
+        ],
+        "configuration_ids": [
+          "qwen3.8-27b.compressed-mxfp4.vllm.mi355x.tp1"
+        ],
+        "assessment": "Check the compressed-tensors unpacking and the activation path.",
+        "config_file": "config.json",
+        "safetensors_files": 2,
+        "safetensors_bytes": 19832841464,
+        "outer_model_type": "qwen3_5",
+        "config_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c"
+      },
+      {
+        "key": "q4",
+        "hf_id": "Qwen/Qwen4-35B-A3B-FP8",
+        "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+        "architectures": [
+          "Qwen4MoeForConditionalGeneration"
+        ],
+        "model_type": "qwen4_moe_text",
+        "hidden_size": 2048,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "fp8",
+        "precision_note": "FP8 in 128 × 128 blocks with dynamic activation scaling and explicit exclusions.",
+        "source_ids": [
+          "MI355-D20-Q4-TREE",
+          "MI355-D20-Q4-HEAD",
+          "MI355-D20-Q4-CFG",
+          "MI355-D20-Q4-CARD"
+        ],
+        "configuration_ids": [
+          "qwen4-35b-a3b.fp8.vllm.mi355x.tp1",
+          "qwen4-35b-a3b.fp8.sglang.mi355x.tp1"
+        ],
+        "assessment": "Confirm dispatch of the exact Qwen4Moe class, QSA prefill and cache precision.",
+        "config_file": "config.json",
+        "safetensors_files": 33,
+        "safetensors_bytes": 60165780266,
+        "outer_model_type": "qwen4_moe",
+        "config_sha256": "fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f"
+      },
+      {
+        "key": "q4-amd",
+        "hf_id": "amd/Qwen4-35B-A3B-Quark-MXFP4",
+        "revision": "3a6923b99623cdad0d42ad68935a7fbc7d85cce5",
+        "architectures": [
+          "Qwen4MoeForConditionalGeneration"
+        ],
+        "model_type": "qwen4_moe_text",
+        "hidden_size": 2048,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "quark",
+        "precision_note": "Quark MXFP4 routed experts. The card keeps MTP weights in BF16.",
+        "source_ids": [
+          "MI355-D20-Q4-AMD-TREE",
+          "MI355-D20-Q4-AMD-HEAD",
+          "MI355-D20-Q4-AMD-CFG",
+          "MI355-D20-Q4-AMD-CARD",
+          "MI355-D21-Q4-AMD-INDEX"
+        ],
+        "configuration_ids": [
+          "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp1",
+          "qwen4-35b-a3b.quark-mxfp4.sglang.mi355x.tp1",
+          "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp1.mtp3",
+          "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp2.mtp3"
+        ],
+        "assessment": "Hold activation format and draft depth fixed across widths. Verify the MTP head separately.",
+        "config_file": "config.json",
+        "safetensors_files": 33,
+        "safetensors_bytes": 66343513232,
+        "outer_model_type": "qwen4_moe",
+        "config_sha256": "4854b584c25e9cad5e417a0660e1d4ba3734a8fb5febef7a33a89c6ff4e260dd"
+      },
+      {
+        "key": "q4-nv",
+        "hf_id": "nvidia/Qwen4-35B-A3B-NVFP4",
+        "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
+        "architectures": [
+          "Qwen4MoeForConditionalGeneration"
+        ],
+        "model_type": "qwen4_moe_text",
+        "hidden_size": 2048,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "modelopt",
+        "precision_note": "ModelOpt NVFP4 routed experts with FP8 per-layer embeddings.",
+        "source_ids": [
+          "MI355-D20-Q4-NV-TREE",
+          "MI355-D20-Q4-NV-HEAD",
+          "MI355-D20-Q4-NV-CFG",
+          "MI355-D20-Q4-NV-CARD"
+        ],
+        "configuration_ids": [],
+        "assessment": "ModelOpt NVFP4 requires independent ROCm dispatch evidence. The MXFP4 profiles cannot be substituted.",
+        "config_file": "config.json",
+        "safetensors_files": 4,
+        "safetensors_bytes": 46877949588,
+        "outer_model_type": "qwen4_moe",
+        "config_sha256": "1066b73057d266cc59c722ba2c0372f79c9928e9a0b95d15c91bdf78e9ad4e79"
+      },
+      {
+        "key": "q4-rh",
+        "hf_id": "RedHatAI/Qwen4-35B-A3B-MXFP4xFP8",
+        "revision": "fa36a09fd02a09c152f7fc65798fccab83b9e4ac",
+        "architectures": [
+          "Qwen4MoeForConditionalGeneration"
+        ],
+        "model_type": "qwen4_moe_text",
+        "hidden_size": 2048,
+        "layers": 40,
+        "declared_context": 1048576,
+        "quantization_method": "compressed-tensors",
+        "precision_note": "Compressed tensors MXFP4 weights with FP8 activations for the declared group.",
+        "source_ids": [
+          "MI355-D20-Q4-RH-TREE",
+          "MI355-D20-Q4-RH-HEAD",
+          "MI355-D20-Q4-RH-CFG",
+          "MI355-D20-Q4-RH-CARD",
+          "MI355-D21-Q4-RH-INDEX"
+        ],
+        "configuration_ids": [
+          "qwen4-35b-a3b.mxfp4xfp8.vllm.mi355x.tp1",
+          "qwen4-35b-a3b.mxfp4xfp8.sglang.mi355x.tp1"
+        ],
+        "assessment": "Check the packed parameter names and FP8 activation support before comparing with Quark.",
+        "config_file": "config.json",
+        "safetensors_files": 4,
+        "safetensors_bytes": 63041723232,
+        "outer_model_type": "qwen4_moe",
+        "config_sha256": "e85c625ec66ac064982d11df85bc9e7e28beeab44e42517f06c6fe154ffa02cc"
+      }
+    ]
+  }
 }

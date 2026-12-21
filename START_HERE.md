@@ -4,7 +4,7 @@ This atlas documents eighteen model families on an 8×NVIDIA B300 reference node
 
 ## Retrieval map
 
-For AMD, start with the [MI355X model and recipe assessment](amd/inference/mi355x.md), pair it with the [CUDA & ROCm kernel engineering handbook](kernels/README.md) for `gfx950` LDS/MFMA/AITER/dispatch mechanics, and filter the configuration catalog on `hardware_platform == "amd-mi355x"`.
+For AMD, start with the [checkpoint and runtime index](reports/mi355x-checkpoints.md), the [December 21 comparison guide](amd/inference/mi355x.md) and the separate `mi355x_checkpoints.records` collection in [models.json](catalog/models.json). Follow each exact revision to its configuration IDs and the `mi355x_december_review` and `mi355x_december_21` sections of the [artifact lock](evidence/upstreams.lock.json). Pair the guide with the [CUDA & ROCm kernel engineering handbook](kernels/README.md) for `gfx950` LDS/MFMA/AITER/dispatch mechanics, and filter the configuration catalog on `hardware_platform == "amd-mi355x"`.
 
 For a guided reading in French, open [Superstorm Académie](frontend-academie/README.md). Its figures, layer maps, worked examples and paper notes refer to the same evidence registry as the technical reports.
 

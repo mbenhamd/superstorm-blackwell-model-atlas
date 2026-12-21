@@ -1,5 +1,7 @@
 # Mistral Large 4
 
+**December 20, 2026.** The [MI355X guide](../../../amd/inference/mi355x.md) distinguishes the static Quark export from conversion at load time. The inspected SGLang code explicitly rejects the Large 4 cache path on HIP. Changing precision leaves this restriction in place.
+
 For MI355X, the TP4 vLLM controls distinguish publisher FP8 converted at load and the pre-quantized AMD Quark export. The specialized path also constrains activation format. [MI355X runtime evidence](../../../amd/inference/mi355x.md#mistral-sur-gfx950)
 
 **December 9, 2026 update.** **vLLM v0.35.0** (`4cc0dd4cb9`) remains the stable KServe path for Mistral Large 4 (FP8/NVFP4 target + embedded DSpark). Stable **SGLang v1.0.0** (`168f85b3a1`) still omits `mistral_large_4.py`, but SGLang **`main`** merged `MistralLarge4ForCausalLM` on December 7 via **PR `#47271`** (`1a44597600`, verified in `f0707d2d2e`). Under live **Artificial Analysis Intelligence Index v5.0.2**, Mistral Large 4 scores **26.125** (High, unchanged from v5.0.1) and **23.077** (Medium, v5.0.1 `23.128`). B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
