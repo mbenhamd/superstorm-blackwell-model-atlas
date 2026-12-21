@@ -27,6 +27,15 @@ On December 21, 20 of the 25 records have a family size and 15 have a single rep
 | [DeepSeek Flash 1017](../companies/deepseek/deepseek-v4.1-flash-1017/README.md) | No such pair on the publisher card | The logical census covers 763,205,315,794 elements including the draft and vision tower. The 1214 record retains its own evidence boundary. |
 | [Mistral Small 4](../companies/mistral-ai/mistral-small-4/README.md) | 119B, 6.5B active | The native serialization contains approximately 119.4B elements. The legacy lookup name `mistral-small-2603` must not create another model identity. |
 
+## Reading the older comparison fields
+
+The two legacy columns do not share a single counting rule. The console keeps them for continuity and exposes the family evidence separately. Avoid ranking models on the ratio of these mixed fields.
+
+- **Dense paths.** Qwen3.8 27B, Mistral Medium 3.5 and Gemma 4 31B use the dense size as a shorthand for `active_b`. Glimmer leaves it empty. All four keep `family_active_b` empty. The [Gemma table](../companies/google/gemma-4-31b-it/README.md) gives 30.7B text parameters and approximately 550M vision parameters separately.
+- **Routed and repeated work.** [Mistral Large 4](../companies/mistral-ai/mistral-large-4/README.md) has a card headline of roughly 1T and 52B active. The original comparison uses 1.05T and 49B. The derived 49.82B text path and 52.34B with embedding and head use explicit counting conventions. [Inkling 2 Mini](../companies/thinking-machines/inkling-2-mini/README.md) reports 3.4B active, rising to about 5.4B effective work over three passes through shared layers.
+- **Drafts and shared weights.** The BF16 censuses for [Super](../companies/nvidia/nemotron-3-super-120b-a12b/precision.md) and [Ultra](../companies/nvidia/nemotron-3-ultra-550b-a55b/precision.md) include 2.94B and 11.22B bundled MTP elements respectively. Super’s separate MTPv2 export is another artifact. For Qwen4, the advertised MTP size includes shared embeddings and the output head. Treat Flash Next’s 180B sum as rounded component labels until shared storage has been reconciled independently.
+- **Family versus revision.** The 284B and 13B figures for [V4 Flash](../companies/deepseek/deepseek-v4-flash-0731/README.md) refer to the original family announcement. The 0731 logical census includes 19.85B bundled DSpark draft elements. Its revision-specific active count remains unknown.
+
 ## Import and comparison checks
 
 1. Pin a full public Git revision and verify the source files against it. Preserve all original model fields, including variant-specific source IDs. A later Hub head may have changed only its README, or it may represent new weights.

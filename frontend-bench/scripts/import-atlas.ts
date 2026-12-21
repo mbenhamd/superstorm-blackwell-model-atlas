@@ -89,6 +89,15 @@ const models = b300Models.map((m) => {
     totalParamsB: (m.total_b ?? null) as number | null,
     activeParamsB: (m.active_b ?? null) as number | null,
     parameterNote: (m.parameter_count_note ?? null) as string | null,
+    familyTotalB: (m.family_total_b ?? null) as number | null,
+    familyActiveB: (m.family_active_b ?? null) as number | null,
+    familyScope: (m.family_parameter_scope ?? null) as string | null,
+    familySources: (m.family_parameter_source_ids ?? []).map((key: string) => {
+      const url = registry[key]?.url;
+      if (typeof url !== "string" || !url.startsWith("https://")) throw new Error(`Invalid parameter source ${key}`);
+      return { key, url };
+    }),
+    lookupAliases: (m.lookup_aliases ?? []) as string[],
     contextTokens: m.context as number,
     layout: m.layout as string,
     // Rule: "moe" in the atlas layout string, else dense.
@@ -121,6 +130,14 @@ const models = b300Models.map((m) => {
 
 // Variants without their own hf_id are requested names with no artifact (e.g. a hypothetical all-FP8 target). They are
 // kept as unavailable records and never mapped to the base repository.
+const lookupKeys = new Set(models.map((model) => model.id));
+for (const model of models) {
+  for (const alias of model.lookupAliases) {
+    if (!alias || lookupKeys.has(alias)) throw new Error(`Ambiguous model alias ${alias}`);
+    lookupKeys.add(alias);
+  }
+}
+
 const unavailableExports = b300Models.flatMap((m) => (m.variants as Json[]).filter((v) => !v.hf_id).map((v) => ({
   modelId: m.key as string, variantKey: v.key as string, precision: String(v.precision ?? ""), status: (v.status ?? null) as string | null,
 })));

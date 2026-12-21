@@ -445,7 +445,7 @@ function ModelIndex() {
   // Text filter comes from the URL (`q=`, also set from the command menu); there is no visible search field.
   const search = state.query.trim().toLowerCase();
   const models = [...state.snapshot.models]
-    .filter((item) => !search || `${item.name} ${item.company} ${item.hfId} ${item.id}`.toLowerCase().includes(search))
+    .filter((item) => !search || `${item.name} ${item.company} ${item.hfId} ${item.id} ${atlasModel(item.id)?.lookupAliases.join(" ") ?? ""}`.toLowerCase().includes(search))
     .filter((item) => precision.length === 0 || precisionsOf(item.id).some((value) => precision.includes(value)))
     .filter((item) => status.length === 0 || statusesOf(item.id).some((value) => status.includes(value)))
     .sort((a, b) => (aaHeadline(b.id)?.index ?? -1) - (aaHeadline(a.id)?.index ?? -1));
@@ -522,6 +522,21 @@ export function ModelsPage() {
             ) : <React.Fragment key={label}>{pill}</React.Fragment>;
           })}
         </dl>
+        {atlas?.familyScope && (
+          <details data-testid="parameter-scope" className="mt-2 max-w-3xl text-sm">
+            <summary className="text-muted-foreground hover:text-foreground cursor-pointer py-1">How parameters are counted</summary>
+            <div className="space-y-2 py-2 leading-relaxed">
+              {atlas.familyTotalB != null && (
+                <p className="font-medium">Family size {atlas.familyTotalB}B{atlas.familyActiveB == null ? "" : ` · ${atlas.familyActiveB}B active`}</p>
+              )}
+              <p>{atlas.familyScope}</p>
+              {atlas.parameterNote && <p className="text-muted-foreground">{atlas.parameterNote}</p>}
+              {atlas.familySources.map(({ key, url }) => (
+                <a key={key} href={url} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-2">Pinned model card</a>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
       <Tabs value={state.modelTab} onValueChange={(value) => updateView((s) => { s.modelTab = value === "precision" ? "precision" : "overview"; })}>
         <div className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-1">

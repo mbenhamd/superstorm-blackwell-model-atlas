@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { createCatalogSnapshot, DEFAULT_WORKLOAD } from "../domain/catalog.js";
+import { ATLAS, createCatalogSnapshot, DEFAULT_WORKLOAD } from "../domain/catalog.js";
 import { DEFAULT_SLO } from "../domain/metrics.js";
 import { PRECISION_ORDER } from "../domain/types.js";
 import type { Experiment, ExperimentInput, ExperimentStatus, SloPolicy, Snapshot } from "../domain/types.js";
@@ -105,7 +105,8 @@ export function readRoute(): void {
   appState.shape = list(params.get("shape")).filter((id) => id.length <= 32);
   appState.runtime = list(params.get("runtime")).filter((id) => id === "vLLM" || id === "SGLang");
   appState.precision = list(params.get("precision")).filter((id) => PRECISION_ORDER.some((value) => value === id));
-  const model = params.get("model");
+  const requestedModel = params.get("model") ?? "";
+  const model = ATLAS.models.find((item) => item.lookupAliases.some((alias) => alias === requestedModel))?.id ?? requestedModel;
   appState.model = model && snapshot.models.some((item) => item.id === model) ? model : "all";
   const tldrShape = params.get("shape");
   appState.tldrShape = route === "tldr" && tldrShape && TLDR_SHAPE.test(tldrShape) ? tldrShape : "";

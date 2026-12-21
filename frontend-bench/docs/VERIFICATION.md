@@ -1,5 +1,13 @@
 # Verification record
 
+## December 21, 2026 · Parameter scope and legacy lookup
+
+The [counting notes](../../reports/parameter-accounting.md) at catalog revision `2b0276d` distinguish publisher family totals, active counts, artifact counts and the older comparison fields. The console displays the scope and primary sources for its 21 B300 model records. Legacy Mistral links open the canonical card. Search aliases do not change experiment identity.
+
+- The catalog and architecture snapshots matched the pinned inputs. External data validation covered 610 records and 182 sources. This check did not regenerate the external dataset.
+- An initial TypeScript check found an overly narrow inferred type for alias lookup. After correction both type checks, the production build and 221 unit tests passed (3,101 assertions). Design lint passed.
+- Chromium passed all 87 browser tests (1,696 assertions), including the new disclosure, missing counts and legacy link. This checks presentation and routing. No inference workload ran.
+
 ## December 21, 2026 · Glimmer 1.5 and NemoChonk
 
 The [catalog revision](../../reports/december-21-serving.md) `078b038` contributes 21 B300 model and release records, 72 published exports, two requests without artifacts and 106 B300 configurations. The 50 MI355X references remain in the parent atlas. The 30 Artificial Analysis releases and 71 Hugging Face benchmark cards have separate coverage. A catalog entry alone supplies no quality score.

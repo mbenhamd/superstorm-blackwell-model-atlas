@@ -1136,6 +1136,24 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     expect(pageErrors).toEqual([]);
   });
 
+  test("parameter disclosures distinguish checkpoint size, missing values and lookup aliases", async () => {
+    await go("models?model=glm-5.3-flash");
+    const scope = page.getByTestId("parameter-scope");
+    await scope.locator("summary").click();
+    expect(await scope.innerText()).toContain("Family size 320B · 18B active");
+    expect(await scope.innerText()).toContain("321,323,031,390");
+    expect(await scope.locator("a").getAttribute("href")).toContain("46a050bec13002ad29ee795c16e61cf4fa3c4a9c");
+    await go("models?model=deepseek-v4.1-flash-1017");
+    expect(await scope.textContent()).not.toContain("Family size");
+    expect(await scope.textContent()).toContain("Engram");
+    await go("models?model=mistral-small-2603");
+    expect(await scope.textContent()).toContain("6.5B active");
+    expect(await page.getByTestId("model-walkthrough").getAttribute("href")).toContain("model=mistral-small-4");
+    await go("models?q=mistral-small-2603");
+    expect(await page.locator("[data-model-card]").count()).toBe(1);
+    expect(await page.locator("[data-model-card]").getAttribute("data-model-card")).toBe("mistral-small-4");
+  });
+
   test("Glimmer 1.5 lists INT4 as a separate export without a B300 runtime claim", async () => {
     const id = "muse-glimmer-1.5-30b";
     await go("models");

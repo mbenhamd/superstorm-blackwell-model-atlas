@@ -1,6 +1,6 @@
 {
  "atlas": {
-  "commit": "078b0387e013c02c4dc9677fe9ea214256e99d1f",
+  "commit": "2b0276dc721bccb79d3f198a233d147dc3412f9d",
   "asOf": "2026-12-21",
   "importedFrom": "catalog/models.json, catalog/configurations.json, catalog/aa-intelligence-index.json, evidence/sources.json"
  },
@@ -137,6 +137,16 @@
    "totalParamsB": 2800,
    "activeParamsB": 104,
    "parameterNote": "2.8T total and 104B active are rounded publisher headlines, not a checkpoint tensor census.",
+   "familyTotalB": 2800,
+   "familyActiveB": 104,
+   "familyScope": "Rounded publisher headline in decimal billions.",
+   "familySources": [
+    {
+     "key": "kimi-k3-CARD",
+     "url": "https://huggingface.co/moonshotai/Kimi-K3/blob/f831ab66814297da540d832a5235f8e904f29d06/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "hybrid-latent-moe",
    "architecture": "MoE",
@@ -301,6 +311,16 @@
    "totalParamsB": 2800,
    "activeParamsB": 104,
    "parameterNote": "2.8T total and 104B active are rounded publisher headlines (card), matching Artificial Analysis metadata; not a checkpoint tensor census. Hub API safetensors tally counts packed U8 storage and is not a parameter count.",
+   "familyTotalB": 2800,
+   "familyActiveB": 104,
+   "familyScope": "Rounded publisher headline in decimal billions.",
+   "familySources": [
+    {
+     "key": "kimi-k3.1-pro-CARD",
+     "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "hybrid-latent-moe-sparse-mla",
    "architecture": "MoE",
@@ -503,6 +523,16 @@
    "totalParamsB": 753.32994048,
    "activeParamsB": 39,
    "parameterNote": "Approximately 743.38B main plus 9.95B serialized MTP gives 753.33B in this scope. active_b=39 retains the vLLM recipe headline; NVIDIA reports 40B active, whose counting scope is not reconciled. Neither is a tensor-operation count.",
+   "familyTotalB": null,
+   "familyActiveB": null,
+   "familyScope": "The pinned publisher card gives no comparable pair. The checkpoint includes MTP, and backend reports disagree about the active count.",
+   "familySources": [
+    {
+     "key": "glm-5.3-CARD",
+     "url": "https://huggingface.co/zai-org/GLM-5.3/raw/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "sparse-mla-moe",
    "architecture": "MoE",
@@ -647,7 +677,17 @@
    "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
    "totalParamsB": 321.32303139,
    "activeParamsB": 18,
-   "parameterNote": null,
+   "parameterNote": "The publisher gives 320B total and 18B active. Hub metadata counts 321,323,031,390 elements across BF16, FP8 and F32, including serialized MTP weights. The index includes prediction layer 45 after 45 target layers. The difference from the rounded headline cannot be assigned entirely to MTP.",
+   "familyTotalB": 320,
+   "familyActiveB": 18,
+   "familyScope": "Rounded publisher headline. The Hub checkpoint count includes serialized prediction weights.",
+   "familySources": [
+    {
+     "key": "glm-5.3-flash-CARD",
+     "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "hybrid-mhc-moe",
    "architecture": "MoE",
@@ -802,6 +842,16 @@
    "totalParamsB": 304.178091454,
    "activeParamsB": null,
    "parameterNote": "The pinned native checkpoint contains 284,332,240,471 target weights and 19,845,850,983 bundled DSpark weights across three stages. total_b includes both. Two logical FP4 expert weights occupy each packed I8 element. The count excludes 9,261,408,000 E8M0 scales and 2,327,040 I64 routing IDs. The Hub total of 304,180,418,494 includes those IDs. Active parameters per token remain unresolved.",
+   "familyTotalB": 284,
+   "familyActiveB": 13,
+   "familyScope": "Family figures from the original V4 Flash card. The 0731 target and bundled DSpark draft have a separate census.",
+   "familySources": [
+    {
+     "key": "deepseek-v4-flash-0731-FAMILY",
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "compressed-mhc-moe",
    "architecture": "MoE",
@@ -1000,6 +1050,16 @@
    "totalParamsB": null,
    "activeParamsB": null,
    "parameterNote": "The 1017 card states no parameter counts. The superseded V4.1 Flash card (byte-identical config) and the NVIDIA 1017 card state 552B backbone, 8B activated in prefill and 16B in decode, plus 196B Engram. Derived header census at the pinned revision (MXFP4 bytes x2, E8M0 scales excluded): 763,205,315,794 logical elements = backbone 551,566,180,464 (routed experts 543,581,798,400; other target 6,660,554,864; embedding+head 1,323,827,200) + Engram 196,928,504,320 + DSpark 14,225,362,530 + vision 485,268,480. A decode-token estimate is about 15.8B (16.5B including the embedding table). total_b and active_b remain null because the publisher's 1017 artifact does not state them and 552B is a backbone figure, not total stored parameters; AA's 552B/16B restates these predecessor-card figures.",
+   "familyTotalB": null,
+   "familyActiveB": null,
+   "familyScope": "The 1017 publisher card supplies no pair. See the pinned logical census. A separate NVIDIA derivative reports phase-specific figures.",
+   "familySources": [
+    {
+     "key": "deepseek-v4.1-flash-1017-CARD",
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "ced-compressed-mhc-moe-engram-vl",
    "architecture": "MoE",
@@ -1296,7 +1356,17 @@
    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
    "totalParamsB": 27,
    "activeParamsB": 27,
-   "parameterNote": null,
+   "parameterNote": "The publisher lists a 27B dense model. The legacy active_b field repeats that rounded size as a dense-model shorthand. The card does not supply a separately measured active count.",
+   "familyTotalB": 27,
+   "familyActiveB": null,
+   "familyScope": "Publisher size of the dense model. No separate per-token count is given.",
+   "familySources": [
+    {
+     "key": "qwen3.8-27b-CARD",
+     "url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 262144,
    "layout": "hybrid-dense",
    "architecture": "Dense",
@@ -1420,7 +1490,17 @@
    "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540",
    "totalParamsB": 180,
    "activeParamsB": 6,
-   "parameterNote": null,
+   "parameterNote": "Rounded card components sum to 180B across the 125B main model, 51B n-gram table and 4B MTP. The 6B active headline applies to the main model. The sum is not an exact tensor census.",
+   "familyTotalB": 125,
+   "familyActiveB": 6,
+   "familyScope": "Main model only. The n-gram embedding table and MTP are reported separately.",
+   "familySources": [
+    {
+     "key": "qwen3.8-flash-next-CARD",
+     "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/raw/de4b8e4d43b917e7706784d8bb445c9af86a3540/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 262144,
    "layout": "hybrid-ngram-moe",
    "architecture": "MoE",
@@ -1560,6 +1640,16 @@
    "totalParamsB": 31,
    "activeParamsB": 31,
    "parameterNote": "total_b31 and active_b31 are rounded dense text-family shorthand, not an exact count of parameters used per token. Publisher Table1 rounds text embedding1.410B+einsums29.290B=30.700B; vision0.550B and separate drafter0.500B are additional components. No exact tensor census; do not add rounded counts as measured residency.",
+   "familyTotalB": 30.7,
+   "familyActiveB": null,
+   "familyScope": "Publisher table for the 31B Dense column. The card lists vision parameters separately.",
+   "familySources": [
+    {
+     "key": "gemma-4-31b-it-CARD",
+     "url": "https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 262144,
    "layout": "windowed-dense",
    "architecture": "Dense",
@@ -1697,6 +1787,16 @@
    "totalParamsB": 128,
    "activeParamsB": 128,
    "parameterNote": "128B is the publisher rounded dense-model label, not an audited unique-parameter census",
+   "familyTotalB": 128,
+   "familyActiveB": null,
+   "familyScope": "Dense family size. The card does not provide a separate active count.",
+   "familySources": [
+    {
+     "key": "mistral-medium-3.5-CARD",
+     "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/22b2b868a15677cfa6061277ed2f653d1349a9ab/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 262144,
    "layout": "gqa-dense",
    "architecture": "Dense",
@@ -1823,6 +1923,16 @@
    "totalParamsB": 1050,
    "activeParamsB": 49,
    "parameterNote": "Header census: 1,053.16B serialized elements excluding F32 scales (1,051.06B without the 2.10B DSpark draft; 1,049.36B also without 1.70B vision). 49B/52B active are publisher figures; derived text-path active elements are 49.82B (52.34B with embedding and head). total_b 1050 follows the publisher docs' 1.05T; not a unique-parameter audit.",
+   "familyTotalB": 1000,
+   "familyActiveB": 52,
+   "familyScope": "Approximate 1T and 52B in the model card. Other documentation uses a different scope.",
+   "familySources": [
+    {
+     "key": "mistral-large-4-CARD",
+     "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/af26e7869af601441d5cdf75a1272469ddc3d059/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "sparse-mla-moe",
    "architecture": "MoE",
@@ -2039,6 +2149,16 @@
    "totalParamsB": 29.78,
    "activeParamsB": null,
    "parameterNote": "total_b 29.78 is the serialized index total_parameters (29,776,626,688 BF16 elements, confirmed by header census): text MLP 20.733B, attention 4.430B, embedding 1.345B, untied lm_head 1.345B, vision tower 1.853B, adapter+projection 0.069B. The card states ~29.6B including the vision encoder and ~1.8B for the encoder; the 0.18B gap is unresolved. active_b is null: the publisher states a dense architecture but no active-parameter figure. The vLLM recipe active_parameters 29.6B is a recipe value, not a publisher statement. Text decoder alone is 27.855B (25.165B excluding embedding and head).",
+   "familyTotalB": 29.6,
+   "familyActiveB": null,
+   "familyScope": "Approximate total in the publisher table. The indexed tensor count is separate.",
+   "familySources": [
+    {
+     "key": "muse-glimmer-30b-CARD",
+     "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/raw/cec94fcfd6512f2cfe708138c32533b346ea4f69/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 131072,
    "layout": "windowed-dense",
    "architecture": "Dense",
@@ -2207,6 +2327,16 @@
    "totalParamsB": 26.39,
    "activeParamsB": 3.4,
    "parameterNote": "Main shard (model-00001-of-00001.safetensors, 19,526,019,168 B) holds 26,388,646,440 parameters (20,384,317,440 logical FP4 weights stored in 10,192,158,720 packed uint8 bytes + 4,076,863,488 MXFP8 + 1,927,217,664 BF16 + 247,848 F32); bundled DSpark mtp.safetensors adds 317,897,872 BF16 parameters (635,801,416 B) for 26,706,544,312 combined parameters across 20,161,820,584 B (18.78 GiB). Unique active parameters: 3.4B per token; effective active across 3 loop passes: ~5.4B (+1.0B per additional pass).",
+   "familyTotalB": 26.4,
+   "familyActiveB": 3.4,
+   "familyScope": "Card headline. Extra passes through shared layers add computation without duplicating weights.",
+   "familySources": [
+    {
+     "key": "inkling-2-mini-CARD",
+     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "looped-windowed-moe",
    "architecture": "MoE",
@@ -2345,6 +2475,16 @@
    "totalParamsB": 56.82,
    "activeParamsB": 3,
    "parameterNote": "Publisher card: 35B main (3B activated) + 20B n-gram embedding (host-offloaded PLE) + 2B MTP. Exact HF safetensors count: 56,823,261,843 parameters across 55.6B main/PLE/vision + 858,624,768 (0.86B) unique mtp.* parameters (1.72 GB BF16 / 0.91 GB FP8); the publisher's rounded '2B MTP' headline includes the shared embed_tokens and lm_head weights.",
+   "familyTotalB": 35,
+   "familyActiveB": 3,
+   "familyScope": "Main model only. The card lists the n-gram table and MTP separately.",
+   "familySources": [
+    {
+     "key": "qwen4-35b-a3b-CARD",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "hybrid-gdn-qsa-moe",
    "architecture": "MoE",
@@ -2473,6 +2613,18 @@
    "totalParamsB": 119.4,
    "activeParamsB": 6.5,
    "parameterNote": "Native consolidated set: 42,741 tensors, 119,401,327,168 elements (BF16 1,521,461,824 incl. 28,224 BF16 scale scalars; F8_E4M3 117,879,865,344), payload 120,922,788,992 B. Hub API: 119,401,317,376 (BF16 1,521,452,032 + F8_E4M3 117,879,865,344); HF index total_parameters 119,401,317,952. Components (elements): routed experts 115,964,116,992 (97.1 %); shared experts 905,969,664; attention 1,009,778,688; routers 18,874,368; norms 345,088 (340,992 layer norms + 4,096 final norm); BF16 scale scalars 28,224; embedding 536,870,912; output head 536,870,912; vision encoder 403,305,472; projector 25,166,848. Active per text token (derived, top-4 + shared): 5,558,842,368 in the 36 layers; 6,095,717,376 with output head and final norm; 6,632,588,288 with the input embedding. Publisher: '119B parameters, with 6.5B activated per token' and title 'A6B'. The 6.5B basis is not stated.",
+   "familyTotalB": 119,
+   "familyActiveB": 6.5,
+   "familyScope": "Card body gives 6.5B activated per token. The A6B label is rounded.",
+   "familySources": [
+    {
+     "key": "mistral-small-4-CARD",
+     "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/7ecb947bde3885a67436a956c76681660eb32456/README.md"
+    }
+   ],
+   "lookupAliases": [
+    "mistral-small-2603"
+   ],
    "contextTokens": 262144,
    "layout": "mla-moe",
    "architecture": "MoE",
@@ -2633,6 +2785,16 @@
    "totalParamsB": 116.83,
    "activeParamsB": 5.13,
    "parameterNote": "Safetensors headers (root tree, 687 tensors) give 116,829,156,672 logical parameters: 114,661,785,600 MXFP4 expert values (57,330,892,800 packed uint8 bytes + 3,583,180,800 UE8M0 scale bytes), 39,813,120 expert biases, 13,275,648 router, 955,805,184 attention, 579,133,440 embedding, 579,133,440 unembedding, 210,240 norms; 65,248,815,744 B of tensor data (60.77 GiB). Active per token (paper convention: unembedding counted, embedding not): 36 x 4 x (24,883,200 + 8,640) + 13,275,648 + 955,805,184 + 210,240 + 579,133,440 = 5,132,849,472. Paper Table 1: 116.83B total, 5.13B active, 60.8GiB; card rounds to 117B / 5.1B; vLLM recipe lists 120B. Hub API total 116,829,156,672 counts U8 as logical FP4 values for one tree and excludes scale bytes; original/ and metal/ duplicate the weights and are not counted.",
+   "familyTotalB": 117,
+   "familyActiveB": 5.1,
+   "familyScope": "Rounded model-card figures. The logical count unpacks the MXFP4 expert tensors.",
+   "familySources": [
+    {
+     "key": "gpt-oss-120b-CARD",
+     "url": "https://huggingface.co/openai/gpt-oss-120b/raw/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 131072,
    "layout": "windowed-sink-moe",
    "architecture": "MoE",
@@ -2782,6 +2944,16 @@
    "totalParamsB": 123.61,
    "activeParamsB": 12,
    "parameterNote": "Safetensors headers of the BF16 export hold 123,611,033,088 parameters: 123,611,012,096 BF16 + 20,992 F32 router-bias elements (the Hub API total and the index total_parameters, 123,611,012,096, exclude the F32 biases). Backbone 120,668,707,840 (routed experts 112,742,891,520); MTP head 2,942,325,248. Active per token (derived): 12,233,366,528 = routed 40 x 22 x 5,505,024 (4,844,421,120) + non-routed backbone excluding embeddings and lm_head (6,852,074,496) + lm_head (536,870,912); the card states 12B active without defining its convention. The NVFP4 Hub API total (67,228,556,288) counts packed U8 bytes, not FP4 values.",
+   "familyTotalB": 120,
+   "familyActiveB": 12,
+   "familyScope": "Rounded card values for the Super release.",
+   "familySources": [
+    {
+     "key": "nemotron-3-super-CARD",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/raw/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 262144,
    "layout": "hybrid-mamba2-latentmoe-attention",
    "architecture": "MoE",
@@ -2960,6 +3132,16 @@
    "totalParamsB": 560.52,
    "activeParamsB": 54.99,
    "parameterNote": "BF16 header census: 560,524,603,904 elements (560,524,578,816 BF16 + 25,088 F32 router biases) in 225 shards, 1,121,055,890,600 B; the Hub API per-dtype breakdown lists BF16 560,524,578,816 and F32 25,088, while its total field and the index total_parameters (560,524,578,816) omit the F32 biases. Backbone without the bundled MTP module 549,308,993,536 (card '550B'); MTP 11,215,610,368. Active per token excluding the input embedding lookup 54,985,101,312 (card '55B'; routed 22,145,925,120); 56,058,843,136 including it. NVFP4 export 352,308,689,576 B (113 shards): routed experts FP4 E2M1 + FP8 E4M3 block-16 scales (4.5 bits/weight), Mamba projections and shared experts per-tensor FP8, rest BF16, router F32.",
+   "familyTotalB": 550,
+   "familyActiveB": 55,
+   "familyScope": "Rounded card values for the Ultra release.",
+   "familySources": [
+    {
+     "key": "nemotron-3-ultra-CARD",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/raw/77df655d5e9f8362164ed14dd8b48f8bce657498/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 262144,
    "layout": "hybrid-mamba2-latentmoe-attention",
    "architecture": "MoE",
@@ -3097,6 +3279,16 @@
    "totalParamsB": 29.6,
    "activeParamsB": null,
    "parameterNote": "Approximate publisher figures in billions.",
+   "familyTotalB": 29.6,
+   "familyActiveB": null,
+   "familyScope": "Approximate total in the 1.5 card. Assistant weights are separate.",
+   "familySources": [
+    {
+     "key": "MI355-D20-GLIMMER-15-CARD",
+     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "dense-multimodal",
    "architecture": "Dense",
@@ -3310,6 +3502,16 @@
    "totalParamsB": 95.2,
    "activeParamsB": 6.7,
    "parameterNote": "Approximate publisher figures in billions.",
+   "familyTotalB": 95.2,
+   "familyActiveB": 6.7,
+   "familyScope": "Nano Preview publisher table.",
+   "familySources": [
+    {
+     "key": "MI355-D20-NEMO-NANO-CARD",
+     "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/9cd610c3f4de49ebdaed5ca745acee74757713d6/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "hybrid-moe",
    "architecture": "MoE",
@@ -3434,6 +3636,16 @@
    "totalParamsB": 422.1,
    "activeParamsB": 24.1,
    "parameterNote": "Approximate publisher figures in billions.",
+   "familyTotalB": 422.1,
+   "familyActiveB": 24.1,
+   "familyScope": "Flash Preview publisher table.",
+   "familySources": [
+    {
+     "key": "MI355-D20-NEMO-FLASH-CARD",
+     "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/bc99044e7a0f40f04f349437a65aa4d4677124fc/README.md"
+    }
+   ],
+   "lookupAliases": [],
    "contextTokens": 1048576,
    "layout": "hybrid-moe",
    "architecture": "MoE",
