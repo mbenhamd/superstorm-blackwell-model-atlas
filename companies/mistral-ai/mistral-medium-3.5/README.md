@@ -1,6 +1,6 @@
 # Mistral Medium 3.5
 
-The MI355X FP8 profiles start at TP1 and TP2. The upstream vLLM hardware reference is MI300X. Record loader, cache policy and tool-call behavior on gfx950. [MI355X runtime evidence](../../../amd/inference/mi355x.md#mistral-sur-gfx950)
+The MI355X catalog lists TP1 references for vLLM and SGLang. The upstream vLLM hardware reference is MI300X. The [measured recipes](../../../reports/mi355x-checkpoints.md) include vLLM TP1 and TP2 and SGLang TP2. Check KServe integration separately. [MI355X runtime evidence](../../../amd/inference/mi355x.md#mistral-sur-gfx950)
 
 **December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`) and **SGLang v1.0.0** (`168f85b3a1`, strict flag validation and `--admin-api-key`) under mandatory KServe. Under live **Artificial Analysis Intelligence Index v5.0.2**, Mistral Medium 3.5 High remains **4.645**. B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
 

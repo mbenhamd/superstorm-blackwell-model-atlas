@@ -43104,10 +43104,17 @@
       "response_sha256": "d5a5c97ee03ac9a4b9b8b0e84a9b138b03a4f143b24b78c7623821edb72d203e",
       "claim": "Branch tip at retrieval. Build contents require separate verification.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:10.018993+00:00",
-        "response_sha256": "f0d4666931fe84f49067666c33cae1f4914ab74f8e7a7acdb1ed623a9f06f8ab",
-        "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
-      }
+        "retrieved_at": "2026-12-21T10:32:57.635728+00:00",
+        "response_sha256": "4b90db48aedeb039dca559f9f2096f3369cd57a7719ca882f6c95a70b49b8b2a",
+        "scope": "Follow-up observation of the branch head for the pinned registry inspection."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:10.018993+00:00",
+          "response_sha256": "f0d4666931fe84f49067666c33cae1f4914ab74f8e7a7acdb1ed623a9f06f8ab",
+          "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        }
+      ]
     },
     "MI355-D20-VL-LIST2": {
       "title": "vllm-project/vllm recent releases",
@@ -43887,9 +43894,9 @@
       "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.761791+00:00",
+        "retrieved_at": "2026-12-21T10:33:01.649241+00:00",
         "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-NEMO-NANO-CARD": {
@@ -43952,9 +43959,9 @@
       "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.002026+00:00",
+        "retrieved_at": "2026-12-21T10:33:01.831161+00:00",
         "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-NEMO-FLASH-CARD": {
@@ -44134,9 +44141,9 @@
       "response_sha256": "4854b584c25e9cad5e417a0660e1d4ba3734a8fb5febef7a33a89c6ff4e260dd",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.427608+00:00",
+        "retrieved_at": "2026-12-21T10:33:02.237429+00:00",
         "response_sha256": "4854b584c25e9cad5e417a0660e1d4ba3734a8fb5febef7a33a89c6ff4e260dd",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-Q4-AMD-CARD": {
@@ -44246,9 +44253,9 @@
       "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.549989+00:00",
+        "retrieved_at": "2026-12-21T10:33:02.497428+00:00",
         "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-INKLING-MX-CARD": {
@@ -44386,9 +44393,9 @@
       "response_sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.879860+00:00",
+        "retrieved_at": "2026-12-21T10:33:02.811408+00:00",
         "response_sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
-        "scope": "Pinned model card content and scope of declared format."
+        "scope": "Publisher states 256k context. The two configuration files carry a separate position setting."
       }
     },
     "MI355-D20-Q4-TREE": {
@@ -44596,9 +44603,9 @@
       "response_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.667854+00:00",
+        "retrieved_at": "2026-12-21T10:33:03.247802+00:00",
         "response_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-DS-QUARK-CARD": {
@@ -44652,9 +44659,9 @@
       "response_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.601808+00:00",
+        "retrieved_at": "2026-12-21T10:33:03.338735+00:00",
         "response_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-Q27-RH-CARD": {
@@ -44708,9 +44715,9 @@
       "response_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.773784+00:00",
+        "retrieved_at": "2026-12-21T10:33:03.380935+00:00",
         "response_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-Q27-AMD-CARD": {
@@ -44722,9 +44729,9 @@
       "response_sha256": "acfbd8c9a14c5b69fee7cedc38c05c509b9db9b9e4dc52ea508929edb17ddaaa",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.773746+00:00",
+        "retrieved_at": "2026-12-21T10:33:03.484870+00:00",
         "response_sha256": "acfbd8c9a14c5b69fee7cedc38c05c509b9db9b9e4dc52ea508929edb17ddaaa",
-        "scope": "Pinned model card content and scope of declared format."
+        "scope": "Publisher description of quantization compared with the export configuration."
       }
     },
     "MI355-D20-Q27-TREE": {
@@ -45338,9 +45345,9 @@
       "response_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.530579+00:00",
+        "retrieved_at": "2026-12-21T10:33:04.779897+00:00",
         "response_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-GLM-RH-CARD": {
@@ -45394,9 +45401,9 @@
       "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:17.101619+00:00",
+        "retrieved_at": "2026-12-21T10:33:04.971379+00:00",
         "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-GLM-AMD-CARD": {
@@ -45464,9 +45471,9 @@
       "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.938686+00:00",
+        "retrieved_at": "2026-12-21T10:33:05.085600+00:00",
         "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-KIMI-CARD": {
@@ -45478,9 +45485,9 @@
       "response_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:17.064475+00:00",
+        "retrieved_at": "2026-12-21T10:33:05.121669+00:00",
         "response_sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
-        "scope": "Pinned model card content and scope of declared format."
+        "scope": "Publisher description of quantization compared with the export configuration."
       }
     },
     "MI355-D20-KIMI-HEAD-CARD": {
@@ -45646,9 +45653,9 @@
       "response_sha256": "1066b73057d266cc59c722ba2c0372f79c9928e9a0b95d15c91bdf78e9ad4e79",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:17.360861+00:00",
+        "retrieved_at": "2026-12-21T10:33:05.454114+00:00",
         "response_sha256": "1066b73057d266cc59c722ba2c0372f79c9928e9a0b95d15c91bdf78e9ad4e79",
-        "scope": "Pinned configuration bytes, fields and precision controls."
+        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
       }
     },
     "MI355-D20-Q4-NV-CARD": {
@@ -45876,7 +45883,13 @@
       "retrieved_at": "2026-12-21T09:49:35.544292+00:00",
       "response_sha256": "36ecb72a32923d9fdc2761153a5fed4b6741c90ed297e136102c037049864722",
       "byte_range": "bytes=8-674807",
-      "claim": "SHA-256 of the specified JSON header byte range only. Sample expert weight and scale shapes and storage types."
+      "claim": "SHA-256 of the specified JSON header byte range only. Sample expert weight and scale shapes and storage types.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T10:40:48.335711+00:00",
+        "response_sha256": "36ecb72a32923d9fdc2761153a5fed4b6741c90ed297e136102c037049864722",
+        "byte_range": "bytes=8-674807",
+        "scope": "Reread the same JSON header range. Checked the expert sample and layer 12 attention query, key, value and output projection storage."
+      }
     },
     "MI355-D21-NEMO-NANO-HEAD-CARD": {
       "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview head README",
@@ -45904,7 +45917,13 @@
       "retrieved_at": "2026-12-21T09:49:34.858770+00:00",
       "response_sha256": "294835d52c07ff0d6f98b59b47ed1b9a83899048ca2800d9830600a9b5b5b59c",
       "byte_range": "bytes=8-2132127",
-      "claim": "SHA-256 of the specified JSON header byte range only. Sample expert weight and scale shapes and storage types."
+      "claim": "SHA-256 of the specified JSON header byte range only. Sample expert weight and scale shapes and storage types.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T10:40:47.836622+00:00",
+        "response_sha256": "294835d52c07ff0d6f98b59b47ed1b9a83899048ca2800d9830600a9b5b5b59c",
+        "byte_range": "bytes=8-2132127",
+        "scope": "Reread the same JSON header range. Checked the expert sample and layer 12 attention query, key, value and output projection storage."
+      }
     },
     "MI355-D21-Q4-AMD-INDEX": {
       "title": "amd/Qwen4-35B-A3B-Quark-MXFP4 pinned safetensors index",
@@ -46022,6 +46041,231 @@
       "retrieved_at": "2026-12-21T09:45:18.125812+00:00",
       "response_sha256": "d8a46b3737714bd8c91dfc2a97e1a172a9512d431b2466f3733541d2835c3ac6",
       "claim": "The SGLang ROCm tag listing includes dated MI35x builds and a v1.0.1 MI35x build. Tag publication does not identify every included source change."
+    },
+    "MI355-AUDIT-DS-INDEX": {
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1017 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/08c8657f02291e11b6f6b63e0e16014f8e748518/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:43.616622+00:00",
+      "response_sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-DS-0909-INDEX": {
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/314113f8a7dadb388215396ba5fbee2c610a04d6/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.012651+00:00",
+      "response_sha256": "74b0686a3d2891980d5e303251b075a3bccae2c2ff650747db2620a649b98fa8",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-DS-QUARK-INDEX": {
+      "title": "amd/DeepSeek-V4.1-Flash-Quark-MXFP4 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/amd/DeepSeek-V4.1-Flash-Quark-MXFP4/raw/49d59dac4847146bb83631950e3a30faf1fa4387/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.119769+00:00",
+      "response_sha256": "2f8d2d6d4591049ca0dbe851f9f063d3a002e8c555979956627a09f9cfedab8b",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-FLASH-INDEX": {
+      "title": "RedHatAI/GLM-5.3-Flash model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/RedHatAI/GLM-5.3-Flash/raw/bfdaec046373aa7ef8056fd44d9206da8fe5cd09/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.351616+00:00",
+      "response_sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-FLASH-AMD-INDEX": {
+      "title": "amd/GLM-5.3-Flash-Quark-MXFP4 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/amd/GLM-5.3-Flash-Quark-MXFP4/raw/fc676278b68ba33f6b4724be286af9d7f6c814c2/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.527389+00:00",
+      "response_sha256": "1a91c7f25ab61e7a0e537b047075d91537441e43263be01faf47d8b895f302cd",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-FLASH-Z-INDEX": {
+      "title": "zai-org/GLM-5.3-Flash model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.854383+00:00",
+      "response_sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-GEM-INDEX": {
+      "title": "google/gemma-4-31B-it model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/google/gemma-4-31B-it/raw/842da3794eaa0b77d5f08bae87a17459d91ff475/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.265593+00:00",
+      "response_sha256": "d4aff3b976d69c123a29d1c085d7ba4de1ac3f4ca1726a7f81e1b11462a64ea2",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-GEM-RED-INDEX": {
+      "title": "RedHatAI/gemma-4-31B-it model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/RedHatAI/gemma-4-31B-it/raw/5c938b552ab24cfe30e4247108fcb407a781b9a6/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.493564+00:00",
+      "response_sha256": "d4aff3b976d69c123a29d1c085d7ba4de1ac3f4ca1726a7f81e1b11462a64ea2",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-GEM-RH-INDEX": {
+      "title": "RedHatAI/gemma-4-31B-it-FP8-block model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-block/raw/5f5219032b1eff7a928d54a3f89c363ec6d3f57e/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:44.626611+00:00",
+      "response_sha256": "de0e034aa6479d1214c1f3af2d28063322896752f8837cd3b2167fcf1d633637",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-GLM-INDEX": {
+      "title": "RedHatAI/GLM-5.3 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/RedHatAI/GLM-5.3/resolve/221286e748713369a22e6ce847d7453bc68a12be/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:34:22.814269+00:00",
+      "response_sha256": "e0fe7f28c1f853d4824e4d796374e3dacf1fe470988773952c79b063768134bf",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-GLM-AMD-INDEX": {
+      "title": "amd/GLM-5.3-Quark-MXFP4-AttnFP8 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/amd/GLM-5.3-Quark-MXFP4-AttnFP8/resolve/3710dfe1d0df5f6f001f2fa173db57ab7b8755aa/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:34:23.840089+00:00",
+      "response_sha256": "f89e170518242dff04b5626b891016e28a7cd5e203645915e6fb5e159d7dac90",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-GLM-RH-INDEX": {
+      "title": "RedHatAI/GLM-5.3-MXFP4 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/RedHatAI/GLM-5.3-MXFP4/resolve/e99d41ff15d589966729a52556e53670e902a5d1/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:34:24.885176+00:00",
+      "response_sha256": "99a709261597552800c385c9380afe048255af8fcd9fff242a0110fc8afdb921",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-KIMI-INDEX": {
+      "title": "moonshotai/Kimi-K3.1-Pro model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:34:23.863363+00:00",
+      "response_sha256": "6500b553254ae3955e19bbf93d8cf3eee17101df4430493b33ce44d8ea1e2925",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-ML4-NATIVE-INDEX": {
+      "title": "mistralai/Mistral-Large-4-1T-A52B consolidated.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/consolidated.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:45.509850+00:00",
+      "response_sha256": "dda188a5487ea7eaf23d71c8eee21d83cf1c88b3558a8198e00a5a1507d62b70",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-ML4-QUARK-NATIVE-INDEX": {
+      "title": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4 consolidated.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/amd/Mistral-Large-4-1T-A52B-Quark-MXFP4/raw/793c850b6b8104a5c65ae86a28fb8e7fb877b975/consolidated.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:45.585354+00:00",
+      "response_sha256": "1681d3eba737ea1cede4121711623deece496656942c10fb272aaffcc8817765",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-MM35-INDEX": {
+      "title": "mistralai/Mistral-Medium-3.5-128B model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/ff62230e1c990bdf05bbf6efa1c73fefe094ebf4/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:45.307131+00:00",
+      "response_sha256": "0c4898b704211909ad88fa96097de59448afa43b9fdb131cfce88e281744754a",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-MM35-NATIVE-INDEX": {
+      "title": "mistralai/Mistral-Medium-3.5-128B consolidated.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/ff62230e1c990bdf05bbf6efa1c73fefe094ebf4/consolidated.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:45.181752+00:00",
+      "response_sha256": "abf847cd7a832d633fc800945dabf54fad3fca04a853c7d53eefa1e9b90fd8d0",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-Q27-INDEX": {
+      "title": "Qwen/Qwen3.8-27B-FP8 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B-FP8/raw/c3a462cc3d38cf351f3b26cbd763469eeb74ef81/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:45.873730+00:00",
+      "response_sha256": "f0838c766951bdfe76d6afbdb2771a8f67aaa2231dedb3d33cebd817729843a2",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-Q27-RH-INDEX": {
+      "title": "RedHatAI/Qwen3.8-27B-MXFP4 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/RedHatAI/Qwen3.8-27B-MXFP4/raw/827157c687e48f7b7e69002465cad08a7ad6b7e9/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:45.855947+00:00",
+      "response_sha256": "791676407391994ff1a7853d1e65195733f5eeb0f4c49f31523fc6c7dc2d32ec",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-Q4-INDEX": {
+      "title": "Qwen/Qwen4-35B-A3B-FP8 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/raw/96ea0a8503cae69ab63ba4710bce595e50d2998e/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:33:46.488727+00:00",
+      "response_sha256": "2b2c439ee21216b63d9fb49fe214c37f527077f4b40454a34c6e87ced12c0d28",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-Q4-NV-INDEX": {
+      "title": "nvidia/Qwen4-35B-A3B-NVFP4 model.safetensors.index.json",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4/resolve/00b1f612ea8c24739c2fc38d010d92ce54349e22/model.safetensors.index.json",
+      "retrieved_at": "2026-12-21T10:34:23.490592+00:00",
+      "response_sha256": "9e6f00c4c192b22d7afefff639fd8cbe6d55d4f8d7585aad53f8759778c01b52",
+      "claim": "Maps tensor names to files at the selected revision. Count each referenced file once using sizes in the matching repository tree."
+    },
+    "MI355-AUDIT-ERGO-DRAFT-TREE": {
+      "title": "Amazon Ergo DSpark tree",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/Amazon-FMR/Ergo-dspark/revision/dd6ea892381880c614a3b6167efb37ebd6dc781f?blobs=true",
+      "retrieved_at": "2026-12-21T10:34:24.098272+00:00",
+      "response_sha256": "13c68288420e79ceba368cafa4d311d243dde142d96d566dbb15e6fc827c3b6b",
+      "claim": "Repository file sizes and LFS identity for the draft weights."
+    },
+    "MI355-AUDIT-ERGO-DRAFT-CFG": {
+      "title": "Amazon Ergo DSpark cfg",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo-dspark/raw/dd6ea892381880c614a3b6167efb37ebd6dc781f/config.json",
+      "retrieved_at": "2026-12-21T10:34:23.665754+00:00",
+      "response_sha256": "38942926d974e23d70d97892c3dfe293933fd0e74dbf83cade0ac8252110c5c7",
+      "claim": "DSpark draft architecture and block size."
+    },
+    "MI355-AUDIT-ERGO-DRAFT-CARD": {
+      "title": "Amazon Ergo DSpark card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo-dspark/raw/dd6ea892381880c614a3b6167efb37ebd6dc781f/README.md",
+      "retrieved_at": "2026-12-21T10:34:23.863407+00:00",
+      "response_sha256": "a8c0bd96e6f10bfa13b5aed5118445ec12f091e982da936203c616b41049cbd6",
+      "claim": "Publisher identifies Amazon Ergo as the target and describes the draft weights."
+    },
+    "MI355-AUDIT-VL-REG": {
+      "title": "vLLM model registry at d743315c93bb",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/d743315c93bb45410426d4e819dbd9f076092cf9/vllm/model_executor/models/registry.py",
+      "retrieved_at": "2026-12-21T10:33:46.545207+00:00",
+      "response_sha256": "2d005cbf08232e99332fe50a1b95bb96e43433841bc2ec63efad4c2022c8a946",
+      "claim": "Exact Qwen4MoeForConditionalGeneration and ErgoForCausalLM mappings. A registry entry alone cannot establish ROCm execution."
     }
   }
 }

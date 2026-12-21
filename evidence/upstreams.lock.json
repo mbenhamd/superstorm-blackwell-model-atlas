@@ -10660,6 +10660,14 @@
         "development_wheel": {
           "name": "vllm-0.36.0rc1.dev481+g5abeebdb5.rocm101-cp314-cp314-manylinux_2_34_x86_64.whl",
           "source_id": "MI355-NIGHTLY-V"
+        },
+        "later_registry_check": {
+          "commit": "d743315c93bb45410426d4e819dbd9f076092cf9",
+          "commit_date": "2026-12-21T10:30:24Z",
+          "source_ids": [
+            "MI355-D20-VL-MAIN",
+            "MI355-AUDIT-VL-REG"
+          ]
         }
       },
       "sgl-project/sglang": {
@@ -11101,6 +11109,40 @@
           ],
           "logical_input_width": 1536,
           "scope": "One routed expert projection. Two four-bit values per byte and one scale byte per 32 values are consistent with the MXFP4 declaration."
+        },
+        "sampled_attention_tensors": {
+          "source_id": "MI355-D21-NEMO-FLASH-HEADER",
+          "tensors": {
+            "layers.12.attention.wq.weight": {
+              "storage": "BF16",
+              "shape": [
+                8192,
+                5632
+              ]
+            },
+            "layers.12.attention.wk.weight": {
+              "storage": "BF16",
+              "shape": [
+                256,
+                5632
+              ]
+            },
+            "layers.12.attention.wv.weight": {
+              "storage": "BF16",
+              "shape": [
+                256,
+                5632
+              ]
+            },
+            "layers.12.attention.wo.weight": {
+              "storage": "BF16",
+              "shape": [
+                5632,
+                8192
+              ]
+            }
+          },
+          "scope": "Header storage of the named tensors only. Runtime casts and compute precision are unverified."
         }
       },
       "nemo-nano": {
@@ -11134,6 +11176,47 @@
           ],
           "logical_input_width": 768,
           "scope": "One routed expert projection. Two four-bit values per byte and one scale byte per 32 values are consistent with the MXFP4 declaration."
+        },
+        "sampled_attention_tensors": {
+          "source_id": "MI355-D21-NEMO-NANO-HEADER",
+          "tensors": {
+            "layers.12.attention.wq.weight": {
+              "storage": "BF16",
+              "shape": [
+                4096,
+                3072
+              ]
+            },
+            "layers.12.attention.wk.weight": {
+              "storage": "BF16",
+              "shape": [
+                256,
+                3072
+              ]
+            },
+            "layers.12.attention.wv.weight": {
+              "storage": "BF16",
+              "shape": [
+                256,
+                3072
+              ]
+            },
+            "layers.12.attention.wo.weight": {
+              "storage": "BF16",
+              "shape": [
+                3072,
+                4096
+              ]
+            },
+            "layers.12.attention.wq.qscale_weight": {
+              "storage": "F32",
+              "shape": [
+                4096,
+                96
+              ]
+            }
+          },
+          "scope": "Header storage of the named tensors only. Runtime casts and compute precision are unverified."
         }
       },
       "q27": {
@@ -11211,6 +11294,19 @@
         ],
         "index_entries": 64682,
         "referenced_shards": 4
+      }
+    },
+    "auxiliary_artifacts": {
+      "ergo_dspark": {
+        "hf_id": "Amazon-FMR/Ergo-dspark",
+        "revision": "dd6ea892381880c614a3b6167efb37ebd6dc781f",
+        "config_sha256": "38942926d974e23d70d97892c3dfe293933fd0e74dbf83cade0ac8252110c5c7",
+        "weights_sha256": "810d1b73e35a941ed39f85b8531ece1ba4e3dc279b6c1328a52e760e87efae84",
+        "source_ids": [
+          "MI355-AUDIT-ERGO-DRAFT-TREE",
+          "MI355-AUDIT-ERGO-DRAFT-CFG",
+          "MI355-AUDIT-ERGO-DRAFT-CARD"
+        ]
       }
     }
   }
