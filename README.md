@@ -1,6 +1,8 @@
 # Superstorm · Blackwell model atlas
 
-**Comparing parameter counts** · [Publisher sizes, active paths and checkpoint totals](reports/parameter-accounting.md). All 25 entries explain their accounting. Twenty have a family size and 15 have a separately reported active count.
+**Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests.
+
+**Comparing parameter counts** · [Publisher sizes, active paths and checkpoint totals](reports/parameter-accounting.md). All 25 entries explain their accounting. Twenty-one have a family size and 16 have a separately reported active count.
 
 The atlas indexes **25 model and release records**, including 21 with B300 references. The MI355X index maps 32 distinct weight revisions to their model records. Use the architecture reports for memory and precision questions, and the platform-specific references for KServe runtime choices.
 
@@ -103,7 +105,7 @@ The December 9 and 11 rows retain their historical scores and scope. The seven D
 | DeepSeek | [DeepSeek V4.1 Flash 1214](companies/deepseek/deepseek-v4.1-flash-1214/README.md) | December Flash checkpoint with compressed attention, Engram layers and an embedded speculative path. | Unassigned |
 | DeepSeek | [DeepSeek V4.1 Flash · September](companies/deepseek/deepseek-v4.1-flash-0909/README.md) | Historical Flash checkpoint with 40 target layers and a separate AMD Quark derivative. | Unassigned |
 
-The original eighteen family directories link **95 revision-pinned Hugging Face README snapshots** for the 67 concrete catalog exports and recorded additional artifacts. Their source IDs, retrieval times and SHA-256 hashes are recorded in the existing registry and catalogs. Upstream relative assets are not mirrored; each copy has a pinned upstream viewing link in the family overview.
+The original eighteen family directories link **95 revision-pinned Hugging Face README snapshots** covering the earlier set of 67 concrete exports and the additional artifacts recorded at that time. The 18 newly linked MI355X variants use pinned source links. Their source IDs, retrieval times and SHA-256 hashes are recorded in the existing registry and catalogs. Upstream relative assets are not mirrored; each copy has a pinned upstream viewing link in the family overview.
 
 [GLOSSARY](GLOSSARY.md) explains the terminology. The [model catalog](catalog/models.json) and [configuration catalog](catalog/configurations.json) hold the consolidated machine-readable records. Read `latest_stable_review` for the latest model-specific assessment recorded here and `huggingface_readme` for each card's provenance.
 

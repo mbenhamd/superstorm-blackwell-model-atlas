@@ -21,6 +21,28 @@ unzip mi355x-results-2026-12-21-r2.zip -d snapshot
 
 A measured launch uses the original recipe and YAML digests. Source-only references in the atlas can correspond to a local experimental build in the archive. Check the build notes before attempting a reproduction. Neither a database restore nor a successful run on one image establishes KServe compatibility.
 
+### Which runtimes are in the database?
+
+Read the engine and its full build from the [released database](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-21-r2/mi355x.sqlite). For the standalone SQLite file, compare its SHA-256 with `MI355-R2-DB.asset_sha256` in the [source registry](../evidence/sources.json). This query counts each workload sweep once. The `results` view repeats a sweep for each SLO preset.
+
+```sql
+SELECT r.engine, e.runtime_version, count(DISTINCT r.recipe_sha256) AS recipes,
+       sum(CASE WHEN e.run = 1 THEN 1 ELSE 0 END) AS primary_sweeps,
+       sum(CASE WHEN e.run > 1 THEN 1 ELSE 0 END) AS repeats
+FROM experiments AS e
+JOIN recipes AS r USING (recipe_sha256)
+GROUP BY r.engine, e.runtime_version
+ORDER BY r.engine, e.runtime_version;
+```
+
+The r2 snapshot contains vLLM and SGLang builds. Native ATOM was staged for qualification only. The snapshot contains no completed native ATOM, vLLM–ATOM plugin or Modular MAX sweep. [Native ATOM and its vLLM plugin](../amd/inference/mi355x.md) require different evidence. Count a native server under ATOM only when its launch and measurements are present. A plugin needs evidence of activation inside its host engine. ROCm identifies the software stack and AITER supplies kernels. Neither an AITER flag nor a prepared container establishes an ATOM measurement. For exact reproduction, inspect `build_provenance`, the image digest, overlays, YAML and engine arguments. Fields such as `kv_cache_requested` and `moe_requant_requested` record requests. Confirm the selected kernel and activation type separately.
+
+### Resolving a measured weight
+
+Join a recipe to `mi355x_checkpoints.records` on both `hf_id` and the full `revision`. Each record identifies a model and a concrete variant through `model_key` and `variant_key`. The r2 value of `archive_model_name` can refer to several exports. This occurs for GLM 5.3, GLM 5.3 Flash and Gemma 4. Never use a display label alone to transfer a measurement, including between Inkling 2 Mini and full Inkling.
+
+The catalog now includes all 32 r2 pins. Eighteen additional variants carry an AMD-only reference scope. They leave the B300 comparison set unchanged. For the 48 serving references with a checkpoint, `artifact_variant_key` resolves this exact export. Keep the historical `variant` label and configuration ID for existing links. Two older Flash Next references at `7fb48d70` have no matching archive pin. Leave them unlinked. Falling back to their `variant` label would point to a different revision (`236dfdf2`). A measured weight can have no matching atlas launch reference. Use the release recipe hash for its actual arguments.
+
 ## Checkpoints
 
 Follow the repository name to the immutable configuration. GiB counts the distinct files in one weight index, including headers and any indexed auxiliary weights. For an export with just one weight file and no index, it counts that file. Configured positions describe the text configuration. Verify the supported input and output budget separately against the model card and the serving cap. The final column describes engineering references, independent of the runs in the results release.

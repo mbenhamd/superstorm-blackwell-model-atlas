@@ -369,9 +369,9 @@
       "verification": "Parsed immutable JSON; curated dimensions and 69 KDA / 24 MLA counts checked. Vocabulary is 163840; attention/shared/dense exclusions and unset activation quantization are explicit.",
       "capture": "Read through web or GitHub connector; original bytes not archived",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:23.947623+00:00",
+        "retrieved_at": "2026-12-21T15:30:36.382698+00:00",
         "response_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -406,6 +406,11 @@
           "response_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
           "revision": "f831ab66814297da540d832a5235f8e904f29d06",
           "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:23.947623+00:00",
+          "response_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -471,9 +476,9 @@
       "verification": "HTTP 200; pinned contents inspected; no GPU execution",
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:44.784158+00:00",
+        "retrieved_at": "2026-12-21T15:30:35.723941+00:00",
         "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -507,6 +512,11 @@
           "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
           "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
           "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:44.784158+00:00",
+          "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -580,9 +590,9 @@
       "verification": "HTTP 200; pinned contents inspected; no GPU execution",
       "capture": "HTTP retrieval recorded with content checksum; source bodies retained only in temporary audit files, not bundled in the repository",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:44.790969+00:00",
+        "retrieved_at": "2026-12-21T15:30:35.746106+00:00",
         "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -616,6 +626,11 @@
           "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
           "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
           "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:44.790969+00:00",
+          "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -673,9 +688,9 @@
       "verification": "Parsed immutable JSON; dimensions and all 46 compression entries verified. Root nextn metadata 1 differs from 3 reference DSpark stages.",
       "capture": "Read through web or GitHub connector; original bytes not archived",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:44.923783+00:00",
+        "retrieved_at": "2026-12-21T15:30:34.763952+00:00",
         "response_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -704,6 +719,11 @@
           "response_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
           "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
           "scope": "Immutable card/configuration retrieved; selected architecture, quantization and serving fields checked. Publisher benchmark claims are not reproduced."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:44.923783+00:00",
+          "response_sha256": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -766,9 +786,9 @@
       "verification": "Publisher-owned repository API and immutable raw metadata retrieved successfully; no model weights downloaded.",
       "capture": "Immutable metadata bytes retrieved during audit; only retrieval hashes and observations are retained in the repository audit ledger.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.148705+00:00",
+        "retrieved_at": "2026-12-21T15:30:37.937594+00:00",
         "response_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -806,6 +826,11 @@
           "claim": "Retained model or draft configuration at the specified revision.",
           "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
           "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:45.148705+00:00",
+          "response_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -862,9 +887,9 @@
       "verification": "Publisher-owned repository API and immutable raw metadata retrieved successfully; no model weights downloaded.",
       "capture": "Immutable metadata bytes retrieved during audit; only retrieval hashes and observations are retained in the repository audit ledger.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.148771+00:00",
+        "retrieved_at": "2026-12-21T15:30:37.998231+00:00",
         "response_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -889,6 +914,11 @@
           "claim": "Retained model or draft configuration at the specified revision.",
           "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
           "revision": "de4b8e4d43b917e7706784d8bb445c9af86a3540"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:45.148771+00:00",
+          "response_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -947,9 +977,9 @@
       "verification": "All existing normalized config fields matched; 60 layer types count as 50 sliding and 10 full attention; audio_config is explicitly null.",
       "capture": "Retrieved with Python urllib; metadata/text snapshot held in temporary audit cache, no weight tensors fetched",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.087746+00:00",
+        "retrieved_at": "2026-12-21T15:30:35.568130+00:00",
         "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -974,6 +1004,11 @@
           "claim": "Retained model or draft configuration at the specified revision.",
           "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
           "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:24.087746+00:00",
+          "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -1053,9 +1088,9 @@
       "verification": "All prior projection fields matched; corrected mscale_all_dim=0.0, mscale=1.0, beta_fast=4.0 and beta_slow=1.0 added to projection.",
       "capture": "Retrieved with Python urllib; metadata/text snapshot held in temporary audit cache, no weight tensors fetched",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.222979+00:00",
+        "retrieved_at": "2026-12-21T15:30:36.763292+00:00",
         "response_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -1095,6 +1130,11 @@
           "claim": "Retained model or draft configuration at the specified revision.",
           "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
           "revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:24.222979+00:00",
+          "response_sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -5027,9 +5067,9 @@
       "claim": "Official latest-release API returns v0.31.0, published2026-10-05T06:44:55Z.",
       "scope": "Gemma/Mistral review; no GPU execution",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.928674+00:00",
-        "response_sha256": "26ed2be23610af2e233ad957015cff03552d82d5a599f3a0fe936d0fe2288581",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        "retrieved_at": "2026-12-21T15:30:34.284916+00:00",
+        "response_sha256": "4364ddf15019773da1aeea720adccf0bd32ef816a9ba5fa1793b59c2b10cb1fc",
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
       },
       "prior_rechecks": [
         {
@@ -5090,6 +5130,11 @@
           "retrieved_at": "2026-12-21T11:23:51.402347+00:00",
           "response_sha256": "635adc3c9bcb577621f1006143c5b50e53fa00c3ddd0ba40da6608bff2b4fa51",
           "scope": "Latest release selected by the GitHub API."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:45.928674+00:00",
+          "response_sha256": "26ed2be23610af2e233ad957015cff03552d82d5a599f3a0fe936d0fe2288581",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
         }
       ]
     },
@@ -5104,9 +5149,9 @@
       "claim": "Official latest-release API returns v0.5.21, published2026-10-02T01:09:04Z.",
       "scope": "Gemma/Mistral review; no GPU execution",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.918290+00:00",
+        "retrieved_at": "2026-12-21T15:30:34.489763+00:00",
         "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
       },
       "prior_rechecks": [
         {
@@ -5166,6 +5211,11 @@
           "retrieved_at": "2026-12-21T11:23:51.415172+00:00",
           "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
           "scope": "Latest release selected by the GitHub API."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:45.918290+00:00",
+          "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
         }
       ]
     },
@@ -5218,9 +5268,9 @@
       "claim": "No claim verified from this endpoint: HTTP Error 403: rate limit exceeded",
       "scope": "Attempted fresh main/nightly metadata; HTTP403 rate limit; no fallback identity invented.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:46.028300+00:00",
-        "response_sha256": "41663c8ac8215bcb91e20803906ea8e401389a5191e6f2ce7b076e97986988d2",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        "retrieved_at": "2026-12-21T15:30:34.442356+00:00",
+        "response_sha256": "fbadb03c153206e8f484fd1856d59e31140945c13b35506886387adebc74dcf4",
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
       },
       "prior_rechecks": [
         {
@@ -5258,6 +5308,11 @@
           "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
           "commit": "4135590ffe0119dab806d78a7eee6dff3be2618e",
           "commit_date": "2026-10-26T17:59:24Z"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:46.028300+00:00",
+          "response_sha256": "41663c8ac8215bcb91e20803906ea8e401389a5191e6f2ce7b076e97986988d2",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
         }
       ]
     },
@@ -5271,9 +5326,9 @@
       "claim": "No claim verified from this endpoint: HTTP Error 403: rate limit exceeded",
       "scope": "Attempted fresh main/nightly metadata; HTTP403 rate limit; no fallback identity invented.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.999335+00:00",
-        "response_sha256": "89cf64c5c445c8cde04a7633b1207741c534474ade82c360bcacf5032e65029b",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        "retrieved_at": "2026-12-21T15:30:34.466029+00:00",
+        "response_sha256": "9d9e21457029e64403e066e3b03d0caa8b06d0bb89c9ce6b6524e287ea6cdc7d",
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
       },
       "prior_rechecks": [
         {
@@ -5326,6 +5381,11 @@
           "response_sha256": "4b45ceaee2c208ef577ab61266ed9ec0bb19b30860ad62c01a3e5de72caef710",
           "response_bytes": 20091,
           "scope": "November 20 selected release/channel or model-compatibility check in reports/sglang-2026-11-20.md. See the cited row for the exact claim. No inference execution."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:45.999335+00:00",
+          "response_sha256": "89cf64c5c445c8cde04a7633b1207741c534474ade82c360bcacf5032e65029b",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
         }
       ]
     },
@@ -5339,9 +5399,9 @@
       "claim": "No claim verified from this endpoint: HTTP Error 403: rate limit exceeded",
       "scope": "Attempted fresh main/nightly metadata; HTTP403 rate limit; no fallback identity invented.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.852554+00:00",
+        "retrieved_at": "2026-12-21T15:30:34.699816+00:00",
         "response_sha256": "d116d0bcaa4255e2ed1ac86957f16980656093e56aa6459a99f8a2d9d64ed14b",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
       },
       "prior_rechecks": [
         {
@@ -5379,6 +5439,11 @@
           "scope": "Benchmark-insights reference: selected definitions, units, measurement populations and metadata only; no serving, quality or GPU benchmark and no binary/deployment qualification.",
           "commit": "ca395ed7580acb63558a5e840acefe5a1a9c153b",
           "commit_date": "2026-10-26T16:53:51Z"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:25.852554+00:00",
+          "response_sha256": "d116d0bcaa4255e2ed1ac86957f16980656093e56aa6459a99f8a2d9d64ed14b",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
         }
       ]
     },
@@ -7094,9 +7159,9 @@
       "observed_tag": "v0.21.0",
       "scope": "Attention and precision knowledge review; no reproduced serving performance or quality result",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:46.007474+00:00",
-        "response_sha256": "f54100afa26338809fd2b66622e54077051ae6edb70ffd7a79085963178fcf1c",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        "retrieved_at": "2026-12-21T15:30:28.871972+00:00",
+        "response_sha256": "7e46ed798a9cf21db421729e3b1a412194f6bcc8e011d79f3293c54fc74e4ebe",
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
       },
       "prior_rechecks": [
         {
@@ -7157,6 +7222,11 @@
           "retrieved_at": "2026-12-21T11:23:51.876755+00:00",
           "response_sha256": "6f777a67f431d49405d996c4d252baba7448896de3b2c03e6703cb11dd56d24f",
           "scope": "Latest release selected by the GitHub API."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:46.007474+00:00",
+          "response_sha256": "f54100afa26338809fd2b66622e54077051ae6edb70ffd7a79085963178fcf1c",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
         }
       ]
     },
@@ -9821,7 +9891,12 @@
       "response_sha256": "ad92e9748e5b307e01acf359ec59f9f47d0d2c69f6f3eb77822da32ee571058c",
       "claim": "753B total / 40B activated headline; SGLang TP8, context 400,000, modelopt_fp4, glm45 reasoning and glm47 tools. Quality evaluation explicitly uses two four-GPU B300 nodes. Command omits explicit FP8 KV and MTP.",
       "scope": "Publisher artifact description, terms identifiers and quality evaluation; active count not independently reconciled; no deployment or throughput claim.",
-      "kind": "primary documentation or artifact metadata"
+      "kind": "primary documentation or artifact metadata",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T15:32:04.845590+00:00",
+        "response_sha256": "ad92e9748e5b307e01acf359ec59f9f47d0d2c69f6f3eb77822da32ee571058c",
+        "scope": "Competing GLM 5.3 active counts with different reporting scopes."
+      }
     },
     "TOPG-GLM-NVIDIA-INDEX": {
       "url": "https://huggingface.co/nvidia/GLM-5.3-NVFP4/resolve/e3b8f9f2fad29727dfa95e766c5cac18ea1414bf/model.safetensors.index.json",
@@ -12842,7 +12917,12 @@
       "scope": "Selected immutable source/model metadata review for 8xB300 and vLLM v0.31.0; no weights, installed engine, runtime validation or benchmark.",
       "claim": "Pinned current recipe documents FP8 TP8 and MTP5, plus Inferact NVFP4 TP8+EP; recipes are candidates, not local B300 results.",
       "revision": "d5fc1f55cee70f4e1944f2dd4f7569cb8276ad94",
-      "immutable_url": "https://raw.githubusercontent.com/vllm-project/recipes/d5fc1f55cee70f4e1944f2dd4f7569cb8276ad94/models/zai-org/GLM-5.3.yaml"
+      "immutable_url": "https://raw.githubusercontent.com/vllm-project/recipes/d5fc1f55cee70f4e1944f2dd4f7569cb8276ad94/models/zai-org/GLM-5.3.yaml",
+      "last_recheck": {
+        "retrieved_at": "2026-12-21T15:32:05.376185+00:00",
+        "response_sha256": "0ed75e46d1c66e8ac5adad351385b3a76bd01526895c597a5ec4f7570cc9fed6",
+        "scope": "Competing GLM 5.3 active counts with different reporting scopes."
+      }
     },
     "Q31-CAT-GLM-5-3-FLASH-RECIPE-YAML": {
       "url": "https://raw.githubusercontent.com/vllm-project/recipes/d5fc1f55cee70f4e1944f2dd4f7569cb8276ad94/models/zai-org/GLM-5.3-Flash.yaml",
@@ -18148,10 +18228,17 @@
       "claim": "DeepseekV41ForCausalLM/deepseek_v41; text_config 40 layers, hidden 5120, 384 routed experts top-6 + 1 shared, moe_intermediate 2304, q_lora 1280, 43-entry compress_ratios (0,0, 18x2, 20x1, 0,0,0), kv_source 2/8/14/20, index_source 8 layers, candidate source 20 (2048x8), Engram layers 1/14, num_nextn_predict_layers 3, DSpark block 5 / targets 37-39 / 128 experts top-3; vision_config 32-layer ViT; quantization fp8 dynamic, weight_block_size [32,32], ue8m0, expert_dtype fp4; max_position_embeddings 1048576 (YaRN 16 x 65536). Bytes identical to deepseek-ai/DeepSeek-V4.1-Flash@314113f8.",
       "scope": "Model-family research evidence only; no runtime qualification.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:44.929724+00:00",
+        "retrieved_at": "2026-12-21T15:30:34.905148+00:00",
         "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:39:44.929724+00:00",
+          "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "deepseek-v4.1-flash-1017-LICENSE": {
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/LICENSE",
@@ -18268,7 +18355,13 @@
       "capture": "Retrieved by HTTPS on 2026-11-06; SHA-256 covers returned bytes. No model weights loaded, no engine executed, no B300 measurement.",
       "verification": "Retrieved and inspected; scope described in claim. Not executed or independently benchmarked.",
       "claim": "fp8_block_size 32 and fp4_block_size 32; only kv_source_layers compress KV, others reuse; index sources publish top-k; candidate source pre-filters blocks; compressed latents FP4 with E4M3 scale per 16, indexer K FP4 with E8M0 per 32, window KV FP8; mHC coefficients consumed by next sublayer; Gate bias_vl for image spans; DSpark main_proj on stage 0, Markov and confidence heads on last stage, draft forward only; image spans must be prefilled in one chunk; reference forward runs all layers. Identical bytes to V4.1 Flash@314113f8.",
-      "scope": "Source inspection only."
+      "scope": "Source inspection only.",
+      "last_recheck": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/raw/1bae0e1088993b9b82de08f59de5be5a34e42170/inference/model.py",
+        "retrieved_at": "2026-12-21T16:00:27.221437+00:00",
+        "response_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+        "scope": "Pinned 1017 reference implementation splits rotary dimensions within the head. Target and draft routing remain separate."
+      }
     },
     "deepseek-v4.1-flash-1017-VISION-SRC": {
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/inference/vision.py",
@@ -18855,10 +18948,17 @@
       "claim": "KimiK31ForConditionalGeneration / model_type kimi_k31; text KimiLinearForCausalLM; dsa_config on 1-based layers 4..92 step 4 plus 93 (24 layers), index_topk 2048, index_num_heads 32, index_head_dim 128, index_rope_dim 0, layernorm k-norm, index_topk_freq 1, index_skip_topk_offset 1. All other text/vision dimensions equal the K3 pin. Compressed-tensors mxfp4-pack-quantized group 32, uint8 scales, input_activations null; ignore list adds block_sparse_moe.gate and routed_expert_(up|down)_proj patterns. num_nextn_predict_layers 0.",
       "scope": "No weights downloaded beyond index/header metadata; no engine run, GPU load or benchmark.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:23.948120+00:00",
+        "retrieved_at": "2026-12-21T15:30:36.451313+00:00",
         "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:40:23.948120+00:00",
+          "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "kimi-k3.1-pro-GENCFG": {
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/d9e99b0792a5e93b78ea9bea62a68167e36ddd9e/generation_config.json",
@@ -19458,9 +19558,9 @@
       "scope": "Immutable publisher artifact retrieved over HTTPS; selected fields inspected. No weight payload, engine execution or B300 measurement.",
       "capture": "Python urllib; response body hashed; no weight tensors fetched",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.294680+00:00",
+        "retrieved_at": "2026-12-21T15:30:36.596947+00:00",
         "response_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -19472,6 +19572,11 @@
           "claim": "Retained model or draft configuration at the specified revision.",
           "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
           "revision": "af26e7869af601441d5cdf75a1272469ddc3d059"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:39:45.294680+00:00",
+          "response_sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -20895,9 +21000,9 @@
       "claim": "MuseGlimmerForConditionalGeneration / muse_glimmer; text 52 layers (39 sliding_attention, 13 full_attention at zero-based 3,7,...,51); hidden 6656; intermediate 19968; silu; heads 32, KV 2, head_dim 128; sliding_window 2048; layer_rope_theta 500000 on sliding and 0 on full layers; max_position_embeddings 131072; vocab 202048; untied; final_logit_softcapping 20.0; output_multiplier 0.19611613513818404; qk_scale_factor 3.87; rms_norm_eps 1e-5; post_norm_eps 1e-8; image_token_id 200092; video_token_id 200091; vision 50 layers (37 window, 13 full), hidden 1536, heads 16, intermediate 8960, patch 14, merge 2, temporal 2; no MoE, gate or QK-norm fields; transformers_version 5.15.0.dev0.",
       "scope": "No weights downloaded beyond index/header metadata; no engine run, GPU load or benchmark.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.251802+00:00",
+        "retrieved_at": "2026-12-21T15:30:37.135332+00:00",
         "response_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
@@ -20909,6 +21014,11 @@
           "claim": "Retained model or draft configuration at the specified revision.",
           "scope": "Metadata/source inspection. No weight payload, engine or B300 execution.",
           "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69"
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:24.251802+00:00",
+          "response_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -25523,15 +25633,20 @@
       "claim": "Registry-reported nightly index and platform manifests.",
       "scope": "vLLM November 20 release and channel review. Source and metadata only.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.710114+00:00",
-        "response_sha256": "800fc4c5aa448c42d979df2c34f5673e30ddb5e32a59f38d409056059a1d6b75",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        "retrieved_at": "2026-12-21T15:30:34.792794+00:00",
+        "response_sha256": "a3b6120ac74a57a2fc022bf54682be138cd3db8ca4059d7856d144b964489b28",
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T11:28:33.557204+00:00",
           "response_sha256": "e677c44c72650b0a25b71986bf3e3111a17a1c21eb8c61ae81ca1dca11d36f80",
           "scope": "Linux amd64 child digest at observation time. No container extraction or execution."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:25.710114+00:00",
+          "response_sha256": "800fc4c5aa448c42d979df2c34f5673e30ddb5e32a59f38d409056059a1d6b75",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
         }
       ]
     },
@@ -35872,10 +35987,17 @@
       "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
       "claim": "Inkling2LoopForConditionalGeneration: 24 physical layers (20 local sliding W=1024 + 4 global at indices 5,11,17,23), hidden_size 2304, 24 Q / 8 KV heads, head_dim 128, sconv_kernel_size 4, n_layers_per_attn_res_block 6, 128 routed experts top-8 (intermediate_size 1152, 0 shared), loop_config core [6,18) x 3 passes (48 logical visits, gate_rank 64), 23-layer ViT, 3-layer DSpark MTP (block_size 8, target_layer_ids [5,23,41,48]), max length 1,048,576.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.469933+00:00",
+        "retrieved_at": "2026-12-21T15:30:36.031226+00:00",
         "response_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:40:24.469933+00:00",
+          "response_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "inkling-2-mini-QCFG": {
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/hf_quant_config.json",
@@ -35948,10 +36070,17 @@
       "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
       "claim": "Qwen4MoeForConditionalGeneration: 40 text layers (30 GDN linear_attention + 10 QSA full_attention at interval 4), hidden_size 2048, QSA 16 Q / 2 KV heads (head_dim 256, partial_rotary_factor 0.25, mRoPE [11,11,10], indexer 4 Q / 1 KV head_dim 128, compress_ratio 4, budget 2048), GDN 16 K / 32 V heads (dim 128, conv 4, mamba_ssm_dtype float32), 256 experts top-8 + 1 shared (intermediate 512), hc_count 4 / hc_lowrank 256, PLE layer 2 (ngram_size 3, 8 heads/ngram, vocab base 10M), 1 hybrid MTP layer, 27-layer ViT.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.304926+00:00",
+        "retrieved_at": "2026-12-21T15:30:38.348845+00:00",
         "response_sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:39:45.304926+00:00",
+          "response_sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "qwen4-35b-a3b-TREE": {
       "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8",
@@ -38611,10 +38740,17 @@
       "response_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
       "http_status": 200,
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:39:45.435033+00:00",
+        "retrieved_at": "2026-12-21T15:30:36.913660+00:00",
         "response_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:39:45.435033+00:00",
+          "response_sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "mistral-small-4-PARAMS": {
       "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/7ecb947bde3885a67436a956c76681660eb32456/params.json",
@@ -39623,10 +39759,17 @@
       "response_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
       "claim": "2,089 B. architectures [GptOssForCausalLM], model_type gpt_oss, num_hidden_layers 36, layer_types alternating sliding_attention (even indices) / full_attention (odd indices), sliding_window 128, hidden_size 2880, intermediate_size 2880, num_attention_heads 64, num_key_value_heads 8, head_dim 64, attention_bias true, num_local_experts 128, num_experts_per_tok 4 (experts_per_token 4), hidden_act silu, swiglu_limit 7.0, rope_theta 150000, rope_scaling {rope_type yarn, factor 32.0, original_max_position_embeddings 4096, beta_fast 32.0, beta_slow 1.0, truncate false}, initial_context_length 4096, max_position_embeddings 131072, vocab_size 201088, tie_word_embeddings false, rms_norm_eps 1e-05, eos_token_id 200002, pad_token_id 199999, router_aux_loss_coef 0.9, quantization_config {quant_method mxfp4, modules_to_not_convert [model.layers.*.self_attn, model.layers.*.mlp.router, model.embed_tokens, lm_head]}.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.601481+00:00",
+        "retrieved_at": "2026-12-21T15:30:35.981626+00:00",
         "response_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:40:24.601481+00:00",
+          "response_sha256": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "gpt-oss-120b-ORIG-CFG": {
       "url": "https://huggingface.co/openai/gpt-oss-120b/raw/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/original/config.json",
@@ -40213,10 +40356,17 @@
       "response_bytes": 1924,
       "claim": "NemotronHForCausalLM: hidden 4096, 88 layers via hybrid_override_pattern (40 M, 40 E, 8 attention at 7,16,25,36,47,58,69,78), 32 heads / 2 KV heads / head_dim 128, Mamba 128 heads x 64, n_groups 8, ssm_state_size 128, conv_kernel 4, mamba_ssm_cache_dtype float32, 512 routed experts top-22, moe_latent_size 1024, moe_intermediate_size 2688, 1 shared expert (5376), relu2, routed_scaling_factor 5.0, num_nextn_predict_layers 1, mtp_hybrid_override_pattern \"*E\", max_position_embeddings 262144, vocab 131072, untied embeddings, transformers_version 4.57.6.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.733521+00:00",
+        "retrieved_at": "2026-12-21T15:30:37.431882+00:00",
         "response_sha256": "699f34f0fc645d29ebffa5767fb59e6ae6ec98e3a4605485eb9913256d0df7e6",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:40:24.733521+00:00",
+          "response_sha256": "699f34f0fc645d29ebffa5767fb59e6ae6ec98e3a4605485eb9913256d0df7e6",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "nemotron-3-super-GENCFG": {
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/raw/2dc98e2afe4face0e4ce40972a915c45368bd34a/generation_config.json",
@@ -41378,10 +41528,17 @@
       "http_status": 200,
       "claim": "NemotronHForCausalLM / nemotron_h: 108 layers_block_type entries = 48 mamba, 48 moe, 12 attention (attention at 7,14,23,32,39,48,57,64,73,82,89,98); hidden 8192; 64 Q / 2 KV heads, head_dim 128, sliding_window null; Mamba-2 256 heads x 64, n_groups 8, ssm_state_size 128, conv_kernel 4, expand 2, chunk_size 128, mamba_ssm_cache_dtype float32; 512 routed experts top-22, moe_intermediate_size 5120, moe_latent_size 2048, 1 shared expert (10240), relu2, n_group 1, topk_group 1, norm_topk_prob true, routed_scaling_factor 5.0; num_nextn_predict_layers 1, mtp_layers_block_type [attention, moe]; max_position_embeddings 262144; vocab 131072, untied; rope_theta 10000 and partial_rotary_factor 1.0 present; no auto_map; transformers_version 4.57.6.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.757186+00:00",
+        "retrieved_at": "2026-12-21T15:30:37.579499+00:00",
         "response_sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:40:24.757186+00:00",
+          "response_sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
+        }
+      ]
     },
     "nemotron-3-ultra-TREE": {
       "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/tree/77df655d5e9f8362164ed14dd8b48f8bce657498?recursive=true",
@@ -44235,15 +44392,20 @@
       "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.275659+00:00",
+        "retrieved_at": "2026-12-21T15:30:28.821887+00:00",
         "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:12.584256+00:00",
           "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
           "scope": "Pinned configuration bytes, fields and precision controls."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:25.275659+00:00",
+          "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -44333,15 +44495,20 @@
       "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.994187+00:00",
+        "retrieved_at": "2026-12-21T15:30:32.570040+00:00",
         "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T10:33:01.649241+00:00",
           "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
           "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:24.994187+00:00",
+          "response_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -44426,15 +44593,20 @@
       "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.136062+00:00",
+        "retrieved_at": "2026-12-21T15:30:32.398608+00:00",
         "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T10:33:01.831161+00:00",
           "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
           "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:25.136062+00:00",
+          "response_sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -44524,15 +44696,20 @@
       "response_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:24.993808+00:00",
+        "retrieved_at": "2026-12-21T15:30:30.642891+00:00",
         "response_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:13.029711+00:00",
           "response_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
           "scope": "Pinned configuration bytes, fields and precision controls."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:24.993808+00:00",
+          "response_sha256": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -44608,15 +44785,20 @@
       "response_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.130387+00:00",
+        "retrieved_at": "2026-12-21T15:30:29.247778+00:00",
         "response_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:13.177248+00:00",
           "response_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
           "scope": "Pinned configuration bytes, fields and precision controls."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:25.130387+00:00",
+          "response_sha256": "898f80bc1fd903ea427308eba3c1f0a67bc30f6e58cf31455ccbdf76ec9538f5",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -44678,10 +44860,17 @@
       "response_sha256": "4854b584c25e9cad5e417a0660e1d4ba3734a8fb5febef7a33a89c6ff4e260dd",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:02.237429+00:00",
+        "retrieved_at": "2026-12-21T15:30:33.309128+00:00",
         "response_sha256": "4854b584c25e9cad5e417a0660e1d4ba3734a8fb5febef7a33a89c6ff4e260dd",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:02.237429+00:00",
+          "response_sha256": "4854b584c25e9cad5e417a0660e1d4ba3734a8fb5febef7a33a89c6ff4e260dd",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-Q4-AMD-CARD": {
       "title": "amd/Qwen4-35B-A3B-Quark-MXFP4 model card",
@@ -44734,10 +44923,17 @@
       "response_sha256": "e85c625ec66ac064982d11df85bc9e7e28beeab44e42517f06c6fe154ffa02cc",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.371998+00:00",
+        "retrieved_at": "2026-12-21T15:30:33.469558+00:00",
         "response_sha256": "e85c625ec66ac064982d11df85bc9e7e28beeab44e42517f06c6fe154ffa02cc",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.371998+00:00",
+          "response_sha256": "e85c625ec66ac064982d11df85bc9e7e28beeab44e42517f06c6fe154ffa02cc",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-Q4-RH-CARD": {
       "title": "RedHatAI/Qwen4-35B-A3B-MXFP4xFP8 model card",
@@ -44804,15 +45000,20 @@
       "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.286173+00:00",
+        "retrieved_at": "2026-12-21T15:30:31.523166+00:00",
         "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T10:33:02.497428+00:00",
           "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
           "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:25.286173+00:00",
+          "response_sha256": "cc3311bb5a3d51af0f54388b77b6f95db104b0cff25caba085c299d922313e8f",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -44874,10 +45075,17 @@
       "response_sha256": "9695819b92298a644c9f59fe21f8b8e2a68ac7455e1593c7abe6a49ea21d140c",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.915149+00:00",
+        "retrieved_at": "2026-12-21T15:30:32.201414+00:00",
         "response_sha256": "9695819b92298a644c9f59fe21f8b8e2a68ac7455e1593c7abe6a49ea21d140c",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.915149+00:00",
+          "response_sha256": "9695819b92298a644c9f59fe21f8b8e2a68ac7455e1593c7abe6a49ea21d140c",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-ML4-QUARK-CARD": {
       "title": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4 model card",
@@ -44944,10 +45152,17 @@
       "response_sha256": "d18e00ba8bd5722364cb629ea541c56b3b49ff0780f35a203b04c87291fbd535",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:13.856409+00:00",
+        "retrieved_at": "2026-12-21T15:30:32.259151+00:00",
         "response_sha256": "d18e00ba8bd5722364cb629ea541c56b3b49ff0780f35a203b04c87291fbd535",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:13.856409+00:00",
+          "response_sha256": "d18e00ba8bd5722364cb629ea541c56b3b49ff0780f35a203b04c87291fbd535",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-MS4-CARD": {
       "title": "mistralai/Mistral-Small-4-119B-2603 model card",
@@ -45000,10 +45215,17 @@
       "response_sha256": "fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.083063+00:00",
+        "retrieved_at": "2026-12-21T15:30:33.311438+00:00",
         "response_sha256": "fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:14.083063+00:00",
+          "response_sha256": "fd8c8182b75563f52bec557fabaa54b451dbb2a34ae80e2d641cf1c3ea51e70f",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-Q4-CARD": {
       "title": "Qwen/Qwen4-35B-A3B-FP8 model card",
@@ -45056,10 +45278,17 @@
       "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.175297+00:00",
+        "retrieved_at": "2026-12-21T15:30:29.065820+00:00",
         "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:14.175297+00:00",
+          "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-DS-CARD": {
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1017 model card",
@@ -45119,15 +45348,20 @@
       "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.519275+00:00",
+        "retrieved_at": "2026-12-21T15:30:28.626725+00:00",
         "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
-        "scope": "Pinned model configuration checked for parameter scope and model identity."
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:14.327808+00:00",
           "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
           "scope": "Pinned configuration bytes, fields and precision controls."
+        },
+        {
+          "retrieved_at": "2026-12-21T12:40:25.519275+00:00",
+          "response_sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+          "scope": "Pinned model configuration checked for parameter scope and model identity."
         }
       ]
     },
@@ -45189,10 +45423,17 @@
       "response_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:03.247802+00:00",
+        "retrieved_at": "2026-12-21T15:30:29.294270+00:00",
         "response_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:03.247802+00:00",
+          "response_sha256": "bae1de0165f08a5bbf803360972dca113104f09e2a57b56a9447172495bd4bb7",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-DS-QUARK-CARD": {
       "title": "amd/DeepSeek-V4.1-Flash-Quark-MXFP4 model card",
@@ -45245,10 +45486,17 @@
       "response_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:03.338735+00:00",
+        "retrieved_at": "2026-12-21T15:30:33.108623+00:00",
         "response_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:03.338735+00:00",
+          "response_sha256": "18f512890fa5882d302cfc5b41beeffd0b249bde718ffb4ee35129a7e59ba96c",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-Q27-RH-CARD": {
       "title": "RedHatAI/Qwen3.8-27B-MXFP4 model card",
@@ -45301,10 +45549,17 @@
       "response_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:03.380935+00:00",
+        "retrieved_at": "2026-12-21T15:30:32.747570+00:00",
         "response_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:03.380935+00:00",
+          "response_sha256": "299b665e07063f8cd65c08d55740cfc79962b805d53a256ddb9640039978553e",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-Q27-AMD-CARD": {
       "title": "amd/Qwen3.8-27B-Quark-AWQ-MXFP4 model card",
@@ -45357,10 +45612,17 @@
       "response_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:14.993854+00:00",
+        "retrieved_at": "2026-12-21T15:30:33.123284+00:00",
         "response_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:14.993854+00:00",
+          "response_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-Q27-CARD": {
       "title": "Qwen/Qwen3.8-27B-FP8 model card",
@@ -45413,10 +45675,17 @@
       "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.017452+00:00",
+        "retrieved_at": "2026-12-21T15:30:30.159274+00:00",
         "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.017452+00:00",
+          "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-GEM-CARD": {
       "title": "google/gemma-4-31B-it model card",
@@ -45469,10 +45738,17 @@
       "response_sha256": "f83680dca1680f7dcc507bc801549a99f5b4346aa3fdf2a48b549b782a8ca999",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.322508+00:00",
+        "retrieved_at": "2026-12-21T15:30:30.638557+00:00",
         "response_sha256": "f83680dca1680f7dcc507bc801549a99f5b4346aa3fdf2a48b549b782a8ca999",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.322508+00:00",
+          "response_sha256": "f83680dca1680f7dcc507bc801549a99f5b4346aa3fdf2a48b549b782a8ca999",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-GEM-RH-CARD": {
       "title": "RedHatAI/gemma-4-31B-it-FP8-block model card",
@@ -45525,10 +45801,17 @@
       "response_sha256": "ffc8a810f1d2e11dfd90756582ca5dee820e4f535ddf4423ec6d2c03256fc321",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.362694+00:00",
+        "retrieved_at": "2026-12-21T15:30:30.186550+00:00",
         "response_sha256": "ffc8a810f1d2e11dfd90756582ca5dee820e4f535ddf4423ec6d2c03256fc321",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.362694+00:00",
+          "response_sha256": "ffc8a810f1d2e11dfd90756582ca5dee820e4f535ddf4423ec6d2c03256fc321",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-GEM-DYN-CARD": {
       "title": "RedHatAI/gemma-4-31B-it-FP8-dynamic model card",
@@ -45581,10 +45864,17 @@
       "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.527938+00:00",
+        "retrieved_at": "2026-12-21T15:30:30.471486+00:00",
         "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.527938+00:00",
+          "response_sha256": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-GEM-RED-CARD": {
       "title": "RedHatAI/gemma-4-31B-it model card",
@@ -45637,10 +45927,17 @@
       "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.700182+00:00",
+        "retrieved_at": "2026-12-21T15:30:30.150864+00:00",
         "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.700182+00:00",
+          "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-FLASH-Z-CARD": {
       "title": "zai-org/GLM-5.3-Flash model card",
@@ -45693,10 +45990,17 @@
       "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.897659+00:00",
+        "retrieved_at": "2026-12-21T15:30:29.646609+00:00",
         "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.897659+00:00",
+          "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-FLASH-CARD": {
       "title": "RedHatAI/GLM-5.3-Flash model card",
@@ -45749,10 +46053,17 @@
       "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.375339+00:00",
+        "retrieved_at": "2026-12-21T15:30:30.008247+00:00",
         "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.375339+00:00",
+          "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-FLASH-AMD-CARD": {
       "title": "amd/GLM-5.3-Flash-Quark-MXFP4 model card",
@@ -45819,10 +46130,17 @@
       "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.359319+00:00",
+        "retrieved_at": "2026-12-21T15:30:31.331100+00:00",
         "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.359319+00:00",
+          "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-GLM-Z-CARD": {
       "title": "zai-org/GLM-5.3 model card",
@@ -45875,10 +46193,17 @@
       "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.510071+00:00",
+        "retrieved_at": "2026-12-21T15:30:31.168716+00:00",
         "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.510071+00:00",
+          "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-GLM-CARD": {
       "title": "RedHatAI/GLM-5.3 model card",
@@ -45931,10 +46256,17 @@
       "response_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:04.779897+00:00",
+        "retrieved_at": "2026-12-21T15:30:31.165903+00:00",
         "response_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:04.779897+00:00",
+          "response_sha256": "6b60cb5262933f94354c727060ed8477bb365fb679254fc7964f83ec693fe34d",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-GLM-RH-CARD": {
       "title": "RedHatAI/GLM-5.3-MXFP4 model card",
@@ -45987,10 +46319,17 @@
       "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:04.971379+00:00",
+        "retrieved_at": "2026-12-21T15:30:31.160560+00:00",
         "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:04.971379+00:00",
+          "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-GLM-AMD-CARD": {
       "title": "amd/GLM-5.3-Quark-MXFP4-AttnFP8 model card",
@@ -46057,10 +46396,17 @@
       "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:05.085600+00:00",
+        "retrieved_at": "2026-12-21T15:30:31.564549+00:00",
         "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:05.085600+00:00",
+          "response_sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-KIMI-CARD": {
       "title": "moonshotai/Kimi-K3.1-Pro model card",
@@ -46127,10 +46473,17 @@
       "response_sha256": "a645d362851c5f60fe3d91309e8c0dcba79c781b29bdd812efe2ad864ec84e81",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:17.194916+00:00",
+        "retrieved_at": "2026-12-21T15:30:32.055983+00:00",
         "response_sha256": "a645d362851c5f60fe3d91309e8c0dcba79c781b29bdd812efe2ad864ec84e81",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:17.194916+00:00",
+          "response_sha256": "a645d362851c5f60fe3d91309e8c0dcba79c781b29bdd812efe2ad864ec84e81",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-MM35-CARD": {
       "title": "mistralai/Mistral-Medium-3.5-128B model card",
@@ -46183,10 +46536,17 @@
       "response_sha256": "dc6617d800bacc9d3caa41570f885467f733a7cee25f8eef3a60e01c1ff98343",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:17.304315+00:00",
+        "retrieved_at": "2026-12-21T15:30:31.715092+00:00",
         "response_sha256": "dc6617d800bacc9d3caa41570f885467f733a7cee25f8eef3a60e01c1ff98343",
-        "scope": "Pinned configuration bytes, fields and precision controls."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:17.304315+00:00",
+          "response_sha256": "dc6617d800bacc9d3caa41570f885467f733a7cee25f8eef3a60e01c1ff98343",
+          "scope": "Pinned configuration bytes, fields and precision controls."
+        }
+      ]
     },
     "MI355-D20-ML4-CARD": {
       "title": "mistralai/Mistral-Large-4-1T-A52B model card",
@@ -46239,10 +46599,17 @@
       "response_sha256": "1066b73057d266cc59c722ba2c0372f79c9928e9a0b95d15c91bdf78e9ad4e79",
       "claim": "Declared architecture, precision controls and context fields in this export.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T10:33:05.454114+00:00",
+        "retrieved_at": "2026-12-21T15:30:33.441497+00:00",
         "response_sha256": "1066b73057d266cc59c722ba2c0372f79c9928e9a0b95d15c91bdf78e9ad4e79",
-        "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
-      }
+        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T10:33:05.454114+00:00",
+          "response_sha256": "1066b73057d266cc59c722ba2c0372f79c9928e9a0b95d15c91bdf78e9ad4e79",
+          "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        }
+      ]
     },
     "MI355-D20-Q4-NV-CARD": {
       "title": "nvidia/Qwen4-35B-A3B-NVFP4 model card",
@@ -46880,10 +47247,17 @@
       "response_sha256": "5e6b9cb4b6df8b93ca515fb980caf78d1a213cf83798d070a94915dbc24c9cee",
       "claim": "Linux amd64 child digest at observation time. No container extraction or execution.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:41:54.423857+00:00",
-        "response_sha256": "914f917356400f6a563546d9d06b9c27a73d5bfb45fc2384eeb0e30f6b678ef4",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
-      }
+        "retrieved_at": "2026-12-21T15:30:28.633191+00:00",
+        "response_sha256": "8bb0d80425f750e0344c1c006394a789f6a0c1edfea5c6fd9d3eb2b3f6ff8da3",
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:41:54.423857+00:00",
+          "response_sha256": "914f917356400f6a563546d9d06b9c27a73d5bfb45fc2384eeb0e30f6b678ef4",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        }
+      ]
     },
     "DEC21-PR75326": {
       "title": "vllm-project/vllm change 75326",
@@ -47335,10 +47709,17 @@
       "response_sha256": "9611cbb4394f47b559ab5ece2cfb64f52f285f13b68a6928c580f8502089246f",
       "claim": "Target branch, scope and status of the proposed change.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T12:40:25.885958+00:00",
-        "response_sha256": "adcaeeefe7010717d4930ccfad55d07ffca2a12cd4b186136505fb4da5b5cb93",
-        "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
-      }
+        "retrieved_at": "2026-12-21T15:30:28.920393+00:00",
+        "response_sha256": "637b6cd0184146b45a36b1289b873318a176a167757227d5c53c717942abff4a",
+        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T12:40:25.885958+00:00",
+          "response_sha256": "adcaeeefe7010717d4930ccfad55d07ffca2a12cd4b186136505fb4da5b5cb93",
+          "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        }
+      ]
     },
     "DEC21-PR59497": {
       "title": "SGLang change 59497",
@@ -47681,6 +48062,77 @@
       "retrieved_at": "2026-12-21T12:40:25.519335+00:00",
       "response_sha256": "255c6dd9193b8e92e21a15ceef4be723ba6eb540981252d29f5daf3e0bb8e6d4",
       "claim": "Observed Hub revision for the parameter review. No automatic artifact upgrade."
+    },
+    "INKLING-BASE-API": {
+      "title": "Inkling upstream identity",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/api/models/thinkingmachines/Inkling",
+      "retrieved_at": "2026-12-21T15:31:58.568674+00:00",
+      "response_sha256": "9778552e2fa0208a99780899673fb591f127fbacdd79e5189f214de948f24631",
+      "claim": "Observed default revision for the original family."
+    },
+    "INKLING-BASE-CARD": {
+      "title": "Inkling publisher card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/thinkingmachines/Inkling/raw/828496eeae4c243ff1a22f7f28ff83694f2f7bc9/README.md",
+      "retrieved_at": "2026-12-21T15:31:58.568703+00:00",
+      "response_sha256": "8c976e47c2a9faa71436c0668a5daf8bc5d9a8bd5ecbca51c669d3b8ce98fe9a",
+      "claim": "Reported 975B total and 41B active for the base model."
+    },
+    "INKLING-BASE-CFG": {
+      "title": "Inkling publisher configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/thinkingmachines/Inkling/raw/828496eeae4c243ff1a22f7f28ff83694f2f7bc9/config.json",
+      "retrieved_at": "2026-12-21T15:31:58.568459+00:00",
+      "response_sha256": "58720f145bcecef9a7ab2b419ab346e7c634af8d2f3e7362e900d00f789ea46c",
+      "claim": "Compare target architecture with the LightSeek export. A matching configuration does not identify parent weights."
+    },
+    "DS1214-IMPL": {
+      "title": "DeepSeek 1214 reference implementation",
+      "kind": "primary source",
+      "accessed_on": "2026-12-21",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/8108c1f477ea07125394e8be834696f6f9b13cfe/inference/model.py",
+      "retrieved_at": "2026-12-21T15:36:45.893272+00:00",
+      "response_sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "claim": "Routing, Engram lookup and draft separation used to interpret checkpoint tensor names."
+    },
+    "MI355-R2-DB": {
+      "title": "MI355X r2 measurement database",
+      "url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-21-r2/mi355x.sqlite",
+      "kind": "released SQLite database",
+      "accessed_on": "2026-12-21",
+      "retrieved_at": "2026-12-21T15:30:38.348905+00:00",
+      "asset_sha256": "93fd4d22077a1ca6e44d4f6cc6364fd099eec8c101582e05d4a11638cfb46a1a",
+      "release_api": "https://api.github.com/repos/mbenhamd/superstorm-blackwell-model-atlas/releases/tags/mi355x-results-2026-12-21-r2",
+      "release_metadata_sha256": "7d030bfaad86a45ecfded9d86ac8e7673b01cb22c413d01cd090db2b9f610cf0",
+      "claim": "Registry of measured checkpoint identities and runtime versions in this snapshot. Only the matching recipe, build and workload identify a result."
+    },
+    "DS1214-HEADERS": {
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 main safetensors headers",
+      "kind": "pinned partial content",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/resolve/8108c1f477ea07125394e8be834696f6f9b13cfe/model-00001-of-00048.safetensors",
+      "accessed_on": "2026-12-21",
+      "retrieved_at": "2026-12-21T15:31:43.403028+00:00",
+      "revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+      "header_json_sha256": "848ee502985ddbcc6bb741c27d1b1de95455c345c0435aa6e8785c0ec8a9d7f1",
+      "shards": 48,
+      "tensor_names": 96085,
+      "claim": "HTTP range reads of each numbered main shard in the index. Hash concatenates the raw JSON header bytes in filename order, including padding and excluding the eight-byte length. Tensor payloads and files outside the numbered series were excluded."
+    },
+    "INKLING-MX-HEADERS": {
+      "title": "lightseekorg/Inkling-MXFP4 main safetensors headers",
+      "kind": "pinned partial content",
+      "url": "https://huggingface.co/lightseekorg/Inkling-MXFP4/resolve/bc3fdef230dd1432e8ae769159c16d893d3020ed/model-00001-of-00108.safetensors",
+      "accessed_on": "2026-12-21",
+      "retrieved_at": "2026-12-21T15:32:11.173759+00:00",
+      "revision": "bc3fdef230dd1432e8ae769159c16d893d3020ed",
+      "header_json_sha256": "31e092a3d4e88db3e3aa51372f3204fd4682350fb1adbb14257fe03ef57f2f5e",
+      "shards": 108,
+      "tensor_names": 1518,
+      "claim": "HTTP range reads of each numbered main shard in the index. Hash concatenates the raw JSON header bytes in filename order, including padding and excluding the eight-byte length. Tensor payloads and files outside the numbered series were excluded."
     }
   }
 }

@@ -7536,7 +7536,8 @@
       "MI355-OCI-V"
     ],
     "checkpoint_key": "q27",
-    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "fp8-mi355x"
   },
   {
     "id": "qwen3.8-27b.fp8.sglang.mi355x.tp1",
@@ -7595,7 +7596,8 @@
       "MI355-OCI-S"
     ],
     "checkpoint_key": "q27",
-    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "fp8-mi355x"
   },
   {
     "id": "deepseek-v4.1-flash-1017.native.vllm.mi355x.tp8",
@@ -7673,7 +7675,8 @@
       "MI355-OCI-V"
     ],
     "superseded_for_new_comparisons_by": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-    "checkpoint_key": "ds"
+    "checkpoint_key": "ds",
+    "artifact_variant_key": "native-mi355x"
   },
   {
     "id": "deepseek-v4.1-flash-1017.native.sglang.mi355x.tp8",
@@ -7734,7 +7737,8 @@
       "MI355-OCI-S-DS"
     ],
     "superseded_for_new_comparisons_by": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-    "checkpoint_key": "ds"
+    "checkpoint_key": "ds",
+    "artifact_variant_key": "native-mi355x"
   },
   {
     "id": "gemma-4-31b-it.bf16.vllm.mi355x.tp1",
@@ -7795,7 +7799,8 @@
       "MI355-OCI-V"
     ],
     "checkpoint_key": "gem",
-    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "gemma-4-31b-it.bf16.sglang.mi355x.tp1",
@@ -7856,7 +7861,8 @@
       "MI355-OCI-S"
     ],
     "checkpoint_key": "gem",
-    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "glm-5.3-flash.fp8.vllm.mi355x.tp4",
@@ -7922,7 +7928,8 @@
       "MI355-OCI-V"
     ],
     "checkpoint_key": "flash-z",
-    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient."
+    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient.",
+    "artifact_variant_key": "fp8"
   },
   {
     "id": "glm-5.3-flash.fp8.sglang.mi355x.tp4",
@@ -8000,7 +8007,8 @@
     ],
     "checkpoint_key": "flash-z",
     "loader_requirement": "Inspect auto_map and all Python modules at the exact repository revision. Compare their hashes with the reviewed snapshot before enabling checkpoint code. Use an offline read-only mount and reject extra or altered modules.",
-    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient."
+    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient.",
+    "artifact_variant_key": "fp8"
   },
   {
     "id": "glm-5.3.fp8.vllm.mi355x.tp8",
@@ -8069,7 +8077,8 @@
       "MI355-OCI-V"
     ],
     "checkpoint_key": "glm-z",
-    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient."
+    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient.",
+    "artifact_variant_key": "fp8"
   },
   {
     "id": "glm-5.3.fp8.sglang.mi355x.tp8",
@@ -8140,7 +8149,8 @@
     ],
     "checkpoint_key": "glm-z",
     "loader_requirement": "Inspect auto_map and all Python modules at the exact repository revision. Compare their hashes with the reviewed snapshot before enabling checkpoint code. Use an offline read-only mount and reject extra or altered modules.",
-    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient."
+    "comparison_limits": "Check the actual KV representation, reasoning parser and chat template across engines. Matching weight precision is insufficient.",
+    "artifact_variant_key": "fp8"
   },
   {
     "id": "qwen3.8-flash-next.fp8.vllm.mi355x.tp4",
@@ -8332,7 +8342,8 @@
     ],
     "checkpoint_key": "q4",
     "loader_requirement": "Inspect auto_map and all Python modules at the exact repository revision. Compare their hashes with the reviewed snapshot before enabling checkpoint code. Use an offline read-only mount and reject extra or altered modules.",
-    "comparison_limits": "FP8 identifies the starting checkpoint. The vLLM command requests on-load MXFP4 MoE and MTP. Report the resulting formats by component."
+    "comparison_limits": "FP8 identifies the starting checkpoint. The vLLM command requests on-load MXFP4 MoE and MTP. Report the resulting formats by component.",
+    "artifact_variant_key": "fp8"
   },
   {
     "id": "qwen4-35b-a3b.fp8.sglang.mi355x.tp1",
@@ -8412,7 +8423,8 @@
     ],
     "checkpoint_key": "q4",
     "loader_requirement": "Inspect auto_map and all Python modules at the exact repository revision. Compare their hashes with the reviewed snapshot before enabling checkpoint code. Use an offline read-only mount and reject extra or altered modules.",
-    "comparison_limits": "FP8 identifies the starting checkpoint. The vLLM command requests on-load MXFP4 MoE and MTP. Report the resulting formats by component."
+    "comparison_limits": "FP8 identifies the starting checkpoint. The vLLM command requests on-load MXFP4 MoE and MTP. Report the resulting formats by component.",
+    "artifact_variant_key": "fp8"
   },
   {
     "id": "kimi-k3.1-pro.native.vllm.mi355x.tp8",
@@ -8477,7 +8489,8 @@
     ],
     "checkpoint_key": "kimi",
     "loader_requirement": "Inspect auto_map and all Python modules at the exact repository revision. Compare their hashes with the reviewed snapshot before enabling checkpoint code. Use an offline read-only mount and reject extra or altered modules.",
-    "comparison_limits": "Both references request FP8 KV. The separate ATOM laboratory example uses different MLA and index cache settings. Verify each buffer independently."
+    "comparison_limits": "Both references request FP8 KV. The separate ATOM laboratory example uses different MLA and index cache settings. Verify each buffer independently.",
+    "artifact_variant_key": "native-mi355x"
   },
   {
     "id": "kimi-k3.1-pro.native.sglang.mi355x.tp8",
@@ -8544,7 +8557,8 @@
     ],
     "checkpoint_key": "kimi",
     "loader_requirement": "Inspect auto_map and all Python modules at the exact repository revision. Compare their hashes with the reviewed snapshot before enabling checkpoint code. Use an offline read-only mount and reject extra or altered modules.",
-    "comparison_limits": "Both references request FP8 KV. The separate ATOM laboratory example uses different MLA and index cache settings. Verify each buffer independently."
+    "comparison_limits": "Both references request FP8 KV. The separate ATOM laboratory example uses different MLA and index cache settings. Verify each buffer independently.",
+    "artifact_variant_key": "native-mi355x"
   },
   {
     "id": "mistral-medium-3.5.fp8.vllm.mi355x.tp1",
@@ -8611,7 +8625,8 @@
       "MI355-MM35-CARD",
       "MI355-OCI-V"
     ],
-    "checkpoint_key": "mm35"
+    "checkpoint_key": "mm35",
+    "artifact_variant_key": "fp8-mi355x"
   },
   {
     "id": "mistral-medium-3.5.fp8.sglang.mi355x.tp1",
@@ -8669,7 +8684,8 @@
       "MI355-MM35-CARD",
       "MI355-OCI-S"
     ],
-    "checkpoint_key": "mm35"
+    "checkpoint_key": "mm35",
+    "artifact_variant_key": "fp8-mi355x"
   },
   {
     "id": "mistral-large-4.fp8.vllm.mi355x.tp4",
@@ -8741,7 +8757,8 @@
       "MI355-OCI-V-ML4"
     ],
     "checkpoint_key": "ml4",
-    "comparison_limits": "The historical vLLM FP8 recipe requests on-load MXFP4 with A8W4 via environment variables. Align context, sequence limits, activation dtype, model alias and draft settings before comparing it with the Quark TP4 recipe."
+    "comparison_limits": "The historical vLLM FP8 recipe requests on-load MXFP4 with A8W4 via environment variables. Align context, sequence limits, activation dtype, model alias and draft settings before comparing it with the Quark TP4 recipe.",
+    "artifact_variant_key": "fp8-mi355x"
   },
   {
     "id": "mistral-large-4.fp8.sglang.mi355x.tp8",
@@ -8802,7 +8819,8 @@
       "MI355-D20-SG-MAIN-ML4"
     ],
     "checkpoint_key": "ml4",
-    "comparison_limits": "The historical vLLM FP8 recipe requests on-load MXFP4 with A8W4 via environment variables. Align context, sequence limits, activation dtype, model alias and draft settings before comparing it with the Quark TP4 recipe."
+    "comparison_limits": "The historical vLLM FP8 recipe requests on-load MXFP4 with A8W4 via environment variables. Align context, sequence limits, activation dtype, model alias and draft settings before comparing it with the Quark TP4 recipe.",
+    "artifact_variant_key": "fp8-mi355x"
   },
   {
     "id": "mistral-small-4.fp8.vllm.baseline",
@@ -11838,7 +11856,8 @@
       "context_cap": 262144,
       "tested_on_target": false
     },
-    "comparison_limits": "The vLLM reference uses eager execution, GPU Engram tables and a sparse MXFP4 index. Record graph mode, table residency, index format and KV storage on both engines. Until aligned, compare complete configurations only."
+    "comparison_limits": "The vLLM reference uses eager execution, GPU Engram tables and a sparse MXFP4 index. Record graph mode, table residency, index format and KV storage on both engines. Until aligned, compare complete configurations only.",
+    "artifact_variant_key": "native"
   },
   {
     "id": "deepseek-v4.1-flash-1214.native.vllm.mi355x.tp4.dspark5",
@@ -11922,7 +11941,8 @@
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
     "comparison_limits": "The vLLM reference uses eager execution, GPU Engram tables and a sparse MXFP4 index. Record graph mode, table residency, index format and KV storage on both engines. Until aligned, compare complete configurations only.",
-    "paired_control_id": "deepseek-v4.1-flash-1214.native.vllm.mi355x.tp4.target"
+    "paired_control_id": "deepseek-v4.1-flash-1214.native.vllm.mi355x.tp4.target",
+    "artifact_variant_key": "native"
   },
   {
     "id": "deepseek-v4.1-flash-1214.native.sglang.mi355x.tp4.target",
@@ -11988,7 +12008,8 @@
     "checkpoint_key": "ds-1214",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The vLLM reference uses eager execution, GPU Engram tables and a sparse MXFP4 index. Record graph mode, table residency, index format and KV storage on both engines. Until aligned, compare complete configurations only. The image predates the weight revision. Require loader, draft-disabled decode, Engram residency, tool output and expert-kernel checks before timing."
+    "comparison_limits": "The vLLM reference uses eager execution, GPU Engram tables and a sparse MXFP4 index. Record graph mode, table residency, index format and KV storage on both engines. Until aligned, compare complete configurations only. The image predates the weight revision. Require loader, draft-disabled decode, Engram residency, tool output and expert-kernel checks before timing.",
+    "artifact_variant_key": "native"
   },
   {
     "id": "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp1",
@@ -12057,7 +12078,8 @@
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
     "comparison_limits": "Compare the same export between runtimes and hold the engine fixed for export comparisons. Validate execution precision on each path.",
-    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules."
+    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules.",
+    "artifact_variant_key": "quark-mxfp4"
   },
   {
     "id": "qwen4-35b-a3b.quark-mxfp4.sglang.mi355x.tp1",
@@ -12129,7 +12151,8 @@
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
     "comparison_limits": "Compare the same export between runtimes and hold the engine fixed for export comparisons. Validate execution precision on each path. Validate the exact packed names and scale layout, then exercise QSA prefill under HIP. The source change in #58076 does not establish that the image contains it.",
-    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules."
+    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules.",
+    "artifact_variant_key": "quark-mxfp4"
   },
   {
     "id": "qwen4-35b-a3b.mxfp4xfp8.vllm.mi355x.tp1",
@@ -12198,7 +12221,8 @@
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
     "comparison_limits": "Compare the same export between runtimes and hold the engine fixed for export comparisons. Validate execution precision on each path.",
-    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules."
+    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules.",
+    "artifact_variant_key": "redhat-mxfp4xfp8"
   },
   {
     "id": "qwen4-35b-a3b.mxfp4xfp8.sglang.mi355x.tp1",
@@ -12270,7 +12294,8 @@
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
     "comparison_limits": "Compare the same export between runtimes and hold the engine fixed for export comparisons. Validate execution precision on each path. Validate the exact packed names and scale layout, then exercise QSA prefill under HIP. The source change in #58076 does not establish that the image contains it.",
-    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules."
+    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules.",
+    "artifact_variant_key": "redhat-mxfp4xfp8"
   },
   {
     "id": "inkling.lightseek-mxfp4.vllm.mi355x.tp4",
@@ -12336,7 +12361,8 @@
     "checkpoint_key": "inkling-mx",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The tokenizer mode is explicit only in vLLM. Compare token IDs, tool framing and prefix cache hits. Verify the ROCm variant by digest even when the repository name omits ROCm."
+    "comparison_limits": "The tokenizer mode is explicit only in vLLM. Compare token IDs, tool framing and prefix cache hits. Verify the ROCm variant by digest even when the repository name omits ROCm.",
+    "artifact_variant_key": "lightseek-mxfp4"
   },
   {
     "id": "inkling.lightseek-mxfp4.sglang.mi355x.tp4",
@@ -12399,7 +12425,8 @@
     "checkpoint_key": "inkling-mx",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The tokenizer mode is explicit only in vLLM. Compare token IDs, tool framing and prefix cache hits. Verify the ROCm variant by digest even when the repository name omits ROCm. Verify the loader recognizes this Quark export and record the selected MoE backend. Do not assume the path for another Inkling export."
+    "comparison_limits": "The tokenizer mode is explicit only in vLLM. Compare token IDs, tool framing and prefix cache hits. Verify the ROCm variant by digest even when the repository name omits ROCm. Verify the loader recognizes this Quark export and record the selected MoE backend. Do not assume the path for another Inkling export.",
+    "artifact_variant_key": "lightseek-mxfp4"
   },
   {
     "id": "ergo.mxfp4.sglang.mi355x.tp4",
@@ -12462,7 +12489,8 @@
     "checkpoint_key": "ergo",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The vLLM reference requests FP8 KV with sliding-window exclusions. The SGLang path leaves the cache at its native default and uses the built-in control-token adapter. Verify actual cache formats and equivalent decoded tools. Check kernel and activation dtype separately from checkpoint storage. Record the tool adapter and validate complete structured outputs."
+    "comparison_limits": "The vLLM reference requests FP8 KV with sliding-window exclusions. The SGLang path leaves the cache at its native default and uses the built-in control-token adapter. Verify actual cache formats and equivalent decoded tools. Check kernel and activation dtype separately from checkpoint storage. Record the tool adapter and validate complete structured outputs.",
+    "artifact_variant_key": "mxfp4"
   },
   {
     "id": "ergo.mxfp4.vllm.mi355x.tp4",
@@ -12532,7 +12560,8 @@
     "checkpoint_key": "ergo",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The vLLM reference requests FP8 KV with sliding-window exclusions. The SGLang path leaves the cache at its native default and uses the built-in control-token adapter. Verify actual cache formats and equivalent decoded tools. Check kernel and activation dtype separately from checkpoint storage. Record the tool adapter and validate complete structured outputs."
+    "comparison_limits": "The vLLM reference requests FP8 KV with sliding-window exclusions. The SGLang path leaves the cache at its native default and uses the built-in control-token adapter. Verify actual cache formats and equivalent decoded tools. Check kernel and activation dtype separately from checkpoint storage. Record the tool adapter and validate complete structured outputs.",
+    "artifact_variant_key": "mxfp4"
   },
   {
     "id": "muse-glimmer-1.5-30b.bf16.vllm.mi355x.tp1",
@@ -12597,7 +12626,8 @@
     "checkpoint_key": "glimmer-15",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match."
+    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "muse-glimmer-1.5-30b.bf16.sglang.mi355x.tp1",
@@ -12660,7 +12690,8 @@
     "checkpoint_key": "glimmer-15",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match. Text requests do not disable vision weight loading. Verify the actual resident components."
+    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match. Text requests do not disable vision weight loading. Verify the actual resident components.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "muse-glimmer-1.5-30b.bf16.vllm.mi355x.tp2",
@@ -12727,7 +12758,8 @@
     "checkpoint_key": "glimmer-15",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match."
+    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "muse-glimmer-1.5-30b.bf16.sglang.mi355x.tp2",
@@ -12790,7 +12822,8 @@
     "checkpoint_key": "glimmer-15",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match. Text requests do not disable vision weight loading. Verify the actual resident components."
+    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match. Text requests do not disable vision weight loading. Verify the actual resident components.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "muse-glimmer-1.5-30b.bf16.vllm.mi355x.tp4",
@@ -12857,7 +12890,8 @@
     "checkpoint_key": "glimmer-15",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match."
+    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "muse-glimmer-1.5-30b.bf16.sglang.mi355x.tp4",
@@ -12920,7 +12954,8 @@
     "checkpoint_key": "glimmer-15",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match. Text requests do not disable vision weight loading. Verify the actual resident components."
+    "comparison_limits": "Use only identical text prompts. The vLLM language-only flag, SGLang multimodal loading, attention backend and TP-specific fusion differ. Treat these as complete configurations until the paths match. Text requests do not disable vision weight loading. Verify the actual resident components.",
+    "artifact_variant_key": "bf16"
   },
   {
     "id": "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.mtp3",
@@ -12993,7 +13028,8 @@
     "reviewed_on": "2026-12-20",
     "engine_source_commit": "919c834a40ab60d3bdc01af405db95fe61b37b2d",
     "comparison_limits": "The matched target-only and MTP3 references differ only by the speculative setting. Both require a build.",
-    "paired_control_id": "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.target"
+    "paired_control_id": "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.target",
+    "artifact_variant_key": "packed-mxfp4"
   },
   {
     "id": "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.mtp3",
@@ -13066,7 +13102,8 @@
     "reviewed_on": "2026-12-20",
     "engine_source_commit": "919c834a40ab60d3bdc01af405db95fe61b37b2d",
     "comparison_limits": "The short SGLang case cannot represent the long vLLM controls. Validate tokens, tools, precision and MTP separately.",
-    "paired_control_id": "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.target"
+    "paired_control_id": "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.target",
+    "artifact_variant_key": "packed-mxfp4"
   },
   {
     "id": "nemochonk-flash-422b-a24b-preview.packed-mxfp4.sglang.mi355x.tp4.short",
@@ -13135,7 +13172,8 @@
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
     "engine_source_commit": "b02066c6eed6a8b52e54ad7b7504bfe82a69dc5d",
-    "comparison_limits": "The short SGLang case cannot represent the long vLLM controls. Validate tokens, tools, precision and MTP separately. The shared 16384 token budget cannot admit four full 8192-token sequences. Two are an arithmetic upper bound before overhead. The source example does not configure tool parsers. Require a separate validated tool profile."
+    "comparison_limits": "The short SGLang case cannot represent the long vLLM controls. Validate tokens, tools, precision and MTP separately. The shared 16384 token budget cannot admit four full 8192-token sequences. Two are an arithmetic upper bound before overhead. The source example does not configure tool parsers. Require a separate validated tool profile.",
+    "artifact_variant_key": "packed-mxfp4"
   },
   {
     "id": "mistral-large-4.quark-mxfp4.vllm.mi355x.tp4",
@@ -13205,7 +13243,8 @@
     "checkpoint_key": "ml4-quark",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The historical vLLM FP8 recipe requests on-load MXFP4 with A8W4 via environment variables. Align context, sequence limits, activation dtype, model alias and draft settings before comparing it with the Quark TP4 recipe."
+    "comparison_limits": "The historical vLLM FP8 recipe requests on-load MXFP4 with A8W4 via environment variables. Align context, sequence limits, activation dtype, model alias and draft settings before comparing it with the Quark TP4 recipe.",
+    "artifact_variant_key": "quark-mxfp4"
   },
   {
     "id": "qwen3.8-27b.quark-awq-mxfp4.vllm.mi355x.tp1",
@@ -13266,7 +13305,8 @@
     "checkpoint_key": "q27-amd",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "quark-awq-mxfp4"
   },
   {
     "id": "qwen3.8-27b.compressed-mxfp4.vllm.mi355x.tp1",
@@ -13327,7 +13367,8 @@
     "checkpoint_key": "q27-rh",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "redhat-mxfp4"
   },
   {
     "id": "gemma-4-31b-it.fp8-dynamic.vllm.mi355x.tp1",
@@ -13389,7 +13430,8 @@
     "checkpoint_key": "gem-dyn",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Text-only serving control, excluding the vision path. The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "Text-only serving control, excluding the vision path. The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "fp8-dynamic"
   },
   {
     "id": "gemma-4-31b-it.fp8-block.vllm.mi355x.tp1",
@@ -13451,7 +13493,8 @@
     "checkpoint_key": "gem-rh",
     "review_key": "mi355x-dec20",
     "reviewed_on": "2026-12-20",
-    "comparison_limits": "Text-only serving control, excluding the vision path. The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision."
+    "comparison_limits": "Text-only serving control, excluding the vision path. The December 11 and December 20 probes differ in context and may differ in parser, tokenizer and modality. Match those settings and inspect serialized prompts before attributing a difference to precision.",
+    "artifact_variant_key": "fp8-block"
   },
   {
     "id": "mistral-small-4.fp8.vllm.mi355x.tp2",
@@ -13518,7 +13561,8 @@
     ],
     "checkpoint_key": "ms4",
     "review_key": "mi355x-dec20",
-    "reviewed_on": "2026-12-20"
+    "reviewed_on": "2026-12-20",
+    "artifact_variant_key": "fp8"
   },
   {
     "id": "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.target",
@@ -13589,7 +13633,8 @@
     "reviewed_on": "2026-12-20",
     "engine_source_commit": "919c834a40ab60d3bdc01af405db95fe61b37b2d",
     "comparison_limits": "The matched target-only and MTP3 references differ only by the speculative setting. Both require a build.",
-    "paired_control_id": "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.mtp3"
+    "paired_control_id": "nemochonk-nano-95b-a7b-preview.packed-mxfp4.vllm.mi355x.tp2.mtp3",
+    "artifact_variant_key": "packed-mxfp4"
   },
   {
     "id": "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.target",
@@ -13660,7 +13705,8 @@
     "reviewed_on": "2026-12-20",
     "engine_source_commit": "919c834a40ab60d3bdc01af405db95fe61b37b2d",
     "comparison_limits": "The short SGLang case cannot represent the long vLLM controls. Validate tokens, tools, precision and MTP separately.",
-    "paired_control_id": "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.mtp3"
+    "paired_control_id": "nemochonk-flash-422b-a24b-preview.packed-mxfp4.vllm.mi355x.tp4.mtp3",
+    "artifact_variant_key": "packed-mxfp4"
   },
   {
     "id": "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp1.mtp3",
@@ -13733,7 +13779,8 @@
     "reviewed_on": "2026-12-20",
     "comparison_limits": "The TP1 draft comparison changes MTP depth, index sharing and draft-head precision together. Compare TP1 and TP2 with all three settings fixed. Verify actual draft dtype and acceptance.",
     "baseline_configuration_id": "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp1",
-    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules."
+    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules.",
+    "artifact_variant_key": "quark-mxfp4"
   },
   {
     "id": "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp2.mtp3",
@@ -13806,7 +13853,8 @@
     "reviewed_on": "2026-12-20",
     "comparison_limits": "The TP1 draft comparison changes MTP depth, index sharing and draft-head precision together. Compare TP1 and TP2 with all three settings fixed. Verify actual draft dtype and acceptance.",
     "baseline_configuration_id": "qwen4-35b-a3b.quark-mxfp4.vllm.mi355x.tp1.mtp3",
-    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules."
+    "loader_requirement": "Use an offline, read-only snapshot. Verify the four Python files against mi355x_december_review.qwen4_loader and review the auto mappings before enabling checkpoint code. Reject additional or changed modules.",
+    "artifact_variant_key": "quark-mxfp4"
   },
   {
     "id": "muse-glimmer-1.5-30b.bf16.vllm.baseline",

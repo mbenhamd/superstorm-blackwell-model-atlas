@@ -1,3 +1,4 @@
+import { checkIdentities, engineLabel } from "../scripts/atlas-identities.js";
 import { describe, expect, test } from "bun:test";
 import { Effect } from "effect";
 import { join } from "node:path";
@@ -19,6 +20,14 @@ describe("memory store without runs (catalog only)", () => {
     expect(snapshot.deployments).toHaveLength(ATLAS.configurations.length);
     expect(snapshot.deployments.every((d) => d.points.length === 0 && d.evidence === "reference" && d.runId === null)).toBe(true);
     expect(snapshot.experiments).toEqual([]);
+  });
+  test("keeps AMD-only pins out of the B300 selector and preserves the original base slugs", () => {
+    const repos = ATLAS.artifacts.map((a) => a.hfId);
+    expect(repos).not.toContain("amd/Qwen4-35B-A3B-Quark-MXFP4");
+    expect(repos).not.toContain("nvidia/Qwen4-35B-A3B-NVFP4");
+    expect(repos).toContain("RadixArk/Qwen4-35B-A3B-NVFP4");
+    expect(ATLAS.artifacts.filter((a) => a.slug === "qwen4-35b-a3b")).toHaveLength(1);
+    expect(new Set(ATLAS.artifacts.map((a) => a.slug)).size).toBe(ATLAS.artifacts.length);
   });
   test("snapshots are detached from storage", async () => {
     const store = memoryStore();
@@ -136,5 +145,33 @@ describe("board row mapping (scheduled_experiments)", () => {
     const item = await Effect.runPromise(store.create({ ...input, datasets: ["coding-agent-48-turn", "single-turn-8k"] }));
     expect(item.datasets).toEqual(["single-turn-8k", "coding-agent-48-turn"]);
     expect(item.deploymentId).toBe(CONFIG);
+  });
+});
+
+describe("cross-platform artifact identity", () => {
+  const revision = "d".repeat(40);
+  const variant = { key: "fp8", hf_id: "publisher/model", revision };
+  const model = { key: "family", variants: [variant], mi355x_checkpoint_keys: ["pin"] };
+  const pin = { key: "pin", hf_id: variant.hf_id, revision, model_key: model.key, variant_key: variant.key, configuration_ids: ["ref"] };
+  const config = { id: "ref", hardware_platform: "amd-mi355x", model_key: model.key, hf_id: pin.hf_id,
+    model_revision: revision, checkpoint_key: pin.key, artifact_variant_key: variant.key };
+
+  test("requires one exact pin and bidirectional references", () => {
+    expect(() => checkIdentities([model], [pin], [config])).not.toThrow();
+    expect(() => checkIdentities([model], [{ ...pin, hf_id: null }], [config])).toThrow();
+    expect(() => checkIdentities([model], [pin], [{ ...config, model_revision: "a".repeat(40) }])).toThrow();
+    expect(() => checkIdentities([model], [pin], [])).toThrow();
+    expect(() => checkIdentities([model], [pin], [config, config])).toThrow();
+    expect(() => checkIdentities([{ ...model, mi355x_checkpoint_keys: ["pin", "other"] }],
+      [pin, { ...pin, key: "other", configuration_ids: [] }], [config])).toThrow(/duplicate checkpoint/);
+    expect(() => checkIdentities([model], [{ ...pin, configuration_ids: [] }], [config])).toThrow();
+  });
+
+  test("rejects cross-platform references, unmatched AMD configurations and unknown engine labels", () => {
+    expect(() => checkIdentities([model], [pin], [{ ...config, hardware_platform: "nvidia-b300" }])).toThrow();
+    expect(() => checkIdentities([{ ...model, variants: [{ ...variant, reference_platforms: ["nvidia-b300"] }] }], [pin], [config])).toThrow();
+    expect(() => checkIdentities([], [], [{ id: "unbound", hardware_platform: "amd-mi355x" }])).toThrow();
+    expect(() => engineLabel("atom")).toThrow(/Unsupported/);
+    expect(engineLabel("sglang")).toBe("SGLang");
   });
 });

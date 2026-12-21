@@ -1,5 +1,7 @@
 # Technical scope and repository navigation
 
+**Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests. Match the release digest in `MI355-R2-DB` before joining its checkpoint records by `(hf_id, revision)`.
+
 **Importing the catalog.** Start with [parameter definitions and identity checks](reports/parameter-accounting.md). Keep the 25 release records, 32 reviewed MI355X weight pins and 156 serving references as distinct collections. Match by repository and full revision before associating an experiment.
 
 The [model directory](README.md#model-families) has 25 release records. The B300 console covers 21. The 18 illustrated Academy lessons retain their December 12 scope. KServe is the deployment layer for vLLM and SGLang.

@@ -11,6 +11,7 @@
  *   bun run import:atlas          regenerate
  *   bun run import:atlas --check  fail when the committed snapshot is stale
  */
+import { checkIdentities, engineLabel } from "./atlas-identities.js";
 import { join } from "node:path";
 import { architectureReadings } from "./import-architecture.js";
 
@@ -26,6 +27,7 @@ const b300Models = (catalog.models as Json[]).filter((model) =>
   !model.reference_platforms || model.reference_platforms.includes("nvidia-b300"),
 );
 const allConfigurations = (await read(join(atlas, "catalog/configurations.json"))) as unknown as Json[];
+checkIdentities(catalog.models, catalog.mi355x_checkpoints.records, allConfigurations);
 const configurations = allConfigurations.filter((c) => (c.hardware_platform ?? "nvidia-b300") === "nvidia-b300");
 const aa = await read(join(atlas, "catalog/aa-intelligence-index.json"));
 const registry = (await read(join(atlas, "evidence/sources.json"))).sources as Record<string, Json>;
@@ -113,7 +115,7 @@ const models = b300Models.map((m) => {
       scope: (m.latest_stable_review?.scope ?? null) as string | null,
       deploymentLayer: (m.latest_stable_review?.deployment_layer ?? null) as string | null,
       engines: Object.entries(engines).map(([engine, review]: [string, any]) => ({
-        engine: engine === "vllm" ? "vLLM" : "SGLang",
+        engine: engineLabel(engine),
         release: review.engine_release as string,
         commit: review.source_commit as string,
         assessment: neutral(review.assessment as string),
@@ -138,10 +140,14 @@ for (const model of models) {
   }
 }
 
-const unavailableExports = b300Models.flatMap((m) => (m.variants as Json[]).filter((v) => !v.hf_id).map((v) => ({
+// Apply variant scope before assigning base slugs, including for unavailable exports.
+const b300Variants = (m: Json) => (m.variants as Json[]).filter((v) =>
+  !v.reference_platforms || v.reference_platforms.includes("nvidia-b300"),
+);
+const unavailableExports = b300Models.flatMap((m) => b300Variants(m).filter((v) => !v.hf_id).map((v) => ({
   modelId: m.key as string, variantKey: v.key as string, precision: String(v.precision ?? ""), status: (v.status ?? null) as string | null,
 })));
-const artifacts = b300Models.flatMap((m) => { let baseSlugTaken = false; return (m.variants as Json[]).filter((v) => Boolean(v.hf_id)).map((v) => {
+const artifacts = b300Models.flatMap((m) => { let baseSlugTaken = false; return b300Variants(m).filter((v) => Boolean(v.hf_id)).map((v) => {
   const hfId = v.hf_id as string;
   // Slugs are unique: when several catalog variants name the base repository (e.g. a requested FP8 that has no
   // separate artifact), only the first keeps the bare model key.
@@ -183,14 +189,14 @@ function knob(id: string, model: string, variant: string, engine: string): strin
 }
 
 const configs = configurations.map((c) => {
-  const artifactId = `${c.model_key}.${c.variant}`;
+  const artifactId = `${c.model_key}.${c.artifact_variant_key ?? c.variant}`;
   if (!artifactIds.has(artifactId)) throw new Error(`Configuration ${c.id} references unknown export ${artifactId}`);
   const recheck = c.latest_release_recheck ?? null;
   return {
     id: c.id as string,
     modelId: c.model_key as string,
     artifactId,
-    engine: c.engine === "vllm" ? "vLLM" : "SGLang",
+    engine: engineLabel(c.engine),
     engineArgs: c.engine_args as string[],
     engineEnv: Object.entries(c.engine_env ?? {}).map(([name, value]) => `${name}=${value}`),
     engineImage: (c.engine_image ?? null) as string | null,
