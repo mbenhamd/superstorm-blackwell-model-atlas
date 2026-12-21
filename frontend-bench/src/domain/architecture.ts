@@ -15,8 +15,8 @@
  * transcription is checked against the recorded counts. A revision change drops the transcription.
  */
 
-export type MixerKind = "full" | "sliding" | "sparse" | "compressed" | "kda" | "gdn";
-export type MixerFamily = "attention" | "linear";
+export type MixerKind = "full" | "sliding" | "sparse" | "compressed" | "kda" | "gdn" | "gdp" | "mamba" | "moe";
+export type MixerFamily = "attention" | "linear" | "ffn";
 export type OrderProvenance = "recorded" | "interval" | "ratio-derived" | "uniform" | "counts-only";
 /** Where a per-layer index or KV-sharing schedule comes from. */
 export type ScheduleProvenance = "recorded" | "report" | "not-recorded";
@@ -24,16 +24,19 @@ export type ScheduleProvenance = "recorded" | "report" | "not-recorded";
 export interface MixerKindInfo { label: string; short: string; family: MixerFamily; description: string }
 
 /** Display order: attention kinds, then linear mixers. Legends and counts follow it. */
-export const KIND_ORDER: readonly MixerKind[] = ["full", "sliding", "sparse", "compressed", "kda", "gdn"];
+export const KIND_ORDER: readonly MixerKind[] = ["full", "sliding", "sparse", "compressed", "kda", "gdn", "gdp", "mamba", "moe"];
 export const MIXER_KINDS: Record<MixerKind, MixerKindInfo> = {
   full: { label: "Full attention", short: "full attention", family: "attention", description: "Softmax attention over every cached token (global)." },
   sliding: { label: "Sliding window", short: "sliding window", family: "attention", description: "Softmax attention over a fixed window of recent tokens; the cache is capped at the window." },
   sparse: { label: "Sparse attention", short: "sparse attention", family: "attention", description: "An indexer scores the cached tokens and attention reads only the top-k selection." },
   compressed: { label: "Compressed attention", short: "compressed", family: "attention", description: "Attention over compressed KV entries (one per ratio tokens) plus a recent-token window." },
   kda: { label: "Kimi Delta Attention", short: "KDA", family: "linear", description: "Linear attention with a delta-rule update: a fixed-size recurrent state per sequence, no per-token cache." },
+  gdp: { label: "Gated DeltaProduct", short: "GDP", family: "linear", description: "Recurrent mixer with multiple Householder updates per token." },
+  mamba: { label: "Mamba-2", short: "Mamba-2", family: "linear", description: "A state-space block updates recurrent and convolution state." },
+  moe: { label: "Expert block", short: "MoE", family: "ffn", description: "A separate feed-forward block routes each token to selected experts." },
   gdn: { label: "Gated DeltaNet", short: "Gated DeltaNet", family: "linear", description: "Linear attention with a gated delta-rule update: a fixed-size recurrent state per sequence, no per-token cache." },
 };
-export const FAMILY_LABEL: Record<MixerFamily, string> = { attention: "Attention", linear: "Linear mixers" };
+export const FAMILY_LABEL: Record<MixerFamily, string> = { attention: "Attention", linear: "Linear mixers", ffn: "Feed-forward" };
 
 export interface ArchLayer {
   /** Zero-based layer index, as configuration fields count. The page shows one-based "Layer n" (n = index + 1). */
@@ -267,6 +270,56 @@ function deriveDraft(model: ArchitectureInput, layerCount: number, facts: Report
   const zero = ints(p, "full_attention_layer_indices_0based");
   const ratios = ints(p, "compress_ratios");
 
+  // In Mistral 5, M and * start blocks. E or - optionally modifies the preceding block.
+  if (typeof p.hybrid_layer_pattern === "string") {
+    const pattern = p.hybrid_layer_pattern;
+    const blocks = pattern.match(/[M*][E-]?/g) ?? [];
+    if (!blocks.length || blocks.join("") !== pattern) throw new Error("Invalid Mistral 5 sublayer pattern");
+    const layers: ArchLayer[] = blocks.map((block, index) => {
+      const feedForward = block.endsWith("E") ? "latent MoE" : block.endsWith("-") ? "dense FFN" : "no FFN";
+      return block[0] === "M"
+        ? { index, kind: "gdp", variant: `GDP, ${p.num_householder} updates, ${feedForward}` }
+        : { index, kind: "sparse", variant: `sparse MQA, top-${p.dsa_index_topk}, ${feedForward}` };
+    });
+    const check = (field: string, derived: number) => ({ field, recorded: n(p, field) ?? -1, derived });
+    return {
+      layers, order: "recorded",
+      orderNote: "The native hybrid_layer_pattern groups each M or * mixer with its optional E (expert) or - (dense) sublayer. The map shows decoder blocks.",
+      checks: [check("n_layers_sublayers", pattern.length), check("gdp_layers", layers.filter(l => l.kind === "gdp").length),
+        check("sparse_mqa_layers", layers.filter(l => l.kind === "sparse").length),
+        check("moe_sublayers", blocks.filter(b => b.endsWith("E")).length), check("dense_ffn_sublayers", blocks.filter(b => b.endsWith("-")).length)],
+      kv: { bytesPerToken: null, formula: "", excludes: [], reason: "Sparse MQA cache, indexer and recurrent state need separate accounting.", short: "mixed state" },
+    };
+  }
+
+  // Nemotron serializes the stand-alone feed-forward and mixer blocks in one ordered sequence.
+  if (model.id === "nemotron-3-super-120b-a12b" || model.id === "nemotron-3-ultra-550b-a55b") {
+    const ultra = model.id === "nemotron-3-ultra-550b-a55b";
+    const pattern = ultra && model.revision === "77df655d5e9f8362164ed14dd8b48f8bce657498"
+      ? "MEMEMEM*EMEMEM*EMEMEMEM*E".repeat(4) + "MEMEMEME" : p.hybrid_override_pattern;
+    if (typeof pattern !== "string" || /[^ME*]/.test(pattern)) throw new Error("Review the pinned Nemotron block schedule");
+    const layers: ArchLayer[] = Array.from(pattern, (code, index) => code === "M"
+      ? { index, kind: "mamba", variant: "Mamba-2 recurrent mixer" }
+      : code === "E" ? { index, kind: "moe", variant: "latent MoE feed-forward" }
+      : { index, kind: "full", variant: "grouped-query attention" });
+    const attention = layers.filter(l => l.kind === "full");
+    if (JSON.stringify(attention.map(l => l.index)) !== JSON.stringify(p.attention_layer_ids)) throw new Error("Nemotron attention positions disagree");
+    const fields = [ultra ? "mamba_layers" : "mamba2_layers", ultra ? "moe_layers" : "latent_moe_layers", "attention_layers"];
+    const kv = gqaKv(n(p, "kv_heads") ?? n(p, "num_key_value_heads"), n(p, "head_dim"), attention.length, "attention blocks");
+    return {
+      layers, order: "recorded", orderNote: ultra ? "The pinned Ultra layers_block_type sequence is transcribed from the configuration and checked against attention_layer_ids." : "The publisher hybrid_override_pattern lists every Mamba, expert and attention block.",
+      checks: fields.map((field, i) => ({ field, recorded: n(p, field) ?? -1, derived: layers.filter(l => l.kind === ["mamba", "moe", "full"][i]).length })),
+      kv: kv ? { bytesPerToken: kv.bytes, formula: kv.formula, excludes: ["Mamba recurrent and convolution states"] }
+        : { bytesPerToken: null, formula: "", excludes: [], reason: "Missing GQA dimensions.", short: "GQA dimensions" },
+    };
+  }
+
+  if (model.id === "mistral-small-4" && p.attention === "MLA") {
+    const layers: ArchLayer[] = Array.from({ length: layerCount }, (_, index) => ({ index, kind: "full", variant: "Multi-head latent attention" }));
+    return { layers, order: "uniform", orderNote: "Every target layer has MLA with a shared KV latent and rotary key.", checks: [],
+      kv: { ...mlaKv(p, layers, ["full"]), excludes: ["vision encoder"] } };
+  }
+
   /* Explicit attention positions (Kimi K3, K3.1, GLM 5.3 Flash): attention at the listed layers, KDA elsewhere. */
   if ((one || zero) && n(p, "kda_layers") !== null) {
     const positions = one ? one.map((i) => i - 1) : zero!;
@@ -415,13 +468,17 @@ function deriveDraft(model: ArchitectureInput, layerCount: number, facts: Report
     const localField = n(p, "local_attention_layers") !== null ? "local_attention_layers" : "sliding_attention_layers";
     const globalField = n(p, "global_attention_layers") !== null ? "global_attention_layers" : "full_attention_layers";
     const window = n(p, "sliding_window");
-    const nope = n(p, "full_layer_rope_theta") === 0;
+    const types = Array.isArray(p.layer_types) ? p.layer_types : null;
+    const theta = ints(p, "layer_rope_theta");
+    const nope = n(p, "full_layer_rope_theta") === 0 || Boolean(types && theta && types.every((v, i) => v !== "full_attention" || theta[i] === 0));
+    const alternating = p.sliding_attention_layer_indices_0based === "even (0, 2, ..., 34)" && p.full_attention_layer_indices_0based === "odd (1, 3, ..., 35)";
+    const recorded = types !== null || alternating;
     const period = global > 0 ? layerCount / global : 0;
     const globalVariant = `global attention${nope ? ", NoPE" : ""}`;
     const slidingVariant = `local sliding window, ${window ?? "?"} tokens`;
     const derivable = global > 0 && Number.isInteger(period) && local + global === layerCount && Boolean(facts?.ratioPattern);
-    const layers: ArchLayer[] = derivable
-      ? range(0, layerCount - 1).map((index) => (index + 1) % period === 0
+    const layers: ArchLayer[] = recorded || derivable
+      ? range(0, layerCount - 1).map((index) => (types ? types[index] === "full_attention" : (index + 1) % period === 0)
         ? { index, kind: "full", variant: globalVariant, ...(nope ? { noRope: true as const } : {}) }
         : { index, kind: "sliding", variant: slidingVariant })
       : countsOnlyLayers({ full: global, sliding: local }, { full: globalVariant, sliding: slidingVariant });
@@ -436,11 +493,11 @@ function deriveDraft(model: ArchitectureInput, layerCount: number, facts: Report
         ? { bytesPerToken: full.bytes, formula: full.formula, windowed: { bytesPerToken: slide.bytes, window, layers: local }, excludes: [] }
         : { bytesPerToken: null, formula: "", excludes: [], reason: "KV heads, head dimension or window not in the snapshot projection.", short: "fields not in snapshot" };
     return {
-      layers, order: derivable ? "ratio-derived" : "counts-only",
-      orderNote: derivable
+      layers, order: recorded ? "recorded" : derivable ? "ratio-derived" : "counts-only",
+      orderNote: recorded ? (types ? "The text layer_types array gives each sliding or global position." : "The configuration places sliding attention at even zero-based indices and full attention at odd indices.") : derivable
         ? `Only the counts are recorded (${localField} = ${local}, ${globalField} = ${global}). Positions are derived from the ${local} : ${global} ratio, a global layer closing every ${period} layers; the catalog report describes the same pattern, ${facts!.ratioPattern}.`
         : `Only the counts are recorded (${localField} = ${local}, ${globalField} = ${global}); positions are not recorded and are drawn as proportional segments.`,
-      noRope: nope ? { count: global, note: "full_layer_rope_theta = 0: the global layers use no rotary embedding (the catalog report and headline describe NoPE global layers)." } : null,
+      noRope: nope ? { count: global, note: types ? "The global layer_rope_theta values are zero." : "full_layer_rope_theta = 0: the global layers use no rotary embedding (the catalog report and headline describe NoPE global layers)." } : null,
       checks: [
         { field: localField, recorded: local, derived: layers.filter((layer) => layer.kind === "sliding").length },
         { field: globalField, recorded: global, derived: layers.filter((layer) => layer.kind === "full").length },

@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { hasMeasuredLevels, setupStandings, SETUP_TIE_BAND, type SetupEntry, type SetupStanding } from "../../../domain/setups.js";
 import type { VariantRow } from "../../../domain/variants.js";
 import type { RankedDeployment } from "../../../domain/types.js";
-import { num } from "../../lib/display.js";
+import { num, precisionIndex } from "../../lib/display.js";
 import { artifact } from "../../lib/atlas.js";
 import { rowsFor, setupName, useVariantRowsByWorkload } from "./tldr-data.js";
 
@@ -24,10 +24,9 @@ export const tpm = (row: RankedDeployment): number | null => (hasMeasuredLevels(
 export const cmax = (row: RankedDeployment): number | null => (hasMeasuredLevels(row) ? row.capacity.highestPassingConcurrency : null);
 export const dateOf = (iso: string | null): string | null => (iso ? iso.slice(0, 10) : null);
 
-const precisionOrder = ["BF16", "FP8", "FP4/FP8", "MXFP4", "NVFP4"];
 /** Catalog order inside a model: precision class, export, engine, GPUs, knob, then variant key. Unmeasured rows keep it. */
 export function catalogOrder(a: VariantRow, b: VariantRow): number {
-  const index = (row: RankedDeployment) => precisionOrder.indexOf(artifact(row.deployment.artifactId)?.precision ?? row.deployment.precision);
+  const index = (row: RankedDeployment) => precisionIndex(artifact(row.deployment.artifactId)?.precision ?? row.deployment.precision);
   return index(a) - index(b)
     || a.deployment.artifactId.localeCompare(b.deployment.artifactId)
     || a.deployment.runtime.localeCompare(b.deployment.runtime)

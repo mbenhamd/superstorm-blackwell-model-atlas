@@ -1,5 +1,17 @@
 # Verification record
 
+## December 21, 2026 · Glimmer 1.5 and NemoChonk
+
+The [catalog revision](../../reports/december-21-serving.md) `078b038` contributes 21 B300 model and release records, 72 published exports, two requests without artifacts and 106 B300 configurations. The 50 MI355X references remain in the parent atlas. The 30 Artificial Analysis releases and 71 Hugging Face benchmark cards have separate coverage. A catalog entry alone supplies no quality score.
+
+- Both snapshot checks passed. The B300 projection preserves the image and ordered engine arguments of all 106 references. The parent repository now checks the atlas snapshot during `bun run quality`.
+- Both TypeScript projects, the production build and all 221 unit tests passed (3,101 assertions). Design lint reported one informational finding, zero warnings and zero errors.
+- After installing the missing Chromium binary, the first complete run failed eight tests. Corrections covered stale counts and direct source links in three older walkthroughs. A subsequent run exposed one remaining stale setup count. The final Chromium run passed all 86 tests (1,687 assertions), including the new check for Glimmer INT4 with no B300 deployment.
+- Opened all three new architecture walkthroughs at 1,440 and 390 CSS pixels. Each had a source link, no document overflow and no page errors. The review included a desktop Glimmer diagram and a mobile Nano diagram.
+- Five PostgreSQL integration tests passed (24 assertions) after migration and seeding in a disposable PostgreSQL 18.6 database. A separate clean database restored the published MI355X archive. No live KServe deployment, model inference or production database changes were part of this check.
+
+The shell used Bun 1.4.5. The console test scripts reported Bun 1.4.4.
+
 ## December 9, 2026 vLLM v0.35.0, SGLang v1.0.0, Inkling 2 Mini, Qwen4 35B A3B refresh & 6-agent audit
 
 Refreshed the console snapshot and external dataset on December 9, 2026 (`14` model families, `54` published weight exports + `2` requested exports with no Hub artifact, `65` B300 configurations, `26` Artificial Analysis Intelligence Index **v5.0.2** releases / `76` variants / `73` scored, `71` pinned Hugging Face cards, `14` illustrated model walkthroughs with `49` detail regions, and `610` external published records across `182` sources). A 6-agent parallel adversarial audit across engine releases, model math, AA v5.0.2, external published benchmarks, NVIDIA Dynamo docs, and cross-repo/UI coherence identified 64 findings; all confirmed flaws were remediated prior to these final gate runs.

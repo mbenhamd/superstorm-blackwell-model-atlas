@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import type { SetupSort } from "../../../domain/setups.js";
 import type { Deployment, RankedDeployment } from "../../../domain/types.js";
 import { appState, MAX_COMPARE, navigate, routeUrl, update, useAppState } from "../../state.js";
-import { configLabel, hardwareShape, isMeasured, num, shape } from "../../lib/display.js";
+import { configLabel, hardwareShape, isMeasured, num, precisionIndex, shape } from "../../lib/display.js";
 import { aaHeadline, artifact, cardBenchmarks, cardRetention, effortLabel } from "../../lib/atlas.js";
 import { openRun } from "./overlays.js";
 import { EngineBuild } from "./engine-build.js";
@@ -24,7 +24,6 @@ import { useRowsByWorkload } from "./tldr-data.js";
  * Ranking key: sustainable total tok/min/GPU (domain/metrics capacity).
  */
 
-const precisionOrder = ["BF16", "FP8", "FP4/FP8", "MXFP4", "NVFP4"];
 const gb = (bytes: number | null | undefined) => (bytes ? `${num(bytes / 1e9, bytes >= 1e11 ? 0 : 1)} GB` : "—");
 const signed = (value: number) => (Math.abs(value) < 0.005 ? "±0.00" : `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(2)}`);
 /** Sign colour only for a change that survives rounding to two decimals. */
@@ -68,7 +67,7 @@ export function VariantLadder({ modelId, sort, title = "Variant ladder" }: { mod
   const narrow = useMediaQuery(NARROW_MD);
   const model = state.snapshot.models.find((item) => item.id === modelId);
   if (!model) return null;
-  const exportIndex = (id: string) => precisionOrder.indexOf(artifact(id)?.precision ?? "");
+  const exportIndex = (id: string) => precisionIndex(artifact(id)?.precision ?? "");
   const catalogOrder = (a: RankedDeployment, b: RankedDeployment) =>
     exportIndex(a.deployment.artifactId) - exportIndex(b.deployment.artifactId)
     || a.deployment.artifactId.localeCompare(b.deployment.artifactId)

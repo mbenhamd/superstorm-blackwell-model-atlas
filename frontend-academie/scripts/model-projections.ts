@@ -1,3 +1,4 @@
+import { modelReadings } from "../src/model-readings"
 // Regenerate offline with bun run scripts/model-projections.ts from frontend-academie.
 // The full model catalogue and the bench calculation stay outside the browser bundle.
 import { readFileSync, writeFileSync } from "node:fs"
@@ -66,7 +67,7 @@ function targetSchedule({ key, config_projection: cfg }: CatalogModel, revision:
   return schedule(["mamba", "moe", "full"], positions)
 }
 
-const maps = catalog.models.map((model) => {
+const maps = catalog.models.filter(({ key }) => Object.hasOwn(modelReadings, key)).map((model) => {
   const revision = model.variants.find((variant) => variant.hf_id === model.hf_id)?.revision
   if (!revision) throw new Error(`Révision éditeur manquante pour ${model.key}`)
   const target = targetSchedule(model, revision)

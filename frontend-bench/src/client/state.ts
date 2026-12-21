@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { createCatalogSnapshot, DEFAULT_WORKLOAD } from "../domain/catalog.js";
 import { DEFAULT_SLO } from "../domain/metrics.js";
+import { PRECISION_ORDER } from "../domain/types.js";
 import type { Experiment, ExperimentInput, ExperimentStatus, SloPolicy, Snapshot } from "../domain/types.js";
 import { migrateExperiment, parseExperiment, transitionExperiment } from "../domain/validation.js";
 
@@ -103,7 +104,7 @@ export function readRoute(): void {
   // Hardware-shape facet values ("8× B300", "1x2B300"); unknown values simply match no row.
   appState.shape = list(params.get("shape")).filter((id) => id.length <= 32);
   appState.runtime = list(params.get("runtime")).filter((id) => id === "vLLM" || id === "SGLang");
-  appState.precision = list(params.get("precision")).filter((id) => ["BF16", "FP8", "NVFP4", "MXFP4", "FP4/FP8"].includes(id));
+  appState.precision = list(params.get("precision")).filter((id) => PRECISION_ORDER.some((value) => value === id));
   const model = params.get("model");
   appState.model = model && snapshot.models.some((item) => item.id === model) ? model : "all";
   const tldrShape = params.get("shape");

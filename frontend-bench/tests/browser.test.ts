@@ -197,7 +197,7 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     expect(await page.locator('[cmdk-item][data-selected="true"]').getAttribute("data-value")).toBe("gemma-4-31b-it");
     await page.keyboard.press("Enter");
     await page.waitForFunction(() => location.hash.includes("model=gemma-4-31b-it"));
-    expect(await page.locator("[data-setup-row]").count()).toBe(4);
+    expect(await page.locator("[data-setup-row]").count()).toBe(5);
     await openCombobox("tldr-model");
     await page.keyboard.type("Qwen 3.8 27");
     await page.keyboard.press("Enter");
@@ -293,7 +293,7 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     await page.waitForFunction(() => location.hash.startsWith("#/tldr") && location.hash.includes("model=gemma-4-31b-it"));
     await page.locator("[data-setup-row]").first().waitFor();
     expect(await page.getByTestId("tldr-model").innerText()).toContain("Gemma 4");
-    expect(await page.locator("[data-setup-row]").count()).toBe(4);
+    expect(await page.locator("[data-setup-row]").count()).toBe(5);
     await go("models?model=gemma-4-31b-it&tab=overview");
     await page.locator('[data-testid="variant-ladder"] [data-export-toggle]').first().click();
     const firstLink = ladderLinks.first();
@@ -345,7 +345,7 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     await page.keyboard.press("Enter");
     await page.waitForFunction(() => location.hash.startsWith("#/tldr") && location.hash.includes("model=gemma-4-31b-it"));
     await page.locator("[data-setup-row]").first().waitFor();
-    expect(await page.locator("[data-setup-row]").count()).toBe(4);
+    expect(await page.locator("[data-setup-row]").count()).toBe(5);
     expect(pageErrors).toEqual([]);
   });
 
@@ -361,22 +361,22 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     // Coverage tiles: published composites, top index (one decimal, not rounded) and published component cells.
     const kpis = await page.getByTestId("intelligence-kpis").innerText();
     expect(kpis).toContain("46.6");
-    expect(kpis).toMatch(/13\s*of 14 models/);
+    expect(kpis).toMatch(/16\s*of 21 models/);
     // Unmeasured serving frontier keeps its frame: no padded shortlist, model scores stay in their own list.
     expect(await page.getByTestId("frontier-shortlist").getAttribute("data-empty")).toBe("");
-    expect(await page.locator('[data-testid="frontier-empty"] [data-lane-model]').count()).toBe(13);
+    expect(await page.locator('[data-testid="frontier-empty"] [data-lane-model]').count()).toBe(16);
     expect(await page.locator('[data-chart-panel="aa-index-versus-sustainable-throughput"] [data-point-id]').count()).toBe(0);
     expect(pageErrors).toEqual([]);
   });
 
   test("engine: all pairs table and runtime versions panel", async () => {
     await go("engine?pair=glm-5.3.fp8@8");
-    expect(await page.locator("[data-engine-pair]").count()).toBe(14);
+    expect(await page.locator("[data-engine-pair]").count()).toBe(16);
     expect(await page.locator('[data-engine-pair="glm-5.3.fp8@8"]').getAttribute("aria-current")).toBe("true");
     // Pairs table and engine-only flags are collapsed native disclosures: rows stay mounted, hidden until opened.
     const pairsDisclosure = page.getByTestId("engine-pairs-disclosure");
     expect(await pairsDisclosure.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(false);
-    expect(await pairsDisclosure.locator("summary").innerText()).toMatch(/All matched pairs\s*·\s*14/);
+    expect(await pairsDisclosure.locator("summary").innerText()).toMatch(/All matched pairs\s*·\s*16/);
     await pairsDisclosure.locator("summary").click();
     expect(await page.locator('[data-engine-pair="glm-5.3.fp8@8"]').isVisible()).toBe(true);
     const engineOnly = page.getByTestId("engine-only-flags");
@@ -581,8 +581,8 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
 
   test("models: AA gauge, grouped configurations, engine review rows, export ladder, card claims collapsed with Card Δ", async () => {
     await go("models");
-    expect(await page.getByTestId("model-count").innerText()).toBe("14 of 14");
-    expect(await page.getByTestId("model-best").count()).toBe(14);
+    expect(await page.getByTestId("model-count").innerText()).toBe("21 of 21");
+    expect(await page.getByTestId("model-best").count()).toBe(ATLAS.models.length);
     await go("models?model=qwen3.8-27b&tab=overview");
     expect(await page.locator('[data-testid="model-aa"]').innerText()).toContain("20.1");
     // One view of configurations: the shared variant ladder (one collapsed block per export while unmeasured), no
@@ -1136,6 +1136,16 @@ describe("offline console (atlas, Hugging Face and Artificial Analysis data)", (
     expect(pageErrors).toEqual([]);
   });
 
+  test("Glimmer 1.5 lists INT4 as a separate export without a B300 runtime claim", async () => {
+    const id = "muse-glimmer-1.5-30b";
+    await go("models");
+    expect(await page.locator(`[data-model-card="${id}"]`).innerText()).toContain("INT4");
+    await go(`models?model=${id}&tab=precision`);
+    const exportRow = page.locator(`[data-precision-row="${id}.int4"]`);
+    expect(await exportRow.innerText()).toContain("INT4");
+    expect(ATLAS.configurations.some((config) => config.artifactId === `${id}.int4`)).toBe(false);
+  });
+
   test("models rows open the evidence sheet and TL;DR rows the setup sheet from the keyboard; focus returns", async () => {
     await go("models?model=qwen3.8-27b&tab=overview");
     await page.locator("[data-export-toggle]").first().click();
@@ -1212,8 +1222,8 @@ describe("architecture (publisher configuration fields; calculations, nothing me
 
   test("layer map: one strip per catalog model, Qwen 3.8 27B from its interval, unrecorded parameters read '—'", async () => {
     await go("architecture");
-    expect(await page.getByTestId("arch-row").count()).toBe(14);
-    expect(await page.getByTestId("arch-group").count()).toBe(8);
+    expect(await page.getByTestId("arch-row").count()).toBe(ATLAS.models.length);
+    expect(await page.getByTestId("arch-group").count()).toBe(10);
     const qwen = page.locator('[data-testid=arch-strip][data-model-id="qwen3.8-27b"]');
     expect(await qwen.getAttribute("data-order")).toBe("interval");
     expect(await qwen.getAttribute("role")).toBe("img");
@@ -1278,7 +1288,7 @@ describe("architecture (publisher configuration fields; calculations, nothing me
     await page.getByTestId("arch-tab-attention").click();
     await page.getByTestId("arch-attention").waitFor();
     expect(await param("tab")).toBe("attention");
-    expect(await page.locator("[data-testid=arch-attention] tbody tr").count()).toBe(14);
+    expect(await page.locator("[data-testid=arch-attention] tbody tr").count()).toBe(ATLAS.models.length);
     expect(await page.locator('[data-testid=arch-kv][data-model-id="qwen3.8-27b"]').innerText()).toContain("65,536 B");
     expect(await page.locator('[data-testid=arch-kv][data-model-id="kimi-k3"]').innerText()).toContain("—");
     await page.getByTestId("arch-tab-experts").click();

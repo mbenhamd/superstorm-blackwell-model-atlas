@@ -1,6 +1,8 @@
 export {};
 /** Core gates: both TypeScript projects, unit tests, production build. Browser tests run separately. */
 const commands: string[][] = [
+  ...(await Bun.file(new URL("../../catalog/models.json", import.meta.url)).exists()
+    ? [[process.execPath, "scripts/import-atlas.ts", "--check"]] : []),
   [process.execPath, "x", "tsc", "-p", "tsconfig.json", "--noEmit"],
   [process.execPath, "x", "tsc", "-p", "tsconfig.client.json", "--noEmit"],
   // Every unit file (the package.json test:unit list), so CI and local "quality" never skip a metric invariant.

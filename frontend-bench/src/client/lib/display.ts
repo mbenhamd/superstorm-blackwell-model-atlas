@@ -1,4 +1,5 @@
 import { rank, frontier } from "../../domain/metrics.js";
+import { PRECISION_ORDER } from "../../domain/types.js";
 import type { Deployment, Hardware, Model, RankedDeployment } from "../../domain/types.js";
 import { appState } from "../state.js";
 import { aaHeadline, artifact } from "./atlas.js";
@@ -17,8 +18,7 @@ export const signedPct = (fraction: number | null): string =>
 export const signedPp = (value: number | null): string =>
   value === null || !Number.isFinite(value) ? "—" : `${value > 0 ? "+" : value < 0 ? "−" : "±"}${Math.abs(value).toFixed(1)} pp`;
 
-/** Display order of weight precisions, highest to lowest bit width (catalog values). */
-export const PRECISION_ORDER = ["BF16", "FP8", "FP4/FP8", "MXFP4", "NVFP4"] as const;
+export { PRECISION_ORDER };
 /** Sort index of a precision; unknown values sort last. */
 export const precisionIndex = (precision: string): number => {
   const index = (PRECISION_ORDER as readonly string[]).indexOf(precision);

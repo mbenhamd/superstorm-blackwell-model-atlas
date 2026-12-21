@@ -18,12 +18,11 @@ import { openRun } from "../components/app/overlays.js";
 import { Combobox } from "../components/app/pickers.js";
 import { EmptyState, PageHeader, Panel, Term } from "../components/app/primitives.js";
 import { routeUrl, updateView, useAppState } from "../state.js";
-import { isMeasured, num, rankedRows, workloadOf } from "../lib/display.js";
+import { PRECISION_ORDER, isMeasured, num, precisionIndex, rankedRows, workloadOf } from "../lib/display.js";
 import { FacetedFilter } from "../components/app/pickers.js";
 import type { RankedDeployment } from "../../domain/types.js";
 import { aaHeadline, aaRelease, artifactsOf, atlasModel, categoryScores, unavailableExportsOf, cardsOf, cardRetention, cardScoreDelta, contextLabel, effortLabel, hfUrl, paramsLabel, shortSha, type CardRecord, type CardTable } from "../lib/atlas.js";
 
-const precisionOrder = ["BF16", "FP8", "FP4/FP8", "MXFP4", "NVFP4"];
 const gb = (bytes: number | null | undefined) => (bytes ? `${num(bytes / 1e9, bytes >= 1e11 ? 0 : 1)} GB` : "—");
 const params = (model: Model) => paramsLabel({ totalParamsB: model.parametersB, activeParamsB: model.activeParamsB });
 
@@ -62,7 +61,7 @@ function ModelCard({ model }: { model: Model }) {
   const configs = state.snapshot.deployments.filter((item) => item.modelId === model.id && item.id === item.configurationId);
   const candidates = configs.filter((item) => item.status === "candidate").length;
   const exports = artifactsOf(model.id);
-  const precisions = precisionOrder.filter((precision) => exports.some((item) => item.precision === precision));
+  const precisions = PRECISION_ORDER.filter((precision) => exports.some((item) => item.precision === precision));
   const aa = aaHeadline(model.id);
   return (
     <a
@@ -136,7 +135,7 @@ function Recommended({ model }: { model: Model }) {
   const configs = useAppState().snapshot.deployments.filter((item) => item.modelId === model.id && item.id === item.configurationId);
   const first = configs.find((item) => item.status === "candidate" && item.knob === null && item.tensorParallel === atlas?.baselineTp) ?? configs.find((item) => item.status === "candidate") ?? configs[0];
   // One-line title from catalog facts (baseline shape and the exports to compare); the catalog's planning prose is body text.
-  const precisions = precisionOrder.filter((precision) => artifactsOf(model.id).some((item) => item.precision === precision));
+  const precisions = PRECISION_ORDER.filter((precision) => artifactsOf(model.id).some((item) => item.precision === precision));
   const headline = [atlas ? `KServe TP${atlas.baselineTp}` : "KServe", precisions.join(" vs ")].filter(Boolean).join(" · ");
   return (
     <Card className="gap-4 rounded-lg py-4" data-testid="model-recommended" aria-labelledby="model-recommended-title">
@@ -227,7 +226,7 @@ const hatched = (color: string) => ({ backgroundColor: `color-mix(in oklab, ${co
  */
 function ExportLadder({ model, showCards = false }: { model: Model; showCards?: boolean }) {
   const deployments = useAppState().snapshot.deployments;
-  const exports = artifactsOf(model.id).sort((a, b) => precisionOrder.indexOf(a.precision) - precisionOrder.indexOf(b.precision));
+  const exports = artifactsOf(model.id).sort((a, b) => precisionIndex(a.precision) - precisionIndex(b.precision));
   const cards = cardsOf(model.id);
   const unavailable = unavailableExportsOf(model.id);
   const maxBytes = Math.max(1, ...exports.map((item) => item.weightBytes ?? 0));
@@ -413,7 +412,7 @@ function CardPanel({ card, scale }: { card: CardRecord; scale: number }) {
 }
 
 function PrecisionTab({ model }: { model: Model }) {
-  const exports = artifactsOf(model.id).sort((a, b) => precisionOrder.indexOf(a.precision) - precisionOrder.indexOf(b.precision));
+  const exports = artifactsOf(model.id).sort((a, b) => precisionIndex(a.precision) - precisionIndex(b.precision));
   // Cards that report a quantized-versus-baseline comparison first, then the base card, then the rest in export order.
   const rankCard = (card: CardRecord) => card.tables.some((table) => table.baseline_column) ? 0 : card.role === "base" ? 1 : 2;
   const exportIndex = (card: CardRecord) => { const index = exports.findIndex((item) => item.hfId === card.hf_id); return index < 0 ? exports.length : index; };
@@ -451,7 +450,7 @@ function ModelIndex() {
     .filter((item) => status.length === 0 || statusesOf(item.id).some((value) => status.includes(value)))
     .sort((a, b) => (aaHeadline(b.id)?.index ?? -1) - (aaHeadline(a.id)?.index ?? -1));
   const count = (test: (id: string) => boolean) => state.snapshot.models.filter((item) => test(item.id)).length;
-  const precisions = precisionOrder.filter((value) => state.snapshot.models.some((item) => precisionsOf(item.id).includes(value)));
+  const precisions = PRECISION_ORDER.filter((value) => state.snapshot.models.some((item) => precisionsOf(item.id).includes(value)));
   return (
     <div className="space-y-4">
       <PageHeader title="Models" description={<>{state.snapshot.models.length} models · exports · <Term name="Intelligence">AA index</Term></>} />

@@ -160,7 +160,7 @@ function Swatch({ swatch }: { swatch: LegendItem["swatch"] }) {
 
 export function ArchLegend({ entries }: { entries: readonly ArchEntry[] }) {
   const items = legendItems(entries);
-  const groups = (["attention", "linear", "marks"] as const).map((family) => ({ family, items: items.filter((item) => item.family === family) })).filter((group) => group.items.length);
+  const groups = (["attention", "linear", "ffn", "marks"] as const).map((family) => ({ family, items: items.filter((item) => item.family === family) })).filter((group) => group.items.length);
   return (
     <div className="flex flex-wrap gap-x-8 gap-y-3" data-testid="arch-legend">
       {groups.map((group) => (

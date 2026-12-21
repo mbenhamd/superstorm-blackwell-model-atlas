@@ -52,6 +52,7 @@
   /* Architecture mixer kinds (DESIGN.md · Architecture): validated on the card surface; recessive steps for the
      sliding window, reused index selections and Gated DeltaNet. Parameter bars are neutral. */
   --mixer-full: #5e6ad2; --mixer-sliding: #c4b345; --mixer-sparse: #cc6324; --mixer-sparse-reused: #eea06b;
+  --mixer-gdp: #197052; --mixer-mamba: #298292; --mixer-moe: #af6e18;
   --mixer-compressed: #be4888; --mixer-compressed-reused: #e196bb; --mixer-kda: #169b86; --mixer-gdn: #54c398;
   --arch-total: #d3d5da; --arch-active: #62666d;
   --topbar: rgba(255, 255, 255, 0.8);
@@ -107,6 +108,7 @@
   --chart-grid: #1f2023;
   --chart-axis: #34343a;
   --mixer-full: #7d8ae1; --mixer-sliding: #796006; --mixer-sparse: #dc7533; --mixer-sparse-reused: #965630;
+  --mixer-gdp: #62cba6; --mixer-mamba: #53b4cd; --mixer-moe: #e4ab58;
   --mixer-compressed: #ca5794; --mixer-compressed-reused: #81385e; --mixer-kda: #2da892; --mixer-gdn: #036f4f;
   --arch-total: #2e3035; --arch-active: #9a9ea6;
   --topbar: rgba(15, 16, 17, 0.78);

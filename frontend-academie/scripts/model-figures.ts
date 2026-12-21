@@ -1,3 +1,4 @@
+import { modelReadings } from "../src/model-readings"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import type { ModelReading } from "../src/model-readings"
@@ -7,7 +8,7 @@ const catalog: { models: { key: string; path: string }[] } =
   JSON.parse(readFileSync(resolve(atlas, "catalog/models.json"), "utf8"))
 
 /** Only files below the catalogued report directories are distributed with the reader. */
-export const modelFigures = catalog.models.map(({ key, path }) => {
+export const modelFigures = catalog.models.filter(({ key }) => Object.hasOwn(modelReadings, key)).map(({ key, path }) => {
   if (!/^companies\/[\w.-]+\/[\w.-]+$/.test(path) || path.split("/").at(-1) !== key ||
       path.split("/").some(part => part === ".." || part === ".")) {
     throw new Error("Dossier d’architecture invalide : " + path)

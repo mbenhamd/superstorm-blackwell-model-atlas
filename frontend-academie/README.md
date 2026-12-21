@@ -1,5 +1,10 @@
 # Superstorm Académie
 
+**Catalogue du 21 décembre.** Le [répertoire de recherche](../README.md#model-families) distingue 25 entrées. Les 18 leçons de ce parcours ont chacune une activité et des figures traduites. Les nouvelles fiches de recherche sont accessibles directement ici.
+
+[Muse Glimmer 1.5 30B](../companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](../companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](../companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
+
+
 L’Académie propose dix parcours illustrés en français. Deux d’entre eux suivent un modèle de vision de l’apprentissage à l’inférence. Les autres couvrent la détection, la génération de texte, le déploiement KServe et OpenShift, le traitement des requêtes, l’ingénierie des noyaux GPU (NVIDIA Blackwell CUDA et AMD ROCm CDNA4) et les architectures de cache KV avec `llm-d`. Les 310 notions et les 31 dossiers de publications comportent chacun un atelier illustré.
 
 ## Ouvrir l’application

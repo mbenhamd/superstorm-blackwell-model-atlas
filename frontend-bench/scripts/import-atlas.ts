@@ -22,6 +22,9 @@ const read = async (path: string): Promise<Json> => JSON.parse(await Bun.file(pa
 
 const catalog = await read(join(atlas, "catalog/models.json"));
 // This console labels its configuration rows as B300. Legacy B300 records omit hardware_platform.
+const b300Models = (catalog.models as Json[]).filter((model) =>
+  !model.reference_platforms || model.reference_platforms.includes("nvidia-b300"),
+);
 const allConfigurations = (await read(join(atlas, "catalog/configurations.json"))) as unknown as Json[];
 const configurations = allConfigurations.filter((c) => (c.hardware_platform ?? "nvidia-b300") === "nvidia-b300");
 const aa = await read(join(atlas, "catalog/aa-intelligence-index.json"));
@@ -60,8 +63,9 @@ const source = (id: string | null | undefined) => {
 };
 
 /** Precision class from the atlas variant key and its precision text (the text wins when it names a format). */
-function precisionClass(key: string, text: string): "BF16" | "FP8" | "NVFP4" | "MXFP4" | "FP4/FP8" {
+function precisionClass(key: string, text: string): "BF16" | "FP8" | "NVFP4" | "MXFP4" | "FP4/FP8" | "INT4" {
   const t = text.toLowerCase();
+  if (key === "int4") return "INT4";
   if (key === "native" && t.includes("fp4") && t.includes("fp8")) return "FP4/FP8";
   if (key.includes("nvfp4") || t.startsWith("nvfp4") || /\bnvfp4\b.*w4a4|modelopt.*nvfp4|nvfp4 experts/.test(t)) return "NVFP4";
   if (t.includes("mxfp4")) return "MXFP4";
@@ -74,7 +78,7 @@ const orgLabel: Record<string, string> = { nvidia: "NVIDIA", unsloth: "Unsloth" 
 
 const releaseByCatalog = new Map<string, Json>((aa.releases as Json[]).filter((r) => r.catalog_key).map((r) => [r.catalog_key, r]));
 
-const models = (catalog.models as Json[]).map((m) => {
+const models = b300Models.map((m) => {
   const engines = m.latest_stable_review?.engines ?? {};
   return {
     id: m.key as string,
@@ -117,10 +121,10 @@ const models = (catalog.models as Json[]).map((m) => {
 
 // Variants without their own hf_id are requested names with no artifact (e.g. a hypothetical all-FP8 target). They are
 // kept as unavailable records and never mapped to the base repository.
-const unavailableExports = (catalog.models as Json[]).flatMap((m) => (m.variants as Json[]).filter((v) => !v.hf_id).map((v) => ({
+const unavailableExports = b300Models.flatMap((m) => (m.variants as Json[]).filter((v) => !v.hf_id).map((v) => ({
   modelId: m.key as string, variantKey: v.key as string, precision: String(v.precision ?? ""), status: (v.status ?? null) as string | null,
 })));
-const artifacts = (catalog.models as Json[]).flatMap((m) => { let baseSlugTaken = false; return (m.variants as Json[]).filter((v) => Boolean(v.hf_id)).map((v) => {
+const artifacts = b300Models.flatMap((m) => { let baseSlugTaken = false; return (m.variants as Json[]).filter((v) => Boolean(v.hf_id)).map((v) => {
   const hfId = v.hf_id as string;
   // Slugs are unique: when several catalog variants name the base repository (e.g. a requested FP8 that has no
   // separate artifact), only the first keeps the bare model key.
@@ -156,7 +160,7 @@ function knob(id: string, model: string, variant: string, engine: string): strin
   // Tensor-parallel width is already part of the shape (TPn · DPm), so a bare "tpN" segment is not a knob.
   const parts = rest.split(".").map((part) => part
     .replace(/^tp\d+-probe$/, "Probe").replace(/^tp\d+$/, "").replace(/^tp\d+ep(\d+)$/, "EP$1").replace(/^ep(\d+)$/, "EP$1")
-    .replace(/^mtp$/, "MTP").replace(/^dspark$/, "DSpark").replace(/^v0(\d\d)$/, (_m, v: string) => `v0.${v}`)
+    .replace(/^dflash2$/, "DFlash2").replace(/^mtp$/, "MTP").replace(/^dspark$/, "DSpark").replace(/^v0(\d\d)$/, (_m, v: string) => `v0.${v}`)
     .replace(/^fi-(bf16|fp8)-kv$/, (_m, d: string) => `FlashInfer · ${d.toUpperCase()} KV`).replace(/^fa4-(bf16|fp8)-kv$/, (_m, d: string) => `FA4 · ${d.toUpperCase()} KV`)).filter(Boolean);
   return parts.length ? parts.join(" · ") : null;
 }

@@ -5,7 +5,8 @@
  * evidence "measured". Nothing in the shipped snapshot is synthetic.
  */
 export type Evidence = "reference" | "measured";
-export type Precision = "BF16" | "FP8" | "NVFP4" | "MXFP4" | "FP4/FP8";
+export const PRECISION_ORDER = ["BF16", "FP8", "FP4/FP8", "MXFP4", "NVFP4", "INT4"] as const;
+export type Precision = (typeof PRECISION_ORDER)[number];
 export type ExperimentStatus = "Backlog" | "Scheduled" | "Running" | "Complete" | "Failed";
 export type Dimension = string;
 export type ConfigurationStatus = "candidate" | "compatibility-probe";

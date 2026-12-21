@@ -18,8 +18,8 @@ const count = (a: ModelArchitecture, kind: MixerKind) => a.counts.find((item) =>
 const every = (from: number, to: number, step: number) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
 describe("every atlas model", () => {
-  test("14 models, each with one layer per recorded layer and no count that disagrees with its configuration", () => {
-    expect(ATLAS.models).toHaveLength(14);
+  test("21 B300 models, each with one layer per recorded layer and no count that disagrees with its configuration", () => {
+    expect(ATLAS.models).toHaveLength(21);
     for (const item of ATLAS.models) {
       const a = deriveArchitecture(item);
       expect(a.layers.length, item.id).toBe(item.configProjection.layers);
@@ -40,6 +40,10 @@ describe("every atlas model", () => {
       "deepseek-v4-flash-0731": "recorded", "deepseek-v4.1-flash-1017": "recorded", "qwen3.8-27b": "interval",
       "qwen3.8-flash-next": "interval", "gemma-4-31b-it": "ratio-derived", "mistral-medium-3.5": "uniform",
       "mistral-large-4": "uniform", "muse-glimmer-30b": "ratio-derived",
+      "gpt-oss-120b": "recorded", "mistral-small-4": "uniform",
+      "nemotron-3-super-120b-a12b": "recorded", "nemotron-3-ultra-550b-a55b": "recorded",
+      "nemochonk-nano-95b-a7b-preview": "recorded", "nemochonk-flash-422b-a24b-preview": "recorded",
+      "muse-glimmer-1.5-30b": "recorded",
       "inkling-2-mini": "recorded", "qwen4-35b-a3b": "interval",
     });
   });
@@ -247,4 +251,24 @@ describe("fallbacks and formatting", () => {
     expect(expertFacts(model("qwen4-35b-a3b"))).toMatchObject({ dense: false, routed: 256, perToken: 8, shared: 1, draft: { value: 1, field: "mtp_layers" } });
     expect(expertFacts(model("inkling-2-mini"))).toMatchObject({ dense: false, routed: 128, perToken: 8, shared: 0, draft: { value: 3, field: "mtp_layers" } });
   });
+});
+
+test("Glimmer 1.5 is independent of 1.0 and uses its recorded text schedule", () => {
+  const id = "muse-glimmer-1.5-30b";
+  expect(model(id).revision).not.toBe(model("muse-glimmer-30b").revision);
+  expect(model(id).aaReleaseKey).toBeNull();
+  expect(where(arch(id), "full")).toEqual(every(3, 51, 4));
+  expect(arch(id).kv.bytesPerToken).toBe(13 * 1024);
+  expect(ATLAS.artifacts.find(a => a.id === id + ".int4")?.precision).toBe("INT4");
+});
+
+test("Mistral 5 sublayer strings map to decoder blocks without counting feed-forwards twice", () => {
+  for (const [id, gdp, sparse] of [["nemochonk-nano-95b-a7b-preview", 32, 8], ["nemochonk-flash-422b-a24b-preview", 40, 12]] as const) {
+    const map = arch(id);
+    expect(where(map, "gdp")).toHaveLength(gdp);
+    expect(where(map, "sparse")).toHaveLength(sparse);
+    expect(map.layers[3]?.kind).toBe("sparse");
+    expect(map.kv.bytesPerToken).toBeNull();
+    expect(() => deriveArchitecture({ ...model(id), configProjection: { ...model(id).configProjection, hybrid_layer_pattern: "MEE" } })).toThrow();
+  }
 });
