@@ -25,17 +25,19 @@ UI recommendations and diagnostic hypotheses are engineering proposals. Upstream
 
 ### Three different operating points
 
-For the [released MI355X data](mi355x-checkpoints.md#which-runtimes-are-in-the-database), Classic requires successful requests, zero errors and zero incomplete requests, p95 inter-token latency at most 26 ms, and p95 time to first token at most `1,000 × round(mean prompt tokens) / 1,300` ms. An inter-token-only screen can admit requests with long startup delays. Check both latency gates on both platforms.
+For the [released MI355X data](mi355x-checkpoints.md#which-runtimes-are-in-the-database), Classic requires at least one successful request, zero errors and zero incomplete requests, p95 inter-token latency at most 26 ms, and p95 time to first token at most `1,000 × round(mean prompt tokens) / 1,300` ms. Round the mean prompt length at each level without subtracting cached prefix tokens. An inter-token-only screen can admit requests with long startup delays. Check both latency gates on both platforms.
 
 | Question | How to select a level within one run and workload |
 |---|---|
-| Highest eligible throughput | Maximize the declared rate over passing levels. Record the client count and break ties consistently. |
+| Highest eligible throughput | Maximize the declared rate over all passing levels, including later recoveries. Record the client count and break ties consistently. |
 | Highest passing concurrency | Take the greatest tested client count that passes, including any recovery after lower failures. |
-| Sustainable concurrency in the archive | Walk the ladder in ascending order. Keep the last pass before two consecutive failures, or the last pass if the stop condition never occurs. A run with no pass has no sustainable point. |
+| Sustainable concurrency in the archive | Walk the ladder in ascending order. Each pass resets the failure count. Stop at two consecutive failures or the end of the ladder and take the last pass seen so far. If the first two levels fail, there is no sustainable point even if a later level passes. |
 
-Use the same selection rule on both sides. Comparing two independently selected maxima describes capacity at different loads. Compare at the same offered concurrency as well for a latency claim. Read `slo_levels.passed` for individual gates and `slo_levels.at_max_sustainable_clients` for the archive's selection. Join to `metrics` by `identity_hash`, `run` and `clients = concurrency` after choosing one preset.
+Use the same client counts, spacing, upper limit and selection rule on both sides. A single failure can precede a sustainable point. Later recoveries beyond the stop can change either maximum. Read `slo_levels.passed` for the overall level decision and `failures` for the failed checks. Join to `metrics` by `identity_hash`, `run` and `clients = concurrency` after choosing one preset. Count runs without a sustainable point before filtering on `slo_levels.at_max_sustainable_clients`.
 
-**Rate and price units.** Combined throughput counts input and output tokens. For interactive output use `output_tokens_per_sec`, and multiply by 60 and divide by offered clients for output tokens per user per minute. For a cost comparison, divide the same useful rate by the allocated GPU count on each side. If rates and costs are positive, equal throughput per unit cost occurs when the ratio of hourly cost per GPU equals the ratio of useful throughput per GPU, in the same platform order. Use measured task goodput if quality or completion varies. Report the workload mix and sample size. A median of ratios across selected pairs cannot establish a fleet price or predict an unpaired model.
+**Throughput at a given load.** Match offered concurrency when comparing latency, throughput at the same load or per-user rates. Combined throughput counts input and output tokens. For interactive output, `output_tok_user_min = 60 × output_tokens_per_sec / clients` includes the effect of queueing. Only `planned_output_tok_user_min` applies the additional 0.8 planning factor.
+
+**Capacity and cost.** Report maxima under a common serving policy separately from maxima after tuning each platform. The maximizing client counts can differ. For each comparison, divide the same type of **aggregate** useful throughput by the allocated GPU count on each side. Use measured task goodput if quality or completion varies. For positive rates and costs, equal throughput per unit cost occurs when the ratio of hourly cost per GPU equals the ratio of useful throughput per GPU, in the same platform order. Report the workload mix and sample size. A median of ratios across selected pairs cannot establish a fleet price or predict an unpaired model.
 
 ## Measuring the effect of an NVFP4 recipe
 
