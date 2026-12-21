@@ -1,5 +1,13 @@
 # Verification record
 
+## December 21, 2026 · Platform-specific variants
+
+The console at catalog revision `fb1341e` still imports 21 B300 models, 72 concrete exports and 106 B300 references. The only snapshot change is the source revision. The catalog check resolves 32 MI355X weight pins independently. It rejects duplicate or ambiguous identities, broken reverse links, references on the wrong platform and unsupported B300 engine labels. Two historical Flash Next references are isolated by ID, repository and revision.
+
+- Bun 1.4.5 checked the frozen install. Both import checks and both TypeScript projects passed. The external check validated 610 records from 182 sources without regenerating them.
+- The Bun 1.4.4 test runner passed 224 unit tests with 3,118 assertions. The build regenerated the portable preview. All 87 Chromium tests passed with 1,696 assertions. Design lint reported one informational summary and no errors or warnings.
+- The console tests cover the pinned reference data and labeled fixtures. The [runtime inventory query](../../reports/mi355x-checkpoints.md#which-runtimes-are-in-the-database) was checked separately against the released SQLite file.
+
 ## December 21, 2026 · Parameter scope and legacy lookup
 
 The [counting notes](../../reports/parameter-accounting.md) at catalog revision `2b0276d` distinguish publisher family totals, active counts, artifact counts and the older comparison fields. The console displays the scope and primary sources for its 21 B300 model records. Legacy Mistral links open the canonical card. Search aliases do not change experiment identity.
