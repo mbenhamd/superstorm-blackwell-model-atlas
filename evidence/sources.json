@@ -48133,6 +48133,50 @@
       "shards": 108,
       "tensor_names": 1518,
       "claim": "HTTP range reads of each numbered main shard in the index. Hash concatenates the raw JSON header bytes in filename order, including padding and excluding the eight-byte length. Tensor payloads and files outside the numbered series were excluded."
+    },
+    "MI355-R3-MINI-TREE": {
+      "title": "Inkling 2 Mini files at the measured revision",
+      "url": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini/revision/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9?blobs=true",
+      "kind": "Hugging Face model API",
+      "accessed_on": "2026-12-21",
+      "retrieved_at": "2026-12-21T16:23:46.818857+00:00",
+      "response_sha256": "c9d145e9c0e124e7e14e4b41e24b33eff6e7676ead0782f99bf2e10aa9a80cc5",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "claim": "The indexed target and separate MTP file are the only safetensors files at this pin."
+    },
+    "MI355-R3-MINI-HEAD": {
+      "title": "Inkling 2 Mini repository head at review",
+      "url": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini?blobs=true",
+      "kind": "Hugging Face model API",
+      "accessed_on": "2026-12-21",
+      "retrieved_at": "2026-12-21T16:23:46.823497+00:00",
+      "response_sha256": "829a68969f1ac799b750c2eb44af7d089ded9ca28167933a5c937c154eeab33a",
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "claim": "Only README.md differs from the measured revision in the file listing, sizes and object identities."
+    },
+    "MI355-R3-MINI-INDEX": {
+      "title": "Inkling 2 Mini target weight index",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/model.safetensors.index.json",
+      "kind": "weight index",
+      "accessed_on": "2026-12-21",
+      "retrieved_at": "2026-12-21T16:23:46.845063+00:00",
+      "response_sha256": "c1631065b7b00787993522dddc66a68b3abee869192977fb3dcb796e63bc5838",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "claim": "The 1,244 tensor entries reference the single target file. The MTP file is outside this index."
+    },
+    "MI355-R3-DB": {
+      "title": "MI355X r3 measurement database",
+      "url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-21-r3/mi355x.sqlite",
+      "kind": "released SQLite database",
+      "accessed_on": "2026-12-21",
+      "retrieved_at": "2026-12-21T17:02:24.645909+00:00",
+      "asset_sha256": "63482ea3b78a8e5c8df25e47d77c9cc2e2fd5c8e04b3548444db77857f3fe5a0",
+      "release_api": "https://api.github.com/repos/mbenhamd/superstorm-blackwell-model-atlas/releases/tags/mi355x-results-2026-12-21-r3",
+      "checksums_url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-21-r3/SHA256SUMS",
+      "checksums_sha256": "ff19c9e14488a0afb536c211d3207f3edefa1973cb56f50df87dd75d8c1d5935",
+      "bundle_sha256": "fb6557d5123fc8a032539a1d1281cfef44d93cc2e84d178db498be49214996c6",
+      "generation_v7_content_sha256": "7a0a4a3d475e798d584dcd998d4871519530fabfe6fd617bc830f5e2fefdda64",
+      "claim": "Identity of the SQLite database and companion files for revision 3. The included snapshot.json describes the cutoff, workloads and run coverage. Each measured result is scoped to the recorded recipe, engine build and workload."
     }
   }
 }

@@ -10,7 +10,7 @@
 | Mistral 5 NemoChonk Nano | TP1 target only, then MTP3 | Separate vLLM ROCm port at TP2 | Draft acceptance can vary by build. Distinguish quantization settings from tensor storage. |
 | Mistral 5 NemoChonk Flash | TP4 target only, then MTP3 | Separate vLLM ROCm port at TP4. SGLang evidence is a short Flash probe. | Do not assume a compiled sparse kernel is present or assume parity with Nano. |
 
-The B300 widths are unmeasured comparison controls. Follow the [consolidated configurations](../catalog/configurations.json) for exact arguments and Linux amd64 image digests. The [MI355X snapshot](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2) preserves launch files separately. The source-only AMD references and the images used by the experiments differ.
+The B300 widths are unmeasured comparison controls. Follow the [consolidated configurations](../catalog/configurations.json) for exact arguments and Linux amd64 image digests. The [MI355X snapshot](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r3) preserves launch files separately. The source-only AMD references and the images used by the experiments differ.
 
 ## Engine checks
 

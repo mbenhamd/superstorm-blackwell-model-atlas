@@ -14,4 +14,4 @@ Read the pinned [native parameters](https://huggingface.co/mistralai/NemoChonk-N
 
 **Vision input.** The [vision encoder configuration](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/9cd610c3f4de49ebdaed5ca745acee74757713d6/params.json) specifies 30 layers, width 2,048, 16 heads and a patch size of 14. These layers are separate from the decoder schedule above. Check image token expansion against the processor and include vision workspace in peak rank memory.
 
-[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2)
+[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](../../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer)

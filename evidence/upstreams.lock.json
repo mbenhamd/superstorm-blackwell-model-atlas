@@ -10615,6 +10615,27 @@
           "MI355-D20-Q4-NV-CFG",
           "MI355-D20-Q4-NV-CARD"
         ]
+      },
+      "inkling-2-mini": {
+        "hf_id": "thinkingmachines/Inkling-2-Mini",
+        "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "observed_head": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+        "changed_files": [
+          "README.md"
+        ],
+        "safetensors_files": 2,
+        "safetensors_bytes": 20161820584,
+        "config_file": "config.json",
+        "config_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+        "card_sha256": "275cf5967a1633d7dfd1d0891fb117999870ec6e7ac4e08cafbd65f022d7c610",
+        "source_ids": [
+          "inkling-2-mini-CARD",
+          "inkling-2-mini-CFG",
+          "inkling-2-mini-QCFG",
+          "MI355-R3-MINI-TREE",
+          "MI355-R3-MINI-HEAD",
+          "MI355-R3-MINI-INDEX"
+        ]
       }
     },
     "qwen4_loader": {
@@ -11294,6 +11315,22 @@
         ],
         "index_entries": 64682,
         "referenced_shards": 4
+      },
+      "inkling-2-mini": {
+        "observed_head": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+        "changed_files": [
+          "README.md"
+        ],
+        "source_ids": [
+          "inkling-2-mini-CARD",
+          "inkling-2-mini-CFG",
+          "inkling-2-mini-QCFG",
+          "MI355-R3-MINI-TREE",
+          "MI355-R3-MINI-HEAD",
+          "MI355-R3-MINI-INDEX"
+        ],
+        "index_entries": 1244,
+        "referenced_shards": 1
       }
     },
     "auxiliary_artifacts": {
@@ -12267,6 +12304,66 @@
         "INKLING-BASE-CFG",
         "INKLING-BASE-CARD"
       ]
+    }
+  },
+  "mi355x_archive_r3": {
+    "checked_on": "2026-12-21",
+    "source_id": "MI355-R3-DB",
+    "retained_source_id": "MI355-R2-DB",
+    "scope": "The earlier geometry review covers the 32 revision 2 pins. The added Mini checkpoint uses the native variant and its existing text geometry.",
+    "added_checkpoint": "inkling-2-mini",
+    "model_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+    "configuration_source_id": "inkling-2-mini-CFG",
+    "weight_index_source_id": "MI355-R3-MINI-INDEX",
+    "quantization_source_id": "inkling-2-mini-QCFG",
+    "runtime_images": [
+      {
+        "checkpoint_key": "inkling-2-mini",
+        "image": "lmsysorg/sglang@sha256:f53f969460964a88a203b41c8ac52efcd1cb99954f7d49c57489a3b4d761228a",
+        "build_provenance": "registry digest"
+      },
+      {
+        "checkpoint_key": "nemo-nano",
+        "image": "local/nemochonk@sha256:42054e50032f4f6899f520eb30acb2dc486761ba5515a91047c52b0685d8f23b",
+        "build_provenance": "local build"
+      },
+      {
+        "checkpoint_key": "ms4",
+        "image": "localhost/mi355x-sglang@sha256:b34e77863cc15ced772382a29ffe20bd77bbe1829cc8e7023cc970da9053b0e4",
+        "build_provenance": "local build"
+      }
+    ],
+    "local_layer_schedule": {
+      "config_path": "text_config.local_layer_ids",
+      "local_layer_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "global_layer_ids_by_complement": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "visits": "Count all physical layers once, then add two extra visits to each layer in [6, 18)."
     }
   }
 }

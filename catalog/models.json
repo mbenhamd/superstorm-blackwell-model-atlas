@@ -10288,7 +10288,10 @@
         "source_ids": [
           "inkling-2-mini-CARD"
         ]
-      }
+      },
+      "mi355x_checkpoint_keys": [
+        "inkling-2-mini"
+      ]
     },
     {
       "key": "qwen4-35b-a3b",
@@ -13771,7 +13774,7 @@
   "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately). December 11, 2026 UTC expands the catalog to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4, each reviewed against vLLM v0.35.0 and SGLang v1.0.0 by source inspection only), adds the Gemma 4 31B IT fp8-dynamic and Inkling 2 Mini redhat variants, records Artificial Analysis v5.0.2 summaries for the four new families, refreshes the Qwen4 35B A3B AA summary with three new v5.0.2 variants, and records identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 variants and the Red Hat Kimi K3.1 Pro DSpark draft. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 21 adds release-specific records and cross-references all MI355X exports. reference_platforms on new records describes research coverage. Older entries retain their dated B300 scope. baseline_tp is platform-specific and may be null for historical evidence.",
   "mi355x_checkpoints": {
     "reviewed_on": "2026-12-21",
-    "scope": "Pinned exports independent of the B300 family count. Fields describe the language stack when present. A null value means no projection. Storage format does not determine execution precision. The precision notes summarize configuration and card declarations, with selected tensor-header checks recorded in the lock. The outer architecture controls dispatch. A missing architecture or type means the corresponding configuration field was absent. A configuration ID refers only to the same repository and revision. declared_context records a configuration value. A publisher context label, when shown, is a separate claim. safetensors_files and safetensors_bytes count every such file in the pinned repository. Each weight_layouts entry counts distinct files referenced by one index, or the sole weight file for an unindexed export. Select one layout. File sizes include headers and any indexed auxiliary files. They do not measure accelerator memory. Resolve model_key plus variant_key to one exact repository and revision. archive_model_name is a display label and can collide. artifact_variant_key on a reference resolves the pinned artifact while variant preserves the original reference label.",
+    "scope": "Pinned exports independent of the B300 family count. Fields describe the language stack when present. A null value means no projection. Storage format does not determine execution precision. The precision notes summarize configuration and card declarations, with selected tensor-header checks recorded in the lock. The outer architecture controls dispatch. A missing architecture or type means the corresponding configuration field was absent. A configuration ID refers only to the same repository and revision. declared_context records a configuration value. A publisher context label, when shown, is a separate claim. safetensors_files and safetensors_bytes count every such file in the pinned repository. Each weight_layouts entry counts distinct files referenced by one index, or the sole weight file for an unindexed export. Select one layout. File sizes include headers and any indexed auxiliary files. They do not measure accelerator memory. Resolve model_key plus variant_key to one exact repository and revision. archive_model_name is a display label and can collide. artifact_variant_key on a reference resolves the pinned artifact while variant preserves the original reference label. archive_source_id identifies a snapshot containing the recorded label. Revision 3 retains all revision 2 pins and adds Inkling 2 Mini.",
     "records": [
       {
         "key": "ds",
@@ -16307,6 +16310,84 @@
         "variant_key": "redhat-mxfp4xfp8",
         "archive_model_name": "qwen4-35b-a3b-mxfp4xfp8",
         "archive_source_id": "MI355-R2-DB"
+      },
+      {
+        "key": "inkling-2-mini",
+        "hf_id": "thinkingmachines/Inkling-2-Mini",
+        "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "architectures": [
+          "Inkling2LoopForConditionalGeneration"
+        ],
+        "model_type": "inkling2_loop_text",
+        "hidden_size": 2304,
+        "layers": 24,
+        "declared_context": 1048576,
+        "quantization_method": "modelopt",
+        "precision_note": "Routed experts use NVFP4 in layers 0–19 and MXFP8 in layers 20–23. The separate MTP file is outside the target index.",
+        "source_ids": [
+          "inkling-2-mini-CARD",
+          "inkling-2-mini-CFG",
+          "inkling-2-mini-QCFG",
+          "MI355-R3-MINI-TREE",
+          "MI355-R3-MINI-HEAD",
+          "MI355-R3-MINI-INDEX"
+        ],
+        "configuration_ids": [],
+        "assessment": "The SGLang TP1 launch uses a development build. Qualify the exact image, loop behavior, parsers and probes before adding a KServe reference.",
+        "config_file": "config.json",
+        "safetensors_files": 2,
+        "safetensors_bytes": 20161820584,
+        "outer_model_type": "inkling2_loop",
+        "config_sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+        "weight_layouts": [
+          {
+            "index": "model.safetensors.index.json",
+            "source_id": "MI355-R3-MINI-INDEX",
+            "files": 1,
+            "bytes": 19526019168
+          }
+        ],
+        "publisher_context_label": null,
+        "attention_geometry": {
+          "source_id": "inkling-2-mini-CFG",
+          "config_path": "text_config",
+          "residual_width": 2304,
+          "declared_layers": 24,
+          "representation": "explicit head dimensions",
+          "attention": {
+            "query_heads": 24,
+            "declared_kv_heads": 8,
+            "head_dim": 128,
+            "local_attention": {
+              "swa_head_dim": 128,
+              "swa_num_attention_heads": 24,
+              "swa_num_key_value_heads": 8
+            }
+          },
+          "windows": {
+            "sliding_window_size": 1024
+          },
+          "layout": {
+            "loop_config": {
+              "core_start": 6,
+              "core_end": 18,
+              "num_passes": 3,
+              "gate_rank": 64,
+              "is_varloop": false
+            }
+          },
+          "derived": {
+            "physical_local_layers": 20,
+            "physical_global_layers": 4,
+            "fixed_layer_visits": 48,
+            "fixed_local_visits": 40,
+            "fixed_global_visits": 8
+          }
+        },
+        "model_key": "inkling-2-mini",
+        "variant_key": "native",
+        "archive_model_name": "inkling-2-mini",
+        "archive_source_id": "MI355-R3-DB"
       }
     ]
   },

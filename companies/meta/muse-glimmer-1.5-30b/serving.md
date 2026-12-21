@@ -16,4 +16,4 @@ Start with one KServe replica and a digest-pinned 1.5 build. The consolidated B3
 
 **INT4.** The [publisher guide](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/GETTING_STARTED.md) requires a compatible loader or conversion. The SGLang proposals for [Intel](https://github.com/sgl-project/sglang/pull/60105) and [Apple](https://github.com/sgl-project/sglang/pull/59520) remain open. Neither qualifies this artifact on B300 or MI355X.
 
-[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2)
+[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](../../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer)

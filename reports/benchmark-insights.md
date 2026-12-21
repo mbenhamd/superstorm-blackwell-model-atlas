@@ -14,6 +14,29 @@ The October 26 release recheck identified GuideLLM **v0.8.1**, vLLM **v0.32.0**,
 
 UI recommendations and diagnostic hypotheses are engineering proposals. Upstream documentation and implementation establish the named fields and calculations, not their accuracy on an uninspected deployment or an independently reproduced improvement. Follow the [measurement contract](optimization.md#benchmark-decisions-and-measurement-contract), [configuration applicability notes](configuration-reference.md) and [limitations](../LIMITATIONS.md).
 
+## Comparing MI355X and B300 under a common SLO
+
+**December 21, 2026.** The [MI355X release guide](mi355x-checkpoints.md#reading-the-results-on-another-computer) identifies the measured settings and workload bundles. The B300 catalog contains engineering references. An actual comparison needs a second measurement archive with compatible definitions. Keep H200 observations separate.
+
+1. **Match the artifact and requests.** Require the same repository and full revision, tokenizer, chat template, dataset digest, request mix, output policy and arrival pattern. Keep a publisher export, a converted checkpoint and a runtime requantization in separate groups. A display name can cover several of these.
+2. **Match the serving policy.** Compare GPU count, TP, EP, replicas, context and sequence limits, KV format, batching, prefix reuse and the KServe route. Record both engine builds and platform-specific kernels. If any of these differ, identify the comparison as a serving-system comparison and list the differences. Isolating a hardware effect requires tighter controls.
+3. **Resolve speculation from the launch.** Record the method, draft revision, sampling policy and token budget. For EAGLE retain steps, top-k and draft tokens separately. An EAGLE step count, an MTP token count and a DSpark block size have different meanings. An absent setting is unknown unless the effective default is established.
+4. **Account for missing comparisons.** Count planned pairs, pairs measured on both platforms and pairs with eligible points on both. Retain the reason for every exclusion. A failed gate at one client is a useful result. A missing measurement cannot be scored as zero. Keep repeat runs separate and choose any aggregation rule before inspecting winners.
+
+### Three different operating points
+
+For the [released MI355X data](mi355x-checkpoints.md#which-runtimes-are-in-the-database), Classic requires successful requests, zero errors and zero incomplete requests, p95 inter-token latency at most 26 ms, and p95 time to first token at most `1,000 × round(mean prompt tokens) / 1,300` ms. An inter-token-only screen can admit requests with long startup delays. Check both latency gates on both platforms.
+
+| Question | How to select a level within one run and workload |
+|---|---|
+| Highest eligible throughput | Maximize the declared rate over passing levels. Record the client count and break ties consistently. |
+| Highest passing concurrency | Take the greatest tested client count that passes, including any recovery after lower failures. |
+| Sustainable concurrency in the archive | Walk the ladder in ascending order. Keep the last pass before two consecutive failures, or the last pass if the stop condition never occurs. A run with no pass has no sustainable point. |
+
+Use the same selection rule on both sides. Comparing two independently selected maxima describes capacity at different loads. Compare at the same offered concurrency as well for a latency claim. Read `slo_levels.passed` for individual gates and `slo_levels.at_max_sustainable_clients` for the archive's selection. Join to `metrics` by `identity_hash`, `run` and `clients = concurrency` after choosing one preset.
+
+**Rate and price units.** Combined throughput counts input and output tokens. For interactive output use `output_tokens_per_sec`, and multiply by 60 and divide by offered clients for output tokens per user per minute. For a cost comparison, divide the same useful rate by the allocated GPU count on each side. If rates and costs are positive, equal throughput per unit cost occurs when the ratio of hourly cost per GPU equals the ratio of useful throughput per GPU, in the same platform order. Use measured task goodput if quality or completion varies. Report the workload mix and sample size. A median of ratios across selected pairs cannot establish a fleet price or predict an unpaired model.
+
 ## Measuring the effect of an NVFP4 recipe
 
 **November 20, 2026.** A useful B300 comparison answers two questions. Does the exact export improve latency or capacity at a fixed placement? Can its lower residency make a different placement more effective on the same eight-GPU KServe node? Compare vLLM and SGLang only on a compatible model/export/image combination. Route both through the same installed KServe gateway and streaming protocol, and record the controller/resource kind, runtime image digest, routing policy, ready replicas and GPU allocation. If routing or replica count changes, report it as a separate service comparison. [Per-model comparisons](optimization.md#nvfp4-comparisons-on-eight-b300-gpus). The v0.21.0 LLMInferenceService source gates router presets at 0.11.0, while its shipped endpoint-picker image is 0.10.0. Capture the rendered routing policy and ready backends to establish which path served the traffic. [KEXP-COMPOSE21](https://github.com/kserve/kserve/blob/d1482554fc4f66dd41aee70e01f5174e24f265bd/pkg/controller/v1alpha2/llmisvc/config_merge.go#L131) [KEXP-EPPSERVICE21](https://github.com/kserve/kserve/blob/d1482554fc4f66dd41aee70e01f5174e24f265bd/config/llmisvcconfig/config-llm-scheduler.yaml#L49)

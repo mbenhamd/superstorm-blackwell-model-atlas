@@ -12,4 +12,4 @@ Mistral calls this **Mistral 5 Flash Preview**. The [publisher card](https://hug
 
 Compare [the other preview](../nemochonk-nano-95b-a7b-preview/README.md) using the [family comparison](../nemochonk/README.md). The image, GPU architecture and draft settings determine which paths can be tested.
 
-[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2)
+[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](../../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer)

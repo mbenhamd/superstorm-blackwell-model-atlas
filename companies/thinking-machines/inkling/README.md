@@ -4,7 +4,7 @@ The [LightSeek card](https://huggingface.co/lightseekorg/Inkling-MXFP4/blob/bc3f
 
 **Storage.** Quark targets the routed experts. The file set includes an adapter and MTP weights. The 527.3 GiB serialized total alone cannot establish residency. Inspect the selected loader and measure the peak for each rank. Do not copy Mini’s loop schedule or its projected KV budget.
 
-**KServe comparison.** The [MI355X references](../../../amd/inference/mi355x.md) propose vLLM and SGLang TP4. Qualify target-only text, then check image and audio handling separately. Match the exact [results archive](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2) by repository, revision and launch identity. The publisher’s TokenSpeed instructions do not validate either KServe integration.
+**KServe comparison.** The [MI355X references](../../../amd/inference/mi355x.md) propose vLLM and SGLang TP4. Qualify target-only text, then check image and audio handling separately. Match the exact [results archive](../../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) by repository, revision and launch identity. The publisher’s TokenSpeed instructions do not validate either KServe integration.
 
 ## Active parameters and expert storage
 

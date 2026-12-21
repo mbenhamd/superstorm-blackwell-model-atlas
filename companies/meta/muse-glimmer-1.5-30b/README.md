@@ -11,4 +11,4 @@
 
 The public MI355X archive contains BF16 text runs at TP1, TP2 and TP4 with each engine. Those runs leave image and video behavior, quantized variants, long-context quality and draft acceptance open. Keep earlier Glimmer scores and assistants attached to the original release.
 
-[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2)
+[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](../../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer)

@@ -1,29 +1,52 @@
 # MI355X checkpoint and runtime index
 
-**December 21, 2026.** The 32 revisions below identify specific weight exports. The [public results package](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2) contains the measured launch settings and per-workload database. To match a result, join the full repository ID and revision first, then compare the image digest, arguments, environment, draft settings, workload and concurrency. The same display name can cover distinct revisions.
+**December 21, 2026.** The 33 revisions below identify specific weight exports. The [public results package](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r3) contains the measured launch settings and per-workload database. To match a result, join the full repository ID and revision first, then compare the image digest, arguments, environment, draft settings, workload and concurrency. The same display name can cover distinct revisions.
 
-The [model catalog](../catalog/models.json) records the configuration hash, storage, declared context and exact references in `mi355x_checkpoints.records`. The [configuration catalog](../catalog/configurations.json) contains 31 vLLM and 19 SGLang references. Of these, 48 match 23 of the listed revisions. The two retained Flash Next references are historical. The remaining nine revisions have no matching KServe reference here. They are included to identify their exports and explain what must be verified.
+The [model catalog](../catalog/models.json) records the configuration hash, storage, declared context and exact references in `mi355x_checkpoints.records`. The [configuration catalog](../catalog/configurations.json) contains 31 vLLM and 19 SGLang references. Of these, 48 match 23 of the listed revisions. The two retained Flash Next references are historical. The remaining ten revisions have no matching KServe reference here. They are included to identify their exports and explain what must be verified.
 
-**Model dossiers** · [Muse Glimmer 1.5 30B](../companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](../companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](../companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
+**Model dossiers** · [Inkling 2 Mini](../companies/thinking-machines/inkling-2-mini/README.md) · [Muse Glimmer 1.5 30B](../companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](../companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](../companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
 
 The NemoChonk column counts raw sublayers from `n_layers`. The [native parser](https://raw.githubusercontent.com/vllm-project/vllm/ef9f40679a9f1aaf1393b18fe13c320a0651b3b3/vllm/models/mistral/common/layer_pattern.py) groups Nano’s 72 sublayers into 40 decoder blocks and Flash’s 92 into 52. Read [the current engine comparison](december-21-serving.md) for the distinction between NVIDIA dispatch and the ROCm proposals.
 
 ## Reading the results on another computer
 
-The [release assets](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2) are separate from the Git checkout. Open the SQLite asset directly for analysis. To restore PostgreSQL, download the ZIP, extract it and follow its README from the extracted directory. The primary tables preserve one result per experiment identity. The history schema keeps each repeat separate.
+The [revision 3 release assets](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r3) are separate from the Git checkout. After pulling this repository, run the following from the root with curl, jq, shasum and unzip installed. No GitHub login is needed. On systems with only sha256sum, replace `shasum -a 256` with `sha256sum` here and in the overlay verification step of the release README. The temporary directory keeps earlier snapshots intact. The first hash check uses the digest pinned in this checkout, then the two manifests check the downloads and extracted files.
 
 ```sh
-gh release download mi355x-results-2026-12-21-r2 --repo mbenhamd/superstorm-blackwell-model-atlas --dir mi355x-results
-cd mi355x-results
+(
+set -eu
+tag=mi355x-results-2026-12-21-r3
+expected=$(jq -er '.sources["MI355-R3-DB"].checksums_sha256' evidence/sources.json)
+dest=$(mktemp -d)
+base="https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/$tag"
+cd "$dest"
+for asset in SHA256SUMS README.md mi355x.sqlite results.csv "$tag.zip"
+do
+  curl -fsSL --retry 3 "$base/$asset" -o "$asset"
+done
+printf '%s  SHA256SUMS\n' "$expected" | shasum -a 256 -c -
 shasum -a 256 -c SHA256SUMS
-unzip mi355x-results-2026-12-21-r2.zip -d snapshot
+unzip -q "$tag.zip" -d snapshot
+cd snapshot
+shasum -a 256 -c SHA256SUMS
+jq -e --arg tag "$tag" '.tag == $tag' snapshot.json
+pwd
+)
 ```
+
+Open `mi355x.sqlite` directly for analysis. For PostgreSQL, follow the extracted README and run `restore.sql` from the directory printed above in a fresh database. The primary tables hold one result per experiment identity. The history schema keeps each repeat separate. For a v7 installation, verify and plan the `generation-v7/` import first. Importing the repeats over the primary keys will cause conflicts.
+
+The release README and `snapshot.json` identify the workload cutoff and exact counts. Revision 3 adds multi-turn chat for Inkling 2 Mini TP1, NemoChonk Nano MTP3 TP1 and Mistral Small 4 TP2 with 32 server sequences. These three recipes have no agentic-code or unique-prompts sweep in this snapshot. Use the [revision 2 archive](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2) when reproducing an earlier analysis.
+
+In SQLite, join `checkpoints.model_key` to `model_metadata.key` for family figures and their scope. Read `checkpoints.attention_geometry` at the exact revision. For individual SLO assessments use `slo_levels` in SQLite or `mi355x.slo_levels` in PostgreSQL. Join by experiment identity, run, preset and client count when comparing assessments.
 
 A measured launch uses the original recipe and YAML digests. Source-only references in the atlas can correspond to a local experimental build in the archive. Check the build notes before attempting a reproduction. Neither a database restore nor a successful run on one image establishes KServe compatibility.
 
+For comparisons with another GPU platform, [match the launch and apply the full SLO](benchmark-insights.md#comparing-mi355x-and-b300-under-a-common-slo). Peak combined throughput, maximum passing concurrency and sustainable output per user answer different questions.
+
 ### Which runtimes are in the database?
 
-Read the engine and its full build from the [released database](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-21-r2/mi355x.sqlite). For the standalone SQLite file, compare its SHA-256 with `MI355-R2-DB.asset_sha256` in the [source registry](../evidence/sources.json). This query counts each workload sweep once. The `results` view repeats a sweep for each SLO preset.
+Read the engine and its full build from the [released database](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-21-r3/mi355x.sqlite). For the standalone SQLite file, compare its SHA-256 with `MI355-R3-DB.asset_sha256` in the [source registry](../evidence/sources.json). This query counts each workload sweep once. The `results` view repeats a sweep for each SLO preset.
 
 ```sql
 SELECT r.engine, e.runtime_version, count(DISTINCT r.recipe_sha256) AS recipes,
@@ -35,13 +58,13 @@ GROUP BY r.engine, e.runtime_version
 ORDER BY r.engine, e.runtime_version;
 ```
 
-The r2 snapshot contains vLLM and SGLang builds. Native ATOM was staged for qualification only. The snapshot contains no completed native ATOM, vLLM–ATOM plugin or Modular MAX sweep. [Native ATOM and its vLLM plugin](../amd/inference/mi355x.md) require different evidence. Count a native server under ATOM only when its launch and measurements are present. A plugin needs evidence of activation inside its host engine. ROCm identifies the software stack and AITER supplies kernels. Neither an AITER flag nor a prepared container establishes an ATOM measurement. For exact reproduction, inspect `build_provenance`, the image digest, overlays, YAML and engine arguments. Fields such as `kv_cache_requested` and `moe_requant_requested` record requests. Confirm the selected kernel and activation type separately.
+The r3 snapshot contains vLLM and SGLang builds. Native ATOM was staged for qualification only. The snapshot contains no completed native ATOM, vLLM–ATOM plugin or Modular MAX sweep. [Native ATOM and its vLLM plugin](../amd/inference/mi355x.md) require different evidence. Count a native server under ATOM only when its launch and measurements are present. A plugin needs evidence of activation inside its host engine. ROCm identifies the software stack and AITER supplies kernels. Neither an AITER flag nor a prepared container establishes an ATOM measurement. For exact reproduction, inspect `build_provenance`, the image digest, overlays, YAML and engine arguments. Fields such as `kv_cache_requested` and `moe_requant_requested` record requests. Confirm the selected kernel and activation type separately.
 
 ### Resolving a measured weight
 
-Join a recipe to `mi355x_checkpoints.records` on both `hf_id` and the full `revision`. Each record identifies a model and a concrete variant through `model_key` and `variant_key`. The r2 value of `archive_model_name` can refer to several exports. This occurs for GLM 5.3, GLM 5.3 Flash and Gemma 4. Never use a display label alone to transfer a measurement, including between Inkling 2 Mini and full Inkling.
+Join a recipe to `mi355x_checkpoints.records` on both `hf_id` and the full `revision`. Each record identifies a model and a concrete variant through `model_key` and `variant_key`. The recorded value of `archive_model_name` can refer to several exports. This occurs for GLM 5.3, GLM 5.3 Flash and Gemma 4. Never use a display label alone to transfer a measurement, including between Inkling 2 Mini and full Inkling.
 
-The catalog now includes all 32 r2 pins. Eighteen additional variants carry an AMD-only reference scope. They leave the B300 comparison set unchanged. For the 48 serving references with a checkpoint, `artifact_variant_key` resolves this exact export. Keep the historical `variant` label and configuration ID for existing links. Two older Flash Next references at `7fb48d70` have no matching archive pin. Leave them unlinked. Falling back to their `variant` label would point to a different revision (`236dfdf2`). A measured weight can have no matching atlas launch reference. Use the release recipe hash for its actual arguments.
+Revision 3 retains all 32 r2 pins and adds the native Inkling 2 Mini export. `archive_source_id` identifies the snapshot that supplied each label. Eighteen additional variants carry an AMD-only reference scope. They leave the B300 comparison set unchanged. For the 48 serving references with a checkpoint, `artifact_variant_key` resolves this exact export. Keep the historical `variant` label and configuration ID for existing links. Two older Flash Next references at `7fb48d70` have no matching archive pin. Leave them unlinked. Falling back to their `variant` label would point to a different revision (`236dfdf2`). A measured weight can have no matching atlas launch reference. Use the release recipe hash for its actual arguments.
 
 ## Checkpoints
 
@@ -79,6 +102,7 @@ Follow the repository name to the immutable configuration. GiB counts the distin
 | [RedHatAI/GLM-5.3-MXFP4](https://huggingface.co/RedHatAI/GLM-5.3-MXFP4/blob/e99d41ff15d589966729a52556e53670e902a5d1/config.json) | Compressed-tensors MXFP4 weights with dynamic MXFP4 activations in the selected group. Check exclusions. | 375.6 | 78 | 1,048,576 | No exact reference |
 | [RedHatAI/Qwen3.8-27B-MXFP4](https://huggingface.co/RedHatAI/Qwen3.8-27B-MXFP4/blob/827157c687e48f7b7e69002465cad08a7ad6b7e9/config.json) | Compressed-tensors MXFP4 weights with static activation ordering and dynamic MXFP4 activations in the selected group. | 18.5 | 64 | 262,144 | vLLM TP1 |
 | [RedHatAI/Qwen4-35B-A3B-MXFP4xFP8](https://huggingface.co/RedHatAI/Qwen4-35B-A3B-MXFP4xFP8/blob/fa36a09fd02a09c152f7fc65798fccab83b9e4ac/config.json) | Compressed tensors MXFP4 weights with FP8 activations for the declared group. | 58.7 | 40 | 1,048,576 | vLLM TP1, SGLang TP1 |
+| [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/config.json) | NVFP4 routed experts in layers 0–19 and MXFP8 in 20–23. Indexed target only. | 18.2 | 24 | 1,048,576 | No exact reference |
 | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json) | FP8 E4M3, 128 × 128 blocks with excluded modules. Publisher revision. | 703.7 | 78 | 1,048,576 | vLLM TP8, SGLang TP8 |
 | [zai-org/GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json) | FP8 E4M3 with excluded projections and state parameters. | 305.8 | 45 | 1,048,576 | vLLM TP4, SGLang TP4 |
 
@@ -86,7 +110,9 @@ Follow the repository name to the immutable configuration. GiB counts the distin
 
 **Mistral layouts.** The two figures for Small 4 ([model](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/7ecb947bde3885a67436a956c76681660eb32456/model.safetensors.index.json) and [consolidated](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/7ecb947bde3885a67436a956c76681660eb32456/consolidated.safetensors.index.json)) and Medium 3.5 ([model](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/ff62230e1c990bdf05bbf6efa1c73fefe094ebf4/model.safetensors.index.json) and [consolidated](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/raw/ff62230e1c990bdf05bbf6efa1c73fefe094ebf4/consolidated.safetensors.index.json)) follow the index order shown here. Each pair represents alternative layouts. Download the files required by the chosen loader. Adding both layouts gives the repository total, which overstates the size of one layout. Small 4 has 1,048,576 configured positions in both formats. The publisher advertises 256k context. The larger value does not establish usable context.
 
-**Auxiliary weights.** The [Inkling index](https://huggingface.co/lightseekorg/Inkling-MXFP4/raw/bc3fdef230dd1432e8ae769159c16d893d3020ed/model.safetensors.index.json) includes 2.51 GiB of adapter files and 9.80 GiB of MTP weights. The Red Hat Qwen3.8 and Qwen4 MXFP4 indexes also include MTP files. Inkling declares its length through `text_config.model_max_length`. Verify what the loader places on each GPU. The catalog retains exact bytes per layout and repository.
+**Inkling 2 Mini geometry.** In the [pinned configuration](https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/config.json), `text_config.local_layer_ids` lists 20 local layers. Its complement among indices 0–23 is 5, 11, 17 and 23. The repeated core covers indices 6–17 inclusive and contains ten local and two global layers. Two extra passes add 20 local and four global visits, giving 40 local and eight global visits over 24 physical layers.
+
+**Auxiliary weights.** The [Inkling 2 Mini index](https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/model.safetensors.index.json) covers the target only. Its separate MTP file adds 635,801,416 bytes to the repository total. The [full Inkling index](https://huggingface.co/lightseekorg/Inkling-MXFP4/raw/bc3fdef230dd1432e8ae769159c16d893d3020ed/model.safetensors.index.json) includes 2.51 GiB of adapter files and 9.80 GiB of MTP weights. The Red Hat Qwen3.8 and Qwen4 MXFP4 indexes also include MTP files. Inkling declares its length through `text_config.model_max_length`. Verify what the loader places on each GPU. The catalog retains exact bytes per layout and repository.
 
 **Secondary mounts.** For the modified Small 4 SGLang recipe, the tokenizer path is another mount of the target revision. The Ergo DSpark recipe requires [Amazon-FMR/Ergo-dspark](https://huggingface.co/Amazon-FMR/Ergo-dspark/raw/dd6ea892381880c614a3b6167efb37ebd6dc781f/README.md) as a separate draft checkpoint. The release records each mount in `recipes.json` under `mount_sources`. The draft is excluded from the count of target revisions.
 
@@ -116,7 +142,7 @@ KServe is the required deployment layer. The [December 21 lock](../evidence/upst
 
 ## Revision drift
 
-The December 21 tree comparison uses path, size, Git blob and LFS identity when available. Twenty-five repository heads match the selected revisions. Seven differ. DeepSeek 1214, both NemoChonk previews and AMD GLM Flash differ only in README.md. The AMD GLM 5.3 export changes evaluation files. AMD Large 4 changes documentation, an evaluation image and Git attributes. Kimi changes executable `encoding_k3.py`. Preserve the original encoder with the original weights. None of these seven changes replaces a safetensors file.
+The December 21 tree comparison uses path, size, Git blob and LFS identity when available. Twenty-five repository heads match the selected revisions. Eight differ. Inkling 2 Mini, DeepSeek 1214, both NemoChonk previews and AMD GLM Flash differ only in README.md. The AMD GLM 5.3 export changes evaluation files. AMD Large 4 changes documentation, an evaluation image and Git attributes. Kimi changes executable `encoding_k3.py`. Preserve the original encoder with the original weights. None of these eight changes replaces a safetensors file.
 
 Separately, at the reviewed pins, each Red Hat GLM FP8 redistribution and its Z.ai counterpart differ in README.md and one evaluation file. Matching listed objects leaves the tokenizer invocation, parser, cache precision and kernel path to verify. Keep both identities.
 

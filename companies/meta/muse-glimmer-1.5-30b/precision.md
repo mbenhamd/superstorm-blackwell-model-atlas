@@ -21,4 +21,4 @@ Each row identifies a repository in the [publisher collection](https://huggingfa
 
 **Other packages.** The GGUF repository contains separate target, vision projector and draft files. ExecuTorch supplies platform-specific programs and tensor data. Adding files across platform directories would misstate the size of one deployment. These two packages are distribution references outside the KServe engine comparison.
 
-[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2)
+[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](../../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer)

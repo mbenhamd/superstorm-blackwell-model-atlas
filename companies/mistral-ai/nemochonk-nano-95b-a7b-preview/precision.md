@@ -10,4 +10,4 @@ The native [parameters](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-
 
 **Placement.** The serialized files total 58.94 GiB. At TP1, an ideal equal split gives 58.94 GiB per rank before runtime effects. Verify replicated KV heads, recurrent state, workspace and graph allocations independently. Active parameter counts do not give weight residency.
 
-[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r2)
+[Architecture](architecture.md) · [Precision](precision.md) · [Serving](serving.md) · [Model catalog](../../../catalog/models.json) · [KServe configurations](../../../catalog/configurations.json) · [Measured recipes](../../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer)
