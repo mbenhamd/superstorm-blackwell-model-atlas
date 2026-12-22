@@ -56,7 +56,7 @@ export const lessons: Lesson[] = [
     ],
     example: "Pour le cas SM90, cache KV FP8 et têtes de largeur 512, le backend FlashAttention de vLLM v0.34.0 rejette une taille de page explicitement fixée à 32, car elle doit être divisible par 64. Avec 64, ce test particulier passe. Restent entre autres la version disponible de FlashAttention, la combinaison de types et l’absence de sparsité par blocs sur ce chemin.",
     caveat: "Le mode de vérification spéculative du backend hybride SGLang a sa propre règle. Une priorité du sélecteur vLLM décrit un ordre de tentative. Pour connaître les noyaux utilisés et leur coût sur un service donné, il faut son image exacte, sa configuration et une trace par phase.",
-    related: ["flashattention", "prefill", "decode", "profilage-gpu"], aliases: ["dispatch", "FlashInfer", "Triton", "FlashAttention", "sélection de backend", "disposition KV"], sources: [layer, selector, platform, flash, sRadix, sHybrid, sFlash, sTriton, sKernel],
+    related: ["flashinfer", "flashattention", "prefill", "decode", "profilage-gpu"], aliases: ["dispatch", "FlashInfer", "Triton", "FlashAttention", "sélection de backend", "disposition KV"], sources: [layer, selector, platform, flash, sRadix, sHybrid, sFlash, sTriton, sKernel],
   },
   {
     id: "profilage-gpu", chapter: "materiel", title: "Lire une trace CPU et GPU",

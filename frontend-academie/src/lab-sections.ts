@@ -1,6 +1,6 @@
 export interface LessonLabSection {
   lesson: string
-  kind: "vision" | "inference" | "mechanism" | "kernel"
+  kind: "vision" | "inference" | "mechanism" | "kernel" | "flashinfer"
   section: string
   title: string
   description: string
@@ -79,25 +79,81 @@ export const interactiveLabSections: LessonLabSection[] = [
     description: "Comparer accès ligne, colonne naïve et permutation XOR phys = c ^ r sur 8 groupes de banques.",
   },
   {
+    lesson: "transferts-asynchrones-tma",
+    kind: "kernel",
+    section: "laboratoire",
+    title: "Simuler le pipeline asynchrone TMA / LDS et la capacité sur puce",
+    description: "Comparer 1, 2 et 3 étages en cycles et vérifier le budget SMEM (228 Kio) face à LDS CDNA4 (160 Kio) et CDNA3 (64 Kio).",
+  },
+  {
+    lesson: "flashinfer",
+    kind: "flashinfer",
+    section: "laboratoire",
+    title: "Explorer FlashInfer : équilibrage plan(), cascade BSR et CUDA Graph",
+    description: "Manipuler le découpage Split-KV sur 4 SM, la factorisation d’un préfixe partagé en BSR et la boucle plan() CPU / run() GPU.",
+  },
+  {
+    lesson: "backend-attention",
+    kind: "flashinfer",
+    section: "laboratoire",
+    title: "Explorer FlashInfer : équilibrage plan(), cascade BSR et CUDA Graph",
+    description: "Comparer l’attention naïve à la cascade de préfixes BSR et au patron plan() / run() utilisé par vLLM et SGLang.",
+  },
+  {
+    lesson: "cuda-graph",
+    kind: "flashinfer",
+    section: "laboratoire",
+    title: "Suivre plan() CPU et g.replay() dans un CUDA Graph",
+    description: "Voir comment un tampon workspace fixe permet de rejouer un graphe CUDA malgré des longueurs de séquences variables.",
+  },
+  {
     lesson: "gemm-specialisation-warps",
     kind: "kernel",
     section: "laboratoire",
     title: "Simuler Roofline, précision et budget KV (B300 vs MI355X)",
-    description: "Faire varier le lot M et la précision (BF16/FP8/FP4) pour localiser le basculement mémoire → calcul.",
+    description: "Faire varier le lot M et la précision (BF16/FP8/FP4) sur la courbe Roofline interactive pour localiser le basculement mémoire → calcul.",
   },
   {
     lesson: "attention-decode-splitkv-mla",
     kind: "kernel",
     section: "laboratoire",
     title: "Simuler Roofline, précision et budget KV (B300 vs MI355X)",
-    description: "Comparer les volumes KV et les temps de lecture HBM / NIXL entre MHA, GQA-8 et MLA.",
+    description: "Comparer les volumes KV et les temps de lecture HBM / NIXL entre MHA, GQA-8 et MLA sur la courbe Roofline.",
+  },
+  {
+    lesson: "attention-eparse-materielle",
+    kind: "kernel",
+    section: "laboratoire",
+    title: "Visualiser les trois branches NSA et le gain mémoire 8k → 64k",
+    description: "Faire varier le contexte et les paramètres des trois branches (comprimée, blocs de 64, fenêtre) pour mesurer la baisse des lectures HBM.",
+  },
+  {
+    lesson: "vattention-memoire-virtuelle",
+    kind: "kernel",
+    section: "laboratoire",
+    title: "Comparer PagedAttention et mémoire virtuelle CUDA VMM (vAttention)",
+    description: "Changer la taille de page physique (64 Kio à 2 Mio) et le lot pour visualiser la contiguïté virtuelle et la fragmentation interne.",
+  },
+  {
+    lesson: "noyaux-moe-groupes",
+    kind: "kernel",
+    section: "laboratoire",
+    title: "Simuler le déséquilibre MoE et le chevauchement TBO",
+    description: "Observer l’effet du lot global, de la concentration sur un expert chaud et du double micro-lot (TBO) sur la chronologie calcul/réseau.",
+  },
+  {
+    lesson: "noyaux-collectifs-chevauchement",
+    kind: "kernel",
+    section: "laboratoire",
+    title: "Simuler le chevauchement calcul / All-to-All par double micro-lot",
+    description: "Ajuster la durée réseau et le déséquilibre d’experts pour voir quand TBO masque entièrement la communication EP.",
   },
   {
     lesson: "profilage-nsight-rocprof",
     kind: "kernel",
     section: "laboratoire",
     title: "Simuler Roofline, précision et budget KV (B300 vs MI355X)",
-    description: "Relier l’intensité arithmétique théorique aux plafonds SOL calcul et HBM de B300 et MI355X.",
+    description: "Relier l’intensité arithmétique théorique aux plafonds SOL calcul et HBM de B300 et MI355X sur le graphe Roofline.",
   },
   {
     lesson: "llm-d",

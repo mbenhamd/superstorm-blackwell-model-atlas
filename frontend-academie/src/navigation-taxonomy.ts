@@ -239,7 +239,10 @@ export const chapterNotionGroups: Record<Chapter, NavigationGroup[]> = {
       "fusion-noyaux",
       "compilation-pytorch-triton",
       "backend-attention",
+      "flashinfer",
       "attention-decode-splitkv-mla",
+      "attention-eparse-materielle",
+      "vattention-memoire-virtuelle",
       "noyaux-moe-groupes",
       "megakernels-noyaux-persistants",
       "noyaux-ssm-etat-recurrent",
@@ -335,6 +338,7 @@ export const paperTopics: NavigationGroup[] = [
   group("vision", "Vision et détection", ["papier-detr", "papier-edgecrafter", "papier-gtr"]),
   group("service", "Cache KV, ordonnancement et désagrégation", [
     "article-pagedattention",
+    "article-vattention",
     "article-sglang",
     "article-sarathi-serve",
     "article-distserve",
@@ -351,6 +355,7 @@ export const paperTopics: NavigationGroup[] = [
     "papier-flashattention",
     "article-flashattention-3",
     "article-flashattention-4",
+    "article-nsa",
     "papier-formats-fp8",
   ]),
 ]

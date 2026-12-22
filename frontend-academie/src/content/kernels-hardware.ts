@@ -48,6 +48,14 @@ export const lessons: Lesson[] = [
     caveat: "Les débits de crête publiés (ex. 5 PFLOPS FP8 dense sur B300/MI355X ou 10,1 PFLOPS MXFP4 sur MI355X) supposent la précision native correspondante, des formes compatibles et l’absence de limitation mémoire ou réseau. Ils ne classent pas un service KServe sans mesure.",
     aliases: ["SM103", "gfx950", "CDNA4", "XCD", "Compute Unit", "TMEM", "tcgen05", "MFMA", "SPX", "DPX"],
     related: ["warp-vs-wavefront", "memoire-partagee-lds", "hierarchie-cuda", "hbm"],
+    figures: [
+      {
+        file: "figures/noyaux-pile-cuda-rocm.svg",
+        alt: "Comparaison en sept couches entre NVIDIA Blackwell B300 SM103 et AMD Instinct MI355X CDNA4 gfx950, du silicium jusqu’à KServe et au profilage.",
+        caption: "Carte de correspondance en sept couches entre CUDA (Blackwell SM103) et ROCm (CDNA4 gfx950) : exécution matérielle, mémoire sur puce, compilation, bibliothèques de noyaux (FlashInfer/CUTLASS vs AITER/CK), collectives, KServe/llm-d et profilage.",
+        credit: "Schéma original de l’Académie, d’après les spécifications publiques NVIDIA Blackwell Ultra, AMD CDNA4 (gfx950), vLLM v0.35.0 et SGLang v1.0.0.",
+      },
+    ],
     sources: [cudaProg, ptx94, fa4, cdna4],
   },
   {
@@ -116,6 +124,14 @@ export const lessons: Lesson[] = [
     caveat: "Multiplier les étages (ex. `num_stages = 4` en Triton) consomme proportionnellement plus de SMEM/LDS. Un réglage optimal sur B300 (228 Kio SMEM) peut déborder des 160 Kio LDS d’une MI355X ou des 64 Kio d’une MI300X.",
     aliases: ["TMA", "Tensor Memory Accelerator", "mbarrier", "cp.async", "buffer_load_lds", "s_waitcnt", "double buffering", "pipelining"],
     related: ["memoire-partagee-lds", "gemm-specialisation-warps", "architecture-sm-cu"],
+    figures: [
+      {
+        file: "figures/noyaux-memoire-tma-lds.svg",
+        alt: "Trajet asynchrone HBM vers mémoire locale et unités matricielles sur NVIDIA Blackwell (TMA, SMEM, tcgen05, TMEM) face à AMD CDNA4 (buffer_load_lds, LDS 160 Kio 64 banques, MFMA, AGPR).",
+        caption: "Comparaison des pipelines asynchrones sur puce : TMA + mbarrier + 256 Kio TMEM sur Blackwell contre buffer_load_lds + s_waitcnt + 160 Kio LDS (64 banques) et AGPR sur AMD CDNA4 (gfx950).",
+        credit: "Schéma original de l’Académie, d’après NVIDIA Hopper/Blackwell Guides, PTX ISA 9.4 et AMD CDNA4 Architecture Reference.",
+      },
+    ],
     sources: [hopper, cudaProg, ptx94, cdna4],
   },
   {

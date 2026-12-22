@@ -1,52 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="fa3-t fa3-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="fa3-t fa3-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
   <title id="fa3-t">FlashAttention-3 : pipeline asynchrone TMA, WGMMA et ping-pong sur Hopper</title>
-  <desc id="fa3-d">Quatre zones décrivant le warpgroup producteur TMA, le recouvrement ping-pong WGMMA et Softmax, la quantification FP8 incohérente par rotation Hadamard, et les ablations FP16 publiées sur H100.</desc>
+  <desc id="fa3-d">Quatre zones : pipeline producteur TMA vers tampon circulaire SMEM, chronogramme ping-pong alternant WGMMA et Softmax entre deux warpgroups, histogramme des pics avant/après rotation Hadamard FP8, et barres d’ablation FP16 sur H100.</desc>
+  <defs>
+    <marker id="fa3-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
   <rect width="960" height="460" fill="#f8fafc" rx="12"/>
-  <text x="28" y="30" fill="#0f172a" font-size="17.5" font-weight="700">FlashAttention-3 · Asynchronie TMA + WGMMA ping-pong + FP8 incohérent (H100)</text>
+  <text x="28" y="34" fill="#0f172a" font-size="18" font-weight="700">FlashAttention-3 · Asynchronie TMA + WGMMA ping-pong + FP8 incohérent (H100)</text>
+  <text x="28" y="56" fill="#475569" font-size="11.5">Spécialisation producteur/consommateurs et rotation orthogonale Hadamard sur Hopper SM90</text>
 
-  <!-- Panel 1: Producer Warpgroup [2.08, 16.09, 27.92, 53.04] -->
+  <!-- Panel 1: Producer Warpgroup [2.08, 16.09, 27.92, 53.04] x=20..288 -->
   <rect x="20" y="74" width="268" height="244" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="36" y="102" fill="#1d4ed8" font-size="14" font-weight="700">1 · Producteur TMA</text>
-  <text x="36" y="126" fill="#334155" font-size="12">Warpgroup dédié aux copies</text>
-  <rect x="36" y="144" width="236" height="44" rx="6" fill="#dbeafe"/>
-  <text x="154" y="171" fill="#1e3a8a" font-size="12" font-weight="600" text-anchor="middle">TMA HBM → SMEM (K, V)</text>
-  <rect x="36" y="200" width="236" height="44" rx="6" fill="#dbeafe"/>
-  <text x="154" y="227" fill="#1e3a8a" font-size="12" font-weight="600" text-anchor="middle">setmaxnreg.dec (libère RF)</text>
-  <text x="36" y="272" fill="#475569" font-size="11.5">Validation par mbarrier</text>
-  <text x="36" y="292" fill="#475569" font-size="11.5">sans occuper les Tensor Cores</text>
+  <text x="34" y="98" fill="#1d4ed8" font-size="13.5" font-weight="700">1 · Producteur TMA</text>
+  <rect x="36" y="114" width="102" height="42" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="87" y="133" fill="#1e3a8a" font-size="11" font-weight="700" text-anchor="middle">HBM (K, V)</text>
+  <text x="87" y="148" fill="#1d4ed8" font-size="9.5" text-anchor="middle">tuiles j, j+1</text>
+  <line x1="138" y1="135" x2="164" y2="135" stroke="#1d4ed8" stroke-width="2" marker-end="url(#fa3-a)"/>
+  <rect x="170" y="114" width="102" height="42" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+  <text x="221" y="133" fill="#1e3a8a" font-size="11" font-weight="700" text-anchor="middle">SMEM (anneau)</text>
+  <text x="221" y="148" fill="#1d4ed8" font-size="9.5" text-anchor="middle">mbarrier async</text>
 
-  <!-- Panel 2: Ping-Pong Consumers [32.92, 16.09, 34.17, 53.04] -->
+  <!-- Register reallocation graphic -->
+  <rect x="36" y="172" width="236" height="82" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="46" y="191" fill="#0f172a" font-size="10.5" font-weight="700">Réallocation registres (setmaxnreg)</text>
+  <text x="46" y="209" fill="#1d4ed8" font-size="9.5">WG Producteur : −RF (40 reg)</text>
+  <rect x="46" y="214" width="52" height="10" rx="2" fill="#93c5fd"/>
+  <text x="46" y="238" fill="#15803d" font-size="9.5" font-weight="700">WG Consommateurs : +RF (232 reg)</text>
+  <rect x="46" y="242" width="206" height="10" rx="2" fill="#16a34a"/>
+  <text x="34" y="298" fill="#475569" font-size="10.2">TMA charge K/V sans bloquer les Tensor Cores</text>
+
+  <!-- Panel 2: Ping-Pong Timeline [32.92, 16.09, 34.17, 53.04] x=316..644 -->
   <rect x="316" y="74" width="328" height="244" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="332" y="102" fill="#15803d" font-size="14" font-weight="700">2 · Consommateurs Ping-Pong</text>
-  <text x="332" y="126" fill="#334155" font-size="11.5">Recouvrement WGMMA ↔ Softmax (Figs. 1–2, p. 6)</text>
-  <rect x="332" y="144" width="142" height="58" rx="6" fill="#bbf7d0"/>
-  <text x="403" y="169" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">WG 1 · QKᵀ / PV</text>
-  <text x="403" y="188" fill="#166534" font-size="11" text-anchor="middle">WGMMA asynchrone</text>
-  <rect x="486" y="144" width="142" height="58" rx="6" fill="#fef08a"/>
-  <text x="557" y="169" fill="#713f12" font-size="12" font-weight="700" text-anchor="middle">WG 2 · Softmax</text>
-  <text x="557" y="188" fill="#854d0e" font-size="11" text-anchor="middle">EXP2 + rescaling</text>
-  <rect x="332" y="218" width="142" height="58" rx="6" fill="#fef08a"/>
-  <text x="403" y="243" fill="#713f12" font-size="12" font-weight="700" text-anchor="middle">WG 1 · Softmax</text>
-  <text x="403" y="262" fill="#854d0e" font-size="11" text-anchor="middle">pendant que WG 2…</text>
-  <rect x="486" y="218" width="142" height="58" rx="6" fill="#bbf7d0"/>
-  <text x="557" y="243" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">WG 2 · QKᵀ / PV</text>
-  <text x="557" y="262" fill="#166534" font-size="11" text-anchor="middle">tient les Tensor Cores</text>
+  <text x="330" y="98" fill="#15803d" font-size="13.5" font-weight="700">2 · Chronogramme Ping-Pong (Figs. 1–2)</text>
+  <text x="330" y="114" fill="#64748b" font-size="10">Les Tensor Cores (WGMMA) ne s’arrêtent plus pendant le Softmax</text>
+  <!-- Gantt axis -->
+  <text x="372" y="136" fill="#475569" font-size="9.5">t0</text>
+  <text x="444" y="136" fill="#475569" font-size="9.5">t1</text>
+  <text x="516" y="136" fill="#475569" font-size="9.5">t2</text>
+  <text x="588" y="136" fill="#475569" font-size="9.5">t3 →</text>
 
-  <!-- Panel 3: FP8 Incoherent [70.00, 16.09, 27.92, 53.04] -->
+  <!-- WG 1 lane -->
+  <text x="330" y="168" fill="#0f172a" font-size="10.5" font-weight="700">WG 1</text>
+  <rect x="372" y="146" width="76" height="32" rx="4" fill="#16a34a"/><text x="410" y="166" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">WGMMA</text>
+  <rect x="452" y="146" width="76" height="32" rx="4" fill="#f59e0b"/><text x="490" y="166" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Softmax</text>
+  <rect x="532" y="146" width="96" height="32" rx="4" fill="#16a34a"/><text x="580" y="166" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">WGMMA PV</text>
+
+  <!-- WG 2 lane -->
+  <text x="330" y="218" fill="#0f172a" font-size="10.5" font-weight="700">WG 2</text>
+  <rect x="372" y="196" width="76" height="32" rx="4" fill="#f59e0b"/><text x="410" y="216" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Softmax</text>
+  <rect x="452" y="196" width="76" height="32" rx="4" fill="#16a34a"/><text x="490" y="216" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">WGMMA</text>
+  <rect x="532" y="196" width="96" height="32" rx="4" fill="#f59e0b"/><text x="580" y="216" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Softmax</text>
+
+  <!-- Tensor Core busy bar -->
+  <text x="330" y="264" fill="#15803d" font-size="10" font-weight="700">TC</text>
+  <rect x="372" y="248" width="256" height="22" rx="4" fill="#15803d"/>
+  <text x="500" y="263" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Tensor Cores occupés en continu (75 % pic H100)</text>
+  <text x="330" y="300" fill="#475569" font-size="10.2">Barrières matérielles entre WG 1 et WG 2 (p. 6)</text>
+
+  <!-- Panel 3: Hadamard Outlier Flattening [70.00, 16.09, 27.92, 53.04] x=672..940 -->
   <rect x="672" y="74" width="268" height="244" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-  <text x="688" y="102" fill="#b45309" font-size="14" font-weight="700">3 · FP8 Incohérent</text>
-  <text x="688" y="126" fill="#334155" font-size="12">Réduire l’erreur sur outliers</text>
-  <rect x="688" y="144" width="236" height="48" rx="6" fill="#fef3c7"/>
-  <text x="806" y="165" fill="#78350f" font-size="11.5" font-weight="700" text-anchor="middle">Rotation Hadamard Q·M, K·M</text>
-  <text x="806" y="182" fill="#92400e" font-size="11" text-anchor="middle">(préserve le produit scalaire QKᵀ)</text>
-  <rect x="688" y="206" width="236" height="44" rx="6" fill="#fde68a"/>
-  <text x="806" y="233" fill="#78350f" font-size="12" font-weight="600" text-anchor="middle">Quantification par blocs E4M3</text>
-  <text x="688" y="276" fill="#92400e" font-size="12" font-weight="700">RMSE : 2,4e−2 → 9,1e−3 (2,6×)</text>
-  <text x="688" y="296" fill="#475569" font-size="11">§4.3 · Tableau 3, p. 12</text>
+  <text x="686" y="98" fill="#b45309" font-size="13.5" font-weight="700">3 · Rotation Hadamard FP8</text>
+  <!-- Before bars (tall red outlier) -->
+  <text x="686" y="120" fill="#991b1b" font-size="10" font-weight="700">Avant : 1 pic outlier sature E4M3</text>
+  <rect x="686" y="126" width="110" height="58" rx="4" fill="#fff" stroke="#fecaca"/>
+  <rect x="698" y="132" width="16" height="46" rx="2" fill="#dc2626"/>
+  <rect x="720" y="170" width="16" height="8" rx="2" fill="#94a3b8"/>
+  <rect x="742" y="172" width="16" height="6" rx="2" fill="#94a3b8"/>
+  <rect x="764" y="171" width="16" height="7" rx="2" fill="#94a3b8"/>
+  <!-- After bars (flattened) -->
+  <text x="814" y="120" fill="#14532d" font-size="10" font-weight="700">Après Q·M, K·M</text>
+  <rect x="814" y="126" width="110" height="58" rx="4" fill="#fff" stroke="#bbf7d0"/>
+  <rect x="826" y="154" width="16" height="24" rx="2" fill="#16a34a"/>
+  <rect x="848" y="154" width="16" height="24" rx="2" fill="#16a34a"/>
+  <rect x="870" y="154" width="16" height="24" rx="2" fill="#16a34a"/>
+  <rect x="892" y="154" width="16" height="24" rx="2" fill="#16a34a"/>
+  <!-- RMSE comparison -->
+  <rect x="686" y="198" width="238" height="78" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="698" y="217" fill="#78350f" font-size="10.5" font-weight="700">RMSE FP8 (§4.3 · Tableau 3, p. 12)</text>
+  <rect x="698" y="226" width="180" height="12" rx="2" fill="#dc2626"/><text x="884" y="236" fill="#991b1b" font-size="9.5">2,4e−2</text>
+  <rect x="698" y="246" width="68" height="12" rx="2" fill="#16a34a"/><text x="774" y="256" fill="#14532d" font-size="9.5" font-weight="700">9,1e−3 (2,6×)</text>
+  <text x="686" y="300" fill="#475569" font-size="10">M·Mᵀ = I conserve exactement Q·Kᵀ</text>
 
-  <!-- Panel 4: Bottom summary [2.08, 73.04, 95.83, 22.61] -->
+  <!-- Panel 4: Bottom Ablation Bars [2.08, 73.04, 95.83, 22.61] -->
   <rect x="20" y="336" width="920" height="104" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-  <text x="40" y="366" fill="#0f172a" font-size="14" font-weight="700">4 · Ablations FP16 publiées sur H100 (Tableau 2, p. 11 · FP16 jusqu’à 740 TFLOPs/s)</text>
-  <text x="40" y="394" fill="#047857" font-size="12" font-weight="600">FA3 complet : 3,538 ms (661 TFLOPs/s)  |  Sans pipeline GEMM–Softmax : 4,021 ms (582 TFLOPs/s)</text>
-  <text x="40" y="420" fill="#334155" font-size="12">Sans spécialisation de warps : 4,105 ms (570 TFLOPs/s) · Ablations indépendantes H100 SXM5 (non transposables à B300)</text>
+  <text x="38" y="360" fill="#0f172a" font-size="13.5" font-weight="700">4 · Ablations indépendantes FP16 sur H100 SXM5 (Tableau 2, p. 11 · pic FP16 740 TFLOPs/s)</text>
+  <g font-size="11" font-weight="600">
+    <text x="38" y="384" fill="#334155">Sans spécialisation</text>
+    <rect x="190" y="372" width="380" height="14" rx="3" fill="#94a3b8"/><text x="580" y="384" fill="#334155">570 TFLOPs/s (4,105 ms)</text>
+    <text x="38" y="405" fill="#92400e">Sans pipeline Softmax</text>
+    <rect x="190" y="393" width="388" height="14" rx="3" fill="#f59e0b"/><text x="588" y="405" fill="#92400e">582 TFLOPs/s (4,021 ms)</text>
+    <text x="38" y="426" fill="#14532d" font-weight="700">FA3 complet (Tab. 2)</text>
+    <rect x="190" y="414" width="441" height="14" rx="3" fill="#16a34a"/><text x="641" y="426" fill="#14532d" font-weight="700">661 TFLOPs/s (3,538 ms) · pic 740</text>
+  </g>
 </svg>

@@ -419,12 +419,12 @@ const maps: Record<string, MapDefinition> = {
         section: "laboratoire",
       },
       {
-        lesson: "chaine-compilation-ptx-amdgcn",
-        kicker: "compilation",
-        title: "PTX · AMDGCN",
-        detail: "sm_103a · gfx950",
-        output: "cubin / HSACO ciblé",
-        section: "atelier",
+        lesson: "transferts-asynchrones-tma",
+        kicker: "pipeline",
+        title: "TMA · LDS",
+        detail: "2–3 étages async",
+        output: "228 / 160 Kio sur puce",
+        section: "laboratoire",
       },
       {
         lesson: "gemm-specialisation-warps",
@@ -459,19 +459,19 @@ const maps: Record<string, MapDefinition> = {
         section: "laboratoire",
       },
       {
+        lesson: "flashinfer",
+        kicker: "moteur KV",
+        title: "FlashInfer BSR",
+        detail: "plan() / run()",
+        output: "cascade + CUDA Graph",
+        section: "laboratoire",
+      },
+      {
         lesson: "noyaux-ssm-etat-recurrent",
         kicker: "hybrides",
         title: "Mamba-2 / GDN",
         detail: "état FP32 O(1)",
         output: "instantanés préfixes",
-        section: "atelier",
-      },
-      {
-        lesson: "noyaux-collectifs-chevauchement",
-        kicker: "collectifs",
-        title: "NVLS · xGMI · EP",
-        detail: "DeepEP · TBO",
-        output: "latence masquée",
         section: "atelier",
       },
       {
@@ -859,7 +859,115 @@ function MiniDiagram({ journey, index }: { journey: string; index: number }) {
       </svg>
     )
   }
-  if (journey === "moteurs-et-dynamo" || journey === "architectures-kv-et-service-distribue") {
+  if (journey === "ingenierie-noyaux-cuda-rocm") {
+    const drawings = [
+      // 0: SM vs CU silicon grid
+      <>
+        <rect x="8" y="8" width="54" height="42" rx="4" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <rect x="14" y="14" width="18" height="12" fill="var(--journey-map-accent)" opacity=".8" />
+        <rect x="38" y="14" width="18" height="12" fill="var(--journey-map-accent)" opacity=".45" />
+        <text x="35" y="42" textAnchor="middle">SM103</text>
+        <rect x="86" y="8" width="56" height="42" rx="4" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <rect x="92" y="14" width="20" height="12" fill="var(--journey-map-accent)" opacity=".75" />
+        <rect x="116" y="14" width="20" height="12" fill="var(--journey-map-accent)" opacity=".75" />
+        <text x="114" y="42" textAnchor="middle">gfx950</text>
+      </>,
+      // 1: XOR bank swizzle diagonal
+      <>
+        {[0, 1, 2, 3].map((r) =>
+          [0, 1, 2, 3].map((c) => (
+            <rect
+              key={r + "-" + c}
+              x={22 + c * 26}
+              y={7 + r * 11}
+              width="22"
+              height="9"
+              rx="1.5"
+              fill={r === c ? "var(--journey-map-accent)" : "var(--journey-map-wash)"}
+              stroke="currentColor"
+              strokeWidth="0.8"
+            />
+          )),
+        )}
+      </>,
+      // 2: TMA / LDS async double-buffered lanes
+      <>
+        <rect x="10" y="10" width="44" height="14" rx="2" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <rect x="58" y="10" width="44" height="14" rx="2" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <rect x="34" y="32" width="44" height="14" rx="2" fill="var(--journey-map-accent)" opacity=".85" />
+        <rect x="82" y="32" width="44" height="14" rx="2" fill="var(--journey-map-accent)" opacity=".85" />
+        <path d="M54 17l6 15M102 17l6 15" {...common} />
+      </>,
+      // 3: Log-log Roofline curve + operating dot
+      <>
+        <path d="M12 48V10M12 48h128" stroke="currentColor" />
+        <path d="M16 46L66 18h70" stroke="var(--journey-map-accent)" strokeWidth="2.5" fill="none" />
+        <circle cx="66" cy="18" r="4.5" fill="var(--journey-map-accent)" />
+        <text x="86" y="15">I*</text>
+      </>,
+      // 4: SOL% profiler bars
+      <>
+        <path d="M12 46V10M12 46h128" stroke="currentColor" />
+        <rect x="24" y="14" width="24" height="32" rx="2" fill="var(--journey-map-accent)" />
+        <rect x="60" y="26" width="24" height="20" rx="2" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <rect x="96" y="38" width="24" height="8" rx="2" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <text x="128" y="21" textAnchor="end">SOL%</text>
+      </>,
+    ]
+    return (
+      <svg viewBox="0 0 150 58" aria-hidden="true">
+        {drawings[index]}
+      </svg>
+    )
+  }
+  if (journey === "architectures-kv-et-service-distribue") {
+    const drawings = [
+      // 0: MLA compression funnel
+      <>
+        <rect x="10" y="10" width="24" height="38" rx="2" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <polygon points="36,10 80,22 80,36 36,48" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <rect x="84" y="22" width="54" height="14" rx="2" fill="var(--journey-map-accent)" />
+        <text x="111" y="50" textAnchor="middle">576</text>
+      </>,
+      // 1: FlashInfer BSR shared prefix + diagonal suffixes
+      <>
+        <rect x="14" y="9" width="38" height="40" rx="3" fill="var(--journey-map-accent)" opacity=".8" />
+        <rect x="58" y="9" width="76" height="40" rx="3" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <rect x="63" y="13" width="18" height="8" rx="1.5" fill="var(--journey-map-accent)" />
+        <rect x="87" y="25" width="18" height="8" rx="1.5" fill="var(--journey-map-accent)" />
+        <rect x="111" y="37" width="18" height="8" rx="1.5" fill="var(--journey-map-accent)" />
+      </>,
+      // 2: Mamba-2 / GDN O(1) recurrent state loop
+      <>
+        <circle cx="48" cy="29" r="16" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <circle cx="48" cy="29" r="7" fill="var(--journey-map-accent)" />
+        <path d="M68 29h66" {...common} />
+        <text x="106" y="22" textAnchor="middle">O(1)</text>
+        <text x="106" y="42" textAnchor="middle">FP32</text>
+      </>,
+      // 3: llm-d EPP + NIXL P -> D RDMA transfer
+      <>
+        <rect x="8" y="15" width="38" height="28" rx="3" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <path d="M48 29h52" stroke="var(--journey-map-accent)" strokeWidth="4" strokeDasharray="5 3" />
+        <rect x="104" y="15" width="38" height="28" rx="3" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <text x="27" y="33" textAnchor="middle">P</text>
+        <text x="123" y="33" textAnchor="middle">D</text>
+      </>,
+      // 4: OpenShift / KServe check
+      <>
+        <rect x="14" y="12" width="54" height="34" rx="4" fill="var(--journey-map-wash)" stroke="currentColor" />
+        <path d="M24 24h34M24 33h24" {...common} />
+        <circle cx="108" cy="29" r="16" fill="none" stroke="currentColor" />
+        <path d="M100 29l6 6 12-13" stroke="var(--journey-map-accent)" strokeWidth="4" fill="none" />
+      </>,
+    ]
+    return (
+      <svg viewBox="0 0 150 58" aria-hidden="true">
+        {drawings[index]}
+      </svg>
+    )
+  }
+  if (journey === "moteurs-et-dynamo") {
     if (index === 0)
       return (
         <svg viewBox="0 0 150 58" aria-hidden="true">

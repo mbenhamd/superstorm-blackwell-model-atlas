@@ -60,6 +60,13 @@ test("les résultats sélectionnés disposent d’un graphique avec conditions v
     ["papier-kimi-linear", "PPL validation"],
     ["article-engram", "MoE-27B"],
     ["article-freehand", "Score Freehand (%)"],
+    ["article-flashinfer", "ITL Triton (ms) / ITL FlashInfer (ms)"],
+    ["article-flashattention-3", "Débit (TFLOPs/s)"],
+    ["article-deepseek-v2-mla", "MMLU (5-shot)"],
+    ["article-mamba-2-ssd", "Pile ppl ↓"],
+    ["article-mooncake", "LRUCache"],
+    ["article-nsa", "Gain attendu (×)"],
+    ["article-vattention", "Page 64 Kio (tok)"],
   ] as const
   try {
     for (const [id, metric] of selected) {

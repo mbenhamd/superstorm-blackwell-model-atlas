@@ -139,6 +139,13 @@ const resultGraphicSpecs: Record<string, ResultGraphicSpec> = {
   "papier-kimi-linear": { columns: [1, 2], note: "Ablation 16 couches · perplexité publiée · tableau 1" },
   "article-engram": { columns: [], pairedColumns: [1, 2], note: "MoE-27B contre Engram-27B · scores en pourcentage · tableau 1" },
   "article-freehand": { columns: [], pairedColumns: [2, 3], note: "Terminal-Bench 4 · 63 tâches · 5 essais par configuration · tableaux 2 et 7" },
+  "article-flashinfer": { columns: [], pairedColumns: [1, 2], note: "SGLang v0.3.4 sur H100 FP16 · ITL médian en ms (plus bas = meilleur) · figure 7" },
+  "article-flashattention-3": { columns: [2, 1], note: "NVIDIA H100 SXM5 · FP16 · ablations indépendantes · tableau 2" },
+  "article-deepseek-v2-mla": { columns: [1, 2, 3], note: "Évaluation interne DeepSeek-AI · scores publiés · tableau 2" },
+  "article-mamba-2-ssd": { columns: [1, 3], note: "Modèles 2,7B entraînés sur 300B tokens de The Pile · tableau 3" },
+  "article-mooncake": { columns: [1, 2], note: "Simulation sur traces de production Kimi · taux de hit du pool KV · tableau 1" },
+  "article-nsa": { columns: [3, 2], note: "Volume mémoire au décodage (d = 16, n = 16, l’ = 64, w = 512) · tableau 4" },
+  "article-vattention": { columns: [1, 3], note: "Tokens par groupe de pages physiques CUDA VMM selon le modèle et le TP · tableau 8" },
 }
 
 function ResultGraphic({ paperId, experiment }: { paperId: string; experiment: PaperStudy["experiment"] }) {

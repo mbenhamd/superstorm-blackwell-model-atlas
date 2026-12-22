@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="tma-t tma-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="tma-t">Trajet asynchrone HBM vers unités matricielles : NVIDIA Blackwell TMA/TMEM vs AMD CDNA4 buffer_load_lds/LDS</title>
+  <desc id="tma-d">Deux voies parallèles illustrant le contournement des registres vectoriels et l’accumulation matricielle sur Blackwell SM103 (TMA, SMEM 228 Kio 32 banques, tcgen05, TMEM 256 Kio) et AMD CDNA4 gfx950 (buffer_load_lds, LDS 160 Kio 64 banques, MFMA, AGPR).</desc>
+  <defs>
+    <marker id="tma-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9z" fill="#15803d"/>
+    </marker>
+    <marker id="tma-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#fbfbfa" rx="12" stroke="#cbd5e1"/>
+  <text x="28" y="34" fill="#0f172a" font-size="18.5" font-weight="700">Copies asynchrones &amp; accumulateurs sur puce : Blackwell (SM103) vs CDNA4 (gfx950)</text>
+  <text x="28" y="56" fill="#475569" font-size="12">Alimenter les unités matricielles sans gaspiller de registres ni bloquer sur les 400–600 cycles de latence HBM3e</text>
+
+  <!-- Top Lane: NVIDIA Blackwell SM103 -->
+  <rect x="24" y="76" width="912" height="162" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="42" y="102" fill="#14532d" font-size="14" font-weight="700">NVIDIA Blackwell B300 (SM103 · Warp-32 · 1 fil soumet TMA et tcgen05)</text>
+
+  <rect x="42" y="120" width="132" height="72" rx="7" fill="#ffffff" stroke="#16a34a"/>
+  <text x="108" y="148" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">HBM3e (8 To/s)</text>
+  <text x="108" y="168" fill="#475569" font-size="10.5" text-anchor="middle">Tuiles A, B, KV</text>
+  <line x1="174" y1="156" x2="210" y2="156" stroke="#15803d" stroke-width="2.2" marker-end="url(#tma-g)"/>
+  <text x="192" y="146" fill="#15803d" font-size="9.5" font-weight="700" text-anchor="middle">TMA</text>
+
+  <rect x="216" y="120" width="174" height="72" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="303" y="144" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">SMEM · 228 Kio / SM</text>
+  <text x="303" y="162" fill="#166534" font-size="10.2" text-anchor="middle">32 banques (128 o/cycle)</text>
+  <text x="303" y="179" fill="#166534" font-size="9.8" text-anchor="middle">Swizzle XOR + anneau 2–4 étages</text>
+  <line x1="390" y1="156" x2="430" y2="156" stroke="#15803d" stroke-width="2.2" marker-end="url(#tma-g)"/>
+  <text x="410" y="145" fill="#15803d" font-size="9" font-weight="700" text-anchor="middle">mbarrier</text>
+
+  <rect x="436" y="120" width="166" height="72" rx="7" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6"/>
+  <text x="519" y="144" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">Tensor Core 5ᵉ gén.</text>
+  <text x="519" y="162" fill="#166534" font-size="10.5" text-anchor="middle">tcgen05.mma</text>
+  <text x="519" y="179" fill="#166534" font-size="9.5" text-anchor="middle">NVFP4 / FP8 / BF16 (1–2 SM)</text>
+  <line x1="602" y1="156" x2="638" y2="156" stroke="#15803d" stroke-width="2.2" marker-end="url(#tma-g)"/>
+
+  <rect x="644" y="120" width="150" height="72" rx="7" fill="#16a34a"/>
+  <text x="719" y="145" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">TMEM · 256 Kio</text>
+  <text x="719" y="164" fill="#dcfce7" font-size="10" text-anchor="middle">Accumulateurs FP32</text>
+  <text x="719" y="180" fill="#dcfce7" font-size="9.5" text-anchor="middle">(hors banc RF général)</text>
+  <line x1="794" y1="156" x2="824" y2="156" stroke="#15803d" stroke-width="2.2" marker-end="url(#tma-g)"/>
+
+  <rect x="830" y="120" width="90" height="72" rx="7" fill="#ffffff" stroke="#16a34a"/>
+  <text x="875" y="148" fill="#14532d" font-size="11" font-weight="700" text-anchor="middle">Épilogue</text>
+  <text x="875" y="166" fill="#475569" font-size="9.5" text-anchor="middle">RF + EXP2</text>
+  <text x="875" y="180" fill="#475569" font-size="9.2" text-anchor="middle">(32/clk B300)</text>
+
+  <text x="42" y="222" fill="#15803d" font-size="11" font-weight="600">Avantage clé : TMA contourne le banc RF à l’entrée et TMEM sort les accumulateurs MMA du banc RF à la sortie.</text>
+
+  <!-- Bottom Lane: AMD CDNA4 gfx950 -->
+  <rect x="24" y="256" width="912" height="162" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="42" y="282" fill="#7f1d1d" font-size="14" font-weight="700">AMD Instinct MI355X (CDNA4 · gfx950 · Wavefront-64 · 8 XCD × 32 CU)</text>
+
+  <rect x="42" y="300" width="132" height="72" rx="7" fill="#ffffff" stroke="#dc2626"/>
+  <text x="108" y="328" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">HBM3e (8 To/s)</text>
+  <text x="108" y="348" fill="#475569" font-size="10.5" text-anchor="middle">Poids preshuffled</text>
+  <line x1="174" y1="336" x2="210" y2="336" stroke="#dc2626" stroke-width="2.2" marker-end="url(#tma-r)"/>
+  <text x="192" y="325" fill="#b91c1c" font-size="8.6" font-weight="700" text-anchor="middle">direct LDS</text>
+
+  <rect x="216" y="300" width="174" height="72" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="303" y="324" fill="#7f1d1d" font-size="12" font-weight="700" text-anchor="middle">LDS · 160 Kio / CU</text>
+  <text x="303" y="342" fill="#991b1b" font-size="10.2" text-anchor="middle">64 banques (256 o/cycle)</text>
+  <text x="303" y="359" fill="#991b1b" font-size="9.5" text-anchor="middle">2,5× plus grand que CDNA3 (64 Kio)</text>
+  <line x1="390" y1="336" x2="430" y2="336" stroke="#dc2626" stroke-width="2.2" marker-end="url(#tma-r)"/>
+  <text x="410" y="325" fill="#b91c1c" font-size="8.8" font-weight="700" text-anchor="middle">s_waitcnt</text>
+
+  <rect x="436" y="300" width="166" height="72" rx="7" fill="#fecaca" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="519" y="324" fill="#7f1d1d" font-size="12" font-weight="700" text-anchor="middle">4 Matrix Cores / CU</text>
+  <text x="519" y="342" fill="#991b1b" font-size="10.5" text-anchor="middle">v_mfma_* scalé</text>
+  <text x="519" y="359" fill="#991b1b" font-size="9.5" text-anchor="middle">MXFP4 / MXFP6 / OCP FP8 / BF16</text>
+  <line x1="602" y1="336" x2="638" y2="336" stroke="#dc2626" stroke-width="2.2" marker-end="url(#tma-r)"/>
+
+  <rect x="644" y="300" width="150" height="72" rx="7" fill="#dc2626"/>
+  <text x="719" y="325" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">AGPR + VGPR</text>
+  <text x="719" y="344" fill="#fee2e2" font-size="10" text-anchor="middle">Pool unifié 512 Kio / CU</text>
+  <text x="719" y="360" fill="#fee2e2" font-size="9.5" text-anchor="middle">(+ SGPR scalaires)</text>
+  <line x1="794" y1="336" x2="824" y2="336" stroke="#dc2626" stroke-width="2.2" marker-end="url(#tma-r)"/>
+
+  <rect x="830" y="300" width="90" height="72" rx="7" fill="#ffffff" stroke="#dc2626"/>
+  <text x="875" y="328" fill="#7f1d1d" font-size="11" font-weight="700" text-anchor="middle">Épilogue</text>
+  <text x="875" y="346" fill="#475569" font-size="9.5" text-anchor="middle">VALU + DPP</text>
+  <text x="875" y="360" fill="#475569" font-size="9.2" text-anchor="middle">(64 voies)</text>
+
+  <text x="42" y="402" fill="#991b1b" font-size="11" font-weight="600">Point de portage : buffer_load_lds contourne les VGPR, mais un réglage Triton à 4 étages conçu pour 228 Kio SMEM peut saturer 160 Kio LDS.</text>
+</svg>

@@ -45,12 +45,14 @@ test("le laboratoire banques SMEM/LDS bascule entre CUDA Warp-32, ROCm Wave-64 e
   }
 }, 15_000)
 
-test("le laboratoire Roofline / KV / NIXL met à jour B300 vs MI355X, décimales FR et note dynamique sur mobile 375 px", async () => {
+test("le laboratoire Roofline / KV / NIXL affiche la courbe SVG interactive et s’adapte à 375 px", async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } })
   try {
     await page.goto(distUrl + "#/notion/llm-d?section=laboratoire")
     const lab = page.locator(".kernel-lab")
     await expectVisible(lab.getByRole("progressbar"))
+    await expectVisible(lab.locator("svg.kernel-svg"))
+    await expectVisible(lab.locator(".kv-compare-bars"))
     // Smart default on llm-d starts at 64k context
     await expectVisible(lab.getByText(/KV \(64k · GQA-8/))
 
@@ -84,7 +86,80 @@ test("le laboratoire Roofline / KV / NIXL met à jour B300 vs MI355X, décimales
   }
 }, 15_000)
 
-test("les deux nouveaux parcours affichent leur carte JourneyMap et les six dossiers ouvrent leurs schémas", async () => {
+test("le laboratoire visuel FlashInfer couvre plan() équilibré, cascade BSR et CUDA Graph sur mobile et bureau", async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } })
+  try {
+    await page.goto(distUrl + "#/notion/flashinfer?section=laboratoire")
+    const lab = page.locator(".flashinfer-lab")
+    const metrics = lab.locator(".kernel-metrics-row")
+    await expectVisible(lab.locator("svg.kernel-svg"))
+    await expectVisible(metrics.getByText(/4\s000 tokens KV/))
+
+    // Toggle naive vs balanced mode
+    await lab.getByRole("button", { name: /Naïf/ }).click()
+    await expectVisible(metrics.getByText(/12\s000 tokens KV/))
+    await lab.getByRole("button", { name: /FlashInfer plan\(\) équilibré/ }).click()
+    await expectVisible(metrics.getByText(/3,00×/))
+
+    // Tab 2: Cascade BSR
+    await lab.getByRole("tab", { name: /Cascade BSR/ }).click()
+    await expectVisible(metrics.getByText(/8,50×/))
+    await lab.getByRole("button", { name: /Lecture naïve/ }).click()
+    await expectVisible(metrics.getByText(/17,11 Go \/ pas/))
+
+    // Tab 3: CUDA Graph plan()/run()
+    await lab.getByRole("tab", { name: /CUDA Graph/ }).click()
+    await expectVisible(metrics.getByText(/0 recapture/))
+    await lab.getByRole("button", { name: /Sans séparation plan\/run/ }).click()
+    await expectVisible(metrics.getByText(/3 recaptures/))
+
+    // Check embedded architectural figure loads
+    const fig = page.locator("img[src*='flashinfer-architecture.svg']")
+    await fig.scrollIntoViewIfNeeded()
+    expect(await fig.evaluate(async (el: HTMLImageElement) => {
+      await el.decode()
+      return el.naturalWidth
+    })).toBeGreaterThan(0)
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(2)
+  } finally {
+    await page.close()
+  }
+}, 20_000)
+
+test("les laboratoires visuels TMA/LDS, MoE/TBO, NSA et vAttention s’affichent sans débordement", async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } })
+  try {
+    await page.goto(distUrl + "#/notion/transferts-asynchrones-tma?section=laboratoire")
+    const tma = page.locator(".kernel-lab")
+    await expectVisible(tma.locator("svg.kernel-svg"))
+    await tma.getByRole("button", { name: /3 étages/ }).click()
+    await tma.getByRole("button", { name: /MI300X/ }).click()
+    await expectVisible(tma.locator(".kernel-metrics-row").getByText(/débordement !/))
+
+    await page.goto(distUrl + "#/notion/noyaux-moe-groupes?section=laboratoire")
+    await expectVisible(page.locator(".kernel-lab svg.kernel-svg"))
+    await expectVisible(page.locator(".kernel-lab .kernel-metrics-row").getByText(/100 % du réseau masqué/))
+
+    await page.goto(distUrl + "#/notion/attention-eparse-materielle?section=laboratoire")
+    await expectVisible(page.locator(".kernel-lab svg.kernel-svg"))
+    await expectVisible(page.locator(".kernel-lab .kernel-metrics-row").getByText(/11,6×/))
+
+    await page.goto(distUrl + "#/notion/vattention-memoire-virtuelle?section=laboratoire")
+    await expectVisible(page.locator(".kernel-lab svg.kernel-svg"))
+    await expectVisible(page.locator(".kernel-lab .kernel-metrics-row").getByText(/32 tokens \/ bloc/))
+    await page.locator(".kernel-lab").getByRole("button", { name: /2 Mio/ }).click()
+    await expectVisible(page.locator(".kernel-lab .kernel-metrics-row").getByText(/1\s024 tokens \/ bloc/))
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(2)
+  } finally {
+    await page.close()
+  }
+}, 20_000)
+
+test("les deux parcours noyaux/KV affichent leur carte JourneyMap et les huit dossiers ouvrent leurs schémas", async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   try {
     for (const journeyId of ["ingenierie-noyaux-cuda-rocm", "architectures-kv-et-service-distribue"]) {
@@ -101,6 +176,8 @@ test("les deux nouveaux parcours affichent leur carte JourneyMap et les six doss
       "article-mamba-2-ssd",
       "article-mooncake",
       "article-flashinfer",
+      "article-nsa",
+      "article-vattention",
     ]
     for (const id of ids) {
       await page.goto(distUrl + "#/article/" + id)
@@ -113,4 +190,4 @@ test("les deux nouveaux parcours affichent leur carte JourneyMap et les six doss
   } finally {
     await page.close()
   }
-}, 25_000)
+}, 30_000)

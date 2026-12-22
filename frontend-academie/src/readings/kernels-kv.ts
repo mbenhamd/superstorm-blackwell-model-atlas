@@ -30,6 +30,14 @@ const mc = (page: number, at: string) => p(mcId, page, "Qin et al., arXiv:2407.0
 const fiId = "KRN-FLASHINFER-PAPER"
 const fi = (page: number, at: string) => p(fiId, page, "Ye et al., arXiv:2501.01005v2, " + at)
 
+// 7. Native Sparse Attention — NSA (2502.11089v2, 25 pages)
+const nsaId = "KRN-NSA-PAPER"
+const nsa = (page: number, at: string) => p(nsaId, page, "Yuan et al., arXiv:2502.11089v2, " + at)
+
+// 8. vAttention (2405.04437v3, 18 pages)
+const vaId = "KRN-VATTENTION-PAPER"
+const va = (page: number, at: string) => p(vaId, page, "Prabhu et al., arXiv:2405.04437v3, " + at)
+
 export const papers: Paper[] = [
   {
     id: "article-flashattention-3",
@@ -95,7 +103,29 @@ export const papers: Paper[] = [
     result: "Intégré à SGLang v0.3.4 sur H100 (figure 7, p. 8), les quatre médianes tracées réduisent l’ITL de 26,7 à 50,3 % contre Triton (le résumé annonce 29–69 % sur l’ensemble des cas ; ex. Llama 3.1 70B 4×H100 ShareGPT : 48,3 → 24,0 ms). Sur Streaming-LLM (Vicuna-13B, MT-Bench), la fusion RoPE à la volée dans l’attention réduit l’ITL de 28–30 % (figure 9, p. 9).",
     limit: "L’article évalue FlashInfer v0.2 sur A100/H100 (CUDA uniquement). Les versions actuelles (v0.7.7) ajoutent Blackwell NVFP4/MLA mais ne couvrent pas AMD ROCm (qui s’appuie sur AITER/CK).",
     source: fi(8, "Figures 2–3 p. 4, algorithme 1 p. 7, listing 1 et figure 7 p. 8, figure 9 p. 9."),
-    related: ["attention-decode-splitkv-mla", "backend-attention", "cuda-graph", "cache-pagine"],
+    related: ["flashinfer", "attention-decode-splitkv-mla", "backend-attention", "cuda-graph", "cache-pagine"],
+  },
+  {
+    id: "article-nsa",
+    title: "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+    year: "2025",
+    question: "Comment concevoir une attention éparse entraînable de bout en bout qui accélère réellement les Tensor Cores en prefill et en décodage ?",
+    method: "Yuan et al. combinent trois branches parallèles à portes (blocs comprimés l = 32 / pas d = 16, top-16 blocs contigus de l’ = 64 tokens, et fenêtre locale w = 512) et chargent tout un groupe de têtes GQA dans la SRAM d’un noyau Triton partageant les mêmes blocs KV.",
+    result: "Au tableau 4 (p. 14), le volume mémoire de décodage passe de 65 536 à 5 632 tokens équivalents à 64k contexte (réduction analytique 11,6× ; 4,0× à 8k, 6,4× à 16k, 9,1× à 32k), tout en égalant ou dépassant l’attention complète sur un modèle 27B préentraîné (tableaux 1–2, pp. 10–11).",
+    limit: "Les résultats portent sur l’architecture et le modèle 27B de l’article ; les modèles de production de l’atlas (DSA sur DeepSeek V4.1 / Kimi K3.1 Pro, QSA sur Qwen 3.8/4) emploient des indexeurs et noyaux propres.",
+    source: nsa(14, "Figure 2 p. 3, noyau Triton GQA figure 3 p. 9, tableaux 1–2 pp. 10–11 et tableau 4 p. 14."),
+    related: ["attention-eparse-materielle", "dsa", "qsa", "gqa", "attention-decode-splitkv-mla"],
+  },
+  {
+    id: "article-vattention",
+    title: "vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention",
+    year: "2025",
+    question: "Peut-on éviter la fragmentation du cache KV sans réécrire les noyaux d’attention autour d’une table de pages logicielle ?",
+    method: "Prabhu et al. utilisent les API CUDA Virtual Memory Management (`cuMemAddressReserve`, `cuMemCreate`, `cuMemMap`) pour exposer des tenseurs KV virtuellement contigus tout en mappant des pages physiques en arrière-plan à la demande.",
+    result: "Sans modifier les noyaux denses, `FA2_vAttention` accélère le prefill 192k de 1,24 à 1,26× face à `FA2_Paged` (tableau 6 p. 10, fig. 7 p. 14). Des extensions de pages fines (64–256 Kio vs 2 Mio standard) ramènent les blocs de Llama-3-8B TP1 de 1 024 à 32 tokens (tableau 8, p. 13).",
+    limit: "L’approche dépend de CUDA VMM (et de pages fines au niveau pilote sous 2 Mio), ce qui la rend spécifique à NVIDIA et moins directe pour le partage arborescent de préfixes que PagedAttention ou FlashInfer BSR.",
+    source: va(10, "§3 p. 4 surcoût PagedAttention, §5.2 p. 6 CUDA VMM, tableau 6 p. 10, tableau 8 p. 13 et tableau 10 / fig. 7 p. 14."),
+    related: ["vattention-memoire-virtuelle", "cache-pagine", "flashinfer", "arbre-radix"],
   },
 ]
 
@@ -129,6 +159,16 @@ export const purposes: Record<string, Purpose> = {
     why: "FlashInfer est le moteur d’attention prioritaire sur Blackwell dans vLLM et SGLang. Son patron `plan()` / `run()` résout la tension entre longueurs de séquences dynamiques et graphes CUDA statiques.",
     use: "Pour comprendre comment un lot irrégulier s’exécute dans un graphe CUDA sans perte d’équilibre entre SM et pourquoi le tampon workspace doit être dimensionné.",
     source: fiId,
+  },
+  "article-nsa": {
+    why: "Native Sparse Attention montre comment co-concevoir l’algorithme épars et le noyau GPU (blocs de 64 tokens, groupement GQA en SRAM) pour transformer une réduction théorique de FLOPs en gain de vitesse mesurable.",
+    use: "Pour relier les indexeurs DSA (DeepSeek V4.1, Kimi K3.1 Pro) et QSA (Qwen 3.8/4) aux contraintes matérielles de coalescence HBM et d’intensité arithmétique en décodage long contexte.",
+    source: nsaId,
+  },
+  "article-vattention": {
+    why: "vAttention éclaire un choix fondamental d’architecture système : faut-il virtualiser le cache KV dans chaque noyau d’attention (PagedAttention / FlashInfer BSR) ou dans la MMU du GPU via CUDA VMM ?",
+    use: "Pour évaluer le surcoût d’indirection des noyaux paginés sur très longs prefills (192k) face aux contraintes de granularité de page physique (2 Mio vs 64 Kio) et de portabilité CUDA/ROCm.",
+    source: vaId,
   },
 }
 
@@ -174,16 +214,15 @@ export const studies: Record<string, PaperStudy> = {
       conclusion: "C’est la combinaison de l’asynchronie TMA et du recouvrement softmax qui permet de franchir 660–740 TFLOPs/s sur H100.",
     },
     experiment: {
-      title: "Ablation du pipelining (Tableau 2) et erreur FP8 (Tableau 3)",
-      protocol: "Mesures sur NVIDIA H100 SXM5. Tableau 2 : ablation du temps et des TFLOPs/s. Tableau 3 : RMSE face à une référence haute précision sur N(0,1) + N(0,100)·Bernoulli(0,001).",
-      columns: ["Configuration (H100)", "Temps / RMSE", "Débit / Gain"],
+      title: "Ablation du pipelining FP16 sur H100 (Tableau 2, p. 11)",
+      protocol: "Mesures sur NVIDIA H100 SXM5 (FP16). Tableau 2 : ablation indépendante (un facteur retiré à la fois). Au tableau 3 (§4.3, p. 12), la quantification par blocs + rotation Hadamard en FP8 réduit le RMSE de 2,4e−2 à 9,1e−3 (2,6×).",
+      columns: ["Configuration H100 FP16 (Tab. 2)", "Temps (ms)", "Débit (TFLOPs/s)"],
       rows: [
-        ["FA3 complet (Tab. 2)", "3,538 ms", "661 TFLOPs/s"],
-        ["Sans pipeline GEMM–Softmax", "4,021 ms", "582 TFLOPs/s"],
-        ["Sans spécialisation warps", "4,105 ms", "570 TFLOPs/s"],
-        ["FP8 baseline vs FA3 FP8 (Tab. 3)", "2,4e−2 → 9,1e−3", "2,6× moins d’erreur"],
+        ["FA3 complet", "3,538", "661"],
+        ["Sans pipeline GEMM–Softmax", "4,021", "582"],
+        ["Sans spécialisation warps", "4,105", "570"],
       ],
-      interpretation: "Chaque étage d’asynchronie contribue de façon mesurable ; en FP8, retirer le traitement incohérent ramène le RMSE à 2,4e−2 (identique à la baseline).",
+      interpretation: "Chaque étage d’asynchronie contribue de façon mesurable (jusqu’à 740 TFLOPs/s FP16 sur le pic de la section 4, p. 9) ; en FP8 (tableau 3), retirer le traitement incohérent ramène le RMSE de 9,1e−3 à 2,4e−2.",
       boundary: "Ces résultats portent sur Hopper H100 (SM90) et ne constituent pas une mesure sur Blackwell B300 ou AMD MI355X.",
       source: fa3(11, "Tableau 2 p. 11 et tableau 3 p. 12"),
     },
@@ -416,10 +455,10 @@ export const studies: Record<string, PaperStudy> = {
   },
 
   "article-flashinfer": {
-    vocabulary: [
-      { term: "Format BSR (Block-Sparse Row)", meaning: "Représentation matricielle creuse par blocs unifiant cache paginé, lots irréguliers et arbres de préfixes.", lesson: "cache-pagine" },
+      vocabulary: [
+      { term: "Format BSR (Block-Sparse Row)", meaning: "Représentation matricielle creuse par blocs unifiant cache paginé, lots irréguliers et arbres de préfixes.", lesson: "flashinfer" },
       { term: "Modèle Inspector-Executor (plan / run)", meaning: "Séparation entre la planification dynamique sur CPU (`plan()`) et l’exécution GPU (`run()`) capturable dans un graphe CUDA.", lesson: "cuda-graph" },
-      { term: "Attention en cascade", meaning: "Séparation du préfixe partagé (calculé une fois pour tout le lot en tuile dense) et des suffixes propres à chaque requête." },
+      { term: "Attention en cascade", meaning: "Séparation du préfixe partagé (calculé une fois pour tout le lot en tuile dense) et des suffixes propres à chaque requête.", lesson: "cache-prefixe" },
     ],
     mechanism: [
       { title: "Unifier tous les schémas de cache KV sous BSR", paragraphs: [
@@ -454,19 +493,132 @@ export const studies: Record<string, PaperStudy> = {
     },
     experiment: {
       title: "Latence inter-tokens (ITL) et TTFT médians : SGLang Triton vs FlashInfer v0.2 (Figure 7, p. 8)",
-      protocol: "SGLang v0.3.4, CUDA 12.4, PyTorch 2.4.0, FP16 sur H100 SXM 80 Go, jeux ShareGPT et Variable (512–2 048 tokens), P99 TTFT < 200 ms.",
-      columns: ["Modèle · Charge (H100)", "SGLang Triton (ITL / TTFT)", "SGLang FlashInfer 0.2 (ITL / TTFT)"],
+      protocol: "SGLang v0.3.4, CUDA 12.4, PyTorch 2.4.0, FP16 sur H100 SXM 80 Go, jeux ShareGPT et Variable (512–2 048 tokens), P99 TTFT < 200 ms. Le graphique ci-dessous compare directement les colonnes ITL médian (plus bas est meilleur).",
+      columns: ["Modèle · Charge (H100)", "ITL Triton (ms)", "ITL FlashInfer (ms)", "TTFT Triton → FI (ms)"],
       rows: [
-        ["Llama 3.1 8B · ShareGPT", "29,6 ms / 49,2 ms", "21,7 ms / 38,8 ms"],
-        ["Llama 3.1 8B · Variable", "13,5 ms / 61,8 ms", "9,1 ms / 53,2 ms"],
-        ["Llama 3.1 70B (4×) · ShareGPT", "48,3 ms / 141,2 ms", "24,0 ms / 115,6 ms"],
-        ["Llama 3.1 70B (4×) · Variable", "30,7 ms / 165,2 ms", "21,8 ms / 157,8 ms"],
+        ["Llama 3.1 8B · ShareGPT", "29,6", "21,7", "49,2 → 38,8"],
+        ["Llama 3.1 8B · Variable", "13,5", "9,1", "61,8 → 53,2"],
+        ["Llama 3.1 70B (4×) · ShareGPT", "48,3", "24,0", "141,2 → 115,6"],
+        ["Llama 3.1 70B (4×) · Variable", "30,7", "21,8", "165,2 → 157,8"],
       ],
-      interpretation: "FlashInfer améliore simultanément l’ITL et le TTFT dans les quatre configurations évaluées.",
+      interpretation: "FlashInfer réduit simultanément l’ITL médian (−26,7 % à −50,3 % sur ces quatre points) et le TTFT dans les quatre configurations évaluées.",
       boundary: "Comparaison réalisée contre le backend Triton de SGLang v0.3.4 sur H100 FP16 ; les résultats B300 (vLLM v0.35.0 / FlashInfer v0.7.7) nécessitent une mesure dédiée.",
       source: fi(8, "§4.1 et figure 7 p. 8"),
     },
     check: { question: "Pourquoi `attn.plan()` est-il exécuté hors du graphe CUDA alors que `attn.run()` est capturé dedans ?", answer: "Parce que `plan()` inspecte sur CPU les longueurs de séquences dynamiques de l’itération courante pour recalculer la répartition des tuiles et écrire les indices dans un tampon fixe ; une fois ce tampon mis à jour, le graphe GPU `run()` peut être rejoué sans recompilation." },
+  },
+
+  "article-nsa": {
+    vocabulary: [
+      { term: "Branche comprimée (cmp)", meaning: "Compression de blocs de l = 32 tokens (pas d = 16) en représentations grossières capturant le contexte global.", lesson: "attention-eparse-materielle" },
+      { term: "Branche sélectionnée (slc)", meaning: "Sélection top-k de n = 16 blocs contigus de l’ = 64 tokens conservés en pleine résolution à partir des scores d’importance.", lesson: "dsa" },
+      { term: "Chargement par groupe GQA", meaning: "Organisation du noyau Triton chargeant toutes les têtes Q d’un groupe GQA ensemble en SRAM afin qu’elles partagent les mêmes blocs KV contigus.", lesson: "gqa" },
+    ],
+    mechanism: [
+      { title: "Trois branches complémentaires entraînées nativement", paragraphs: [
+        "Contrairement aux méthodes d’élagage appliquées uniquement après entraînement, Native Sparse Attention (figure 2, p. 3) entraîne le modèle directement avec une attention éparse structurée en trois voies parallèles : compression grossière par blocs (`l = 32`, pas `d = 16`), sélection fine par blocs contigus (`n = 16` blocs de `l’ = 64` tokens), et fenêtre glissante locale (`w = 512`).",
+        "La sortie finale combine les trois attentions par des portes apprises `g_t^c` par position et par tête, évitant que la branche locale n’étouffe l’apprentissage des blocs distants.",
+      ], source: nsa(3, "§3.1–3.2 et figure 2 p. 3") },
+      { title: "Co-conception du noyau Triton pour les groupes GQA", paragraphs: [
+        "Sur GPU, sauter des tokens isolés détruit la coalescence mémoire et l’efficacité des tuiles Tensor Core. Dans la conception du noyau Triton NSA (figure 3, p. 9), toutes les têtes de requête d’un même groupe GQA partagent les mêmes indices de blocs KV sélectionnés.",
+        "Le noyau charge donc tout le groupe de requêtes Q en mémoire sur puce puis parcourt les blocs contigus de 64 tokens de K et V : chaque lecture HBM est coalescée et réutilisée par tout le groupe, rendant la réduction du volume mémoire (tableau 4, p. 14) directement exploitable.",
+      ], source: nsa(9, "§3.3 conception du noyau aligné matériel, figure 3 p. 9 et tableau 4 p. 14") },
+    ],
+    diagram: {
+      file: "figures/articles/article-nsa.svg",
+      title: "Native Sparse Attention : trois branches à portes, noyau GQA et réduction 11,6×",
+      alt: "Quatre panneaux présentant les trois branches parallèles de NSA, le chargement groupé GQA en SRAM du noyau Triton, le tableau 4 de réduction mémoire de 8k à 64k (11,6×) et le lien avec DSA et QSA.",
+      caption: "Co-conception algorithme/noyau de Native Sparse Attention pour aligner la sparsité sur les Tensor Cores et la HBM.",
+      clickablePanels: true,
+      regions: [
+        { label: "Trois branches à portes", box: [2.08, 16.09, 30, 53.04], explanation: "Compression grossière (l=32, d=16), top-16 blocs contigus de 64 tokens et fenêtre locale de 512 tokens pondérés par des portes apprises (Fig. 2, p. 3)." },
+        { label: "Noyau Triton groupé GQA", box: [33.96, 16.09, 32.08, 53.04], explanation: "Toutes les têtes Q d’un groupe GQA partagent les mêmes blocs sélectionnés et sont chargées ensemble en SRAM pour des lectures HBM coalescées de 64 tokens (Fig. 3, p. 9)." },
+        { label: "Volume mémoire Tableau 4", box: [67.92, 16.09, 30, 53.04], explanation: "De 8k à 64k contexte, les lectures KV passent de 8 192 à 2 048 (4,0×) puis de 65 536 à 5 632 tokens équivalents (11,6×, Tableau 4 p. 14)." },
+        { label: "Lien avec l’atlas (DSA / QSA)", box: [2.08, 73.04, 95.83, 22.61], explanation: "Les mêmes contraintes de blocs contigus et d’indexation apparaissent dans DSA (DeepSeek V4.1, Kimi K3.1 Pro, GLM 5.3) et QSA (Qwen 3.8/4)." },
+      ],
+      source: nsa(9, "Figure 2 p. 3, figure 3 p. 9 et tableau 4 p. 14"),
+    },
+    worked: {
+      title: "Décomposer les 5 632 tokens équivalents lus par NSA à 64k contexte",
+      assumptions: "Hyperparamètres du tableau 4 (p. 14) : longueur `T = 65 536`, pas de compression `d = 16`, `n = 16` blocs sélectionnés de longueur `l’ = 64`, fenêtre locale `w = 512`.",
+      steps: [
+        { label: "Branche comprimée", detail: "65 536 / 16 = 4 096 vecteurs K/V comprimés lus pour couvrir tout le contexte global." },
+        { label: "Branche sélectionnée + fenêtre", detail: "16 × 64 = 1 024 tokens contigus sélectionnés + 512 tokens de fenêtre glissante = 1 536 tokens haute résolution (constants quel que soit T)." },
+        { label: "Ratio de réduction", detail: "4 096 + 1 536 = 5 632 tokens équivalents lus, contre 65 536 en attention complète : 65 536 / 5 632 = 11,64× (11,6× au tableau 4)." },
+      ],
+      conclusion: "Parce que les branches sélectionnée et locale restent constantes (1 536 tokens), le gain de bande passante croît avec la longueur du contexte jusqu’à la limite asymptotique d = 16×.",
+    },
+    experiment: {
+      title: "Volume d’accès mémoire au décodage : attention complète vs NSA (Tableau 4, p. 14)",
+      protocol: "Analyse du nombre équivalent de tokens KV lus par opération d’attention en décodage (d = 16, n = 16, l’ = 64, w = 512) et accélération théorique attendue en régime limité bande passante HBM.",
+      columns: ["Contexte", "Attention dense (tok)", "NSA (tok)", "Gain attendu (×)"],
+      rows: [
+        ["8k (8 192)", "8192", "2048", "4,0"],
+        ["16k (16 384)", "16384", "2560", "6,4"],
+        ["32k (32 768)", "32768", "3584", "9,1"],
+        ["64k (65 536)", "65536", "5632", "11,6"],
+      ],
+      interpretation: "Le facteur de réduction passe de 4,0× à 8k à 11,6× à 64k contexte, tout en préservant la qualité sur les benchmarks généraux et long contexte de l’article (tableaux 1–2, pp. 10–11).",
+      boundary: "Le tableau 4 exprime une réduction analytique du volume mémoire en décodage ; l’accélération réelle en service dépend aussi des projections linéaires, du surcoût d’indexation et de la taille du lot.",
+      source: nsa(14, "Tableau 4 p. 14, tableaux 1–2 pp. 10–11"),
+    },
+    check: { question: "Pourquoi NSA force-t-il toutes les têtes Q d’un groupe GQA à sélectionner les mêmes blocs KV plutôt que des blocs différents par tête ?", answer: "Si chaque tête Q choisissait des blocs KV différents, il faudrait lire autant d’ensembles distincts de blocs depuis la HBM ; partager la sélection permet de charger le groupe Q en SRAM et de lire chaque bloc KV contigu une seule fois pour toutes les têtes du groupe." },
+  },
+
+  "article-vattention": {
+    vocabulary: [
+      { term: "CUDA VMM (Virtual Memory Management)", meaning: "API bas niveau (`cuMemAddressReserve`, `cuMemCreate`, `cuMemMap`) séparant l’espace d’adresses virtuelles GPU de l’allocation de trames physiques HBM.", lesson: "vattention-memoire-virtuelle" },
+      { term: "Indirection de table de blocs", meaning: "Traduction logicielle réalisée dans chaque noyau PagedAttention pour convertir une position logique en adresse de bloc physique.", lesson: "cache-pagine" },
+      { term: "Fragmentation interne de page", meaning: "Espace physique alloué dans la dernière page d’une séquence mais encore vide — critique avec les pages CUDA standard de 2 Mio." },
+    ],
+    mechanism: [
+      { title: "Éliminer la réécriture des noyaux d’attention", paragraphs: [
+        "PagedAttention supprime la fragmentation externe en découpant le cache KV en petits blocs non contigus, mais impose à chaque nouveau noyau d’attention (FlashAttention, FlashInfer, variantes MLA ou masques) une logique de table de pages et de parcours non contigu (§3, p. 4).",
+        "vAttention renverse le problème : il réserve un grand tampon virtuellement contigu pour chaque séquence (`cuMemAddressReserve`) et mappe des trames physiques HBM uniquement au fil de la croissance réelle (`cuMemCreate` + `cuMemMap`, §5.2 p. 6). Les noyaux denses standards s’exécutent alors sans modification.",
+      ], source: va(6, "§3 p. 4 et §5.2 p. 6 API CUDA VMM") },
+      { title: "Pages fines et mappage asynchrone hors chemin critique", paragraphs: [
+        "L’API CUDA VMM standard impose un minimum de 2 Mio par page physique, ce qui équivaut à 1 024 tokens par bloc pour Llama-3-8B TP1 et jusqu’à 4 096 tokens pour Yi-6B TP2 (tableau 8, p. 13). vAttention introduit des extensions de pages physiques de 64 Kio à 256 Kio afin de ramener la granularité à 32–256 tokens par bloc.",
+        "Pour éviter que les appels `cuMemMap` ne ralentissent le décodage, un fil d’arrière-plan pré-alloue et mappe les pages avant qu’une séquence n’atteigne la frontière de sa page courante.",
+      ], source: va(13, "§5.3–5.4, tableau 8 p. 13 et tableau 10 p. 14") },
+    ],
+    diagram: {
+      file: "figures/articles/article-vattention.svg",
+      title: "vAttention : cache KV virtuellement contigu par CUDA VMM sans PagedAttention",
+      alt: "Quatre panneaux comparant PagedAttention (table de blocs dans le noyau) et vAttention (adresses virtuelles contiguës mappées par CUDA VMM), le cycle cuMemAddressReserve/Create/Map, la granularité du tableau 8 (64 Kio vs 2 Mio) et les compromis face à FlashInfer.",
+      caption: "Déplacer l’indirection du cache KV depuis le noyau d’attention vers la mémoire virtuelle CUDA VMM.",
+      clickablePanels: true,
+      regions: [
+        { label: "Paged vs Virtuel contigu", box: [2.08, 16.09, 30, 53.04], explanation: "PagedAttention traduit chaque bloc dans le noyau ; vAttention expose un tenseur virtuellement contigu à des noyaux denses non modifiés (§3 p. 4)." },
+        { label: "Cycle CUDA VMM à la demande", box: [33.96, 16.09, 32.08, 53.04], explanation: "cuMemAddressReserve réserve l’espace virtuel sans HBM ; cuMemCreate et cuMemMap allouent des pages physiques en arrière-plan (§5.2, p. 6)." },
+        { label: "Granularité Tableau 8", box: [67.92, 16.09, 30, 53.04], explanation: "À 2 Mio standard, Llama-3-8B TP1 alloue par blocs de 1 024 tokens ; des pages fines de 64 Kio ramènent le bloc à 32 tokens (Tableau 8, p. 13)." },
+        { label: "Gains 192k & compromis", box: [2.08, 73.04, 95.83, 22.61], explanation: "FA2_vAttention gagne 1,24–1,26× en prefill 192k (Tab. 6 p. 10), mais reste lié à CUDA VMM face à FlashInfer BSR et AITER sur ROCm." },
+      ],
+      source: va(13, "§3 p. 4, §5.2 p. 6, tableau 6 p. 10 et tableau 8 p. 13"),
+    },
+    worked: {
+      title: "Calculer la taille de bloc logique pour une page physique de 64 Kio vs 2 Mio",
+      assumptions: "Llama-3-8B (8 têtes KV, `d_h = 128`, FP16 = 2 o) en TP1 : chaque tenseur K (ou V) d’une couche consomme `8 × 128 × 2 = 2 048 o = 2 Kio` par token (tableau 8, p. 13).",
+      steps: [
+        { label: "Avec page CUDA VMM standard (2 Mio)", detail: "2 048 Kio / 2 Kio = 1 024 tokens par bloc physique (et 2 048 tokens en TP2 où chaque GPU ne garde que 4 têtes KV)." },
+        { label: "Avec page fine vAttention (64 Kio)", detail: "64 Kio / 2 Kio = 32 tokens par bloc physique (et 64 tokens en TP2), réduisant par 32 la fragmentation interne en fin de séquence." },
+      ],
+      conclusion: "La mémoire virtuelle supprime le coût noyau de la pagination, mais exige des pages physiques fines (64–256 Kio) pour éviter que le dernier bloc partiel ne gaspille des mégaoctets par requête.",
+    },
+    experiment: {
+      title: "Tokens par bloc physique selon la taille de page CUDA VMM (Tableau 8, p. 13)",
+      protocol: "Nombre de tokens contenus dans un groupe de pages physiques pour Yi-6B (1 Kio/tok/tenseur en TP1) et Llama-3-8B (2 Kio/tok/tenseur en TP1). Au tableau 6 (p. 10), FA2_vAttention accélère le prefill 192k de 1,24× (Yi-6B / Yi-34B) à 1,26× (Llama-3-8B) face à FA2_Paged.",
+      columns: ["Modèle · Parallélisme (Tab. 8)", "Page 64 Kio (tok)", "Page 256 Kio (tok)", "Page 2 Mio (tok)"],
+      rows: [
+        ["Yi-6B · TP1", "64", "256", "2048"],
+        ["Yi-6B · TP2", "128", "512", "4096"],
+        ["Llama-3-8B · TP1", "32", "128", "1024"],
+        ["Llama-3-8B · TP2", "64", "256", "2048"],
+      ],
+      interpretation: "Sans pages fines, une page de 2 Mio représente 1 024 à 4 096 tokens par bloc, ce qui multiplie la fragmentation sur des requêtes courtes. Les pages de 64–256 Kio rétablissent une granularité comparable à vLLM.",
+      boundary: "Les résultats de vAttention portent sur des GPU NVIDIA avec CUDA VMM (et un module pilote pour les pages < 2 Mio) ; ils ne se transposent pas directement à AMD ROCm ni aux arbres de partage multi-requêtes fins.",
+      source: va(13, "Tableau 8 p. 13 et tableau 6 p. 10"),
+    },
+    check: { question: "Pourquoi vAttention permet-il d’accélérer le prefill 192k sans modifier le code mathématique de FlashAttention-2 ?", answer: "Parce que le noyau dense non paginé lit des tenseurs virtuellement contigus sans calcul d’indirection dans une table de blocs ni branchements de pagination à chaque tuile KV." },
   },
 }
 
@@ -581,6 +733,40 @@ naif_max = max(longueurs)
 equilibre = sum(longueurs) / 4
 print(f"Max naif={naif_max} | Cible equilibree={equilibre:.0f} | Gain ideal={naif_max/equilibre:.2f}x")`, "Max naif=12000 | Cible equilibree=4000 | Gain ideal=3.00x", "Plus la distribution des longueurs est asymétrique (Skewed dans la figure 8 de FlashInfer), plus l’équilibrage gagne."),
   },
+  "article-nsa": {
+    title: "Comparer le nombre de transactions HBM : tokens épars vs blocs contigus de 64",
+    simple: "Lire 1 024 tokens isolés force 1 024 lectures éparses ; lire 16 blocs contigus de 64 tokens regroupe exactement le même budget en 16 rafales coalescées.",
+    real: { title: "Alignement matériel du noyau Triton NSA (Fig. 3 p. 9 et Tab. 4 p. 14)", detail: "NSA impose des blocs de 64 tokens partagés par groupe GQA pour saturer la bande passante HBM et les tuiles Tensor Core.", source: nsa(9, "Figure 3 p. 9") },
+    setup: "Un groupe GQA de 8 têtes Q sélectionne un budget de 1 024 tokens KV en FP8 (d = 128, 256 o/token pour K+V). On compare une sélection indépendante par tête Q (tokens isolés) au schéma NSA (16 blocs contigus de 64 tokens partagés par les 8 têtes Q).",
+    states: [
+      { label: "Sélection indépendante par tête", visual: bars("Lectures HBM par groupe de 8 têtes Q (1 024 tok/tête)", "Kio", 2200, ["8 ensembles distincts lus (8 × 256 Kio)", 2048, "red"], ["Nombre de sauts aléatoires", 1024, "amber"]), operation: "Si chacune des 8 têtes Q sélectionne ses propres 1 024 tokens, la HBM doit transférer jusqu’à 8 × 256 = 2 048 Kio par accès épars non coalescés.", result: "8× plus de trafic mémoire et perte de la réutilisation GQA en SRAM." },
+      { label: "NSA : 16 blocs × 64 partagés GQA", visual: bars("Lectures HBM avec sélection partagée par groupe GQA", "Kio", 2200, ["1 ensemble de 16 blocs contigus (256 Kio)", 256, "green"], ["Sauts de blocs (16 rafales coalescées)", 16, "green"]), operation: "Les 8 têtes Q sont chargées ensemble en SRAM et lisent les mêmes 16 blocs contigus de 64 tokens (256 Kio lus une seule fois).", result: "Trafic HBM divisé par 8 face à la sélection par tête, et accès 100 % coalescés par rafales de 16 Kio !" },
+    ],
+    insight: "En attention éparse sur GPU, la structure des accès (blocs contigus + partage par groupe GQA) compte autant que le pourcentage de tokens ignorés.",
+    challenge: { question: "Que se passe-t-il si la taille de bloc sélectionnée l’ est trop petite (ex. 4 tokens) ou trop grande (ex. 512 tokens) ?", answer: "Trop petite (4), elle dégrade la coalescence et l’efficacité des tuiles MMA ; trop grande (512), elle force à lire des centaines de tokens peu pertinents autour d’un détail important." },
+    source: nsa(9, "Figure 3 p. 9"),
+    code: python("Calculer le volume lu et le gain NSA selon T", `for T in (8192, 16384, 32768, 65536):
+    nsa_toks = T // 16 + 16 * 64 + 512
+    print(f"T={T:5d} -> NSA={nsa_toks:4d} tok ({T/nsa_toks:4.1f}x)")`, "T= 8192 -> NSA=2048 tok ( 4.0x)\nT=16384 -> NSA=2560 tok ( 6.4x)\nT=32768 -> NSA=3584 tok ( 9.1x)\nT=65536 -> NSA=5632 tok (11.6x)", "Vérification exacte des quatre colonnes du tableau 4 (p. 14) de Native Sparse Attention."),
+  },
+  "article-vattention": {
+    title: "Estimer la mémoire gaspillée sur 100 requêtes actives (2 Mio vs 64 Kio)",
+    simple: "En moyenne, chaque requête active gaspille une demi-page dans son dernier bloc physique. Multiplier cette demi-page par 100 requêtes et 64 tenseurs (K et V sur 32 couches) révèle l’enjeu de la taille de page.",
+    real: { title: "Compromis de granularité CUDA VMM (vAttention, Tableau 8 p. 13)", detail: "Les pages standard de 2 Mio simplifient CUDA VMM mais immobilisent en moyenne 1 Mio par tenseur K/V et par requête. Les pages de 64 Kio divisent ce gaspillage par 32.", source: va(13, "Tableau 8 p. 13") },
+    setup: "Lot de 64 requêtes actives sur Llama-3-8B (32 couches × 2 tenseurs K/V = 64 tenseurs virtuels par requête, TP1). En moyenne, chaque séquence laisse une demi-page libre dans sa dernière page allouée.",
+    states: [
+      { label: "Pages standard 2 Mio", visual: bars("Fragmentation interne moyenne sur 64 requêtes (32 couches K+V)", "Gio", 4.5, ["HBM gaspillée (2 Mio / page)", 4.0, "red"], ["HBM gaspillée (64 Kio / page)", 0.125, "green"]), operation: "64 requêtes × 64 tenseurs × (2 Mio / 2) = 4 096 Mio = 4,00 Gio bloqués uniquement par le dernier bloc incomplet !", result: "4,00 Gio perdus sur 64 requêtes (et 16 Gio sur 256 requêtes)." },
+      { label: "Pages fines 64 Kio", visual: matrix("Comparaison directe sur 64 requêtes Llama-3-8B TP1", ["Page 2 Mio", "Page 64 Kio"], ["Tokens / bloc (Tab. 8)", "1 024", cell("32", "green")], ["Gaspi moyen / requête (64 tenseurs)", "64 Mio", cell("2 Mio", "green")], ["Gaspi total (64 requêtes)", cell("4,00 Gio", "red"), cell("0,125 Gio (32× moins)", "green")]), operation: "64 requêtes × 64 tenseurs × (64 Kio / 2) = 128 Mio = 0,125 Gio.", result: "La fragmentation interne redevient négligeable tout en gardant des tenseurs virtuellement contigus." },
+    ],
+    insight: "Comprendre ce facteur 32 explique pourquoi vAttention n’a pas pu se contenter de l’API CUDA VMM 2 Mio telle quelle et a dû concevoir le support de pages fines de 64–256 Kio.",
+    challenge: { question: "Pour un prefill unique de 192k tokens (1 seule requête active), la page de 2 Mio pose-t-elle un gros problème de fragmentation ?", answer: "Non : sur 192 000 tokens, perdre en moyenne 512 tokens (une demi-page de 1 024 tokens) représente moins de 0,3 % — c’est sur les grands lots de requêtes courtes que la page de 2 Mio coûte cher." },
+    source: va(13, "Tableau 8 p. 13"),
+    code: python("Calculer le gaspillage moyen selon la taille de page", `reqs, couches = 64, 32
+tenseurs = 2 * couches  # K et V
+for nom, page_kio in [("2 Mio (CUDA VMM std)", 2048), ("256 Kio", 256), ("64 Kio", 64)]:
+    gaspi_gib = reqs * tenseurs * (page_kio / 2) / (1024**2)
+    print(f"{nom:21s}: {gaspi_gib:5.3f} Gio")`, "2 Mio (CUDA VMM std) : 4.000 Gio\n256 Kio              : 0.500 Gio\n64 Kio               : 0.125 Gio", "Estimation moyenne (demi-page par tenseur K/V et par séquence) expliquant la motivation des pages fines de vAttention."),
+  },
 }
 
 export const guides: Record<string, VisualGuide> = {
@@ -630,6 +816,22 @@ export const guides: Record<string, VisualGuide> = {
     steps: [
       { label: "Séparer plan() et run()", visual: lanes("Boucle de génération (Listing 1, p. 8)", ["CPU : plan(seqlens)", "Écrit tampon fixe", cell("GPU : g.replay() → run()", "green")]), explanation: "Les longueurs changent à chaque token sans jamais invalider le graphe CUDA." },
       { label: "Mesurer le gain ITL", visual: bars("ITL médian Llama 3.1 70B ShareGPT (4×H100 · Fig. 7)", "ms", 55, ["SGLang Triton", 48.3, "amber"], ["SGLang FlashInfer 0.2", 24.0, "green"]), explanation: "La latence inter-tokens est divisée par deux sur cette charge de référence." },
+    ],
+  },
+  "article-nsa": {
+    title: "De 65 536 à 5 632 tokens lus grâce aux trois branches NSA",
+    source: nsa(14, "Figure 2 p. 3 et tableau 4 p. 14"),
+    steps: [
+      { label: "Combiner 3 branches", visual: lanes("64k contexte (65 536 tokens)", ["Comprimé (T/16)", "4 096 tok"], ["Top-16 blocs × 64", cell("1 024 tok coalescés", "green")], ["Fenêtre locale", "512 tok"]), explanation: "Trois échelles complémentaires remplacent le parcours exhaustif des 65 536 positions." },
+      { label: "Réduire 11,6× en décodage", visual: bars("Tokens équivalents lus à 64k (Tableau 4, p. 14)", "tokens", 66000, ["Attention dense", 65536, "red"], ["NSA (11,6× moins)", 5632, "green"]), explanation: "Le gain théorique en bande passante passe de 4,0× à 8k jusqu’à 11,6× à 64k." },
+    ],
+  },
+  "article-vattention": {
+    title: "Supprimer l’indirection logicielle grâce à CUDA VMM",
+    source: va(6, "§5.2 p. 6 et tableau 8 p. 13"),
+    steps: [
+      { label: "Adresses virtuelles contiguës", visual: lanes("Vue noyau vs HBM physique", ["Noyau FA2 / FI", cell("Tenseur contigu [0..T]", "green")], ["MMU GPU (cuMemMap)", "Trames HBM non contiguës"]), explanation: "La MMU du GPU traduit les pages à la volée, permettant d’exécuter des noyaux denses non modifiés." },
+      { label: "Réduire la taille de page", visual: bars("Tokens par bloc physique · Llama-3-8B TP1 (Tab. 8)", "tokens", 1100, ["Page CUDA 2 Mio", 1024, "amber"], ["Page fine 256 Kio", 128, "accent"], ["Page fine 64 Kio", 32, "green"]), explanation: "Des pages physiques de 64 Kio évitent la fragmentation interne des pages standard de 2 Mio." },
     ],
   },
 }

@@ -46,6 +46,7 @@ import { SslLab } from "./ssl-lab"
 import { InferenceRouteLab } from "./inference-route-lab"
 import { MechanismLab } from "./mechanism-lab"
 import { KernelLab } from "./kernel-lab"
+import { FlashInferLab } from "./flashinfer-lab"
 import { lessonLabSection } from "./lab-sections"
 import { ReadingCheck, RelatedPaperFigures, Terms, WorkedExample } from "./paper-reader"
 import { ModelExecutionSection } from "./model-execution"
@@ -441,9 +442,11 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         ? SslLab
         : labSection.kind === "inference"
           ? InferenceRouteLab
-          : labSection.kind === "kernel"
-            ? KernelLab
-            : MechanismLab
+          : labSection.kind === "flashinfer"
+            ? FlashInferLab
+            : labSection.kind === "kernel"
+              ? KernelLab
+              : MechanismLab
     sections.unshift({ id: labSection.section, title: labSection.title, content: <Lab lessonId={lesson.id} /> })
   }
   if (lesson.id === "runtime") {

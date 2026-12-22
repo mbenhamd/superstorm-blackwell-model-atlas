@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="pile-t pile-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="pile-t">Carte en sept couches des noyaux GPU : NVIDIA Blackwell (CUDA) vs AMD CDNA4 (ROCm)</title>
+  <desc id="pile-d">Comparaison couche par couche du silicium au profilage entre NVIDIA B300 SM103 et AMD Instinct MI355X CDNA4 gfx950 dans une plateforme OpenShift et KServe.</desc>
+  <rect width="1000" height="560" fill="#fbfbfa" rx="12" stroke="#cbd5e1"/>
+  <text x="28" y="34" fill="#0f172a" font-size="18.5" font-weight="700">Carte en sept couches : NVIDIA Blackwell (SM103) vs AMD CDNA4 (MI355X · gfx950)</text>
+  <text x="28" y="56" fill="#475569" font-size="12">Relier exécution matérielle, mémoire sur puce, compilateurs, opérateurs LLM, collectives et KServe sur OpenShift</text>
+
+  <!-- Column headers -->
+  <rect x="24" y="72" width="194" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="121" y="91" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Couche système</text>
+  <rect x="230" y="72" width="366" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="413" y="91" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">NVIDIA Blackwell (B300 · SM103 · CUDA)</text>
+  <rect x="608" y="72" width="368" height="30" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="792" y="91" fill="#7f1d1d" font-size="12" font-weight="700" text-anchor="middle">AMD Instinct (MI355X · CDNA4 gfx950 · ROCm)</text>
+
+  <!-- L7 -->
+  <rect x="24" y="112" width="194" height="54" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="36" y="134" fill="#1d4ed8" font-size="12" font-weight="700">7 · Profilage &amp; parité</text>
+  <text x="36" y="152" fill="#475569" font-size="10.2">Chronologie · SOL% · ISA</text>
+  <rect x="230" y="112" width="366" height="54" rx="7" fill="#ffffff" stroke="#86efac"/>
+  <text x="244" y="134" fill="#0f172a" font-size="11.5" font-weight="600">Nsight Systems (nsys) · Nsight Compute (ncu)</text>
+  <text x="244" y="152" fill="#475569" font-size="10.2">cuobjdump / nvdisasm · compteurs local_op &amp; banques SMEM</text>
+  <rect x="608" y="112" width="368" height="54" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="622" y="134" fill="#0f172a" font-size="11.5" font-weight="600">rocprofv3 (Perfetto / ATT) · rocprof-compute</text>
+  <text x="622" y="152" fill="#475569" font-size="10.2">llvm-objdump --offloading · compteurs SCRATCH &amp; 64 banques LDS</text>
+
+  <!-- L6 -->
+  <rect x="24" y="174" width="194" height="54" rx="7" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="36" y="196" fill="#5b21b6" font-size="12" font-weight="700">6 · Service &amp; cluster</text>
+  <text x="36" y="214" fill="#475569" font-size="10.2">OpenShift · KServe · llm-d</text>
+  <rect x="230" y="174" width="746" height="54" rx="7" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text x="244" y="196" fill="#0f172a" font-size="11.5" font-weight="700">KServe obligatoire + OpenShift (SCC, /dev/shm ≥ 16 GiB, SR-IOV RDMA, caches JIT) + llm-d v1.1.0 EPP</text>
+  <text x="244" y="214" fill="#4c1d95" font-size="10.3">vLLM v0.35.0 (CUDA : FlashInfer/FA4 · ROCm : AITER/CK, connecteur KV exclut ROCM_ATTN) · SGLang v1.0.0</text>
+
+  <!-- L5 -->
+  <rect x="24" y="236" width="194" height="54" rx="7" fill="#fffbeb" stroke="#d97706"/>
+  <text x="36" y="258" fill="#b45309" font-size="12" font-weight="700">5 · Collectives &amp; KV</text>
+  <text x="36" y="276" fill="#475569" font-size="10.2">Multi-GPU · RDMA P/D</text>
+  <rect x="230" y="236" width="366" height="54" rx="7" fill="#ffffff" stroke="#86efac"/>
+  <text x="244" y="258" fill="#0f172a" font-size="11.5" font-weight="600">NVLink 5 / NVSwitch · NVLS SHARP · DeepEP / NVSHMEM</text>
+  <text x="244" y="276" fill="#475569" font-size="10.2">NIXL v1.6.0 · Mooncake · GPUDirect RDMA (InfiniBand / RoCE)</text>
+  <rect x="608" y="236" width="368" height="54" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="622" y="258" fill="#0f172a" font-size="11.5" font-weight="600">Maillage 7× xGMI · RCCL · AITER QuickReduce · MORI</text>
+  <text x="622" y="276" fill="#475569" font-size="10.2">MoriIO / NIXL / Mooncake · DMA-BUF RoCEv2 / InfiniBand</text>
+
+  <!-- L4 -->
+  <rect x="24" y="298" width="194" height="54" rx="7" fill="#ecfdf5" stroke="#059669"/>
+  <text x="36" y="320" fill="#065f46" font-size="12" font-weight="700">4 · Opérateurs LLM</text>
+  <text x="36" y="338" fill="#475569" font-size="10.2">Attention · GEMM · MoE</text>
+  <rect x="230" y="298" width="366" height="54" rx="7" fill="#ffffff" stroke="#86efac"/>
+  <text x="244" y="320" fill="#0f172a" font-size="11.5" font-weight="600">FlashInfer v0.7.7 (BSR/MLA/MoE) · FA4 · CUTLASS NVFP4</text>
+  <text x="244" y="338" fill="#475569" font-size="10.2">Grouped GEMM masqué · Mamba-2 SSD / GDN · Norm+Quant</text>
+  <rect x="608" y="298" width="368" height="54" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="622" y="320" fill="#0f172a" font-size="11.5" font-weight="600">AITER v0.1.32 (ASM .co / CK) · MXFP4 MFMA · Megakernel</text>
+  <text x="622" y="338" fill="#475569" font-size="10.2">ROCM_AITER_FA / MLA · Fused MoE · poids preshuffled</text>
+
+  <!-- L3 -->
+  <rect x="24" y="360" width="194" height="54" rx="7" fill="#fdf2f8" stroke="#db2777"/>
+  <text x="36" y="382" fill="#9d174d" font-size="12" font-weight="700">3 · Compilation &amp; DSL</text>
+  <text x="36" y="400" fill="#475569" font-size="10.2">IR · Graphes · Cibles</text>
+  <rect x="230" y="360" width="366" height="54" rx="7" fill="#ffffff" stroke="#86efac"/>
+  <text x="244" y="382" fill="#0f172a" font-size="11.5" font-weight="600">CUDA C++ → PTX (sm_103a/f) → SASS · CuTe-DSL</text>
+  <text x="244" y="400" fill="#475569" font-size="10.2">Triton · TorchInductor · CUDA Graphs (plan/run)</text>
+  <rect x="608" y="360" width="368" height="54" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="622" y="382" fill="#0f172a" font-size="11.5" font-weight="600">HIP C++ → LLVM → AMDGCN (gfx950) · ck_tile</text>
+  <text x="622" y="400" fill="#475569" font-size="10.2">Triton ROCm · TorchInductor · files AQL &amp; HIP Graphs</text>
+
+  <!-- L2 -->
+  <rect x="24" y="422" width="194" height="54" rx="7" fill="#eff6ff" stroke="#0284c7"/>
+  <text x="36" y="444" fill="#075985" font-size="12" font-weight="700">2 · Mémoire sur puce</text>
+  <text x="36" y="462" fill="#475569" font-size="10.2">SRAM · Async · HBM3e</text>
+  <rect x="230" y="422" width="366" height="54" rx="7" fill="#ffffff" stroke="#86efac"/>
+  <text x="244" y="444" fill="#0f172a" font-size="11.5" font-weight="600">RF + 256 Kio TMEM · 228 Kio SMEM (32 b.) · TMA</text>
+  <text x="244" y="462" fill="#475569" font-size="10.2">mbarrier · L2 unifié · 288 Go HBM3e à 8 To/s · swizzle XOR</text>
+  <rect x="608" y="422" width="368" height="54" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="622" y="444" fill="#0f172a" font-size="11.5" font-weight="600">SGPR/VGPR/AGPR · 160 Kio LDS (64 b.) · buffer_load_lds</text>
+  <text x="622" y="462" fill="#475569" font-size="10.2">s_waitcnt · L2 par XCD + MALL · 288 Go HBM3e à 8 To/s</text>
+
+  <!-- L1 -->
+  <rect x="24" y="484" width="194" height="56" rx="7" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="36" y="507" fill="#9a3412" font-size="12" font-weight="700">1 · Silicium &amp; SIMT</text>
+  <text x="36" y="525" fill="#475569" font-size="10.2">Unités · Largeur · 4 bits</text>
+  <rect x="230" y="484" width="366" height="56" rx="7" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="244" y="507" fill="#14532d" font-size="11.5" font-weight="700">SM · Warp-32 · tcgen05.mma · 32 EXP2/clk/SM</text>
+  <text x="244" y="525" fill="#166534" font-size="10.2">NVFP4 [1,16] E4M3 (13,5–15 PF dense) · sans tcgen05.i8</text>
+  <rect x="608" y="484" width="368" height="56" rx="7" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="622" y="507" fill="#7f1d1d" font-size="11.5" font-weight="700">8 XCD · 256 CU · Wavefront-64 · MFMA scalé</text>
+  <text x="622" y="525" fill="#991b1b" font-size="10.2">OCP MXFP4 [1,32] E8M0 (10,1 PF dense) · SPX/DPX/QPX/CPX</text>
+</svg>

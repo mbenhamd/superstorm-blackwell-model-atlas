@@ -9,6 +9,10 @@ const cdna4 = ref("KRN-AMD-CDNA4-ARCH", "AMD Instinct MI350 (CDNA4 / gfx950), MF
 const cutlass = ref("KRN-CUTLASS-REL", "NVIDIA CUTLASS 4.9.0, warp specialization, ping-pong et tcgen05/TMEM.")
 const fa3 = { id: "KRN-FA3-PAPER", at: "FlashAttention-3, arXiv:2407.08608v2, §3.1 spécialisation de warps et tableau 2 p. 11.", page: 11 }
 const flashinfer = { id: "KRN-FLASHINFER-PAPER", at: "FlashInfer, arXiv:2501.01005v2, algorithme 1 p. 7 et figure 7 p. 8.", page: 7 }
+const flashinferRel = ref("KRN-FLASHINFER-REL", "FlashInfer v0.7.7, cache KV FP8/NVFP4 invariant au lot, graphes CUDA, MLA et MoE quantifié Blackwell.")
+const cudaVllm = ref("KRN-VLLM-CUDA-DISPATCH", "vLLM v0.35.0, vllm/platforms/cuda.py, priorité FlashInfer sur Blackwell SM100/SM103.")
+const sglAttnReg = ref("KRN-SGLANG-ATTN-REG", "SGLang v1.0.0, attention_registry.py, enregistrement des backends FlashInfer, FA3/FA4, FlashMLA et AITER.")
+const nsaPaper = { id: "KRN-NSA-PAPER", at: "Native Sparse Attention, arXiv:2502.11089v2, figure 2 p. 3, figure 3 p. 9 et tableau 4 p. 14.", page: 14 }
 const mlaPaper = { id: "ACA-ARCH-MLA", at: "DeepSeek-V2, arXiv:2405.04434v5, §2.1 pp. 7–9 et tableau 1 p. 9.", page: 9 }
 const moeSel = ref("R20-V-MOE", "vLLM oracle/nvfp4.py, sélection de noyau MoE groupé et contraintes de format.")
 const mega = ref("KRN-AMD-MEGAKERNEL", "Blog technique AMD ROCm, megakernel persistant de décodage sur GPU Instinct.")
@@ -31,8 +35,42 @@ export const lessons: Lesson[] = [
     example: "Sur vLLM v0.35.0 pour un modèle MLA sur MI355X, si AITER MLA est actif, le sélecteur essaie `ROCM_AITER_MLA` avant `TRITON_MLA`. Si un connecteur KV (NIXL/Mooncake/MoriIO) est activé sur un modèle GQA, `rocm.py` exclut `ROCM_ATTN` et privilégie `ROCM_AITER_FA`.",
     caveat: "AITER publie des roues binaires ciblées (`GPU_ARCHS=gfx942;gfx950`) et recourt à la compilation JIT pour les formes absentes. Dans un conteneur OpenShift, toujours relever le digest exact de l’image ROCm et le journal de sélection de backend.",
     aliases: ["ROCm", "HIP", "Composable Kernel", "ck_tile", "AITER", "ATOM", "hipBLASLt", "preshuffle"],
-    related: ["architecture-sm-cu", "chaine-compilation-ptx-amdgcn", "backend-attention", "openshift-noyaux-gpu"],
+    related: ["architecture-sm-cu", "chaine-compilation-ptx-amdgcn", "backend-attention", "flashinfer", "openshift-noyaux-gpu"],
+    figures: [
+      {
+        file: "figures/noyaux-pile-cuda-rocm.svg",
+        alt: "Correspondance en sept couches entre la pile NVIDIA CUDA (FlashInfer, CUTLASS) et la pile AMD ROCm (AITER, Composable Kernel, HIP) sous OpenShift et KServe.",
+        caption: "Positionnement d’AITER, de Composable Kernel et d’ATOM dans l’empilement ROCm face à FlashInfer et CUTLASS côté NVIDIA.",
+        credit: "Schéma original de l’Académie, d’après les dépôts publics AMD AITER v0.1.32, Composable Kernel et vLLM v0.35.0.",
+      },
+    ],
     sources: [aiter, ck, cdna4, rocmVllm],
+  },
+  {
+    id: "flashinfer",
+    chapter: "materiel",
+    title: "FlashInfer : BSR composable, cascade de préfixes et plan/run",
+    question: "Comment un même moteur d’attention sert-il pages KV, préfixes partagés et lots irréguliers à l’intérieur d’un CUDA Graph ?",
+    definition: "FlashInfer est un moteur de noyaux CUDA dédié au service LLM (attention causale, décodage Split-KV, MLA absorbé, GEMM et MoE quantifiés). Il repose sur trois idées complémentaires : une représentation unifiée en matrice creuse par blocs (`BSR`) couvrant pages, lots irréguliers et arbres de préfixes ; l’attention en cascade qui calcule un préfixe partagé une seule fois pour tout le lot ; et le patron Inspector-Executor (`plan()` sur CPU, `run()` sur GPU) qui rend l’équilibrage dynamique compatible avec CUDA Graph.",
+    steps: [
+      { label: "Unifier le cache KV en BSR", detail: "Qu’il s’agisse d’un prefill irrégulier (ragged), d’une table de pages vLLM ou d’un arbre radix SGLang, FlashInfer décrit la structure d’accès comme une matrice creuse par blocs (`BSR` / `CSR`, figures 2–3 p. 4). Un même gabarit JIT couvre ainsi toutes les dispositions sans multiplier les noyaux.", lesson: "cache-pagine" },
+      { label: "Factoriser le préfixe en cascade", detail: "Quand B requêtes partagent un long préfixe système P, l’attention en cascade traite ce préfixe une seule fois en tuile dense (intensité arithmétique multipliée par B sur Tensor Cores), puis fusionne le résultat avec les suffixes uniques de chaque requête par log-sum-exp exact (`merge_state`).", lesson: "cache-prefixe" },
+      { label: "Séparer plan() CPU et run() GPU", detail: "À chaque pas de décodage, `plan()` inspecte les longueurs réelles sur CPU, découpe les séquences longues sur plusieurs SM et regroupe les courtes (algorithme 1, p. 7), puis écrit les métadonnées dans un tampon GPU de taille fixe. Le graphe CUDA `g.replay()` exécute ensuite `run()` sur toutes les couches sans recompilation (listing 1, p. 8).", lesson: "cuda-graph" },
+      { label: "Déployer sur Blackwell (vs ROCm)", detail: "Dans vLLM v0.35.0 (`vllm/platforms/cuda.py`) et SGLang v1.0.0 (`attention_registry.py`), FlashInfer (v0.7.7) est un backend prioritaire sur SM100/SM103 pour l’attention dense, MLA (`FLASHINFER_MLA`) et le cache KV FP8/NVFP4. Écosystème CUDA uniquement : sur AMD MI355X, AITER et Composable Kernel remplissent ce rôle.", lesson: "pile-rocm-hip-aiter-ck" },
+    ],
+    example: "Pour un lot de B = 16 requêtes partageant un prompt système de 8 192 tokens et ayant chacune 512 tokens uniques (60 couches, GQA-8 FP8), la lecture naïve relit 16 fois le préfixe en HBM (16,00 Go au total). L’attention en cascade ne lit le préfixe partagé qu’une fois (1,00 Go) + 16 suffixes (1,00 Go) = 2,00 Go, divisant par 8 le trafic KV lu.",
+    caveat: "Les gains ITL de 26,7 à 50,3 % tracés à la figure 7 (p. 8) mesurent FlashInfer v0.2 dans SGLang v0.3.4 sur H100 FP16 face au backend Triton ; les performances de FlashInfer v0.7.7 sur B300 sous KServe exigent une mesure propre et la persistance du cache JIT (`FLASHINFER_WORKSPACE_BASE`) pour ne pas ralentir le démarrage des pods.",
+    aliases: ["FlashInfer", "BSR", "Block-Sparse Row", "cascade attention", "plan/run", "Inspector-Executor", "merge_state", "FLASHINFER_MLA", "FLASHINFER_WORKSPACE_BASE"],
+    related: ["attention-decode-splitkv-mla", "backend-attention", "cuda-graph", "cache-pagine", "pile-rocm-hip-aiter-ck", "openshift-noyaux-gpu"],
+    figures: [
+      {
+        file: "figures/flashinfer-architecture.svg",
+        alt: "Architecture visuelle de FlashInfer : représentation creuse par blocs BSR, factorisation en cascade d’un préfixe partagé, séparation plan CPU et run CUDA Graph dans un tampon fixe, et équilibrage Split-KV sur quatre SM.",
+        caption: "Vue d’ensemble de FlashInfer : comment le format BSR, la cascade de préfixes et la séparation plan()/run() résolvent ensemble la fragmentation du cache KV, les retardataires de lots irréguliers et la compatibilité CUDA Graph.",
+        credit: "Schéma original de l’Académie, d’après Ye et al., FlashInfer (arXiv:2501.01005v2, figs. 2–3, alg. 1 et listing 1) et FlashInfer v0.7.7.",
+      },
+    ],
+    sources: [flashinfer, flashinferRel, cudaVllm, sglAttnReg],
   },
   {
     id: "gemm-specialisation-warps",
@@ -65,8 +103,33 @@ export const lessons: Lesson[] = [
     example: "Sur une séquence de 65 536 tokens (60 couches, FP8), le cache GQA-8 occupe 7,50 Gio (8,05 Go · 1,01 ms plancher à 8 To/s), tandis que le cache MLA (576 dim) occupe 2,11 Gio (2,26 Go · 0,28 ms plancher) — à condition de disposer d’un noyau MLA absorbé (`FLASHINFER_MLA`, `FlashMLA`, `ROCM_AITER_MLA`).",
     caveat: "L’absorption MLA est optimale en décodage (limité par la mémoire) mais contre-productive en prefill long (limité par le calcul), où les moteurs matérialisent K et V par morceaux pour exploiter FlashAttention standard.",
     aliases: ["Split-KV", "FlashDecoding", "absorption MLA", "FlashMLA", "FlashInfer", "log-sum-exp"],
-    related: ["mla", "cache-pagine", "backend-attention", "flashattention"],
+    related: ["mla", "flashinfer", "cache-pagine", "backend-attention", "flashattention", "attention-eparse-materielle"],
+    figures: [
+      {
+        file: "figures/kv-architecture-systeme.svg",
+        alt: "Paysage en quatre étages des architectures KV : compression algébrique (MHA, GQA, MLA, Mamba-2), virtualisation mémoire (PagedAttention, vAttention, RadixAttention, FlashInfer BSR) et transfert désagrégé (llm-d, NIXL, Mooncake).",
+        caption: "Relier compression algébrique (MHA → GQA → MLA → SSM), virtualisation locale du cache KV (PagedAttention, vAttention, RadixAttention, FlashInfer BSR) et transfert RDMA en grappe.",
+        credit: "Schéma original de l’Académie, d’après DeepSeek-V2, Mamba-2, FlashInfer, vAttention, Mooncake et llm-d.",
+      },
+    ],
     sources: [flashinfer, mlaPaper, rocmVllm],
+  },
+  {
+    id: "attention-eparse-materielle",
+    chapter: "materiel",
+    title: "Attention éparse alignée matériel (NSA, groupement GQA)",
+    question: "Pourquoi ignorer 90 % des tokens au hasard échoue-t-il souvent à accélérer un GPU, et comment NSA y parvient-il ?",
+    definition: "Une sparsité éparpillée par tokens isolés brise la coalescence mémoire de 128 octets et sous-utilise les tuiles des Tensor Cores. Native Sparse Attention (`NSA`, arXiv:2502.11089v2) aligne l’algorithme directement sur le matériel en combinant trois branches parallèles à portes (blocs comprimés grossiers, blocs contigus top-k de 64 tokens et fenêtre glissante locale) et en chargeant en SRAM toutes les têtes de requête d’un groupe GQA partageant les mêmes blocs sélectionnés.",
+    steps: [
+      { label: "Combiner trois échelles", detail: "Pour chaque requête, NSA pondère par des portes apprises trois vues : des blocs comprimés de taille l = 32 (pas d = 16) pour le contexte global, n = 16 blocs contigus de l’ = 64 tokens sélectionnés par importance, et une fenêtre locale w = 512 tokens (figure 2, p. 3).", lesson: "fenetre-glissante" },
+      { label: "Partager la sélection par groupe GQA", detail: "Au lieu de choisir des blocs différents pour chaque tête Q, toutes les têtes Q d’un groupe GQA partagent les mêmes indices de blocs KV sélectionnés. Le noyau Triton charge alors le groupe entier en SRAM et lit chaque bloc de 64 tokens une seule fois de façon coalescée (figure 3, p. 9).", lesson: "gqa" },
+      { label: "Réduire les lectures HBM au décodage", detail: "À longueur T, le volume équivalent lu vaut T/16 (blocs comprimés) + 1 024 (16 × 64 sélectionnés) + 512 (fenêtre locale). À 64k tokens (65 536), NSA ne lit que 5 632 tokens équivalents, soit 11,6× moins de trafic HBM (tableau 4, p. 14).", lesson: "dsa" },
+    ],
+    example: "Pour T = 65 536 tokens (l = 32, d = 16, n = 16, l’ = 64, w = 512) : branche comprimée = 65 536 / 16 = 4 096 ; branche sélectionnée = 16 × 64 = 1 024 ; fenêtre locale = 512. Total = 5 632 tokens équivalents lus contre 65 536 en attention dense (facteur 11,6×).",
+    caveat: "Le facteur 11,6× du tableau 4 (p. 14) est une réduction analytique du volume mémoire en décodage pour le jeu d’hyperparamètres de l’article (modèle 27B) ; les modèles de production de l’atlas (DSA dans DeepSeek V4.1 / Kimi K3.1 Pro, QSA dans Qwen 3.8/4) utilisent leurs propres indexeurs et budgets top-k.",
+    aliases: ["NSA", "Native Sparse Attention", "sparsité alignée matériel", "blocs 64 tokens", "GQA-group loading", "block-sparse"],
+    related: ["dsa", "qsa", "gqa", "attention-decode-splitkv-mla", "flashinfer"],
+    sources: [nsaPaper],
   },
   {
     id: "noyaux-moe-groupes",
@@ -127,6 +190,16 @@ export const purposes: Record<string, Purpose> = {
     use: "Pour vérifier qu’une MI355X n’exécute pas un repli lent après activation d’un connecteur KV, tracer le choix de backend dans `rocm.py` et contrôler que `VLLM_ROCM_USE_AITER` est actif.",
     source: "KRN-VLLM-ROCM-DISPATCH",
   },
+  flashinfer: {
+    why: "Un serveur LLM mélange dans le même lot des prompts courts, des historiques de 64k tokens, des préfixes système partagés et des pages KV non contiguës — tout en voulant rejouer le pas dans un CUDA Graph fixe. FlashInfer résout ces quatre contraintes ensemble via BSR, la cascade et la séparation `plan()` / `run()`.",
+    use: "Sur NVIDIA Blackwell sous vLLM v0.35.0 ou SGLang v1.0.0, confirmer la sélection de FlashInfer (`FLASHINFER` / `FLASHINFER_MLA`), dimensionner le workspace de `plan()` et monter un volume persistant `FLASHINFER_WORKSPACE_BASE` sous KServe.",
+    source: "KRN-FLASHINFER-PAPER",
+  },
+  "attention-eparse-materielle": {
+    why: "Écarter des tokens épars sur un GPU ne fait gagner du temps que si les lectures HBM restent contiguës par blocs et si les têtes GQA amortissent chaque lecture sur les Tensor Cores. NSA montre la géométrie matérielle qui rend l’attention éparse réellement plus rapide.",
+    use: "Pour évaluer le gain théorique d’un schéma bloc-sparse (NSA, DSA ou QSA) sur long contexte, calculer la somme des trois branches lues (`T/d + n·l’ + w`) et vérifier que la taille de bloc `l’` reste un multiple aligné de la tuile GPU.",
+    source: "KRN-NSA-PAPER",
+  },
   "gemm-specialisation-warps": {
     why: "Le même produit matriciel change radicalement de régime entre un prompt de 4 096 tokens et un décodage de 4 tokens. Comprendre la spécialisation de warps et Split-K/Stream-K explique pourquoi les bibliothèques sélectionnent des noyaux différents selon M.",
     use: "Si un GEMM de décodage sous-utilise le GPU sur `ncu` ou `rocprof-compute`, vérifier le nombre de tuiles de grille lancées face au nombre de SM ou de CU.",
@@ -179,6 +252,43 @@ export const cases: Record<string, CaseStudy> = {
 print("Sans KV conn, AITER=True :", priorites_rocm(False, True)[0])
 print("Avec KV conn, AITER=False:", priorites_rocm(True, False)[0])
 print("Avec KV conn, AITER=True :", priorites_rocm(True, True)[0])`, "Sans KV conn, AITER=True : ROCM_ATTN\nAvec KV conn, AITER=False: TRITON_ATTN\nAvec KV conn, AITER=True : ROCM_AITER_FA", "Cette règle reflète directement les lignes 531–548 (exclusion lignes 532–535) de `vllm/platforms/rocm.py` (v0.35.0 `4cc0dd4cb9`)."),
+  },
+  flashinfer: {
+    title: "Factoriser un préfixe partagé par attention en cascade (BSR)",
+    simple: "Lorsque seize utilisateurs partagent le même prompt système de 8k tokens, lire ce préfixe séparément pour chaque requête multiplie par seize le trafic HBM. FlashInfer le lit une seule fois en tuile dense.",
+    real: { title: "Représentation BSR et cascade de préfixes (FlashInfer, Figs. 2–3, p. 4)", detail: "En séparant la partie partagée (dense pour les B requêtes) de la partie propre à chaque requête (creuse par blocs), FlashInfer transforme une lecture mémoire répétée en un calcul dense sur Tensor Cores suivi d’une fusion log-sum-exp.", source: flashinfer },
+    setup: "Lot de B = 16 requêtes partageant un préfixe système P = 8 192 tokens, chacune avec un suffixe unique S = 512 tokens. Modèle 60 couches, GQA-8 FP8 (2 048 o/couche/token = 122 880 o/token sur 60 couches). On compare lecture naïve et cascade BSR.",
+    states: [
+      { label: "Lecture naïve (16× le préfixe)", visual: bars("Trafic HBM KV lu en un pas de décodage (B = 16)", "Go", 17.5, ["Préfixe relu 16 fois (16 × 1,01 Go)", 16.11, "red"], ["Suffixes uniques (16 × 63 Mo)", 1.01, "amber"], ["Total HBM lu", 17.11, "red"]), operation: "Chaque requête lit ses 8 192 + 512 = 8 704 tokens : 16 × 8 704 × 122 880 o = 17,11 Go (soit 2,14 ms plancher à 8 To/s).", result: "94,1 % de la bande passante HBM est gaspillée à relire 15 fois exactement les mêmes blocs du prompt système." },
+      { label: "Cascade BSR FlashInfer", visual: bars("Trafic HBM KV lu avec attention en cascade (B = 16)", "Go", 17.5, ["Préfixe lu 1 fois (tuile dense B=16)", 1.01, "green"], ["Suffixes uniques (16 × 63 Mo)", 1.01, "accent"], ["Total HBM lu", 2.01, "green"]), operation: "Étage 1 : les 16 requêtes forment une tuile Q de 16 lignes contre les 8 192 tokens partagés (1,01 Go lus une seule fois). Étage 2 : chaque requête lit ses 512 tokens uniques (1,01 Go). Fusion exacte `merge_state` en quelques Ko.", result: "Volume HBM ramené de 17,11 Go à 2,01 Go (facteur 8,50×), tout en multipliant par 16 l’intensité arithmétique du préfixe !" },
+    ],
+    insight: "L’attention en cascade ne fait pas qu’économiser de la capacité (comme PagedAttention/RadixAttention) : elle divise le nombre d’octets lus en HBM pendant chaque pas de décodage.",
+    challenge: { question: "Si les 16 requêtes n’ont aucun préfixe en commun (P = 0), quel gain apporte encore FlashInfer ?", answer: "L’attention en cascade ne s’applique plus, mais l’ordonnanceur `plan()` continue d’équilibrer les longueurs inégales entre SM (Split-KV) tout en gardant `run()` dans le graphe CUDA." },
+    source: flashinfer,
+    code: python("Calculer le facteur de réduction HBM de l’attention en cascade", `B, P, S = 16, 8192, 512
+octets_par_tok = 60 * 2 * 8 * 128 * 1  # 60 couches, GQA-8 FP8 = 122 880 o
+naif_go = B * (P + S) * octets_par_tok / 1e9
+cascade_go = (P + B * S) * octets_par_tok / 1e9
+print(f"Naif   : {naif_go:6.2f} Go ({naif_go/8:.2f} ms @ 8 TB/s)")
+print(f"Cascade: {cascade_go:6.2f} Go ({cascade_go/8:.2f} ms @ 8 TB/s)")
+print(f"Gain   : {naif_go/cascade_go:.2f}x")`, "Naif   :  17.11 Go (2.14 ms @ 8 TB/s)\nCascade:   2.01 Go (0.25 ms @ 8 TB/s)\nGain   : 8.50x", "Modèle analytique du volume KV lu en FP8 ; la fusion `merge_state` ajoute seulement la lecture de deux vecteurs O et deux scalaires LSE par requête et par tête."),
+  },
+  "attention-eparse-materielle": {
+    title: "Mesurer la baisse du trafic HBM en décodage avec NSA (8k → 64k)",
+    simple: "En attention dense, doubler le contexte double le temps de lecture KV. Avec NSA, seule la branche comprimée (1/16ᵉ) croît avec le contexte tandis que les blocs sélectionnés et la fenêtre restent constants.",
+    real: { title: "Tableau 4 de Native Sparse Attention (arXiv:2502.11089v2, p. 14)", detail: "Avec l = 32, d = 16, n = 16 blocs de l’ = 64 tokens et fenêtre w = 512, les lectures équivalentes passent de 65 536 à 5 632 tokens à 64k contexte (11,6×).", source: nsaPaper },
+    setup: "Modèle configuré selon les hyperparamètres du papier NSA (`d = 16`, `n = 16`, `l’ = 64`, `w = 512`). On compare le nombre de tokens KV équivalents lus par pas de décodage à 8k et à 64k contexte.",
+    states: [
+      { label: "Contexte 8k (4,0×)", visual: bars("Tokens KV équivalents lus par pas à T = 8 192", "tokens", 8500, ["Attention dense (8k)", 8192, "amber"], ["NSA : 512 cmp + 1 024 slc + 512 win", 2048, "green"]), operation: "8 192 / 16 = 512 tokens comprimés + 16 × 64 = 1 024 tokens sélectionnés + 512 tokens de fenêtre = 2 048 tokens équivalents.", result: "Réduction exacte de 8 192 / 2 048 = 4,0× sur le volume mémoire lu." },
+      { label: "Contexte 64k (11,6×)", visual: bars("Tokens KV équivalents lus par pas à T = 65 536", "tokens", 66000, ["Attention dense (64k)", 65536, "red"], ["NSA : 4 096 cmp + 1 024 slc + 512 win", 5632, "green"]), operation: "65 536 / 16 = 4 096 tokens comprimés + 1 024 sélectionnés + 512 fenêtre = 5 632 tokens équivalents. Les deux branches fines restent constantes !", result: "Réduction analytique de 65 536 / 5 632 = 11,64× (arrondi à 11,6× au tableau 4, p. 14)." },
+    ],
+    insight: "Parce que les 16 blocs sélectionnés sont contigus (64 tokens chacun) et partagés au sein de chaque groupe GQA, cette baisse théorique de 11,6× se traduit en accès coalescés sur GPU.",
+    challenge: { question: "Quelle est la limite asymptotique du facteur de réduction de NSA lorsque T tend vers l’infini avec un pas de compression d = 16 ?", answer: "T / (T/16 + 1 536) tend vers d = 16× : à très long contexte, c’est la branche comprimée grossière qui finit par dominer les lectures." },
+    source: nsaPaper,
+    code: python("Reproduire exactement le Tableau 4 de NSA (p. 14)", `d, n, l_prime, w = 16, 16, 64, 512
+for label, T in [("8k", 8192), ("16k", 16384), ("32k", 32768), ("64k", 65536)]:
+    nsa = T // d + n * l_prime + w
+    print(f"{label:3s} | Dense={T:5d} | NSA={nsa:4d} (cmp={T//d:4d}+slc={n*l_prime}+win={w}) | gain={T/nsa:4.1f}x")`, "8k  | Dense= 8192 | NSA=2048 (cmp= 512+slc=1024+win=512) | gain= 4.0x\n16k | Dense=16384 | NSA=2560 (cmp=1024+slc=1024+win=512) | gain= 6.4x\n32k | Dense=32768 | NSA=3584 (cmp=2048+slc=1024+win=512) | gain= 9.1x\n64k | Dense=65536 | NSA=5632 (cmp=4096+slc=1024+win=512) | gain=11.6x", "Chaque ligne retrouve exactement les quatre colonnes du tableau 4 (p. 14) de arXiv:2502.11089v2."),
   },
   "gemm-specialisation-warps": {
     title: "Remplir 256 CU lors d’un GEMM mince (M = 4)",
@@ -276,6 +386,24 @@ export const guides: Record<string, VisualGuide> = {
     steps: [
       { label: "Quatre couches ROCm", visual: lanes("Du modèle Python au silicium gfx950", ["Moteur", "vLLM / SGLang", "rocm.py"], ["Opérateurs", "AITER v0.1.32", "ASM .co / CK / hipBLASLt"], ["Runtime", "HIP + ROCr", cell("CDNA4 MFMA", "green")]), explanation: "AITER joue sur AMD le rôle combiné de FlashInfer et CUTLASS en choisissant l’implémentation la plus rapide pour `gfx942`/`gfx950`." },
       { label: "Effet du connecteur KV", visual: matrix("Sélection d’attention GQA sur MI355X", ["Backend retenu"], ["Sans KV Connector", "ROCM_ATTN"], ["Avec NIXL / MoriIO + AITER", cell("ROCM_AITER_FA", "green")], ["Avec NIXL sans AITER", cell("TRITON_ATTN", "amber")]), explanation: "Activer la désagrégation P/D désactive `ROCM_ATTN` ; la présence d’AITER devient alors déterminante." },
+    ],
+  },
+  flashinfer: {
+    title: "Suivre un lot irrégulier dans FlashInfer (BSR → cascade → plan/run)",
+    source: flashinfer,
+    steps: [
+      { label: "1 · Unifier en BSR", visual: matrix("Même représentation creuse par blocs pour trois caches", ["Structure logique", "Encodage BSR FlashInfer"], ["Prefill ragged", "Séquences contiguës de longueurs variables", "Blocs denses par segment"], ["PagedAttention (vLLM)", "Pages physiques disjointes", "Indices de colonnes = table de pages"], ["RadixAttention (SGLang)", "Arbre de préfixes partagés", cell("Préfixe dense + suffixes creux", "green")]), explanation: "Exprimer tous les formats KV comme une matrice BSR permet d’utiliser un seul générateur de noyaux JIT." },
+      { label: "2 · Factoriser le préfixe", visual: lanes("Attention en cascade · B = 16 requêtes", ["Étage 1 (préfixe 8k)", "Q[16, d] × KV_partagé[8k]", cell("1 seule lecture HBM", "green")], ["Étage 2 (suffixes 512)", "16 suffixes propres", "merge_state (LSE exact)"]), explanation: "Le préfixe partagé est traité comme une tuile GEMM dense puis combiné aux suffixes sans perte numérique." },
+      { label: "3 · Planifier hors graphe", visual: lanes("Patron Inspector-Executor (Listing 1, p. 8)", ["CPU (par itération)", "attn.plan(seqlens)", "Écrit tampon workspace fixe"], ["GPU (CUDA Graph)", cell("g.replay() → L × attn.run()", "green"), "0 recapture de graphe"]), explanation: "Les longueurs de séquences changent à chaque token tout en rejouant le même graphe CUDA pour les L couches." },
+      { label: "4 · Situer CUDA vs ROCm", visual: matrix("Choix de bibliothèque selon l’accélérateur", ["NVIDIA Blackwell (B300)", "AMD MI355X (gfx950)"], ["Attention & MLA", cell("FlashInfer v0.7.7 / FA4", "green"), "AITER (ASM .co / CK)"], ["Cache JIT KServe", "FLASHINFER_WORKSPACE_BASE", "AITER_JIT_DIR"]), explanation: "FlashInfer cible uniquement CUDA ; sur AMD CDNA4, la même fonction d’exécution est portée par AITER." },
+    ],
+  },
+  "attention-eparse-materielle": {
+    title: "Décomposer les trois branches et le groupement GQA de NSA",
+    source: nsaPaper,
+    steps: [
+      { label: "Trois branches à portes", visual: lanes("Sortie o_t* = Σ g_c · Attn(q_t, K_c, V_c)", ["Branche cmp", "Blocs l=32, pas d=16", "Contexte global"], ["Branche slc", cell("Top-16 blocs × 64 tok", "green"), "Détails saillants"], ["Branche win", "512 derniers tokens", "Syntaxe locale"]), explanation: "Les trois vues se complètent et sont pondérées par des portes apprises par tête et par position." },
+      { label: "Aligner sur le GPU", visual: matrix("Pourquoi le noyau Triton NSA sature les Tensor Cores", ["Sparsité par token isolé", "NSA (groupes GQA + blocs 64)"], ["Accès HBM", cell("Éparpillés (non coalescés)", "red"), cell("Blocs contigus de 64 tokens", "green")], ["Têtes Q chargées", "1 tête isolée (faible intensité)", cell("Tout le groupe GQA en SRAM", "green")]), explanation: "Partager les blocs sélectionnés au sein d’un groupe GQA amortit chaque lecture HBM sur toutes les têtes du groupe (Fig. 3, p. 9)." },
     ],
   },
   "gemm-specialisation-warps": {

@@ -1,47 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="mla-t mla-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="mla-t mla-d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
   <title id="mla-t">DeepSeek-V2 MLA : compression latente conjointe KV, RoPE découplé et absorption matricielle</title>
-  <desc id="mla-d">Quatre zones présentant la projection latente conjointe c_t^KV, le RoPE découplé k_t^R, l’absorption matricielle de W^UK et W^UV en décodage, et la comparaison du Tableau 1.</desc>
+  <desc id="mla-d">Quatre zones : entonnoir de compression bas-rang vers c_t^KV (512), concaténation du RoPE découplé (64), associativité de l’absorption matricielle de W^UK et W^UV en décodage, et barres de comparaison du Tableau 1.</desc>
+  <defs>
+    <marker id="mla-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="mla-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9z" fill="#15803d"/>
+    </marker>
+  </defs>
   <rect width="960" height="460" fill="#f8fafc" rx="12"/>
-  <text x="28" y="30" fill="#0f172a" font-size="17.5" font-weight="700">DeepSeek-V2 · Multi-Head Latent Attention (MLA) : compression KV et absorption</text>
+  <text x="28" y="34" fill="#0f172a" font-size="18" font-weight="700">DeepSeek-V2 · Multi-Head Latent Attention (MLA) : compression KV et absorption</text>
+  <text x="28" y="56" fill="#475569" font-size="11.5">Stocker un latent compact de 576 éléments au lieu de 32 768 clés/valeurs par couche (−98,2 %)</text>
 
-  <!-- Panel 1: Joint Low-Rank Compression [2.08, 16.09, 30.00, 53.04] -->
+  <!-- Panel 1: Bottleneck Contraction [2.08, 16.09, 30.00, 53.04] x=20..308 -->
   <rect x="20" y="74" width="288" height="244" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="36" y="102" fill="#1d4ed8" font-size="14" font-weight="700">1 · Compression latente (Eq. 9)</text>
-  <rect x="36" y="122" width="256" height="40" rx="6" fill="#e2e8f0"/>
-  <text x="164" y="147" fill="#0f172a" font-size="12.5" font-weight="700" text-anchor="middle">État caché h_t (dim d)</text>
-  <rect x="36" y="176" width="256" height="44" rx="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="164" y="203" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">c_t^KV = W^DKV · h_t  (d_c = 512)</text>
-  <rect x="36" y="234" width="256" height="44" rx="6" fill="#dbeafe"/>
-  <text x="164" y="261" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">SEUL vecteur stocké dans le cache !</text>
-  <text x="36" y="300" fill="#475569" font-size="11.5">Remplace 2 × n_h × d_h clés et valeurs</text>
+  <text x="34" y="98" fill="#1d4ed8" font-size="13.5" font-weight="700">1 · Entonnoir bas-rang (Eq. 9)</text>
+  <!-- Wide input bar -->
+  <rect x="44" y="112" width="240" height="30" rx="5" fill="#cbd5e1" stroke="#64748b"/>
+  <text x="164" y="131" fill="#0f172a" font-size="11.5" font-weight="700" text-anchor="middle">État caché h_t (dim d = 5 120)</text>
+  <!-- Funnel trapezoid W^DKV -->
+  <polygon points="56,146 272,146 218,184 110,184" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="164" y="169" fill="#1e3a8a" font-size="11" font-weight="700" text-anchor="middle">W^DKV (compression)</text>
+  <!-- Narrow cached latent -->
+  <rect x="100" y="188" width="128" height="36" rx="6" fill="#2563eb"/>
+  <text x="164" y="205" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">c_t^KV (d_c = 512)</text>
+  <text x="164" y="219" fill="#dbeafe" font-size="9.5" text-anchor="middle">STOCKÉ EN HBM</text>
+  <!-- Dashed unstored K,V -->
+  <rect x="44" y="238" width="240" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="164" y="257" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle">K^C, V^C complets (32 768 élém.)</text>
+  <text x="164" y="273" fill="#94a3b8" font-size="9.5" text-anchor="middle">jamais stockés dans le cache KV</text>
+  <text x="34" y="304" fill="#475569" font-size="10.2">Un seul latent partagé pour K et V (Fig. 3, p. 7)</text>
 
-  <!-- Panel 2: Decoupled RoPE [33.96, 16.09, 30.00, 53.04] -->
+  <!-- Panel 2: Decoupled RoPE concatenation [33.96, 16.09, 30.00, 53.04] x=326..614 -->
   <rect x="326" y="74" width="288" height="244" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-  <text x="342" y="102" fill="#b45309" font-size="14" font-weight="700">2 · RoPE découplé (Eq. 14–17)</text>
-  <text x="342" y="126" fill="#334155" font-size="12">Pourquoi séparer la position ?</text>
-  <rect x="342" y="144" width="256" height="52" rx="6" fill="#fef3c7"/>
-  <text x="470" y="166" fill="#78350f" font-size="11.5" font-weight="700" text-anchor="middle">RoPE ne commute pas avec W^UK</text>
-  <text x="470" y="184" fill="#92400e" font-size="11" text-anchor="middle">(bloquerait l’absorption en décodage)</text>
-  <rect x="342" y="210" width="256" height="48" rx="6" fill="#fde68a"/>
-  <text x="470" y="231" fill="#78350f" font-size="12" font-weight="700" text-anchor="middle">Clé partagée k_t^R = RoPE(W^KR h_t)</text>
-  <text x="470" y="249" fill="#92400e" font-size="11" text-anchor="middle">d_h^R = 64 → cache total = 512 + 64 = 576</text>
-  <text x="342" y="294" fill="#475569" font-size="11.5">Concaténé à q^C et k^C au score</text>
+  <text x="340" y="98" fill="#b45309" font-size="13.5" font-weight="700">2 · RoPE découplé (Eq. 14–17)</text>
+  <!-- Warning box -->
+  <rect x="340" y="112" width="260" height="46" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="470" y="131" fill="#991b1b" font-size="10.8" font-weight="700" text-anchor="middle">RoPE(W^UK · c) bloque l’absorption</text>
+  <text x="470" y="148" fill="#b91c1c" font-size="9.8" text-anchor="middle">car la rotation R_j ne commute pas avec W^UK</text>
 
-  <!-- Panel 3: Matrix Absorption [65.83, 16.09, 32.08, 53.04] -->
+  <!-- Concatenated Q and K bars -->
+  <text x="340" y="178" fill="#0f172a" font-size="10" font-weight="700">Requête absorbée q’ (576) :</text>
+  <rect x="340" y="184" width="196" height="24" rx="4" fill="#2563eb"/>
+  <text x="438" y="200" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">(q^C)ᵀ W^UK (512)</text>
+  <rect x="540" y="184" width="60" height="24" rx="4" fill="#d97706"/>
+  <text x="570" y="200" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">q^R (64)</text>
+
+  <text x="340" y="226" fill="#0f172a" font-size="10" font-weight="700">Entrée cachée en HBM (576) :</text>
+  <rect x="340" y="232" width="196" height="24" rx="4" fill="#16a34a"/>
+  <text x="438" y="248" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">c_j^KV contenu (512)</text>
+  <rect x="540" y="232" width="60" height="24" rx="4" fill="#f59e0b"/>
+  <text x="570" y="248" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">k^R (64)</text>
+
+  <text x="340" y="278" fill="#78350f" font-size="10.2" font-weight="700">Score = (q’_C · c_j) + (q^R · k_j^R)</text>
+  <text x="340" y="302" fill="#475569" font-size="10">k_j^R est partagé par toutes les têtes (p. 8)</text>
+
+  <!-- Panel 3: Decode Absorption vs Prefill [65.83, 16.09, 32.08, 53.04] x=632..940 -->
   <rect x="632" y="74" width="308" height="244" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="648" y="102" fill="#15803d" font-size="14" font-weight="700">3 · Absorption en décodage</text>
-  <text x="648" y="126" fill="#334155" font-size="12">Sans reconstruire K ni V :</text>
-  <rect x="648" y="144" width="276" height="50" rx="6" fill="#dcfce7"/>
-  <text x="786" y="166" fill="#14532d" font-size="11.8" font-weight="700" text-anchor="middle">W^UK absorbé : (q^C)ᵀ W^UK · c_j^KV</text>
-  <text x="786" y="185" fill="#166534" font-size="11" text-anchor="middle">Score direct contre c_j^KV en HBM</text>
-  <rect x="648" y="206" width="276" height="50" rx="6" fill="#bbf7d0"/>
-  <text x="786" y="228" fill="#14532d" font-size="12" font-weight="700" text-anchor="middle">W^UV absorbé dans W^O en sortie</text>
-  <text x="786" y="247" fill="#166534" font-size="11" text-anchor="middle">Noyaux dédiés : FlashMLA / AITER MLA</text>
-  <text x="648" y="292" fill="#15803d" font-size="11.5" font-weight="700">Par couche : 576 vs 32 768 MHA (−98,2 %)</text>
+  <text x="646" y="98" fill="#15803d" font-size="13.5" font-weight="700">3 · Deux noyaux selon la phase</text>
 
-  <!-- Panel 4: Bottom summary [2.08, 73.04, 95.83, 22.61] -->
+  <rect x="646" y="112" width="280" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="658" y="131" fill="#14532d" font-size="11.2" font-weight="700">Décodage (HBM-bound) · Absorbé</text>
+  <text x="658" y="149" fill="#166534" font-size="10.2">W^UK absorbé dans Q · W^UV dans W^O</text>
+  <text x="658" y="166" fill="#15803d" font-size="10" font-weight="700">d_QK = 576, d_V = 512 (asymétrique !)</text>
+  <text x="658" y="179" fill="#166534" font-size="9.3">FlashMLA · FLASHINFER_MLA · ROCM_AITER_MLA</text>
+
+  <rect x="646" y="196" width="280" height="68" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="658" y="215" fill="#1e3a8a" font-size="11.2" font-weight="700">Prefill long (Compute) · Matérialisé</text>
+  <text x="658" y="233" fill="#1d4ed8" font-size="10.2">Reconstruit K, V par blocs → FA3 / FA4 / AITER</text>
+  <text x="658" y="250" fill="#1e40af" font-size="9.8">Évite d’augmenter les FLOPs quadratiques sur d_c</text>
+
+  <text x="646" y="286" fill="#15803d" font-size="10.5" font-weight="700">Gain par couche : 56,9× vs MHA-128</text>
+  <text x="646" y="303" fill="#475569" font-size="10">Mistral Small 4 emploie d_QK=320 / d_V=256</text>
+
+  <!-- Panel 4: Proportional KV Comparison Bars [2.08, 73.04, 95.83, 22.61] -->
   <rect x="20" y="336" width="920" height="104" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-  <text x="40" y="366" fill="#0f172a" font-size="14" font-weight="700">4 · Tableau 1 (p. 9) : éléments KV par token et par couche (−93,3 % au total vs DS-67B, Fig. 1b)</text>
-  <text x="40" y="394" fill="#047857" font-size="12" font-weight="600">MHA : 2·n_h·d_h  |  GQA : 2·n_g·d_h  |  MQA : 2·d_h  |  MLA : (d_c + d_h^R) ≈ (9/2)·d_h (équiv. GQA-2,25, qualité &gt; MHA, Annexe D)</text>
-  <text x="40" y="420" fill="#334155" font-size="12">Dans l’atlas : utilisé par DeepSeek V4/V4.1, Kimi K3/K3.1, GLM 5.3 et Mistral Small 4 (avec dimensions propres d_QK/d_V).</text>
+  <text x="38" y="359" fill="#0f172a" font-size="13.5" font-weight="700">4 · Tableau 1 (p. 9) : éléments KV par token et par couche (−93,3 % total vs DS-67B, Fig. 1b)</text>
+  <g font-size="10.5" font-weight="600">
+    <text x="38" y="381" fill="#991b1b">MHA-128 (32 768)</text>
+    <rect x="180" y="370" width="560" height="12" rx="3" fill="#ef4444"/>
+    <text x="750" y="381" fill="#991b1b">100 % (référence)</text>
+
+    <text x="38" y="402" fill="#92400e">GQA-8 (2 048)</text>
+    <rect x="180" y="391" width="110" height="12" rx="3" fill="#f59e0b"/>
+    <text x="300" y="402" fill="#92400e">6,25 % (16× moins)</text>
+
+    <text x="38" y="423" fill="#14532d" font-weight="700">MLA (512+64 = 576)</text>
+    <rect x="180" y="412" width="32" height="12" rx="3" fill="#16a34a"/>
+    <text x="222" y="423" fill="#14532d" font-weight="700">1,76 % (−98,2 % · équiv. GQA-2,25 · qualité &gt; MHA, Annexe D)</text>
+  </g>
 </svg>

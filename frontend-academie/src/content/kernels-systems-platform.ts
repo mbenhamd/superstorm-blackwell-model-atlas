@@ -18,6 +18,7 @@ const ocpScc = ref("KRN-OCP-SCC-API", "OpenShift API security/v1, SecurityContex
 const amdOp = ref("KRN-AMD-GPU-OP", "AMD GPU Operator pour Kubernetes et OpenShift (pilotes, device plugin, métriques).")
 const nvOp = ref("KRN-NVIDIA-GPU-OP-REPO", "NVIDIA GPU Operator pour Kubernetes et OpenShift.")
 const rocmVllm = ref("KRN-VLLM-ROCM-DISPATCH", "vLLM v0.35.0, rocm.py, exclusion de ROCM_ATTN avec connecteur KV.")
+const vattnPaper = { id: "KRN-VATTENTION-PAPER", at: "vAttention, arXiv:2405.04437v3, §3 p. 4, §5.2 p. 6, tableau 6 p. 10 et tableau 8 p. 13.", page: 6 }
 
 export const lessons: Lesson[] = [
   {
@@ -68,8 +69,34 @@ export const lessons: Lesson[] = [
     example: "Sur 4 répliques vLLM, un équilibrage aléatoire disperse les tours d’un agent de code (25 % de chance de retrouver le préfixe système de 16k tokens). Le routage EPP conscient du préfixe concentre les tours de la même session sur la réplique chaude, évitant de recalculer les 16k tokens à chaque appel d’outil.",
     caveat: "Activer un connecteur KV (`NixlConnector` / `MooncakeConnector`) impose la compatibilité de disposition mémoire KV entre P et D, des interfaces RDMA rapides (SR-IOV/Multus sur OpenShift), et exclut `ROCM_ATTN` sur AMD vLLM v0.35.0 (lignes 532–535 de `rocm.py`), imposant AITER pour éviter un repli sur `TRITON_ATTN`.",
     aliases: ["llm-d", "EPP", "Endpoint Picker", "InferencePool", "Gateway API Inference Extension", "NIXL", "NixlConnector"],
-    related: ["kserve", "desagregation-pd", "nvidia-dynamo", "openshift-noyaux-gpu", "vllm"],
+    related: ["kserve", "desagregation-pd", "nvidia-dynamo", "openshift-noyaux-gpu", "vllm", "flashinfer"],
+    figures: [
+      {
+        file: "figures/kv-architecture-systeme.svg",
+        alt: "Paysage complet du cache KV : compression de modèle, virtualisation sur nœud et transfert désagrégé llm-d / NIXL / Mooncake sous KServe.",
+        caption: "Articulation entre compression KV (MLA/SSM), gestion sur nœud (PagedAttention, vAttention, RadixAttention, FlashInfer BSR) et routage/transfert distribué llm-d EPP + NIXL.",
+        credit: "Schéma original de l’Académie, d’après la documentation llm-d v1.1.0, NIXL v1.6.0, Mooncake et vLLM v0.35.0.",
+      },
+    ],
     sources: [llmdRel, llmdDocs, nixl, kserve, rocmVllm],
+  },
+  {
+    id: "vattention-memoire-virtuelle",
+    chapter: "materiel",
+    title: "vAttention : cache KV virtuellement contigu par CUDA VMM",
+    question: "Comment éliminer la fragmentation du cache KV sans réécrire les noyaux d’attention pour lire une table de pages ?",
+    definition: "PagedAttention élimine la fragmentation en gérant des tables de blocs en espace utilisateur, ce qui oblige chaque noyau d’attention à traduire les indices de pages à la volée. vAttention (ASPLOS 2025, arXiv:2405.04437v3) délègue cette indirection au matériel MMU du GPU via les API CUDA Virtual Memory Management (`cuMemAddressReserve`, `cuMemCreate`, `cuMemMap`) : chaque requête voit un tenseur KV virtuellement contigu tandis que des pages physiques ne sont mappées qu’à la demande.",
+    steps: [
+      { label: "Réserver l’adresse virtuelle", detail: "Au démarrage, `cuMemAddressReserve` réserve de grandes plages d’adresses virtuelles contiguës par requête et par couche — sans consommer un seul octet de HBM physique (§5.2, p. 6).", lesson: "cache-pagine" },
+      { label: "Mapper la HBM à la demande", detail: "À mesure que la séquence grandit, un fil d’arrière-plan hors chemin critique alloue des pages physiques (`cuMemCreate`) et les relie à la plage virtuelle (`cuMemMap`), masquant la latence de mappage derrière le calcul GPU." },
+      { label: "Exécuter des noyaux denses natifs", detail: "Les noyaux FlashAttention ou FlashInfer denses lisent directement des tenseurs contigus sans indirection logicielle de table de blocs, améliorant le prefill 192k de 1,24 à 1,26× face à FA2 paginé (tableau 6, p. 10).", lesson: "flashinfer" },
+      { label: "Arbitrer la taille de page", detail: "CUDA VMM standard impose un minimum de 2 Mio par allocation physique (soit 1 024 à 4 096 tokens/bloc selon le modèle et le TP, tableau 8 p. 13). vAttention propose des extensions pilote à 64–256 Kio (32–256 tokens/bloc) pour éviter la fragmentation interne." },
+    ],
+    example: "Pour Llama-3-8B en TP1 (2 Kio par token pour K ou V d’une couche en FP16), une page CUDA VMM standard de 2 Mio représente 1 024 tokens par bloc, alors qu’une page de 64 Kio ramène le bloc à 32 tokens (tableau 8, p. 13), au niveau des petits blocs de vLLM.",
+    caveat: "vAttention repose sur la sémantique CUDA VMM (et des extensions pilote pour descendre sous 2 Mio), ce qui limite sa portabilité directe sur AMD ROCm et complique le partage arborescent fin de préfixes façon RadixAttention face au format BSR de FlashInfer.",
+    aliases: ["vAttention", "CUDA VMM", "cuMemAddressReserve", "cuMemCreate", "cuMemMap", "mémoire virtuelle GPU", "demand paging"],
+    related: ["cache-pagine", "flashinfer", "arbre-radix", "hbm", "backend-attention"],
+    sources: [vattnPaper],
   },
   {
     id: "openshift-noyaux-gpu",
@@ -105,6 +132,11 @@ export const purposes: Record<string, Purpose> = {
     why: "L’équilibrage HTTP classique détruit le taux de réutilisation du cache KV entre plusieurs répliques. `llm-d` porte l’intelligence de routage préfixe et le transfert P/D NIXL directement dans l’écosystème Kubernetes/OpenShift et KServe.",
     use: "Sur un agent de code multi-tours servi sur plusieurs répliques KServe, évaluer le gain de taux de hit préfixe avec l’EPP avant même d’envisager une désagrégation P/D complète.",
     source: "KRN-LLMD-DOCS",
+  },
+  "vattention-memoire-virtuelle": {
+    why: "Réécrire chaque nouveau noyau d’attention (FA3, FA4, MLA, sparse) pour supporter une table de blocs paginée ralentit l’adoption des noyaux les plus rapides et ajoute un surcoût d’indexation. La mémoire virtuelle GPU permet de garder des tenseurs logiquement contigus tout en allouant la HBM à la demande.",
+    use: "Pour comparer la fragmentation interne d’une allocation CUDA VMM à 2 Mio face à des pages de 64 Kio, diviser la taille de page par le volume K ou V par token et par couche du modèle servi.",
+    source: "KRN-VATTENTION-PAPER",
   },
   "openshift-noyaux-gpu": {
     why: "Entre un test Docker local et un service KServe sur OpenShift, les politiques SCC, `/dev/shm`, le SDN et les sondes peuvent casser des noyaux GPU ou tripler le temps de démarrage à froid.",
@@ -171,6 +203,23 @@ sans_affinite = prefixe + (tours - 1) * (prefixe + suffixe)
 avec_epp = prefixe + (tours - 1) * suffixe
 print(f"Sans affinite: {sans_affinite:,} tok | Avec EPP: {avec_epp:,} tok | Ratio: {sans_affinite/avec_epp:.2f}x")`, "Sans affinite: 135,000 tok | Avec EPP: 23,000 tok | Ratio: 5.87x", "Ce calcul illustre le gain théorique de taux de hit à 100 % sur les tours 2 à 8 ; le gain réel dépend des évictions et de la charge concurrente."),
   },
+  "vattention-memoire-virtuelle": {
+    title: "Mesurer la fragmentation interne selon la taille de page CUDA VMM",
+    simple: "Une allocation physique de 2 Mio simplifie le pilote CUDA standard mais bloque des milliers de tokens par bloc partiel. Réduire la taille de page physique ramène le gaspillage au niveau de PagedAttention.",
+    real: { title: "Tableau 8 de vAttention (arXiv:2405.04437v3, p. 13)", detail: "Pour Yi-6B (1 Kio/tok/tenseur) et Llama-3-8B (2 Kio/tok/tenseur) en TP1/TP2, passer de 2 Mio à 64 Kio divise par 32 la taille logique de bloc (2 048 → 64 ou 1 024 → 32 tokens).", source: vattnPaper },
+    setup: "Llama-3-8B en TP1 (8 têtes KV, d = 128, FP16 = 2 o → 2 Kio par token pour le tenseur K d’une couche). Une requête de 1 100 tokens occupe un nombre entier de pages physiques.",
+    states: [
+      { label: "Page CUDA VMM standard (2 Mio)", visual: bars("Tokens alloués vs utiles pour une requête de 1 100 tokens", "tokens", 2200, ["Tokens utiles", 1100, "accent"], ["Alloués (2 pages × 1 024)", 2048, "red"], ["Gaspi interne", 948, "red"]), operation: "Une page de 2 Mio contient 2 048 Kio / 2 Kio = 1 024 tokens. 1 100 tokens exigent 2 pages (2 048 emplacements), laissant 948 emplacements vides (46,3 % de fragmentation interne).", result: "Zéro indirection dans le noyau d’attention, mais presque la moitié de la seconde page reste inutilisée." },
+      { label: "Page fine vAttention (64 Kio)", visual: bars("Tokens alloués vs utiles avec pages physiques de 64 Kio", "tokens", 2200, ["Tokens utiles", 1100, "accent"], ["Alloués (35 pages × 32)", 1120, "green"], ["Gaspi interne", 20, "green"]), operation: "Une page de 64 Kio contient 64 / 2 = 32 tokens. ⌈1 100 / 32⌉ = 35 pages = 1 120 emplacements : seulement 20 emplacements vides (1,8 %).", result: "Le tenseur reste virtuellement contigu tout en réduisant le gaspillage interne de 948 à 20 tokens." },
+    ],
+    insight: "Le compromis entre PagedAttention, vAttention et FlashInfer BSR porte sur le lieu de la traduction d’adresses : logiciel dans le noyau (très portable, partage fin) contre matériel MMU GPU (noyaux denses intacts, granularité pilote).",
+    challenge: { question: "Pourquoi doubler le parallélisme tensoriel (TP1 → TP2) double-t-il le nombre de tokens contenus dans une page physique de 2 Mio ?", answer: "Parce que chaque GPU ne stocke plus que la moitié des têtes KV : chaque token consomme deux fois moins d’octets par couche sur un rang donné, donc deux fois plus de tokens tiennent dans la même page de 2 Mio." },
+    source: vattnPaper,
+    code: python("Reproduire le Tableau 8 de vAttention (tokens par bloc selon la page)", `modeles = [("Yi-6B TP1", 1), ("Yi-6B TP2", 0.5), ("Llama-3-8B TP1", 2), ("Llama-3-8B TP2", 1)]
+for nom, kio_tok in modeles:
+    blocs = [int(p / kio_tok) for p in (64, 128, 256, 2048)]
+    print(f"{nom:15s}: 64K={blocs[0]:3d} | 128K={blocs[1]:3d} | 256K={blocs[2]:3d} | 2M={blocs[3]:4d}")`, "Yi-6B TP1      : 64K= 64 | 128K=128 | 256K=256 | 2M=2048\nYi-6B TP2      : 64K=128 | 128K=256 | 256K=512 | 2M=4096\nLlama-3-8B TP1 : 64K= 32 | 128K= 64 | 256K=128 | 2M=1024\nLlama-3-8B TP2 : 64K= 64 | 128K=128 | 256K=256 | 2M=2048", "Ces nombres correspondent exactement au tableau 8 (p. 13) de arXiv:2405.04437v3."),
+  },
   "openshift-noyaux-gpu": {
     title: "Diagnostiquer un pod KServe bloqué au démarrage sur OpenShift",
     simple: "Un pod GPU peut échouer avant même la première requête à cause de trois réglages OpenShift indépendants du modèle : `/dev/shm`, cache JIT et `startupProbe`.",
@@ -218,6 +267,14 @@ export const guides: Record<string, VisualGuide> = {
     steps: [
       { label: "Sélection par l’EPP", visual: lanes("Routage conscient du préfixe", ["Client", "Envoy / Gateway", cell("EPP (ext-proc)", "accent"), "Réplique vLLM chaude"]), explanation: "L’EPP lit les métriques vLLM et choisit la réplique maximisant le taux de hit KV sans saturer la file." },
       { label: "Désagrégation P/D", visual: lanes("Transfert asynchrone", ["Pod Prefill (vLLM)", cell("NIXL v1.6.0 (RDMA)", "green"), "Pod Decode (vLLM)", "Tokens streamés"]), explanation: "Les blocs KV quittent la HBM de Prefill vers Decode en RDMA sans bloquer la génération d’autres utilisateurs." },
+    ],
+  },
+  "vattention-memoire-virtuelle": {
+    title: "Séparer adresse virtuelle contiguë et pages physiques HBM",
+    source: vattnPaper,
+    steps: [
+      { label: "PagedAttention vs vAttention", visual: matrix("Où se fait la traduction d’adresses KV ?", ["PagedAttention (vLLM)", "vAttention (CUDA VMM)"], ["Vue du noyau", "Table de blocs non contiguë", cell("Tenseur virtuel contigu", "green")], ["Traduction", "Logicielle dans le noyau", "Matérielle via MMU GPU"], ["Portabilité & partage", cell("CUDA + ROCm · CoW fin", "green"), "CUDA VMM · 64 Kio–2 Mio"]), explanation: "vAttention supprime la réécriture des noyaux d’attention au prix d’une dépendance à l’API de mémoire virtuelle CUDA." },
+      { label: "Cycle CUDA VMM", visual: lanes("Allocation hors chemin critique (§5.2, p. 6)", ["Init", "cuMemAddressReserve", "0 octet HBM"], ["Croissance", "cuMemCreate + cuMemMap", cell("Pages mappées en fond", "green")]), explanation: "Les pages physiques ne sont allouées qu’au fur et à mesure de la génération, pendant que le GPU calcule le pas courant." },
     ],
   },
   "openshift-noyaux-gpu": {
