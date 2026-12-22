@@ -18,7 +18,7 @@ bun run dev
 
 Ouvrir **http://127.0.0.1:4174/**. La commande construit la version statique puis lance le serveur de lecture local. Pour choisir un autre port, définir `PORT`. Après une modification, reconstruire avec `bun run build` et recharger la page.
 
-Pour la lecture hors ligne sur ordinateur, construire avec `bun run build`, puis ouvrir **dist/index.html** dans un navigateur. Distribuer le dossier `dist` entier pour conserver le code, les styles et les figures. Les liens externes vers les publications nécessitent une connexion.
+Pour la lecture hors ligne sur ordinateur, construire avec `bun run build`, puis ouvrir **dist/index.html** dans un navigateur. Distribuer le dossier `dist` entier pour conserver le code, les styles et les figures. Lorsqu’elle est servie en HTTPS (ou sur `localhost`), l’application expose un manifeste PWA (`manifest.webmanifest`), des icônes d’écran d’accueil et un Service Worker (`sw.js`) qui met en cache les fiches et les figures pour la consultation sans réseau. Les liens externes vers les publications nécessitent une connexion.
 
 ### Lire sur un téléphone
 
