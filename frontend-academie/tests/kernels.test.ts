@@ -134,7 +134,13 @@ test("les laboratoires visuels TMA/LDS, MoE/TBO, NSA et vAttention s’affichent
     await page.goto(distUrl + "#/notion/transferts-asynchrones-tma?section=laboratoire")
     const tma = page.locator(".kernel-lab")
     await expectVisible(tma.locator("svg.kernel-svg"))
+    // Verify exact last-tile completion time when loadCyc (600) > mmaCyc (200) in 2-stage mode: 600 + 3*600 + 200 = 2 600
+    const tmaSliders = tma.locator('input[type="range"]')
+    await tmaSliders.nth(0).fill("600")
+    await tmaSliders.nth(1).fill("200")
+    await expectVisible(tma.locator(".kernel-metrics-row").getByText(/2\s600 cycles/))
     await tma.getByRole("button", { name: /3 étages/ }).click()
+    await expectVisible(tma.locator(".kernel-metrics-row").getByText(/1\s700 cycles/))
     await tma.getByRole("button", { name: /MI300X/ }).click()
     await expectVisible(tma.locator(".kernel-metrics-row").getByText(/débordement !/))
 

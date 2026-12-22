@@ -516,13 +516,13 @@ export const studies: Record<string, PaperStudy> = {
     ],
     mechanism: [
       { title: "Trois branches complémentaires entraînées nativement", paragraphs: [
-        "Contrairement aux méthodes d’élagage appliquées uniquement après entraînement, Native Sparse Attention (figure 2, p. 3) entraîne le modèle directement avec une attention éparse structurée en trois voies parallèles : compression grossière par blocs (`l = 32`, pas `d = 16`), sélection fine par blocs contigus (`n = 16` blocs de `l’ = 64` tokens), et fenêtre glissante locale (`w = 512`).",
-        "La sortie finale combine les trois attentions par des portes apprises `g_t^c` par position et par tête, évitant que la branche locale n’étouffe l’apprentissage des blocs distants.",
-      ], source: nsa(3, "§3.1–3.2 et figure 2 p. 3") },
+        "Contrairement aux méthodes d’élagage appliquées uniquement après entraînement, Native Sparse Attention (figure 2, p. 3 ; §3.2–3.3, pp. 6–8) entraîne le modèle directement avec une attention éparse structurée en trois voies parallèles : compression grossière par blocs (`l = 32`, pas `d = 16`), sélection fine par blocs contigus (`n = 16` blocs de `l’ = 64` tokens, incluant 1 bloc initial et 2 blocs locaux fixes, §4.1 p. 10), et fenêtre glissante locale (`w = 512`).",
+        "La sortie finale combine les trois attentions par des portes apprises `g_t^c` (Éq. 5, p. 6) par position et par tête, évitant que la branche locale n’étouffe l’apprentissage des blocs distants.",
+      ], source: nsa(3, "Figure 2 p. 3, §3.2–3.3 pp. 6–8 et §4.1 p. 10") },
       { title: "Co-conception du noyau Triton pour les groupes GQA", paragraphs: [
-        "Sur GPU, sauter des tokens isolés détruit la coalescence mémoire et l’efficacité des tuiles Tensor Core. Dans la conception du noyau Triton NSA (figure 3, p. 9), toutes les têtes de requête d’un même groupe GQA partagent les mêmes indices de blocs KV sélectionnés.",
+        "Sur GPU, sauter des tokens isolés détruit la coalescence mémoire et l’efficacité des tuiles Tensor Core. Dans la conception du noyau Triton NSA (§3.4 pp. 8–9 et figure 3 p. 9), toutes les têtes de requête d’un même groupe GQA partagent les mêmes indices de blocs KV sélectionnés.",
         "Le noyau charge donc tout le groupe de requêtes Q en mémoire sur puce puis parcourt les blocs contigus de 64 tokens de K et V : chaque lecture HBM est coalescée et réutilisée par tout le groupe, rendant la réduction du volume mémoire (tableau 4, p. 14) directement exploitable.",
-      ], source: nsa(9, "§3.3 conception du noyau aligné matériel, figure 3 p. 9 et tableau 4 p. 14") },
+      ], source: nsa(9, "§3.4 conception du noyau aligné matériel pp. 8–9, figure 3 p. 9 et tableau 4 p. 14") },
     ],
     diagram: {
       file: "figures/articles/article-nsa.svg",
@@ -577,9 +577,9 @@ export const studies: Record<string, PaperStudy> = {
         "vAttention renverse le problème : il réserve un grand tampon virtuellement contigu pour chaque séquence (`cuMemAddressReserve`) et mappe des trames physiques HBM uniquement au fil de la croissance réelle (`cuMemCreate` + `cuMemMap`, §5.2 p. 6). Les noyaux denses standards s’exécutent alors sans modification.",
       ], source: va(6, "§3 p. 4 et §5.2 p. 6 API CUDA VMM") },
       { title: "Pages fines et mappage asynchrone hors chemin critique", paragraphs: [
-        "L’API CUDA VMM standard impose un minimum de 2 Mio par page physique, ce qui équivaut à 1 024 tokens par bloc pour Llama-3-8B TP1 et jusqu’à 4 096 tokens pour Yi-6B TP2 (tableau 8, p. 13). vAttention introduit des extensions de pages physiques de 64 Kio à 256 Kio afin de ramener la granularité à 32–256 tokens par bloc.",
-        "Pour éviter que les appels `cuMemMap` ne ralentissent le décodage, un fil d’arrière-plan pré-alloue et mappe les pages avant qu’une séquence n’atteigne la frontière de sa page courante.",
-      ], source: va(13, "§5.3–5.4, tableau 8 p. 13 et tableau 10 p. 14") },
+        "L’API CUDA VMM standard (`cuMem*`, tableau 3 p. 6) impose un minimum de 2 Mio par page physique, ce qui équivaut à 1 024 tokens par bloc pour Llama-3-8B TP1 et jusqu’à 4 096 tokens pour Yi-6B TP2 (tableau 8, p. 13). vAttention introduit des extensions dans le pilote open source NVIDIA (`vMem*`, §6.2 p. 9) à 64–256 Kio (ou, sans modifier le pilote, le découpage par tranches multi-couches §8.2 / tableau 10 p. 14) afin de ramener la granularité à 32–256 tokens par bloc.",
+        "Pour éviter que les appels de mappage ne ralentissent le décodage, un fil d’arrière-plan pré-alloue et mappe les pages pendant l’itération précédente avant qu’une séquence n’atteigne la frontière de sa page courante (§6.1, pp. 8–9).",
+      ], source: va(13, "§6.1–6.2 pp. 8–9, tableau 8 p. 13 et §8.2 / tableau 10 p. 14") },
     ],
     diagram: {
       file: "figures/articles/article-vattention.svg",
@@ -591,9 +591,9 @@ export const studies: Record<string, PaperStudy> = {
         { label: "Paged vs Virtuel contigu", box: [2.08, 16.09, 30, 53.04], explanation: "PagedAttention traduit chaque bloc dans le noyau ; vAttention expose un tenseur virtuellement contigu à des noyaux denses non modifiés (§3 p. 4)." },
         { label: "Cycle CUDA VMM à la demande", box: [33.96, 16.09, 32.08, 53.04], explanation: "cuMemAddressReserve réserve l’espace virtuel sans HBM ; cuMemCreate et cuMemMap allouent des pages physiques en arrière-plan (§5.2, p. 6)." },
         { label: "Granularité Tableau 8", box: [67.92, 16.09, 30, 53.04], explanation: "À 2 Mio standard, Llama-3-8B TP1 alloue par blocs de 1 024 tokens ; des pages fines de 64 Kio ramènent le bloc à 32 tokens (Tableau 8, p. 13)." },
-        { label: "Gains 192k & compromis", box: [2.08, 73.04, 95.83, 22.61], explanation: "FA2_vAttention gagne 1,24–1,26× en prefill 192k (Tab. 6 p. 10), mais reste lié à CUDA VMM face à FlashInfer BSR et AITER sur ROCm." },
+        { label: "Gains 192k & compromis", box: [2.08, 73.04, 95.83, 22.61], explanation: "FA2_vAttention gagne 1,24–1,26× en débit prefill 192k (§7.1 / Fig. 7 et Tab. 6 p. 10), mais reste lié à CUDA VMM face à FlashInfer BSR et AITER sur ROCm." },
       ],
-      source: va(13, "§3 p. 4, §5.2 p. 6, tableau 6 p. 10 et tableau 8 p. 13"),
+      source: va(13, "§3 p. 4, §5.2 p. 6, §7.1 / Fig. 7 et Tab. 6 p. 10, et tableau 8 p. 13"),
     },
     worked: {
       title: "Calculer la taille de bloc logique pour une page physique de 64 Kio vs 2 Mio",
@@ -606,7 +606,7 @@ export const studies: Record<string, PaperStudy> = {
     },
     experiment: {
       title: "Tokens par bloc physique selon la taille de page CUDA VMM (Tableau 8, p. 13)",
-      protocol: "Nombre de tokens contenus dans un groupe de pages physiques pour Yi-6B (1 Kio/tok/tenseur en TP1) et Llama-3-8B (2 Kio/tok/tenseur en TP1). Au tableau 6 (p. 10), FA2_vAttention accélère le prefill 192k de 1,24× (Yi-6B / Yi-34B) à 1,26× (Llama-3-8B) face à FA2_Paged.",
+      protocol: "Nombre de tokens contenus dans un groupe de pages physiques pour Yi-6B (1 Kio/tok/tenseur en TP1) et Llama-3-8B (2 Kio/tok/tenseur en TP1). En §7.1 / figure 7 et tableau 6 (p. 10), FA2_vAttention accélère le débit de prefill 192k de 1,24× (Yi-6B / Yi-34B) à 1,26× (Llama-3-8B) face à FA2_Paged.",
       columns: ["Modèle · Parallélisme (Tab. 8)", "Page 64 Kio (tok)", "Page 256 Kio (tok)", "Page 2 Mio (tok)"],
       rows: [
         ["Yi-6B · TP1", "64", "256", "2048"],
@@ -750,8 +750,8 @@ print(f"Max naif={naif_max} | Cible equilibree={equilibre:.0f} | Gain ideal={nai
     print(f"T={T:5d} -> NSA={nsa_toks:4d} tok ({T/nsa_toks:4.1f}x)")`, "T= 8192 -> NSA=2048 tok ( 4.0x)\nT=16384 -> NSA=2560 tok ( 6.4x)\nT=32768 -> NSA=3584 tok ( 9.1x)\nT=65536 -> NSA=5632 tok (11.6x)", "Vérification exacte des quatre colonnes du tableau 4 (p. 14) de Native Sparse Attention."),
   },
   "article-vattention": {
-    title: "Estimer la mémoire gaspillée sur 100 requêtes actives (2 Mio vs 64 Kio)",
-    simple: "En moyenne, chaque requête active gaspille une demi-page dans son dernier bloc physique. Multiplier cette demi-page par 100 requêtes et 64 tenseurs (K et V sur 32 couches) révèle l’enjeu de la taille de page.",
+    title: "Estimer la mémoire gaspillée sur 64 requêtes actives (2 Mio vs 64 Kio)",
+    simple: "En moyenne, chaque requête active gaspille une demi-page dans son dernier bloc physique. Multiplier cette demi-page par 64 requêtes et 64 tenseurs (K et V sur 32 couches) révèle l’enjeu de la taille de page.",
     real: { title: "Compromis de granularité CUDA VMM (vAttention, Tableau 8 p. 13)", detail: "Les pages standard de 2 Mio simplifient CUDA VMM mais immobilisent en moyenne 1 Mio par tenseur K/V et par requête. Les pages de 64 Kio divisent ce gaspillage par 32.", source: va(13, "Tableau 8 p. 13") },
     setup: "Lot de 64 requêtes actives sur Llama-3-8B (32 couches × 2 tenseurs K/V = 64 tenseurs virtuels par requête, TP1). En moyenne, chaque séquence laisse une demi-page libre dans sa dernière page allouée.",
     states: [

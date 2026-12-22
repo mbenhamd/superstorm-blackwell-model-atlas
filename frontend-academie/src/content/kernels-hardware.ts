@@ -273,7 +273,7 @@ for block_threads, regs in [(256, 64), (256, 96), (256, 128)]:
       { label: "2 étages (asynchrone)", visual: bars("Durée totale avec double tampon", "cycles", 3600, ["Prologue (tuile 0)", 400, "amber"], ["4 calculs superposés", 1600, "green"], ["Total pipeliné", 2000, "green"]), operation: "La tuile 0 est préchargée (400 cycles). Ensuite, pendant le calcul de k (400 cycles), la tuile k + 1 arrive dans l’autre moitié de SMEM/LDS : 400 + 4 × 400 = 2 000 cycles.", result: "Gain de 37,5 % sur 4 tuiles, qui tend vers 50 % (2× plus rapide) lorsque le nombre de tranches K grandit." },
     ],
     insight: "Le gain du pipelining exige que la capacité SMEM/LDS contienne au moins deux étages de tuiles (A + B) sans forcer une réduction de la taille de tuile.",
-    challenge: { question: "Quelle taille de LDS consomme un double tampon pour des tuiles A (128 × 64) et B (128 × 64) en BF16 (2 octets) ?", answer: "Un étage occupe (128 × 64 + 128 × 64) × 2 = 32 768 octets (32 Kio). Deux étages occupent 64 Kio — ce qui saturait les 64 Kio d’une MI300X (CDNA3) mais tient confortablement dans les 160 Kio d’une MI355X (CDNA4)." },
+    challenge: { question: "Quelle taille de LDS consomme un double tampon pour des tuiles A (128 × 64) et B (64 × 128) en BF16 (2 octets) ?", answer: "Un étage occupe (128 × 64 + 64 × 128) × 2 = 32 768 octets (32 Kio). Deux étages occupent 64 Kio — ce qui saturait les 64 Kio d’une MI300X (CDNA3) mais tient confortablement dans les 160 Kio d’une MI355X (CDNA4)." },
     source: hopper,
     code: python("Calculer le gain du double tampon selon le nombre de tranches K", `for k_tiles in (4, 16, 64):
     seq = k_tiles * (400 + 400)

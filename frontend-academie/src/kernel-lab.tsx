@@ -664,8 +664,8 @@ function RooflineKvLab({ lessonId }: { lessonId: string }) {
           <>
             En <strong>BF16</strong> (plafond {fmt(peakPflops, 2)} PF/s), la lecture des 70 G poids demande{" "}
             <strong>{fmt(wReadMs, 2)} ms</strong> de bande passante HBM3e ; passer en FP8 ou{" "}
-            {gpu === "b300" ? "NVFP4" : "MXFP4"} divise ce plancher mémoire par 2× à ~3,7× (seuil calcul courant{" "}
-            <strong>M* ≈ {ridgeM} tokens</strong>).
+            {gpu === "b300" ? "NVFP4" : "MXFP4"} divise ce plancher mémoire par 2× à{" "}
+            {gpu === "b300" ? "~3,6×" : "~3,8×"} (seuil calcul courant <strong>M* ≈ {ridgeM} tokens</strong>).
           </>
         ) : (
           <>
@@ -690,13 +690,14 @@ function TmaPipelineLab() {
   const [mmaCyc, setMmaCyc] = useState(400)
 
   const capKiB = target === "b300" ? 228 : target === "mi355x" ? 160 : 64
-  const stageKiB = 32 // A (128x64) + B (128x64) in BF16 = 32 KiB per pipeline stage
+  const stageKiB = 32 // A (128x64) + B (64x128) in BF16 = 32 KiB per pipeline stage
   const usedKiB = stages * stageKiB
   const fits = usedKiB <= capKiB
 
   const kTiles = 4
   const seqTotal = kTiles * (loadCyc + mmaCyc)
-  const pipeTotal = stages === 1 ? seqTotal : loadCyc + kTiles * Math.max(loadCyc / (stages - 1), mmaCyc)
+  const stepCyc = stages === 1 ? loadCyc + mmaCyc : Math.max(loadCyc / (stages - 1), mmaCyc)
+  const pipeTotal = stages === 1 ? seqTotal : loadCyc + (kTiles - 1) * stepCyc + mmaCyc
   const speedup = seqTotal / pipeTotal
   const scaleEnd = Math.max(seqTotal, 3200)
 
@@ -775,16 +776,19 @@ function TmaPipelineLab() {
           <rect x="86" y="86" width="576" height="30" rx="5" className="ksvg-track" />
 
           {Array.from({ length: kTiles }, (_, k) => {
-            const loadStart = stages === 1 ? k * (loadCyc + mmaCyc) : k * Math.max(mmaCyc, loadCyc / (stages - 1))
-            const mmaStart = stages === 1 ? loadStart + loadCyc : loadCyc + k * Math.max(mmaCyc, loadCyc / (stages - 1))
+            const loadStart = stages === 1 ? k * (loadCyc + mmaCyc) : k * stepCyc
+            const mmaStart = stages === 1 ? loadStart + loadCyc : loadCyc + k * stepCyc
             const lx = 86 + (loadStart / scaleEnd) * 576
             const lw = Math.max(12, (loadCyc / scaleEnd) * 576)
             const mx = 86 + (mmaStart / scaleEnd) * 576
             const mw = Math.max(12, (mmaCyc / scaleEnd) * 576)
+            const splitCopyLane = stages === 3 && loadCyc > stepCyc
+            const ly = splitCopyLane ? (k % 2 === 0 ? 40 : 54) : 41
+            const lh = splitCopyLane ? 12 : 24
             return (
               <g key={k}>
-                <rect x={lx} y="41" width={Math.min(lw, 662 - lx)} height="24" rx="4" fill="#d97706" opacity="0.86" />
-                <text x={lx + Math.min(lw, 662 - lx) / 2} y="57" textAnchor="middle" className="ksvg-bar-label">
+                <rect x={lx} y={ly} width={Math.min(lw, 662 - lx)} height={lh} rx="3" fill={k % 2 === 0 ? "#d97706" : "#ea580c"} opacity="0.88" />
+                <text x={lx + Math.min(lw, 662 - lx) / 2} y={ly + lh / 2 + 3.5} textAnchor="middle" className="ksvg-bar-label" fontSize={splitCopyLane ? 8.5 : undefined}>
                   T{k}
                 </text>
                 <rect x={mx} y="89" width={Math.min(mw, 662 - mx)} height="24" rx="4" fill="#16a34a" opacity="0.9" />
@@ -800,7 +804,9 @@ function TmaPipelineLab() {
               ? `Attention : ${usedKiB} Kio dépassent les ${capKiB} Kio de cette puce ! Réduire num_stages ou la taille de tuile.`
               : stages === 1
                 ? "En mode 1 étage, les unités matricielles attendent chaque chargement HBM avant de démarrer."
-                : `Avec ${stages} étages, le chargement de la tuile k+1 se déroule en parallèle du calcul de la tuile k (gain ${fmt(speedup, 2)}× sur 4 tuiles).`}
+                : stages === 2
+                  ? `Avec 2 étages, le chargement de la tuile k+1 se déroule en parallèle du calcul de la tuile k (gain ${fmt(speedup, 2)}× sur 4 tuiles).`
+                  : `Avec 3 étages, jusqu’à 2 copies asynchrones (k+1 et k+2) restent en vol pendant le calcul de k (gain ${fmt(speedup, 2)}× sur 4 tuiles).`}
           </text>
         </svg>
       </div>

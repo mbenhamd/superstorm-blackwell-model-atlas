@@ -36,7 +36,7 @@
   <text x="52" y="362" fill="#1e3a8a" font-size="11" font-weight="700">Exigences noyaux associées :</text>
   <text x="52" y="381" fill="#334155" font-size="10.2">• MLA : noyaux absorbés (d_QK=576, d_V=512)</text>
   <text x="52" y="399" fill="#334155" font-size="10.2">• SSM/GDN : instantanés FP32 pour préfixes</text>
-  <text x="52" y="417" fill="#334155" font-size="10.2">• NSA : −11,6× lectures HBM à 64k (blocs 64)</text>
+  <text x="52" y="417" fill="#334155" font-size="10.2">• NSA : 11,6× moins de lectures HBM à 64k (blocs 64)</text>
   <text x="52" y="435" fill="#64748b" font-size="9.5">1 Gio = 2³⁰ octets · 60 couches, d = 128</text>
 
   <!-- Column 2: Node Virtualization & Prefix Reuse -->

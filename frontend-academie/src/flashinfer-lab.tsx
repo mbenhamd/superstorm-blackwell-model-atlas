@@ -366,7 +366,9 @@ function CascadeBsrPanel() {
         </div>
         <div className="kernel-stat">
           <span>Intensité sur le préfixe P</span>
-          <strong>{cascadeOn && prefixK > 0 ? `${batchB}× plus élevée (tuile Q[${batchB}, d])` : "1× (vecteur isolé par requête)"}</strong>
+          <strong>
+            {cascadeOn && prefixK > 0 ? `≈ ${batchB}× plus élevée (tuile Q[${batchB}, d])` : "1× (vecteur isolé par requête)"}
+          </strong>
         </div>
       </div>
 
@@ -462,7 +464,7 @@ function CascadeBsrPanel() {
             {prefixK === 0
               ? "Aucun préfixe partagé : seuls les blocs diagonaux S sont actifs."
               : cascadeOn
-                ? `Économie : ${(naiveGB - cascadeGB).toFixed(2)} Go de lectures HBM évitées à chaque token généré.`
+                ? `Économie : ${fmt(naiveGB - cascadeGB, 2)} Go de lectures HBM évitées à chaque token généré.`
                 : `Sans cascade, le même préfixe de ${prefixK}k tokens est relu ${batchB} fois depuis la HBM.`}
           </text>
         </svg>
@@ -606,8 +608,8 @@ function CudaGraphPlanRunPanel() {
 
           <text x="12" y="178" className="ksvg-sub">
             {mode === "flashinfer"
-              ? `plan() (~${planUs} µs CPU) met à jour le tampon fixe 1× ; g.replay() enchaîne ${layers} couches (~${fmt(replayUs / 1000, 2)} ms) sans trou CPU.`
-              : `Sans tampon découplé, changer la longueur invalide le graphe (~${fmt(recaptureMs, 1)} ms de recapture) ou force ${layers * 5} appels eager.`}
+              ? `Ordres de grandeur illustratifs : plan() (~${planUs} µs CPU) met à jour le tampon fixe 1× ; g.replay() rejoue ${layers} couches (~${fmt(replayUs / 1000, 2)} ms).`
+              : `Ordres de grandeur illustratifs : changer la longueur invalide le graphe (~${fmt(recaptureMs, 1)} ms) ou force ${layers * 5} appels eager.`}
           </text>
         </svg>
       </div>
