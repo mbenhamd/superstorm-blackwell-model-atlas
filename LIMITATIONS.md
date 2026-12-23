@@ -70,4 +70,4 @@ The July 31 DeepSeek native checkpoint contains 284,332,240,471 target weights a
 
 “Candidate” means a justified configuration to investigate. “Compatibility probe” means an integration question remains. “Blocked” identifies a known unresolved prerequisite. None means production-ready.
 
-Optimization questions are explained in [the workload guide](reports/optimization.md). Execution, measurements and benchmark results live in the separate execution repository. This atlas retains the reasoning, known constraints and primary evidence needed to choose those experiments.
+Optimization questions are explained in [the workload guide](reports/optimization.md). The [benchmark framework](llm-inference-benchmark/README.md) runs the experiments. Download the [sanitized MI355X snapshots](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) separately. This atlas retains the reasoning, known constraints and primary evidence needed to choose those experiments.

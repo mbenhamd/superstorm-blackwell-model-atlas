@@ -1,5 +1,7 @@
 # Superstorm · Blackwell model atlas
 
+**[LLM inference benchmark](llm-inference-benchmark/README.md)** · The engine, API, scheduler, web console and PostgreSQL import tools are included in this checkout. Run `cd llm-inference-benchmark` and follow the [quick start](llm-inference-benchmark/README.md#quick-start).
+
 **Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests.
 
 **Comparing parameter counts** · [Publisher sizes, active paths and checkpoint totals](reports/parameter-accounting.md). All 26 entries explain their accounting. Twenty-two have a family size and 16 have a separately reported active count.
@@ -114,7 +116,7 @@ The original eighteen family directories link **95 revision-pinned Hugging Face 
 
 ## Scope
 
-This repository holds research and reference knowledge. Test harnesses, benchmark execution/results, deployment tools and detailed run campaigns belong in the separate execution repository. The earlier infrastructure and audit bundles remain recoverable from Git history.
+The atlas contains research and reference knowledge alongside the benchmark framework. Keep execution code and tests in `llm-inference-benchmark/`. Private campaign state and raw results stay outside Git. Sanitized snapshots are available as release assets.
 
 Source-derived configurations are **not measured B300 winners**. The actual OEM node inventory, exact engine image and workload determine usable capacity and performance. KServe manages services; vLLM and SGLang execute inference.
 

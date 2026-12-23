@@ -143,9 +143,13 @@ def _manifest(base_commit: str, reference_status: str = "unavailable") -> dict[s
 
 @pytest.fixture
 def edition_repo(tmp_path: Path) -> tuple[Path, Path]:
-    root = tmp_path / "edition"
-    root.mkdir()
-    _run_git(root, "init", "-q")
+    return _edition_fixture(tmp_path / "edition")
+
+
+def _edition_fixture(repository: Path, subdir: str = "") -> tuple[Path, Path]:
+    root = repository / subdir
+    root.mkdir(parents=True)
+    _run_git(repository, "init", "-q")
     _run_git(root, "config", "user.email", "fixture@example.invalid")
     _run_git(root, "config", "user.name", "Fixture")
 
@@ -175,6 +179,34 @@ def edition_repo(tmp_path: Path) -> tuple[Path, Path]:
 def _verify(root: Path, manifest_path: Path, **kwargs: Any) -> tuple[int, list[str]]:
     code, errors, _ = verify(root, manifest_path, **kwargs)
     return code, errors
+
+
+def test_nested_edition_scopes_locks_and_drift_to_framework(tmp_path: Path) -> None:
+    repository = tmp_path / "atlas"
+    root, manifest = _edition_fixture(repository, "llm-inference-benchmark")
+    _write(repository, "uv.lock", "different file in parent\n")
+    _commit(repository, "atlas files")
+    _write(repository, "uv.lock", "unrelated edit\n")
+
+    assert _verify(root, manifest) == (EXIT_OK, [])
+    assert update(root, manifest, check_only=True) == (EXIT_OK, [])
+    snapshot = _snapshot(root, manifest)
+    lock = next(row for row in snapshot["paths"] if row["path"] == "uv.lock")
+    assert lock["at_revision"] == snapshot["edition"]["base_commit"]
+    assert lock["blob"] == _run_git(root, "rev-parse", "HEAD:./uv.lock")
+
+    _write(root, "uv.lock", "changed\n")
+    code, errors = _verify(root, manifest)
+    assert code == EXIT_DRIFT
+    assert "WORKTREE_DRIFT uv.lock" in errors
+    assert "LOCKED_FILE_MODIFIED uv.lock" in errors
+
+
+def test_reject_arbitrary_nested_edition_root(tmp_path: Path) -> None:
+    root, manifest = _edition_fixture(tmp_path / "atlas", "other-folder")
+    code, errors = _verify(root, manifest)
+    assert code == EXIT_INVALID
+    assert "racine Git inattendue" in errors[0]
 
 
 def test_manifest_matches_index_and_verify_passes(

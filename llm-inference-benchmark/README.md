@@ -1,5 +1,7 @@
 # LLM inference benchmark
 
+This framework ships in the [atlas](../README.md). From the atlas root, run `cd llm-inference-benchmark` before using the commands below. A normal clone includes the source, tests and pinned inputs. The [MI355X restore guide](../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) covers the separate database download and checksum verification.
+
 A portable benchmark and evidence console for LLM inference endpoints. The
 repository measures an already-running endpoint under controlled workloads,
 stores the results in PostgreSQL and renders the measured and reference views
@@ -117,7 +119,7 @@ bun install --cwd=apps/web --frozen-lockfile --offline
 ```
 
 The Python project is intentionally not installable (`package = false`).
-Commands run from the repository root with `uv run`. The Bun lockfile is
+Commands run from this directory with `uv run`. The Bun lockfile is
 `apps/web/bun.lock`; changing `package.json` without it is a review failure.
 
 ## Checks
@@ -170,9 +172,8 @@ pass `--typed` to both creation commands. Check the target database and
 
 The unqualified loader uses the bundled catalog. To use a reviewed Git
 revision instead, replace the final load command above with the following
-commands. Start in the execution repository with a local Atlas clone.
-Set `ATLAS_REPO` to that clone and `ATLAS_CARDS` to a new JSON file outside
-the checkout.
+commands. From this directory use `ATLAS_REPO=..` for the enclosing atlas.
+Set `ATLAS_CARDS` to a new JSON file outside the checkout.
 
 ```sh
 export ATLAS_COMMIT=2b0276dc721bccb79d3f198a233d147dc3412f9d

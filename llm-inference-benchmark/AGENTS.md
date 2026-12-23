@@ -9,7 +9,9 @@ resource.
 
 ## Publication rules
 
-This repository is public-facing. Keep customer, employer and operator
+This directory is part of the public atlas. Run framework commands from
+`llm-inference-benchmark/` and review Git changes from the atlas root.
+Keep customer, employer and operator
 identities, allocation details, connection targets, correspondence, secrets and
 raw benchmark outputs out of file contents, filenames, commit messages, pull
 requests and review inputs.
@@ -25,10 +27,9 @@ requests and review inputs.
 
 ## Scope
 
-This is the execution repository for the benchmark: engine, scheduler, API,
-console, schema scripts and portable results backfill. The research atlas is a
-separate repository. Do not recreate model reports, evidence registers or
-generated audit bundles here.
+The benchmark includes the engine, scheduler, API, console, schema scripts
+and portable results backfill. Keep model reports and evidence registers in
+the parent atlas. Keep generated audit bundles outside Git.
 
 Read [README.md](README.md) and [DESIGN.md](DESIGN.md) before changing a public
 interface. Record architectural decisions in [docs/adr](docs/adr/).

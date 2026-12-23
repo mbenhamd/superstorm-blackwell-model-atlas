@@ -10,11 +10,11 @@ Local-only reference when present: `@amd/instructions_importants.md`. This file 
 
 ## Project Structure & Evidence
 
-This is a research atlas, not a serving implementation. Start with `README.md`, `START_HERE.md`, and `LIMITATIONS.md`. Model-family reports live under `companies/`; `catalog/` holds consolidated model records and source-derived configuration references. `frameworks/` compares vLLM and SGLang as execution engines and KServe as the deployment layer. `evidence/` is primary-source identities and retrieval dates. Keep claims traceable across these files.
+This research atlas includes the [benchmark framework](llm-inference-benchmark/README.md). Start with `README.md`, `START_HERE.md`, and `LIMITATIONS.md`. Model-family reports live under `companies/`; `catalog/` holds consolidated model records and source-derived configuration references. `frameworks/` compares vLLM and SGLang as execution engines and KServe as the deployment layer. `evidence/` is primary-source identities and retrieval dates. Keep claims traceable across these files.
 
 ## Scope and maintenance
 
-Keep this repository focused on hardware, models, architectures, precision, frameworks and optimization knowledge. Execution tools, tests, benchmark results and detailed run campaigns belong in the separate execution repository. Do not recreate those folders or generated audit/report bundles here. Keep configuration references consolidated in `catalog/configurations.json`; explain mechanisms and tradeoffs in the model/framework pages.
+Keep this repository focused on hardware, models, architectures, precision, frameworks and optimization knowledge. The execution project lives in `llm-inference-benchmark/` in this checkout. Read its [guidelines](llm-inference-benchmark/AGENTS.md) before changing the framework. Keep execution tools and tests there. Keep private campaign details, raw measurements and generated bundles out of Git. Publish sanitized snapshots as release assets. Keep configuration references consolidated in `catalog/configurations.json`; explain mechanisms and tradeoffs in the model/framework pages.
 
 KServe is mandatory in the user's existing infrastructure. All deployment recommendations must use KServe, with vLLM or SGLang as the execution engine. Treat the installed KServe version, resource kind and runtime integration as unknown until provided; the atlas's upstream reference versions do not identify the user's cluster. Frame optimization and configuration guidance within that required platform.
 

@@ -1,5 +1,7 @@
 # Technical scope and repository navigation
 
+**Running the framework.** A normal clone or pull includes [llm-inference-benchmark](llm-inference-benchmark/README.md). Older references to the “execution repository” refer to this directory. Run framework commands from there. The [edition check](llm-inference-benchmark/docs/edition-reproduction.md) uses the atlas Git history.
+
 **Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. For revision 4, confirm that the tag in the downloaded `snapshot.json` matches the release and that the v7 import plan reports the expected counts. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests. Match the release digest in `MI355-R4-DB` before joining its checkpoint records by `(hf_id, revision)`.
 
 **Importing the catalog.** Start with [parameter definitions and identity checks](reports/parameter-accounting.md). Keep the 26 release records, 34 reviewed MI355X weight pins and 178 serving references as distinct collections. Match by repository and full revision before associating an experiment.
@@ -89,4 +91,4 @@ Weight, activation, KV/history, indexer, recurrent-state and draft precision are
 4. **Derive the tradeoff.** State the expected bottleneck, the proposed change, its costs and the conditions under which it would help or fail. Show units, formulas and per-rank assumptions for calculations.
 5. **Bound the conclusion.** Label publisher statements, source observations, calculations and untested candidates separately. A recommendation must identify the evidence still needed to establish runtime correctness, quality or performance.
 
-For a new task involving current support, refresh the relevant upstream releases, main commits, model revisions and development artifacts before using historical findings. The repository's research date does not establish current runtime support. Execution and benchmark results remain in the separate execution repository; this atlas contains no reproduced B300 serving results.
+For a new task involving current support, refresh the relevant upstream releases, main commits, model revisions and development artifacts before using historical findings. The repository's research date does not establish current runtime support. The framework is included in this checkout. The atlas contains no reproduced B300 serving results.

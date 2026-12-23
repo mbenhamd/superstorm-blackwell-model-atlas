@@ -103,6 +103,12 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _check_project_root(root: Path) -> None:
+    prefix = _git_text(root, "rev-parse", "--show-prefix").rstrip("\n")
+    if prefix not in ("", "llm-inference-benchmark/"):
+        raise EditionError(f"racine Git inattendue: {prefix}")
+
+
 def _manifest_relative(root: Path, manifest_path: Path) -> str:
     try:
         relative = manifest_path.resolve().relative_to(root.resolve())
@@ -367,9 +373,9 @@ def _lock_bytes(root: Path, path: str, entry: TrackedEntry) -> dict[str, Any]:
 def _revision_lock_matches(root: Path, revision: str, path: str, lock: dict[str, Any]) -> bool:
     if not _git_ok(root, "merge-base", "--is-ancestor", revision, "HEAD"):
         return False
-    if not _git_ok(root, "cat-file", "-e", f"{revision}:{path}"):
+    if not _git_ok(root, "cat-file", "-e", f"{revision}:./{path}"):
         return False
-    if _git_text(root, "rev-parse", f"{revision}:{path}").strip() != lock["git_blob"]:
+    if _git_text(root, "rev-parse", f"{revision}:./{path}").strip() != lock["git_blob"]:
         return False
     git_mode = lock.get("git_mode")
     if git_mode is None:
@@ -455,7 +461,7 @@ def _verify_inventory(
                     errors.append(f"LOCKED_FILE_MODIFIED {path}")
             at_revision = lock.get("at_revision")
             if at_revision is not None:
-                if not _git_ok(root, "cat-file", "-e", f"{at_revision}:{path}"):
+                if not _git_ok(root, "cat-file", "-e", f"{at_revision}:./{path}"):
                     errors.append(f"LOCK_AT_REVISION_MISSING {path} {at_revision}")
                 elif not _revision_lock_matches(root, at_revision, path, lock):
                     errors.append(f"LOCK_AT_REVISION_MISMATCH {path} {at_revision}")
@@ -478,7 +484,11 @@ def _verify_inventory(
 
 
 def _worktree_drift(root: Path, manifest_relative: str) -> list[str]:
-    records = _git_bytes(root, "status", "--porcelain", "-z", "--untracked-files=no").split(b"\0")
+    # Porcelain v1 always names paths relative to the repository, even from a subdirectory.
+    prefix = _git_text(root, "rev-parse", "--show-prefix").rstrip("\n")
+    records = _git_bytes(
+        root, "status", "--porcelain", "-z", "--untracked-files=no", "--", "."
+    ).split(b"\0")
     errors: list[str] = []
     index = 0
     while index < len(records):
@@ -487,7 +497,7 @@ def _worktree_drift(root: Path, manifest_relative: str) -> list[str]:
         if len(record) < 4:
             continue
         code = record[:2].decode("ascii", "replace")
-        path = record[3:].decode("utf-8", "surrogateescape")
+        path = record[3:].decode("utf-8", "surrogateescape").removeprefix(prefix)
         if "R" in code or "C" in code:
             index += 1
         if path == manifest_relative:
@@ -542,11 +552,9 @@ def verify(
         return EXIT_INVALID, [str(exc)], {}
 
     try:
-        repository = Path(_git_text(root, "rev-parse", "--show-toplevel").strip())
+        _check_project_root(root)
     except EditionError as exc:
         return EXIT_INVALID, [str(exc)], {}
-    if repository.resolve() != root.resolve():
-        return EXIT_INVALID, [f"racine Git inattendue: {repository}"], {}
 
     manifest_relative = _manifest_relative(root, manifest_path)
     entries = _tracked_entries(root)
@@ -637,9 +645,7 @@ def verify(
 def _snapshot(root: Path, manifest_path: Path) -> dict[str, Any]:
     manifest = _load_manifest(manifest_path)
     _validate_manifest(manifest)
-    repository = Path(_git_text(root, "rev-parse", "--show-toplevel").strip())
-    if repository.resolve() != root.resolve():
-        raise EditionError(f"racine Git inattendue: {repository}")
+    _check_project_root(root)
     manifest_relative = _manifest_relative(root, manifest_path)
     entries = _tracked_entries(root)
     rows, errors = _classify_entries(manifest, entries, manifest_relative=manifest_relative)
@@ -791,7 +797,7 @@ def _json_dump(data: Any) -> str:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="verify_edition")
-    parser.add_argument("--root", type=Path, default=Path.cwd(), help="racine du dépôt Git")
+    parser.add_argument("--root", type=Path, default=Path.cwd(), help="répertoire du banc")
     parser.add_argument("--manifest", type=Path, default=None, help="chemin du manifeste")
     subparsers = parser.add_subparsers(dest="command", required=True)
 

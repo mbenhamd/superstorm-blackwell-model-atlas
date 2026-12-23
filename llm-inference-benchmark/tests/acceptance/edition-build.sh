@@ -10,7 +10,7 @@ if ! command -v bun >/dev/null 2>&1; then
   exit 2
 fi
 
-if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+if [[ -n "$(git status --porcelain --untracked-files=no -- .)" ]]; then
   echo "l'arbre suivi doit être propre avant la preuve" >&2
   exit 1
 fi
@@ -32,9 +32,9 @@ if ! cmp -s "$before" "$after"; then
   exit 1
 fi
 
-if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+if [[ -n "$(git status --porcelain --untracked-files=no -- .)" ]]; then
   echo "le build web a modifié un fichier suivi" >&2
-  git status --short --untracked-files=no >&2
+  git status --short --untracked-files=no -- . >&2
   exit 1
 fi
 

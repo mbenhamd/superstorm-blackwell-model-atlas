@@ -1,6 +1,6 @@
 # Édition reproductible du banc d'essai
 
-Cette page décrit le contrôle d'inventaire de l'édition `benchmark-910bd44`.
+Cette page décrit le contrôle d'inventaire de l'édition `benchmark-895c886`.
 Le manifeste `config/edition/manifest.json` est la source de vérité : il liste
 chaque chemin suivi, son propriétaire, son mode de vérification et, pour les
 fichiers verrouillés, son empreinte Git et SHA-256.
@@ -9,11 +9,15 @@ fichiers verrouillés, son empreinte Git et SHA-256.
 
 | Champ | Valeur |
 |---|---|
-| Identifiant | `benchmark-910bd44` |
-| Commit de base | `910bd448020433831a57dfa0d4368a77cafd39a3` |
+| Identifiant | `benchmark-895c886` |
+| Commit de base | `895c88641396f067ac11094222be0b860f5a5448` |
 | Référence historique | `faa757f`, statut `unavailable` |
 | Inventaire | chemins suivis par `git ls-files`, moins le manifeste |
 | Manifeste | exclu de son propre inventaire et de ses verrous |
+
+Le commit de base contient les 548 fichiers suivis lors de l’import dans l’atlas.
+Les chemins de l’inventaire sont relatifs à `llm-inference-benchmark/`.
+Les modifications ailleurs dans l’atlas ne changent pas cet inventaire.
 
 La référence `faa757f` n'est pas présente dans l'historique Git local. Le
 vérificateur la déclare explicitement indisponible ; il ne prétend donc pas
@@ -83,7 +87,7 @@ suivi ni provoquer une fausse dérive.
 ## Commandes
 
 La vérification exige un historique suffisant : le commit de base
-`910bd448020433831a57dfa0d4368a77cafd39a3`, son chemin d'ascendance jusqu'à
+`895c88641396f067ac11094222be0b860f5a5448`, son chemin d'ascendance jusqu'à
 `HEAD` et les révisions citées par les verrous doivent être résolvables. Dans
 un clone superficiel, récupérer cet historique avant de vérifier :
 
@@ -99,7 +103,7 @@ résolvables. Vérifier ensuite que la base est bien un ancêtre de `HEAD`.
 
 Cette exigence est distincte de la référence historique optionnelle `faa757f`.
 
-Depuis la racine du dépôt :
+Depuis le répertoire `llm-inference-benchmark/` de l’atlas, lancer les commandes suivantes.
 
 ```sh
 uv run python -m scripts.quality.verify_edition verify
