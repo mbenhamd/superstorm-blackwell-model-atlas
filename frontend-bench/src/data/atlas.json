@@ -1,7 +1,7 @@
 {
  "atlas": {
-  "commit": "882848c66b951570d3c6a535c30f0e5cf3400878",
-  "asOf": "2026-12-21",
+  "commit": "87bf353109f5510aca7f444d31bd83a1485fe1e8",
+  "asOf": "2026-12-23",
   "importedFrom": "catalog/models.json, catalog/configurations.json, catalog/aa-intelligence-index.json, evidence/sources.json"
  },
  "hardware": [

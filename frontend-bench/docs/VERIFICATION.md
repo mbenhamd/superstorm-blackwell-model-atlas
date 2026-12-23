@@ -1,5 +1,11 @@
 # Verification record
 
+## December 23, 2026 · GLM catalog
+
+The importer checked all 34 MI355X weight pins at `87bf353` before selecting 21 B300 models, 72 exports and 106 B300 configurations. Only the catalog commit and date changed in the console snapshot. The [22 GLM candidates](../../companies/z-ai/glm-5.4/serving.md) have no new measurements attached.
+
+Bun 1.4.5 reproduced the catalog and architecture snapshots. External validation checked 610 records from 182 sources without regenerating the dataset. Both TypeScript checks and all 224 unit tests passed with 3,118 assertions. These checks cover catalog integration and console logic. GPU serving remains unverified.
+
 ## December 21, 2026 · MI355X revision 3 catalog
 
 The atlas importer at `882848c` resolves all 33 MI355X pins before filtering by platform. The console keeps 21 B300 model records, 72 exports and 106 configuration references. Only the source commit changed in the generated snapshot. The public measurements remain [separate release assets](../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer).
