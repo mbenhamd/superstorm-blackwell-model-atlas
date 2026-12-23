@@ -12464,6 +12464,42 @@
       ]
     }
   },
+  "mi355x_archive_r4": {
+    "checked_on": "2026-12-23",
+    "source_id": "MI355-R4-DB",
+    "retained_source_id": "MI355-R3-DB",
+    "scope": "The same 33 target revisions as revision 3. Additional image digests identify measured builds only. The new external draft is separate from the Kimi target.",
+    "added_runtime_images": [
+      {
+        "engine": "atom",
+        "runtime_version": "atom-v0.1.13-dev77-g4aa604701",
+        "image": "rocm/atom-dev@sha256:d4256bdf3cb9578c063ef1b3a428a272f4999fe96956b78edf4b129516a6b9b5"
+      },
+      {
+        "engine": "sglang",
+        "runtime_version": "sglang-v1.0.1-dev20261221-gce02f5d0b6",
+        "image": "lmsysorg/sglang-rocm-nightly@sha256:f20e48e4579dd7e543b1b7b07f066d3741259366592b45ed8d12b1e2e330030f"
+      },
+      {
+        "engine": "sglang",
+        "runtime_version": "sglang-v1.0.1-dev20261222-gc3ecce1844",
+        "image": "lmsysorg/sglang-rocm-nightly@sha256:48da7293f5a215db00f1051a485df67dfe9b368992168c344d9b08f1bd157eca"
+      },
+      {
+        "engine": "vllm",
+        "runtime_version": "vllm-openai-v0.36.0-rc1-dev564-gfc6955592-rocm101",
+        "image": "vllm/vllm-openai-rocm@sha256:6d6e99247ff7741154c3234a06701196bed215aa778b3b94429f95b2f04b0b44"
+      }
+    ],
+    "added_external_draft": {
+      "hf_id": "Inferact/Kimi-K3.1-Pro-DSpark",
+      "revision": "50f5a10c9385fb9a225c534dda8f7a1f5ae87110",
+      "sha256": {
+        "config.json": "9f1317c5767d909b7a558a28e67b0ae418e512925eb26ca9c615217283bbb9c0",
+        "model.safetensors": "83a4f35d3a68fe69275b548a0658f687b5bddaf48f8201f999ef81b538f1fb5f"
+      }
+    }
+  },
   "mi355x_archive_r3": {
     "checked_on": "2026-12-21",
     "source_id": "MI355-R3-DB",

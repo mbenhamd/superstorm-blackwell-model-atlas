@@ -48346,6 +48346,20 @@
       "generation_v7_content_sha256": "7a0a4a3d475e798d584dcd998d4871519530fabfe6fd617bc830f5e2fefdda64",
       "claim": "Identity of the SQLite database and companion files for revision 3. The included snapshot.json describes the cutoff, workloads and run coverage. Each measured result is scoped to the recorded recipe, engine build and workload."
     },
+    "MI355-R4-DB": {
+      "title": "MI355X r4 measurement database",
+      "url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-23-r4/mi355x.sqlite",
+      "kind": "released SQLite database",
+      "accessed_on": "2026-12-23",
+      "retrieved_at": "2026-12-23T17:31:57+00:00",
+      "asset_sha256": "a9e1d21e0b84bc641c629813523cb795de212d0bb3f5ad1f8ef83de38e972ba1",
+      "release_api": "https://api.github.com/repos/mbenhamd/superstorm-blackwell-model-atlas/releases/tags/mi355x-results-2026-12-23-r4",
+      "checksums_url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-23-r4/SHA256SUMS",
+      "checksums_sha256": "c9fe1b8be6eacf25a0b3b58ffa30590d624dd951effb5e95d994f5bd022e02ab",
+      "bundle_sha256": "012337408e296769e1744d0f3d8398e8161a507b72dd8721d82f7ad810ca5754",
+      "generation_v7_content_sha256": "8fc8488ac80d0fc888ac1fc8f2c4146a0001279ead1c5dc9f8a65042b7c33277",
+      "claim": "Revision 4 includes native ATOM, SGLang and vLLM. The snapshot records the workload cutoff and separates primary sweeps from historical repeats. Measurements apply to the exact launch and workload."
+    },
     "GLM23-MODEL54": {
       "title": "Z.ai GLM-5.4 · Hub head",
       "kind": "primary source",
