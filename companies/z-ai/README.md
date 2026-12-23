@@ -1,5 +1,11 @@
 # Z.ai
 
+## [GLM-5.4](glm-5.4/README.md)
+
+The [native MXFP8 checkpoint](glm-5.4/README.md#parameters-and-storage) contains a 744.033B target including vision and a 9.953B NextN module. A shared middle block expands 78 stored layers into 106 target slots. Keep active estimates separate by counting convention.
+
+[Compare all three GLM releases on MI355X](glm-5.4/serving.md) under KServe. The 22 references added on December 23 distinguish the dedicated GLM-5.4 images, GLM 5.3 expert quantization and Flash hybrid attention.
+
 ## [GLM 5.3](glm-5.3/README.md)
 Approximately 743B main / 39B active; 753.33B including serialized MTP; MLA with DSA; native FP8 packaging
 

@@ -1,5 +1,7 @@
 # SGLang: source review and upgrade candidates
 
+**December 23, 2026.** [v1.0.1](https://github.com/sgl-project/sglang/releases/tag/v1.0.1) is the stable reference. The [GLM-5.4 selector](https://github.com/sgl-project/sglang/blob/f1377cc04840c494313025f803a6895faa865c0b/docs/src/snippets/configs/zai-org/glm-5.4.jsx#L365-L412) and [dedicated ROCm image](../../companies/z-ai/glm-5.4/serving.md) use a separate distribution path. The image’s GLM Loop validation requires Triton for both HIP DSA phases. GLM 5.3 TileLang settings cannot be carried across. The [Flash page-size check](../../companies/z-ai/glm-5.4/serving.md#flash-page-size-on-rocm) explains the 256-token DSA page on the pooled HIP path. The earlier v1.0.0 matrix retains its original scope.
+
 **December 21, 2026.** [Glimmer 1.5 and Mistral 5 engine comparison](../../reports/december-21-serving.md) distinguishes stable releases, merged code, model-specific images and the open NemoChonk ROCm ports. [Muse Glimmer 1.5 30B](../../companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](../../companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](../../companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
 
 

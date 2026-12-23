@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-23",
   "models": [
     {
       "key": "kimi-k3",
@@ -13769,12 +13769,212 @@
           "trailing_compression_entries": 3
         }
       }
+    },
+    {
+      "key": "glm-5.4",
+      "company": "z-ai",
+      "name": "GLM-5.4",
+      "hf_id": "zai-org/GLM-5.4",
+      "headline": "Looped multimodal MoE with 78 stored text layers and 106 target slots. Approximately 744B target parameters including vision.",
+      "config_projection": {
+        "architecture_class": "GlmLoopForConditionalGeneration",
+        "layers": 78,
+        "hidden_size": 6144,
+        "max_position_embeddings": 1048576,
+        "attention_heads": 64,
+        "kv_heads": 64,
+        "qk_head_dim": 256,
+        "qk_nope_head_dim": 192,
+        "qk_rope_head_dim": 64,
+        "v_head_dim": 256,
+        "kv_lora_rank": 512,
+        "q_lora_rank": 2048,
+        "index_n_heads": 32,
+        "index_head_dim": 128,
+        "index_topk": 2048,
+        "loop_prelude_layers": 26,
+        "loop_layers": 28,
+        "loop_cycles": 2,
+        "loop_coda_layers": 24,
+        "loop_swa_window": 128,
+        "num_nextn_predict_layers": 1,
+        "n_routed_experts": 256,
+        "n_shared_experts": 1,
+        "num_experts_per_tok": 8,
+        "first_k_dense_replace": 3,
+        "moe_intermediate_size": 2048,
+        "vocab_size": 154880,
+        "vision": {
+          "depth": 24,
+          "hidden_size": 1024,
+          "num_heads": 16,
+          "patch_size": 14,
+          "temporal_patch_size": 2,
+          "spatial_merge_size": 2,
+          "out_hidden_size": 6144
+        },
+        "quantization": {
+          "quant_method": "mxfp8",
+          "fmt": "e4m3",
+          "scale_fmt": "ue8m0",
+          "weight_block_size": [
+            1,
+            32
+          ],
+          "activation_scheme": "dynamic"
+        }
+      },
+      "total_b": 753.98586061,
+      "active_b": null,
+      "context": 1048576,
+      "layout": "loop-moe",
+      "license": "GLM-5.4 License",
+      "recommended": "For KServe on MI355X compare the dedicated MXFP8 builds on eight GPUs. Validate the target alone before enabling the built-in draft.",
+      "baseline_tp": 1,
+      "baseline_dp": 8,
+      "baseline_gpu_count": 8,
+      "variants": [
+        {
+          "key": "mxfp8",
+          "hf_id": "zai-org/GLM-5.4",
+          "revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+          "precision": "MXFP8 E4M3 weights in 1 × 32 blocks with UE8M0 scales. BF16 and FP32 exceptions remain. The native NextN module is in the index.",
+          "listed_weight_file_bytes": 780238652828,
+          "source_ids": [
+            "GLM23-54CARD",
+            "GLM23-54CFG",
+            "GLM23-54IDX",
+            "GLM23-V54PIN"
+          ],
+          "status": "Publisher checkpoint. MI355X execution unverified."
+        }
+      ],
+      "path": "companies/z-ai/glm-5.4",
+      "source_ids": [
+        "GLM23-54CARD",
+        "GLM23-54CFG",
+        "GLM23-54IDX",
+        "GLM23-V54PIN",
+        "GLM23-MODEL54",
+        "GLM23-54TOK",
+        "GLM23-54GEN",
+        "GLM23-54TMPL",
+        "GLM23-54PROC",
+        "GLM23-54LICENSE",
+        "GLM23-V54YAML",
+        "GLM23-SDEVCOOK54",
+        "GLM23-S54JSX",
+        "GLM23-SLAYER"
+      ],
+      "revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+      "evidence_status": "Pinned configuration, tensor headers and selected image source paths. MI355X candidates only. No measured result or B300 deployment asserted.",
+      "source_projection_is_complete_original_config": false,
+      "config_projection_source_note": "Selected text_config, vision_config and quantization_config fields. The generic head_dim is absent.",
+      "parameter_count_note": "total_b includes the visual encoder and NextN. See parameter_accounting for the conflicting active counts and the repeated traversal.",
+      "weight_file_bytes_note": "Sum of 282 listed safetensors files including headers. Excludes the JSON index.",
+      "reference_platforms": [
+        "amd-mi355x"
+      ],
+      "mi355x_checkpoint_keys": [
+        "glm-54"
+      ],
+      "configuration_ids": [
+        "glm-5.4.mxfp8.vllm.mi355x.dp8-ep8.target",
+        "glm-5.4.mxfp8.vllm.mi355x.dp8-ep8.mtp3",
+        "glm-5.4.mxfp8.vllm.mi355x.dp8-ep8.mtp3.160k",
+        "glm-5.4.mxfp8.sglang.mi355x.tp8.attndp8.target",
+        "glm-5.4.mxfp8.sglang.mi355x.tp8.attndp8.eagle3",
+        "glm-5.4.mxfp8.sglang.mi355x.tp8.latency-target",
+        "glm-5.4.mxfp8.sglang.mi355x.tp8.latency-eagle3"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "family_total_b": 744,
+      "family_active_b": null,
+      "family_parameter_scope": "Target with vision and without MTP. vLLM and SGLang give incompatible active figures.",
+      "family_parameter_source_ids": [
+        "GLM23-54CFG",
+        "GLM23-54IDX",
+        "GLM23-V54PIN",
+        "GLM23-V54YAML",
+        "GLM23-SDEVCOOK54"
+      ],
+      "attention_geometry": {
+        "source_id": "GLM23-54CFG",
+        "config_path": "text_config",
+        "residual_width": 6144,
+        "declared_layers": 78,
+        "representation": "MLA",
+        "attention": {
+          "query_heads": 64,
+          "declared_kv_heads": 64,
+          "qk_head_dim": 256,
+          "qk_nope_head_dim": 192,
+          "qk_rope_head_dim": 64,
+          "v_head_dim": 256,
+          "kv_lora_rank": 512,
+          "q_lora_rank": 2048
+        },
+        "indexer": {
+          "index_n_heads": 32,
+          "index_head_dim": 128,
+          "index_topk": 2048,
+          "index_share_for_mtp_iteration": true
+        },
+        "layout": {
+          "loop_prelude_layers": 26,
+          "loop_layers": 28,
+          "loop_cycles": 2,
+          "loop_coda_layers": 24,
+          "loop_swa_window": 128
+        },
+        "derived": {
+          "qk_component_sum": 256,
+          "effective_decoder_slots": 106,
+          "indexer_types": {
+            "full": 21,
+            "shared": 57
+          }
+        }
+      },
+      "parameter_accounting": {
+        "active_basis": "Conflicting definitions. No single per-token figure assigned.",
+        "scope": "Count non-scale elements by tensor name. The physical text target excludes layer 78 and the visual stack. The rounded family total includes vision and excludes MTP.",
+        "text_target_elements": 743377032194,
+        "vision_elements": 655907840,
+        "mtp_elements": 9952920576,
+        "target_including_vision_elements": 744032940034,
+        "all_non_scale_elements": 753985860610,
+        "routed_expert_target_elements": 724775731200,
+        "loop_expert_elements": 270582939648,
+        "loop_other_elements": 5787581184,
+        "reported_active_b": {
+          "vllm": 32,
+          "sglang_physical": 42,
+          "sglang_compute_equivalent": 56
+        },
+        "derived_weighted_elements": {
+          "single_pass": 41906450434,
+          "double_loop": 56149748482,
+          "scope": "Include vision, full embeddings, output head and shared tensors. Count 8/256 of routed elements per traversal. Exclude MTP and scales. This is a size convention, not a count of unique weights read or FLOPs."
+        },
+        "source_ids": [
+          "GLM23-54CFG",
+          "GLM23-54IDX",
+          "GLM23-V54PIN",
+          "GLM23-V54YAML",
+          "GLM23-SDEVCOOK54"
+        ]
+      }
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately). December 11, 2026 UTC expands the catalog to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4, each reviewed against vLLM v0.35.0 and SGLang v1.0.0 by source inspection only), adds the Gemma 4 31B IT fp8-dynamic and Inkling 2 Mini redhat variants, records Artificial Analysis v5.0.2 summaries for the four new families, refreshes the Qwen4 35B A3B AA summary with three new v5.0.2 variants, and records identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 variants and the Red Hat Kimi K3.1 Pro DSpark draft. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 21 adds release-specific records and cross-references all MI355X exports. reference_platforms on new records describes research coverage. Older entries retain their dated B300 scope. baseline_tp is platform-specific and may be null for historical evidence.",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. November 6 Artificial Analysis Intelligence Index v5.0/v5.0.1 backfill adds third-party aa_intelligence_index summaries (one per model, including the highest-published-variant headline); catalog/aa-intelligence-index.json is canonical. November 6 adds DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B families at pinned revisions, refreshes Mistral Medium 3.5 identity and its NVIDIA NVFP4 export, and moves latest_stable_review to vLLM v0.33.0 / SGLang v0.5.23 (earlier reviews in prior_stable_reviews). November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the catalog to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B), refreshes all 14 families' latest_stable_review records to upstream vLLM v0.35.0 and SGLang v1.0.0 (moving November 20 reviews into prior_stable_reviews), and refreshes all 14 models' aa_intelligence_index summaries to live Artificial Analysis Intelligence Index v5.0.2 (preserving historical v5.0 and v5.0.1 separately). December 11, 2026 UTC expands the catalog to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4, each reviewed against vLLM v0.35.0 and SGLang v1.0.0 by source inspection only), adds the Gemma 4 31B IT fp8-dynamic and Inkling 2 Mini redhat variants, records Artificial Analysis v5.0.2 summaries for the four new families, refreshes the Qwen4 35B A3B AA summary with three new v5.0.2 variants, and records identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 variants and the Red Hat Kimi K3.1 Pro DSpark draft. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 21 adds release-specific records and cross-references all MI355X exports. reference_platforms on new records describes research coverage. Older entries retain their dated B300 scope. baseline_tp is platform-specific and may be null for historical evidence. December 23 GLM review covers the pinned GLM-5.4 checkpoint, GLM-5.3 and Flash serving references, selected ROCm artifacts and upstream channels. Earlier observations retain their dates.",
   "mi355x_checkpoints": {
-    "reviewed_on": "2026-12-21",
-    "scope": "Pinned exports independent of the B300 family count. Fields describe the language stack when present. A null value means no projection. Storage format does not determine execution precision. The precision notes summarize configuration and card declarations, with selected tensor-header checks recorded in the lock. The outer architecture controls dispatch. A missing architecture or type means the corresponding configuration field was absent. A configuration ID refers only to the same repository and revision. declared_context records a configuration value. A publisher context label, when shown, is a separate claim. safetensors_files and safetensors_bytes count every such file in the pinned repository. Each weight_layouts entry counts distinct files referenced by one index, or the sole weight file for an unindexed export. Select one layout. File sizes include headers and any indexed auxiliary files. They do not measure accelerator memory. Resolve model_key plus variant_key to one exact repository and revision. archive_model_name is a display label and can collide. artifact_variant_key on a reference resolves the pinned artifact while variant preserves the original reference label. archive_source_id identifies a snapshot containing the recorded label. Revision 3 retains all revision 2 pins and adds Inkling 2 Mini.",
+    "reviewed_on": "2026-12-23",
+    "scope": "Pinned exports independent of the B300 family count. Fields describe the language stack when present. A null value means no projection. Storage format does not determine execution precision. The precision notes summarize configuration and card declarations, with selected tensor-header checks recorded in the lock. The outer architecture controls dispatch. A missing architecture or type means the corresponding configuration field was absent. A configuration ID refers only to the same repository and revision. declared_context records a configuration value. A publisher context label, when shown, is a separate claim. safetensors_files and safetensors_bytes count every such file in the pinned repository. Each weight_layouts entry counts distinct files referenced by one index, or the sole weight file for an unindexed export. Select one layout. File sizes include headers and any indexed auxiliary files. They do not measure accelerator memory. Resolve model_key plus variant_key to one exact repository and revision. archive_model_name is a display label and can collide. artifact_variant_key on a reference resolves the pinned artifact while variant preserves the original reference label. archive_source_id identifies a snapshot containing the recorded label. Revision 3 retains all revision 2 pins and adds Inkling 2 Mini. GLM-5.4 is a candidate added on December 23. Its archive fields are null. Earlier checkpoint review dates are preserved in the lock.",
     "records": [
       {
         "key": "ds",
@@ -14325,7 +14525,10 @@
           "MI355-D20-FLASH-AMD-HEAD-CARD",
           "MI355-AUDIT-FLASH-AMD-INDEX"
         ],
-        "configuration_ids": [],
+        "configuration_ids": [
+          "glm-5.3-flash.quark-mxfp4.sglang.mi355x.quark.tp4.target",
+          "glm-5.3-flash.quark-mxfp4.sglang.mi355x.quark.tp8-ep8.target"
+        ],
         "assessment": "Requires the precise Quark loader and a separate expert-kernel check.",
         "config_file": "config.json",
         "safetensors_files": 62,
@@ -14408,7 +14611,12 @@
         ],
         "configuration_ids": [
           "glm-5.3-flash.fp8.vllm.mi355x.tp4",
-          "glm-5.3-flash.fp8.sglang.mi355x.tp4"
+          "glm-5.3-flash.fp8.sglang.mi355x.tp4",
+          "glm-5.3-flash.fp8.vllm.mi355x.tp4.gfx950.target",
+          "glm-5.3-flash.fp8.vllm.mi355x.tp4.gfx950.mtp5",
+          "glm-5.3-flash.fp8.sglang.mi355x.tp4.tilelang.target",
+          "glm-5.3-flash.fp8.sglang.mi355x.tp4.tilelang.eagle5",
+          "glm-5.3-flash.fp8.vllm.mi355x.tp4.gfx950.aiter-topk"
         ],
         "assessment": "Validate the hybrid recurrent state and draft rollback at each width.",
         "config_file": "config.json",
@@ -14919,7 +15127,9 @@
           "MI355-D20-GLM-AMD-HEAD-CARD",
           "MI355-AUDIT-GLM-AMD-INDEX"
         ],
-        "configuration_ids": [],
+        "configuration_ids": [
+          "glm-5.3.quark-mxfp4.vllm.mi355x.tp8.quark-comparison.target"
+        ],
         "assessment": "Verify attention precision separately from routed expert precision.",
         "config_file": "config.json",
         "safetensors_files": 141,
@@ -15055,7 +15265,14 @@
         ],
         "configuration_ids": [
           "glm-5.3.fp8.vllm.mi355x.tp8",
-          "glm-5.3.fp8.sglang.mi355x.tp8"
+          "glm-5.3.fp8.sglang.mi355x.tp8",
+          "glm-5.3.fp8.vllm.mi355x.tp8.gfx950.target",
+          "glm-5.3.fp8.vllm.mi355x.tp8.gfx950.mtp5",
+          "glm-5.3.fp8.sglang.mi355x.tp8.tilelang.target",
+          "glm-5.3.fp8.sglang.mi355x.tp8.tilelang.eagle3",
+          "glm-5.3.fp8.sglang.mi355x.tp8.tilelang.balanced",
+          "glm-5.3.fp8.sglang.mi355x.tp8.tilelang.high-throughput",
+          "glm-5.3.fp8.vllm.mi355x.tp8.quark-comparison.target"
         ],
         "assessment": "Check the sparse attention path and draft acceptance on each engine.",
         "config_file": "config.json",
@@ -16388,6 +16605,102 @@
         "variant_key": "native",
         "archive_model_name": "inkling-2-mini",
         "archive_source_id": "MI355-R3-DB"
+      },
+      {
+        "key": "glm-54",
+        "hf_id": "zai-org/GLM-5.4",
+        "revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+        "architectures": [
+          "GlmLoopForConditionalGeneration"
+        ],
+        "model_type": "glm_loop_text",
+        "hidden_size": 6144,
+        "layers": 78,
+        "declared_context": 1048576,
+        "quantization_method": "mxfp8",
+        "precision_note": "MXFP8 E4M3 weights in 1 × 32 blocks with UE8M0 scales. BF16 and FP32 exceptions remain. The native NextN module is in the index.",
+        "source_ids": [
+          "GLM23-54CARD",
+          "GLM23-54CFG",
+          "GLM23-54IDX",
+          "GLM23-V54PIN",
+          "GLM23-MODEL54",
+          "GLM23-54TOK",
+          "GLM23-54GEN",
+          "GLM23-54TMPL",
+          "GLM23-54PROC",
+          "GLM23-54LICENSE",
+          "GLM23-V54YAML",
+          "GLM23-SDEVCOOK54",
+          "GLM23-S54JSX",
+          "GLM23-SLAYER"
+        ],
+        "configuration_ids": [
+          "glm-5.4.mxfp8.vllm.mi355x.dp8-ep8.target",
+          "glm-5.4.mxfp8.vllm.mi355x.dp8-ep8.mtp3",
+          "glm-5.4.mxfp8.vllm.mi355x.dp8-ep8.mtp3.160k",
+          "glm-5.4.mxfp8.sglang.mi355x.tp8.attndp8.target",
+          "glm-5.4.mxfp8.sglang.mi355x.tp8.attndp8.eagle3",
+          "glm-5.4.mxfp8.sglang.mi355x.tp8.latency-target",
+          "glm-5.4.mxfp8.sglang.mi355x.tp8.latency-eagle3"
+        ],
+        "assessment": "Dedicated eight-GPU candidates. vLLM reports MI350X validation. SGLang marks the two MI355X profiles unverified.",
+        "config_file": "config.json",
+        "safetensors_files": 282,
+        "safetensors_bytes": 780238652828,
+        "outer_model_type": "glm_loop",
+        "config_sha256": "373d86231c3e19337c4bb57c3482efc528404b27e43b3335ef8f583d6718fd1f",
+        "weight_layouts": [
+          {
+            "index": "model.safetensors.index.json",
+            "source_id": "GLM23-54IDX",
+            "files": 282,
+            "bytes": 780238652828
+          }
+        ],
+        "publisher_context_label": "1M",
+        "attention_geometry": {
+          "source_id": "GLM23-54CFG",
+          "config_path": "text_config",
+          "residual_width": 6144,
+          "declared_layers": 78,
+          "representation": "MLA",
+          "attention": {
+            "query_heads": 64,
+            "declared_kv_heads": 64,
+            "qk_head_dim": 256,
+            "qk_nope_head_dim": 192,
+            "qk_rope_head_dim": 64,
+            "v_head_dim": 256,
+            "kv_lora_rank": 512,
+            "q_lora_rank": 2048
+          },
+          "indexer": {
+            "index_n_heads": 32,
+            "index_head_dim": 128,
+            "index_topk": 2048,
+            "index_share_for_mtp_iteration": true
+          },
+          "layout": {
+            "loop_prelude_layers": 26,
+            "loop_layers": 28,
+            "loop_cycles": 2,
+            "loop_coda_layers": 24,
+            "loop_swa_window": 128
+          },
+          "derived": {
+            "qk_component_sum": 256,
+            "effective_decoder_slots": 106,
+            "indexer_types": {
+              "full": 21,
+              "shared": 57
+            }
+          }
+        },
+        "model_key": "glm-5.4",
+        "variant_key": "mxfp8",
+        "archive_model_name": null,
+        "archive_source_id": null
       }
     ]
   },

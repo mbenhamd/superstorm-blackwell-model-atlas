@@ -1,5 +1,7 @@
 # GLM 5.3: serving and optimization on B300
 
+**MI355X · December 23.** [KServe comparisons and evidence limits](../glm-5.4/serving.md#glm-53-and-flash). Compare FP8 TP8 on vLLM and SGLang. The separate vLLM v0.31.0 pair tests AMD Quark MXFP4 experts with FP8 attention against native FP8.
+
 ## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
 
 **vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Glm5NextForConditionalGeneration / Glm5NextMTPModel in registry.py on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1 with Blackwell flashinfer_nvlink_one_sided all2all default. B300 runtime execution and FP8/NVFP4 accuracy parity remain unmeasured.

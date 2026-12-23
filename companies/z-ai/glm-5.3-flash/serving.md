@@ -1,5 +1,7 @@
 # GLM 5.3 Flash: serving and optimization on B300
 
+**MI355X · December 23.** [KServe comparisons and evidence limits](../glm-5.4/serving.md#glm-53-and-flash). Compare FP8 TP4 with MTP5 on vLLM and EAGLE at five steps on SGLang. Check [logical page size](../glm-5.4/serving.md#flash-page-size-on-rocm) and hybrid state rollback. The SGLang MXFP4 selector names OneNexus. The [AMD Quark references](../glm-5.4/serving.md#amd-quark-flash) require a separate source mount.
+
 ## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
 
 **vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Glm5NextForConditionalGeneration / Glm5NextMTPModel and brings major Blackwell defaults: latency_specialized enabled by default on GB300 (+27.0% publisher-reported E2E throughput, #63102, #67099) and unused MTP post-attention row skipping (+4.2% E2E throughput, #67104). Local B300 KServe measurement remains required. Note vLLM v0.35.0 breaking change #67237 requires the Rust preprocessing path for multimodal GLM-5.3-Flash inputs.

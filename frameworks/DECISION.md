@@ -1,5 +1,7 @@
 # vLLM, SGLang and KServe: justified roles
 
+**December 23, 2026.** [GLM on MI355X](../companies/z-ai/glm-5.4/serving.md) compares vLLM and SGLang behind the same KServe route. For GLM-5.4 the vLLM TP1/DP8/EP8 layout and SGLang TP8 layouts each request eight GPUs. Match external load and prompt budgets before comparing them. The [release and image checks](../reports/mi355x-checkpoints.md#engine-and-runtime-checks) separate upstream versions from the installed control plane.
+
 **December 21, 2026.** [Glimmer 1.5 and Mistral 5 engine comparison](../reports/december-21-serving.md) distinguishes stable releases, merged code, model-specific images and the open NemoChonk ROCm ports. [Muse Glimmer 1.5 30B](../companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](../companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](../companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
 
 

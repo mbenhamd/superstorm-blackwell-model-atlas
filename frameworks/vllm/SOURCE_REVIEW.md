@@ -1,5 +1,7 @@
 # vLLM: execution behavior and recent changes
 
+**December 23, 2026.** [v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) remains the stable reference. The [GLM-5.4 recipe](https://github.com/vllm-project/vllm/blob/30dee1ca13c395573f3e6e813cf60943be1565f3/recipes/models/zai-org/GLM-5.4.yaml#L297-L326) specifies the dedicated `glm54` ROCm image. Neither the tagged registry nor the checked main registry contains the literal `GlmLoopForConditionalGeneration`. A registry search alone cannot exclude alternate loading paths. [MI355X guidance](../../companies/z-ai/glm-5.4/serving.md) covers the eight-GPU AITER path, the ROCm MTP reduction constraint and the separate GLM 5.3 nightly and Quark comparisons.
+
 **December 21, 2026.** [Glimmer 1.5 and Mistral 5 engine comparison](../../reports/december-21-serving.md) distinguishes stable releases, merged code, model-specific images and the open NemoChonk ROCm ports. [Muse Glimmer 1.5 30B](../../companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](../../companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](../../companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
 
 

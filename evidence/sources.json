@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-21",
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO. December 11, 2026 UTC adds four model families (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4), the Red Hat Gemma 4 31B IT FP8-dynamic export and Inkling 2 Mini redistribution with the vLLM v0.35.0 Gemma recipe, tool-template and parser sources, identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 pins and the Red Hat Kimi K3.1 Pro DSpark pin, Artificial Analysis v5.0.2 methodology, leaderboard and changelog captures, release records for the four new releases and the Qwen4 35B A3B page (30 tracked releases, 85 variants), and December 11 rechecks of the vLLM v0.35.0 registry and SGLang v1.0.0 model listing. December 12 UTC adds Academy release, development and nightly metadata and the prefill argument check in the Dynamo 1.7.1 vLLM adapter. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates.",
+  "as_of": "2026-12-23",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO. December 11, 2026 UTC adds four model families (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4), the Red Hat Gemma 4 31B IT FP8-dynamic export and Inkling 2 Mini redistribution with the vLLM v0.35.0 Gemma recipe, tool-template and parser sources, identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 pins and the Red Hat Kimi K3.1 Pro DSpark pin, Artificial Analysis v5.0.2 methodology, leaderboard and changelog captures, release records for the four new releases and the Qwen4 35B A3B page (30 tracked releases, 85 variants), and December 11 rechecks of the vLLM v0.35.0 registry and SGLang v1.0.0 model listing. December 12 UTC adds Academy release, development and nightly metadata and the prefill argument check in the Dynamo 1.7.1 vLLM adapter. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 23 GLM review covers the pinned GLM-5.4 checkpoint, GLM-5.3 and Flash serving references, selected ROCm artifacts and upstream channels. Earlier observations retain their dates.",
   "sources": {
     "HW": {
       "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
@@ -25491,7 +25491,12 @@
       "http_status": 200,
       "resolved_url": "https://api.github.com/repos/kserve/kserve/git/ref/tags/v0.21.0",
       "response_sha256": "b8276397ebb2b63d388a94e60032562a4b2536b1021c2d0729732af0fd0655ca",
-      "response_bytes": 337
+      "response_bytes": 337,
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:49:56Z",
+        "response_sha256": "b8276397ebb2b63d388a94e60032562a4b2536b1021c2d0729732af0fd0655ca",
+        "scope": "Tag reference for v0.21.0."
+      }
     },
     "KS20-RELEASE": {
       "url": "https://api.github.com/repos/kserve/kserve/releases/latest",
@@ -42923,7 +42928,13 @@
       "title": "vLLM · main on December 12",
       "kind": "official repository metadata",
       "revision": "fa63c976dbd26d189f8bd0c94a77d83255439c8e",
-      "claim": "Development branch head, separate from release tags and nightly builds."
+      "claim": "Development branch head, separate from release tags and nightly builds.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "c234efa01a65942208f35af72c064ab89bd1a129fa38bf8676734febc0549fee",
+        "scope": "Default branch head 30dee1ca13c395573f3e6e813cf60943be1565f3.",
+        "revision": "30dee1ca13c395573f3e6e813cf60943be1565f3"
+      }
     },
     "ACA12-VLLM-DEV": {
       "url": "https://wheels.vllm.ai/nightly/cu132/vllm/",
@@ -42949,7 +42960,13 @@
       "title": "SGLang · main on December 12",
       "kind": "official repository metadata",
       "revision": "b9736a9efcceafeb3be75c9fc574c9015831c902",
-      "claim": "Development branch head, separate from release tags and nightly builds."
+      "claim": "Development branch head, separate from release tags and nightly builds.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "81e0b42f2b97e039285b915b5c13d955cd35582cf694b9ec6f5ea0cc18752338",
+        "scope": "Default branch head f1377cc04840c494313025f803a6895faa865c0b.",
+        "revision": "f1377cc04840c494313025f803a6895faa865c0b"
+      }
     },
     "ACA12-SGLANG-DEV": {
       "url": "https://sgl-project.github.io/whl/cu130/sglang/",
@@ -42975,7 +42992,13 @@
       "title": "KServe · master on December 12",
       "kind": "official repository metadata",
       "revision": "3fe2d16592cd72a5f4db2905b5fbf1e95b821822",
-      "claim": "Development branch head, separate from release tags and nightly builds."
+      "claim": "Development branch head, separate from release tags and nightly builds.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:44:33Z",
+        "response_sha256": "3dbca7e04b0a7c8af6d52cb4c77a3de7cd124f08ad7ca113c8fe31cc29855a8c",
+        "scope": "Default branch head ff5659ac11e7b98d59fbb644069f072377e7b443.",
+        "revision": "ff5659ac11e7b98d59fbb644069f072377e7b443"
+      }
     },
     "ACA12-KSERVE-DEV": {
       "url": "https://raw.githubusercontent.com/kserve/kserve/3fe2d16592cd72a5f4db2905b5fbf1e95b821822/.github/workflows/kserve-controller-docker-publish.yml",
@@ -43020,7 +43043,12 @@
       "title": "KServe v0.22.0-rc1",
       "kind": "official release metadata",
       "revision": "v0.22.0-rc1",
-      "claim": "Marked as a prerelease, distinct from v0.21.0."
+      "claim": "Marked as a prerelease, distinct from v0.21.0.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:49:56Z",
+        "response_sha256": "31bbdc1ef1200cd90aba4a07b937ba19b87f6f5e8018226a5359574388f458d1",
+        "scope": "Prerelease status."
+      }
     },
     "ACA12-SGLANG-PR55182": {
       "url": "https://api.github.com/repos/sgl-project/sglang/pulls/55182",
@@ -43591,10 +43619,18 @@
       "retrieved_at": "2026-12-20T01:14:57.842028+00:00",
       "response_sha256": "f0e96e1558c285ccc703347733dba5206375377dcd14c1f4e890a86e86c1cbc4",
       "claim": "Release selected by the GitHub latest endpoint.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:10.023464+00:00",
+          "response_sha256": "ad1f4dbda7459c84010a5f4f1fd1386d59391e165d946e4d7573047075a5f50d",
+          "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:10.023464+00:00",
-        "response_sha256": "ad1f4dbda7459c84010a5f4f1fd1386d59391e165d946e4d7573047075a5f50d",
-        "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "f59529b60bb4dbdbe8b9a850f9beb3a18c379e65033536ed1c118263ef1523dc",
+        "scope": "Latest stable release v0.35.0.",
+        "release": "v0.35.0"
       }
     },
     "MI355-D20-VL-TAG": {
@@ -43605,10 +43641,17 @@
       "retrieved_at": "2026-12-20T01:14:58.254863+00:00",
       "response_sha256": "d5def29fc9cea0e2abecb086920241557e1c72b38333d3c5693dbb0209911fba",
       "claim": "Resolved commit for v0.35.0.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:09.973607+00:00",
+          "response_sha256": "e9658a1c2fc693fbe6c314ce5bd3600d815a98eedd2cb3751222af1a4a66a754",
+          "scope": "Commit of the observed release tag."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:09.973607+00:00",
+        "retrieved_at": "2026-12-23T14:44:33Z",
         "response_sha256": "e9658a1c2fc693fbe6c314ce5bd3600d815a98eedd2cb3751222af1a4a66a754",
-        "scope": "Commit of the observed release tag."
+        "scope": "Release commit 4cc0dd4cb95e7cbe783e2532778520cfda95b914."
       }
     },
     "MI355-D20-VL-MAIN": {
@@ -43654,10 +43697,18 @@
       "retrieved_at": "2026-12-20T01:14:57.944990+00:00",
       "response_sha256": "458ed93a906e9e49056481f1a7444275c431c6a59f7598f8dd916f2957666e3e",
       "claim": "Release selected by the GitHub latest endpoint.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:10.426828+00:00",
+          "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
+          "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:10.426828+00:00",
-        "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
-        "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "c5a4bf4e35cd911d938ef79ee8261f67f3edf13eae4c46b0a79f6d933f90b219",
+        "scope": "Latest stable release v1.0.1.",
+        "release": "v1.0.1"
       }
     },
     "MI355-D20-SG-TAG": {
@@ -43712,10 +43763,18 @@
       "retrieved_at": "2026-12-20T01:14:58.021687+00:00",
       "response_sha256": "ec6bbb1eaf0acc82f8fbc8088f9511b2c23953b605d3a8450a9c43497b80610a",
       "claim": "Release selected by the GitHub latest endpoint.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:10.446413+00:00",
+          "response_sha256": "ada94b69eaaf15d53701cf3728c4dc21addc52f664548d623b8d07b6888dd0ed",
+          "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:10.446413+00:00",
-        "response_sha256": "ada94b69eaaf15d53701cf3728c4dc21addc52f664548d623b8d07b6888dd0ed",
-        "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "71835fcb9d10d3bc8700f4bb3000d2cc5b460dec9294971b73d050ba65c47010",
+        "scope": "Latest stable release v0.21.0.",
+        "release": "v0.21.0"
       }
     },
     "MI355-D20-KS-TAG": {
@@ -43726,10 +43785,17 @@
       "retrieved_at": "2026-12-20T01:14:58.536565+00:00",
       "response_sha256": "ac99e1e9f50e3eb9dfc0bd94a10ef32139386c5da6a003853f1e361ebb8f3131",
       "claim": "Resolved commit for v0.21.0.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:10.780893+00:00",
+          "response_sha256": "653065bc05eb2ff369be1a384e5deea4647859c349888ec3c86fbbdeba002d12",
+          "scope": "Commit of the observed release tag."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:10.780893+00:00",
+        "retrieved_at": "2026-12-23T14:44:34Z",
         "response_sha256": "653065bc05eb2ff369be1a384e5deea4647859c349888ec3c86fbbdeba002d12",
-        "scope": "Commit of the observed release tag."
+        "scope": "Release commit d1482554fc4f66dd41aee70e01f5174e24f265bd."
       }
     },
     "MI355-D20-KS-MAIN": {
@@ -43937,10 +44003,17 @@
       "retrieved_at": "2026-12-20T01:26:05.155636+00:00",
       "response_sha256": "b852f95698a76368629e7e2e92f2034c7cde535290c04ab8286d6d61f6157b3f",
       "claim": "Source revision only. Neither a release channel nor a built container is inferred from this commit.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:11.662935+00:00",
+          "response_sha256": "f80ae4a7e97343478318ff47a2bb115e9aa7e7cdbd00f4fcbe1139eb5f747cc2",
+          "scope": "Separate v1.0.1 source tag and ROCm image tag."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:11.662935+00:00",
+        "retrieved_at": "2026-12-23T14:44:33Z",
         "response_sha256": "f80ae4a7e97343478318ff47a2bb115e9aa7e7cdbd00f4fcbe1139eb5f747cc2",
-        "scope": "Separate v1.0.1 source tag and ROCm image tag."
+        "scope": "Release commit 48602b700b00aab999a28a1925c8012bec4c604a."
       }
     },
     "MI355-D20-S-SNAP": {
@@ -44055,10 +44128,18 @@
       "retrieved_at": "2026-12-20T01:25:37.068491+00:00",
       "response_sha256": "ab8432b21d40041d5fd13713750e7b6d9ca7d8d34c8635a4b1a36cac79f59471",
       "claim": "Tag digest and the Linux amd64 child digest at retrieval. The registry does not establish model support or runtime version.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:12.196970+00:00",
+          "response_sha256": "311f7d5cf58b3e20b131cb1b05ed5a303ec4016f176d84c4955efceb64968495",
+          "scope": "Registry tag digest on the check date. No equivalence to a source tree inferred."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:12.196970+00:00",
-        "response_sha256": "311f7d5cf58b3e20b131cb1b05ed5a303ec4016f176d84c4955efceb64968495",
-        "scope": "Registry tag digest on the check date. No equivalence to a source tree inferred."
+        "retrieved_at": "2026-12-23T14:46:17Z",
+        "response_sha256": "e2c78059e762a0c266e0b3611329fc141af8bee8e46c2361f23d18942447968f",
+        "scope": "Nightly distribution identity. No claim of model equivalence to the GLM-specific image.",
+        "digest": "sha256:a447d98cd38458e0f5fab778984f3bd00002eecba4621e60096aff0ee4d0e52b"
       }
     },
     "MI355-D20-EXT-SGN": {
@@ -45912,10 +45993,18 @@
       "retrieved_at": "2026-12-20T01:19:27.239718+00:00",
       "response_sha256": "0fbf70e97b51bcd09328cbd92b9305cca6b2766043c7c9e9d51bc5d06d114cf2",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.703001+00:00",
+          "response_sha256": "6bdfa22c1266da376389b5c91382383b8cc4d5a05dcbbbd5de5eec7747a04a18",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.703001+00:00",
-        "response_sha256": "6bdfa22c1266da376389b5c91382383b8cc4d5a05dcbbbd5de5eec7747a04a18",
-        "scope": "Observed Hub head and path comparison against the retained revision."
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "71265ff7a320c56de47493a018f2f8f1ab6936b51f6807543407757629b3e8cf",
+        "scope": "Observed 46a050bec13002ad29ee795c16e61cf4fa3c4a9c. Release status and identity only.",
+        "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
       }
     },
     "MI355-D20-FLASH-Z-CFG": {
@@ -45926,18 +46015,23 @@
       "retrieved_at": "2026-12-20T01:19:27.393239+00:00",
       "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
-      "last_recheck": {
-        "retrieved_at": "2026-12-21T15:30:30.150864+00:00",
-        "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
-        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
-      },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:15.700182+00:00",
           "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
           "scope": "Pinned configuration bytes, fields and precision controls."
+        },
+        {
+          "retrieved_at": "2026-12-21T15:30:30.150864+00:00",
+          "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+          "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
         }
-      ]
+      ],
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:44:33Z",
+        "response_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+        "scope": "Flash multimodal architecture and text context."
+      }
     },
     "MI355-D20-FLASH-Z-CARD": {
       "title": "zai-org/GLM-5.3-Flash model card",
@@ -45947,10 +46041,17 @@
       "retrieved_at": "2026-12-20T01:19:27.540144+00:00",
       "response_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:15.628958+00:00",
+          "response_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:15.628958+00:00",
+        "retrieved_at": "2026-12-23T14:44:33Z",
         "response_sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
-        "scope": "Pinned model card content and scope of declared format."
+        "scope": "Publisher identity and engine guidance at the pinned revision."
       }
     },
     "MI355-D20-FLASH-TREE": {
@@ -46038,10 +46139,18 @@
       "retrieved_at": "2026-12-20T01:19:27.408315+00:00",
       "response_sha256": "6616a9857ce5f044869fd9621a8739d95b63b1982f541e1d0ba01683cd8c6cb0",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.160787+00:00",
+          "response_sha256": "4368d3a022c6c6cfecee30c9ffa0fc4064bbc910c23a871c4a41112b72795332",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.160787+00:00",
-        "response_sha256": "4368d3a022c6c6cfecee30c9ffa0fc4064bbc910c23a871c4a41112b72795332",
-        "scope": "Observed Hub head and path comparison against the retained revision."
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "3d0ea45f92a93345ee45c6dcc9dac41f317f7db69808f96196b9e864fb78adde",
+        "scope": "Observed b5688f25491202978c19c4d036eef579f61bbe07. Release status and identity only.",
+        "revision": "b5688f25491202978c19c4d036eef579f61bbe07"
       }
     },
     "MI355-D20-FLASH-AMD-CFG": {
@@ -46052,18 +46161,23 @@
       "retrieved_at": "2026-12-20T01:19:27.897749+00:00",
       "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
       "claim": "Declared architecture, precision controls and context fields in this export.",
-      "last_recheck": {
-        "retrieved_at": "2026-12-21T15:30:30.008247+00:00",
-        "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
-        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
-      },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:16.375339+00:00",
           "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
           "scope": "Pinned configuration bytes, fields and precision controls."
+        },
+        {
+          "retrieved_at": "2026-12-21T15:30:30.008247+00:00",
+          "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
+          "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
         }
-      ]
+      ],
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:46:17Z",
+        "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
+        "scope": "Pinned AMD Quark Flash configuration."
+      }
     },
     "MI355-D20-FLASH-AMD-CARD": {
       "title": "amd/GLM-5.3-Flash-Quark-MXFP4 model card",
@@ -46073,10 +46187,17 @@
       "retrieved_at": "2026-12-20T01:19:28.048603+00:00",
       "response_sha256": "19cf6dbdaecf39730f63cfa96fb3d8cb95091757879ead45c06e89447263de9c",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.041925+00:00",
+          "response_sha256": "19cf6dbdaecf39730f63cfa96fb3d8cb95091757879ead45c06e89447263de9c",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.041925+00:00",
+        "retrieved_at": "2026-12-23T14:47:29Z",
         "response_sha256": "19cf6dbdaecf39730f63cfa96fb3d8cb95091757879ead45c06e89447263de9c",
-        "scope": "Pinned model card content and scope of declared format."
+        "scope": "AMD Flash Quark revision and quantization exclusions."
       }
     },
     "MI355-D20-FLASH-AMD-HEAD-CARD": {
@@ -46087,10 +46208,17 @@
       "retrieved_at": "2026-12-20T01:19:29.056750+00:00",
       "response_sha256": "bd6ea1bc18078d6bf28f6ba6f1cfe466ad3aee828e55ccb6ab06c7d29497fdee",
       "claim": "Compare documentation with the immutable checkpoint card.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:47:21.445606+00:00",
+          "response_sha256": "bd6ea1bc18078d6bf28f6ba6f1cfe466ad3aee828e55ccb6ab06c7d29497fdee",
+          "scope": "Model card at the observed head. Retain the serving revision."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:47:21.445606+00:00",
+        "retrieved_at": "2026-12-23T14:44:33Z",
         "response_sha256": "bd6ea1bc18078d6bf28f6ba6f1cfe466ad3aee828e55ccb6ab06c7d29497fdee",
-        "scope": "Model card at the observed head. Retain the serving revision."
+        "scope": "Later documentation for weights at fc676278. TP4 and TP8 with EP8, image plus source overlay. Accuracy measured on MI350X."
       }
     },
     "MI355-D20-GLM-Z-TREE": {
@@ -46115,10 +46243,18 @@
       "retrieved_at": "2026-12-20T01:19:27.359580+00:00",
       "response_sha256": "6deb85fa9dafa51d80dfcdc16f609bec20ff743591374bd6e84889ac1c06a763",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.381157+00:00",
+          "response_sha256": "8d9d3bae4bce81eec5b2efd7bd431e6f60aa00d408204fea254cbc6e6f4eb17d",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.381157+00:00",
-        "response_sha256": "8d9d3bae4bce81eec5b2efd7bd431e6f60aa00d408204fea254cbc6e6f4eb17d",
-        "scope": "Observed Hub head and path comparison against the retained revision."
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "90be17d4efa67dc0ffb0f72b47584f3b0f886efa733fb34d96cd2c7e5fdd67ab",
+        "scope": "Observed ba32f8c19c8738e2c57c71798c601d477a7bf844. Release status and identity only.",
+        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844"
       }
     },
     "MI355-D20-GLM-Z-CFG": {
@@ -46129,18 +46265,23 @@
       "retrieved_at": "2026-12-20T01:19:27.515232+00:00",
       "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
       "claim": "Declared architecture, precision controls and context fields in this export.",
-      "last_recheck": {
-        "retrieved_at": "2026-12-21T15:30:31.331100+00:00",
-        "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
-        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
-      },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T09:45:16.359319+00:00",
           "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
           "scope": "Pinned configuration bytes, fields and precision controls."
+        },
+        {
+          "retrieved_at": "2026-12-21T15:30:31.331100+00:00",
+          "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+          "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
         }
-      ]
+      ],
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:44:33Z",
+        "response_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+        "scope": "Full target, text configuration and context."
+      }
     },
     "MI355-D20-GLM-Z-CARD": {
       "title": "zai-org/GLM-5.3 model card",
@@ -46150,10 +46291,17 @@
       "retrieved_at": "2026-12-20T01:19:27.724771+00:00",
       "response_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.355698+00:00",
+          "response_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.355698+00:00",
+        "retrieved_at": "2026-12-23T14:44:33Z",
         "response_sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
-        "scope": "Pinned model card content and scope of declared format."
+        "scope": "Publisher identity and engine guidance at the pinned revision."
       }
     },
     "MI355-D20-GLM-TREE": {
@@ -46304,10 +46452,18 @@
       "retrieved_at": "2026-12-20T01:19:28.004287+00:00",
       "response_sha256": "5413f054f6175ca7e609e634be163b06a815ebaa651c7759a30fd82dabee7e92",
       "claim": "Observed head and file identities for comparison with the pinned tree.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.871573+00:00",
+          "response_sha256": "2a3b1d1ee88bdb1a968b4dcec9a1c9a93e24e29b8519ac16d729ad4084e2b36c",
+          "scope": "Observed Hub head and path comparison against the retained revision."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.871573+00:00",
-        "response_sha256": "2a3b1d1ee88bdb1a968b4dcec9a1c9a93e24e29b8519ac16d729ad4084e2b36c",
-        "scope": "Observed Hub head and path comparison against the retained revision."
+        "retrieved_at": "2026-12-23T14:43:58Z",
+        "response_sha256": "1e8216a9a133d044e505476af90be62d7aa9ff348fd4bbedd660bcba546d6f79",
+        "scope": "Observed 6d884236d374188085584333d8672ec534afdc27. Release status and identity only.",
+        "revision": "6d884236d374188085584333d8672ec534afdc27"
       }
     },
     "MI355-D20-GLM-AMD-CFG": {
@@ -46318,18 +46474,23 @@
       "retrieved_at": "2026-12-20T01:19:28.277108+00:00",
       "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
       "claim": "Declared architecture, precision controls and context fields in this export.",
-      "last_recheck": {
-        "retrieved_at": "2026-12-21T15:30:31.160560+00:00",
-        "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
-        "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
-      },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-21T10:33:04.971379+00:00",
           "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
           "scope": "Selected precision, group and exclusion fields at the pinned revision. Runtime kernel selection requires separate evidence."
+        },
+        {
+          "retrieved_at": "2026-12-21T15:30:31.160560+00:00",
+          "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
+          "scope": "Checked text attention geometry, local and global branches and target layer structure at this revision."
         }
-      ]
+      ],
+      "last_recheck": {
+        "retrieved_at": "2026-12-23T14:46:17Z",
+        "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
+        "scope": "Pinned AMD Quark full configuration."
+      }
     },
     "MI355-D20-GLM-AMD-CARD": {
       "title": "amd/GLM-5.3-Quark-MXFP4-AttnFP8 model card",
@@ -46339,10 +46500,17 @@
       "retrieved_at": "2026-12-20T01:19:28.415627+00:00",
       "response_sha256": "0668f6d6da3583561e05bd5a220732b1cb84b96c26eed2aa954206471ff3d821",
       "claim": "Publisher description at the pinned revision. Performance is publisher-reported.",
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:16.819548+00:00",
+          "response_sha256": "0668f6d6da3583561e05bd5a220732b1cb84b96c26eed2aa954206471ff3d821",
+          "scope": "Pinned model card content and scope of declared format."
+        }
+      ],
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:16.819548+00:00",
+        "retrieved_at": "2026-12-23T14:47:29Z",
         "response_sha256": "0668f6d6da3583561e05bd5a220732b1cb84b96c26eed2aa954206471ff3d821",
-        "scope": "Pinned model card content and scope of declared format."
+        "scope": "Quark FP8-attention export and vLLM TP8 evaluation conditions."
       }
     },
     "MI355-D20-GLM-AMD-HEAD-CARD": {
@@ -48177,6 +48345,600 @@
       "bundle_sha256": "fb6557d5123fc8a032539a1d1281cfef44d93cc2e84d178db498be49214996c6",
       "generation_v7_content_sha256": "7a0a4a3d475e798d584dcd998d4871519530fabfe6fd617bc830f5e2fefdda64",
       "claim": "Identity of the SQLite database and companion files for revision 3. The included snapshot.json describes the cutoff, workloads and run coverage. Each measured result is scoped to the recorded recipe, engine build and workload."
+    },
+    "GLM23-MODEL54": {
+      "title": "Z.ai GLM-5.4 · Hub head",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-5.4?blobs=true",
+      "retrieved_at": "2026-12-23T14:43:58Z",
+      "response_sha256": "a33361144ea531f11debdb6b16043f6ea7f16bade0bdfcd4b3e2308db9141324",
+      "claim": "Hub head and publisher file inventory at retrieval."
+    },
+    "GLM23-V54PIN": {
+      "title": "Z.ai GLM-5.4 · revision metadata",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-5.4/revision/cd20088dd857fdd2f08cf7a040e7d82a1133e32c?blobs=true",
+      "retrieved_at": "2026-12-23T14:49:56Z",
+      "response_sha256": "86dd96835b0f784b902dcc778683d70bac4896d3c9858c2086524b8326600329",
+      "claim": "Pinned repository inventory, LFS identities and non-scale Hub element counts. The index is separate from the shard sum."
+    },
+    "GLM23-54CARD": {
+      "title": "Z.ai GLM-5.4 · model card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/README.md",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078",
+      "claim": "Loop Transformer, publisher links to both engines and model identity."
+    },
+    "GLM23-54CFG": {
+      "title": "Z.ai GLM-5.4 · configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/config.json",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "373d86231c3e19337c4bb57c3482efc528404b27e43b3335ef8f583d6718fd1f",
+      "claim": "Text and visual stacks, loop layout, MoE, MLA, attention index and quantization."
+    },
+    "GLM23-54IDX": {
+      "title": "Z.ai GLM-5.4 · safetensors index",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/resolve/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/model.safetensors.index.json",
+      "retrieved_at": "2026-12-23T14:45:20Z",
+      "response_sha256": "2a3cb217dc1bd208fdd2425f35a2ab1fb01b71d707a761fc976790dea73a3def",
+      "claim": "Target, visual and layer 78 names, tensor-to-shard mapping and serialized tensor bytes."
+    },
+    "GLM23-54LICENSE": {
+      "title": "Z.ai GLM-5.4 · license",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/resolve/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/LICENSE",
+      "retrieved_at": "2026-12-23T14:45:18Z",
+      "response_sha256": "7895b3c3c40ec69d86154c5731af41bd8307d94f04f5c5414c68868c7ee9bf91",
+      "claim": "License title and text for this revision."
+    },
+    "GLM23-54TOK": {
+      "title": "Z.ai GLM-5.4 · tokenizer",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/tokenizer_config.json",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "1bcaf12d1c8d92dbeda0c41c93de2907f2f4053a0e3029fc2ceffd09dee8dd81",
+      "claim": "Tokenizer limit and special tokens."
+    },
+    "GLM23-54TMPL": {
+      "title": "Z.ai GLM-5.4 · chat template",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/chat_template.jinja",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "2614a3c896d53e265f564c23701173c0049f985dacfbae79fc4bcd9f5ba083f4",
+      "claim": "Reasoning effort selection and chat formatting."
+    },
+    "GLM23-54GEN": {
+      "title": "Z.ai GLM-5.4 · generation defaults",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/generation_config.json",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "468d718c21110cdf463d33ce655ac276774d7ad53b81bd15e73605f6917c0378",
+      "claim": "Generation defaults, sampling parameters and stop IDs."
+    },
+    "GLM23-54PROC": {
+      "title": "Z.ai GLM-5.4 · processor",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/resolve/cd20088dd857fdd2f08cf7a040e7d82a1133e32c/processor_config.json",
+      "retrieved_at": "2026-12-23T14:45:18Z",
+      "response_sha256": "aae38374c94b08cc9b0547c6e64f05b951bd9735cea571c6988f5ed552bed3ed",
+      "claim": "Image and video processor settings."
+    },
+    "GLM23-53ACFG": {
+      "title": "GLM-5.3 · 53Acfg",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/amd/GLM-5.3-Quark-MXFP4-AttnFP8/raw/6d884236d374188085584333d8672ec534afdc27/config.json",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "9eedc714cc2b535c177f97d69565ed5cebcfd997720109b7d1643fb8009eb143",
+      "claim": "Checked current AMD full configuration bytes against the previous pin."
+    },
+    "GLM23-53FACFG": {
+      "title": "GLM-5.3 · 53FAcfg",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/amd/GLM-5.3-Flash-Quark-MXFP4/raw/b5688f25491202978c19c4d036eef579f61bbe07/config.json",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "3a2c766e6a5256241b0b6ad82bc07e65bf4881b7211a0484cf18ce7020bfbd8f",
+      "claim": "Checked current AMD Flash configuration bytes against the previous pin."
+    },
+    "GLM23-V53YAML": {
+      "title": "zai-org/GLM-5.3 · vLLM recipe",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/30dee1ca13c395573f3e6e813cf60943be1565f3/recipes/models/zai-org/GLM-5.3.yaml",
+      "retrieved_at": "2026-12-23T14:46:17Z",
+      "response_sha256": "6b322d10a611dc646793069e471b4b0b1a5aa9b079452ee7c12daa27a82b4117",
+      "claim": "ROCm settings, hardware scope, speculation, parser and attention recommendations at 30dee1ca13c395573f3e6e813cf60943be1565f3."
+    },
+    "GLM23-S53JSX": {
+      "title": "zai-org/GLM-5.3 · SGLang recipe selector",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/f1377cc04840c494313025f803a6895faa865c0b/docs/src/snippets/configs/zai-org/glm-5.3.jsx",
+      "retrieved_at": "2026-12-23T14:45:18Z",
+      "response_sha256": "2b43c867bb372cea9f45226b106bacf72a8b2841765d8a1fa53b2c52cc79be18",
+      "claim": "Selected MI355X mappings, arguments, verification flags and overrides at f1377cc04840c494313025f803a6895faa865c0b."
+    },
+    "GLM23-SDEVCOOK53": {
+      "title": "zai-org/GLM-5.3 · SGLang cookbook",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/f1377cc04840c494313025f803a6895faa865c0b/docs/cookbook/autoregressive/GLM/GLM-5.3.mdx",
+      "retrieved_at": "2026-12-23T14:44:34Z",
+      "response_sha256": "5f8a050f492a8c3a145b3cd0e93357961f6b80b77e9e918c4f74da6d79518309",
+      "claim": "Serving documentation at f1377cc04840c494313025f803a6895faa865c0b. Use the hardware selector source for exact flag combinations."
+    },
+    "GLM23-V53FYAML": {
+      "title": "zai-org/GLM-5.3-Flash · vLLM recipe",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/30dee1ca13c395573f3e6e813cf60943be1565f3/recipes/models/zai-org/GLM-5.3-Flash.yaml",
+      "retrieved_at": "2026-12-23T14:46:17Z",
+      "response_sha256": "ac0c7858a5c4db7b7ca21129e92d37a8129e00f659ba5ca29cfca4434c02a951",
+      "claim": "ROCm settings, hardware scope, speculation, parser and attention recommendations at 30dee1ca13c395573f3e6e813cf60943be1565f3."
+    },
+    "GLM23-S53FJSX": {
+      "title": "zai-org/GLM-5.3-Flash · SGLang recipe selector",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/f1377cc04840c494313025f803a6895faa865c0b/docs/src/snippets/configs/zai-org/glm-5.3-flash.jsx",
+      "retrieved_at": "2026-12-23T14:45:19Z",
+      "response_sha256": "9d733951b3ce7a0019c6663f53da79620c30c9e6fe7f5ff3d0406281c4291188",
+      "claim": "Selected MI355X mappings, arguments, verification flags and overrides at f1377cc04840c494313025f803a6895faa865c0b."
+    },
+    "GLM23-SDEVCOOK53F": {
+      "title": "zai-org/GLM-5.3-Flash · SGLang cookbook",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/f1377cc04840c494313025f803a6895faa865c0b/docs/cookbook/autoregressive/GLM/GLM-5.3-Flash.mdx",
+      "retrieved_at": "2026-12-23T14:44:34Z",
+      "response_sha256": "b34c124e8762af7b67079c708d195baf1492e406d70d20dfbfa848f60b2ebf13",
+      "claim": "Serving documentation at f1377cc04840c494313025f803a6895faa865c0b. Use the hardware selector source for exact flag combinations."
+    },
+    "GLM23-V54YAML": {
+      "title": "zai-org/GLM-5.4 · vLLM recipe",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/30dee1ca13c395573f3e6e813cf60943be1565f3/recipes/models/zai-org/GLM-5.4.yaml",
+      "retrieved_at": "2026-12-23T14:45:18Z",
+      "response_sha256": "08b7282b3e570e512f33d239e466b07fd72af4923c6357043710454089ac31f9",
+      "claim": "ROCm settings, hardware scope, speculation, parser and attention recommendations at 30dee1ca13c395573f3e6e813cf60943be1565f3."
+    },
+    "GLM23-S54JSX": {
+      "title": "zai-org/GLM-5.4 · SGLang recipe selector",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/f1377cc04840c494313025f803a6895faa865c0b/docs/src/snippets/configs/zai-org/glm-5.4.jsx",
+      "retrieved_at": "2026-12-23T14:45:19Z",
+      "response_sha256": "9b8c4cf87aa1eb0a4b7c9870cfceb51d6dd09319898dd041e1eead527a928af3",
+      "claim": "Selected MI355X mappings, arguments, verification flags and overrides at f1377cc04840c494313025f803a6895faa865c0b."
+    },
+    "GLM23-SDEVCOOK54": {
+      "title": "zai-org/GLM-5.4 · SGLang cookbook",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/f1377cc04840c494313025f803a6895faa865c0b/docs/cookbook/autoregressive/GLM/GLM-5.4.mdx",
+      "retrieved_at": "2026-12-23T14:44:34Z",
+      "response_sha256": "732f84e480d009cd706fc92efd0c7c4f0821dfa9fc349ea41126173bb8c27af6",
+      "claim": "Serving documentation at f1377cc04840c494313025f803a6895faa865c0b. Use the hardware selector source for exact flag combinations."
+    },
+    "GLM23-VSTABLETAG": {
+      "title": "vLLM · Tag reference for v0.35.0.",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/vllm-project/vllm/git/ref/tags/v0.35.0",
+      "retrieved_at": "2026-12-23T14:49:56Z",
+      "response_sha256": "f57afccbbb461c52607acf9b5cc3ada6960682194c82380f23b54ea0d34f6b8d",
+      "claim": "Tag reference for v0.35.0."
+    },
+    "GLM23-VTREE": {
+      "title": "vLLM · source paths 30dee1ca13c3",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/vllm-project/vllm/git/trees/30dee1ca13c395573f3e6e813cf60943be1565f3?recursive=1",
+      "retrieved_at": "2026-12-23T14:44:34Z",
+      "response_sha256": "daa5552b3102181ba96b4b4427cf2a0683a57de1e7a594d22c85ee3c1cdb559f",
+      "claim": "Complete Git path listing only. No path named glm_loop. A path search cannot exclude alternative loaders."
+    },
+    "GLM23-VTAGTREE": {
+      "title": "vLLM · source paths 4cc0dd4cb95e",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/vllm-project/vllm/git/trees/4cc0dd4cb95e7cbe783e2532778520cfda95b914?recursive=1",
+      "retrieved_at": "2026-12-23T14:45:19Z",
+      "response_sha256": "de29eda7546a572260deb1573fc790570606357a84277bba7ad911cb18215205",
+      "claim": "Complete Git path listing only. No path named glm_loop. A path search cannot exclude alternative loaders."
+    },
+    "GLM23-SSTABLETAG": {
+      "title": "SGLang · Tag reference for v1.0.1.",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/ref/tags/v1.0.1",
+      "retrieved_at": "2026-12-23T14:49:56Z",
+      "response_sha256": "42b4d90a77928703af905f6b53f99ac7a5227c1c06df1cf7be7288b4497e3759",
+      "claim": "Tag reference for v1.0.1."
+    },
+    "GLM23-STREE": {
+      "title": "SGLang · source paths f1377cc04840",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/trees/f1377cc04840c494313025f803a6895faa865c0b?recursive=1",
+      "retrieved_at": "2026-12-23T14:44:34Z",
+      "response_sha256": "d7536af872431b5f45bdabea600544e9df878a013ff195e9aa5c1b35ce1c4903",
+      "claim": "Complete Git path listing only. No path named glm_loop. A path search cannot exclude alternative loaders."
+    },
+    "GLM23-STAGTREE": {
+      "title": "SGLang · source paths 48602b700b00",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/trees/48602b700b00aab999a28a1925c8012bec4c604a?recursive=1",
+      "retrieved_at": "2026-12-23T14:45:19Z",
+      "response_sha256": "7eaec1198f8d09f62e15bf9bb25524d802bbd2652f67ebae4d22b9f2f9cbf513",
+      "claim": "Complete Git path listing only. No path named glm_loop. A path search cannot exclude alternative loaders."
+    },
+    "GLM23-STAGOBJECT": {
+      "title": "SGLang 1.0.1 annotated tag",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/tags/a9f9d96338be7c09a8ceedd11864dd7ccbd37246",
+      "retrieved_at": "2026-12-23T14:50:37Z",
+      "response_sha256": "25f256dc61f14730bc60c46bf09759a59a20aee1a34507b2fc7c6751d8759271",
+      "claim": "Resolves to the release commit."
+    },
+    "GLM23-SSTABLEIMG": {
+      "title": "SGLang 1.0.1 distribution",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://hub.docker.com/v2/repositories/lmsysorg/sglang/tags/v1.0.1",
+      "retrieved_at": "2026-12-23T14:50:37Z",
+      "response_sha256": "48adda42821f2244eaea17a0d256829fffd6ccc75c695a8bc3c3acc69ac7d031",
+      "claim": "Tag and index metadata only. Distinct from the ROCm model build."
+    },
+    "GLM23-VDEVREG": {
+      "title": "vLLM development registry",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/30dee1ca13c395573f3e6e813cf60943be1565f3/vllm/model_executor/models/registry.py",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "52878512c7d7fee8454002957ac667ca233669db7ac567eaa92550eba5276ad2",
+      "claim": "Full and Flash class names. No GlmLoopForConditionalGeneration string in this registry."
+    },
+    "GLM23-VTAGREG": {
+      "title": "vLLM 0.35.0 registry",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.35.0/vllm/model_executor/models/registry.py",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "cbe7bccf7d1841c6e870fb15a06e604073878052b99dfb1dfa31b35644d34369",
+      "claim": "Checked direct target registration independently of the model image."
+    },
+    "GLM23-VTOPK": {
+      "title": "vLLM indexer arguments",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/30dee1ca13c395573f3e6e813cf60943be1565f3/vllm/engine/arg_utils.py",
+      "retrieved_at": "2026-12-23T14:49:56Z",
+      "response_sha256": "64d940a27955fccf3bcaee18fa63ec1deb4b77ae7382a8284d3f306d8e2ff295",
+      "claim": "Sparse indexer top-k backend argument in development source."
+    },
+    "GLM23-KBUILD": {
+      "title": "KServe controller build",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/kserve/kserve/ff5659ac11e7b98d59fbb644069f072377e7b443/.github/workflows/kserve-controller-docker-publish.yml",
+      "retrieved_at": "2026-12-23T14:50:44Z",
+      "response_sha256": "803d2b767c5deaae0587d3642628c45a7fad73a3d0381af9011dda8aca14dace",
+      "claim": "Master branch publication of latest."
+    },
+    "GLM23-KIMG": {
+      "title": "KServe controller tags",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://hub.docker.com/v2/repositories/kserve/kserve-controller/tags?page_size=35",
+      "retrieved_at": "2026-12-23T14:50:44Z",
+      "response_sha256": "ccf32b92c5191d63f9a2be0ba33a6807ca5d90c9e4fc2789a0cabbece52d5c07",
+      "claim": "Distribution metadata for latest and release candidates."
+    },
+    "GLM23-VQUARK": {
+      "title": "vLLM ROCm v0.31.0",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://hub.docker.com/v2/repositories/vllm/vllm-openai-rocm/tags/v0.31.0",
+      "retrieved_at": "2026-12-23T14:58:05Z",
+      "response_sha256": "3057e6dcbec797ecf767bde1ae2a3d5ac0da2a723a551163a8734c5c7fcf578b",
+      "claim": "Distribution used by the AMD GLM-5.3 Quark reproduction instructions. Current digest, original launch digest unknown."
+    },
+    "GLM23-SNIGHTPIN": {
+      "title": "SGLang ROCm 10 MI35X nightly",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://hub.docker.com/v2/repositories/lmsysorg/sglang-rocm-nightly/tags/v1.0.1-rocm10-mi35x-20261223",
+      "retrieved_at": "2026-12-23T14:47:29Z",
+      "response_sha256": "e4dc5b975b252913c2007d7429e8af905eba217b2f7488ffffe829e8e5169aad",
+      "claim": "December 23 image metadata. Independent of the glm-5.4 build."
+    },
+    "GLM23-V54IMAGE": {
+      "title": "vLLM GLM-5.4 ROCm image",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://hub.docker.com/v2/repositories/vllm/vllm-openai-rocm/tags/glm54",
+      "retrieved_at": "2026-12-23T14:44:33Z",
+      "response_sha256": "70940edc0da07a211510850d9f2fb7ee4eaf755133b20d81c4489cd89ebaa8e2",
+      "claim": "Model-specific Linux amd64 manifest digest."
+    },
+    "GLM23-S54IMAGE": {
+      "title": "SGLang GLM-5.4 ROCm image",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://hub.docker.com/v2/repositories/lmsysorg/sglang-rocm/tags/glm-5.4",
+      "retrieved_at": "2026-12-23T14:45:18Z",
+      "response_sha256": "4b34ad8437c8f5e4f94d25b595a34022e06620e88fd4529451a887d514d447b5",
+      "claim": "Model-specific Linux amd64 manifest digest."
+    },
+    "GLM23-RMX": {
+      "title": "RadixArk GLM-5.4 MXFP4-FP8 revision",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/api/models/RadixArk/GLM-5.4-MXFP4-FP8?blobs=true",
+      "retrieved_at": "2026-12-23T14:45:19Z",
+      "response_sha256": "290854624b4e0c4f9fa0b97b239e5a5165dcf1ce06940a8fd3922be14c9d88e8",
+      "claim": "Independent derivative identity and revision."
+    },
+    "GLM23-RMXCARD": {
+      "title": "RadixArk GLM-5.4 MXFP4-FP8 card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/RadixArk/GLM-5.4-MXFP4-FP8/raw/80eececd1e19a4531c499fe89a60e971853b3ecb/README.md",
+      "retrieved_at": "2026-12-23T14:46:17Z",
+      "response_sha256": "760cf9fc452d86d52d2578febf23ab1bfc90e3454f1b2a35eeb5157127b4a9b2",
+      "claim": "Block-128 source description differs from Z.ai MXFP8 at the reviewed revision."
+    },
+    "GLM23-DF": {
+      "title": "Inferact GLM-5.4 DFlash2 revision",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/api/models/Inferact/GLM-5.4-DFlash2?blobs=true",
+      "retrieved_at": "2026-12-23T14:45:19Z",
+      "response_sha256": "1414f577274700574dfbfcba16fbce00fbd9da5aed4f7d8eb3082e23af1d8d11",
+      "claim": "Draft identity distinct from the NVFP4 identifier in the recipe."
+    },
+    "GLM23-DFCARD": {
+      "title": "Inferact GLM-5.4 DFlash2 card",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://huggingface.co/Inferact/GLM-5.4-DFlash2/raw/0d3d1fac54db32ef609e4f1c57f97fec4a4cf74a/README.md",
+      "retrieved_at": "2026-12-23T14:46:17Z",
+      "response_sha256": "a8f884b9f32c6b2c3218594d0591c64ed978774623200379e6739c3406cdb81e",
+      "claim": "GB300 conditions, separate draft and verification configuration."
+    },
+    "GLM23-S54IMAGEMANIFEST": {
+      "title": "SGLang GLM-5.4 ROCm Manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang-rocm/manifests/sha256:bb46c284a6ae7d749b6e0e8df9220bd259dc9e4ad336e87d9114cc2d82ded40e",
+      "retrieved_at": "2026-12-23T14:47:30Z",
+      "response_sha256": "bb46c284a6ae7d749b6e0e8df9220bd259dc9e4ad336e87d9114cc2d82ded40e",
+      "claim": "Content-addressed OCI manifest and layer references."
+    },
+    "GLM23-S54IMAGECONFIG": {
+      "title": "SGLang GLM-5.4 ROCm Config",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang-rocm/blobs/sha256:32362b15b85a656402c2d788dcf4a6f94b4902762ba6e765c4f3bb406d13407e",
+      "retrieved_at": "2026-12-23T14:47:31Z",
+      "response_sha256": "32362b15b85a656402c2d788dcf4a6f94b4902762ba6e765c4f3bb406d13407e",
+      "claim": "Entrypoint, build history and available source labels. Labels alone do not establish support."
+    },
+    "GLM23-V54IMAGEMANIFEST": {
+      "title": "vLLM GLM-5.4 ROCm Manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/manifests/sha256:e9fdd2480f76e0c5649b1a61513564a1e3c92f8e604df9a0c70dc2667933152e",
+      "retrieved_at": "2026-12-23T14:47:29Z",
+      "response_sha256": "e9fdd2480f76e0c5649b1a61513564a1e3c92f8e604df9a0c70dc2667933152e",
+      "claim": "Content-addressed OCI manifest and layer references."
+    },
+    "GLM23-V54IMAGECONFIG": {
+      "title": "vLLM GLM-5.4 ROCm Config",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/blobs/sha256:114826b631e7b3f5c53d9619421144d834fcb3a6a3d00f2b4254f59e29d09768",
+      "retrieved_at": "2026-12-23T14:47:30Z",
+      "response_sha256": "114826b631e7b3f5c53d9619421144d834fcb3a6a3d00f2b4254f59e29d09768",
+      "claim": "Entrypoint, build history and available source labels. Labels alone do not establish support."
+    },
+    "GLM23-SLAYER": {
+      "title": "SGLang GLM-5.4 ROCm source layer",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang-rocm/blobs/sha256:f4d8b020a36c2c9e664cd559ac48c5bd29ad355346682cd1ffb3d5391417491b",
+      "retrieved_at": "2026-12-23T14:48:15Z",
+      "response_sha256": "f4d8b020a36c2c9e664cd559ac48c5bd29ad355346682cd1ffb3d5391417491b",
+      "claim": "Final OCI layer verified against the manifest. Inspected target and NextN EntryClass, loop bank logic, HIP DSA selection and speculative defaults. Retrieve via the Docker Registry API with a public pull token."
+    },
+    "GLM23-VNIGHTMANIFEST": {
+      "title": "vLLM ROCm nightly · manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/manifests/sha256:cf26d4b7eacfa1a345d0c5f81b89d0ad89bf1272e020943edc0a782c959a9189",
+      "retrieved_at": "2026-12-23T15:03:49Z",
+      "response_sha256": "cf26d4b7eacfa1a345d0c5f81b89d0ad89bf1272e020943edc0a782c959a9189",
+      "claim": "Content-addressed Linux amd64 distribution and layer identities."
+    },
+    "GLM23-VNIGHTCONFIG": {
+      "title": "vLLM ROCm nightly · container configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/blobs/sha256:ce627e5f72efdc12e783539ae827fe7af056218d4eca416258cb3bd6f56cf9d6",
+      "retrieved_at": "2026-12-23T15:03:49Z",
+      "response_sha256": "ce627e5f72efdc12e783539ae827fe7af056218d4eca416258cb3bd6f56cf9d6",
+      "claim": "Entrypoint and build metadata. Check the effective command and installed code separately."
+    },
+    "GLM23-VQUARKMANIFEST": {
+      "title": "vLLM ROCm 0.31.0 · manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/manifests/sha256:749f6f3f944f12af49966ac523c1f8573e4b229594b541954bd5f879b4496b1f",
+      "retrieved_at": "2026-12-23T15:03:49Z",
+      "response_sha256": "749f6f3f944f12af49966ac523c1f8573e4b229594b541954bd5f879b4496b1f",
+      "claim": "Content-addressed Linux amd64 distribution and layer identities."
+    },
+    "GLM23-VQUARKCONFIG": {
+      "title": "vLLM ROCm 0.31.0 · container configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/blobs/sha256:96199eb3dea65cb858c3fe14c48cd7b18e72ad7459b8ef4c4a0497e9d082cc67",
+      "retrieved_at": "2026-12-23T15:03:49Z",
+      "response_sha256": "96199eb3dea65cb858c3fe14c48cd7b18e72ad7459b8ef4c4a0497e9d082cc67",
+      "claim": "Entrypoint and build metadata. Check the effective command and installed code separately."
+    },
+    "GLM23-SNIGHTPINMANIFEST": {
+      "title": "SGLang MI35X nightly · manifest",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang-rocm-nightly/manifests/sha256:f4d35513f94c0fb708dea2636ed71502881c902da5c274eeec95fd14d33ee025",
+      "retrieved_at": "2026-12-23T15:03:49Z",
+      "response_sha256": "f4d35513f94c0fb708dea2636ed71502881c902da5c274eeec95fd14d33ee025",
+      "claim": "Content-addressed Linux amd64 distribution and layer identities."
+    },
+    "GLM23-SNIGHTPINCONFIG": {
+      "title": "SGLang MI35X nightly · container configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang-rocm-nightly/blobs/sha256:34a31a281b1dcc3e54bed0ffe161e2c90d6bdc751b91c305051c8b618611d524",
+      "retrieved_at": "2026-12-23T15:03:49Z",
+      "response_sha256": "34a31a281b1dcc3e54bed0ffe161e2c90d6bdc751b91c305051c8b618611d524",
+      "claim": "Entrypoint and build metadata. Check the effective command and installed code separately."
+    },
+    "GLM23-VLAYER32": {
+      "title": "vLLM GLM-5.4 model image",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/blobs/sha256:d766e1dc0fde09252ade3188957f0988c03dd9b5cb1d1b6842b19398bf3c4c8e",
+      "retrieved_at": "2026-12-23T15:03:03Z",
+      "response_sha256": "d766e1dc0fde09252ade3188957f0988c03dd9b5cb1d1b6842b19398bf3c4c8e",
+      "claim": "Python layer. Target registration, ROCm dispatch, attention guard, native MTP mapping and AMD MTP implementation."
+    },
+    "GLM23-VNIGHTLAYER29": {
+      "title": "vLLM ROCm nightly",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/vllm/vllm-openai-rocm/blobs/sha256:bbc495bd7bceb50266df8fb9038b992be2d593a52b3ae948d3866217c6933595",
+      "retrieved_at": "2026-12-23T15:04:20Z",
+      "response_sha256": "bbc495bd7bceb50266df8fb9038b992be2d593a52b3ae948d3866217c6933595",
+      "claim": "Python layer. Version, GLM-5.3 full and Flash registration, MTP mapping and sparse indexer options."
+    },
+    "GLM23-SNCOMMIT": {
+      "title": "SGLang nightly source reference",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/sgl-project/sglang/commits/0d07f7bc31",
+      "retrieved_at": "2026-12-23T15:04:51Z",
+      "response_sha256": "a80f71fd089b7b27b3797c5be7c51dbb3a266efe0eb783d2d6ec84481c31f0f2",
+      "claim": "Full commit corresponding to the short revision in the build version. Does not prove an unmodified source tree."
+    },
+    "GLM23-SNDEEP": {
+      "title": "SGLang DSA model overrides",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/0d07f7bc315a9a45e8d27b736c1d5f4d0c7c18dd/python/sglang/srt/arg_groups/model_overrides/deepseek_v2.py",
+      "retrieved_at": "2026-12-23T15:05:35Z",
+      "response_sha256": "aef04e42c75965f3c09be05ccea3fa5f544f751b73c6369354fcb376638261c3",
+      "claim": "GLM 5.3 full and Flash dispatch. Paged DSA uses 64 times index_kpool, legacy HIP falls back to one."
+    },
+    "GLM23-SNMODEL": {
+      "title": "SGLang DSA configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/0d07f7bc315a9a45e8d27b736c1d5f4d0c7c18dd/python/sglang/srt/configs/model_config.py",
+      "retrieved_at": "2026-12-23T15:05:45Z",
+      "response_sha256": "13980c8bc02d968a71f30e43b5bb47d255a47fbcafec03693470ecff0d0531d4",
+      "claim": "Text wrapper handling and index_kpool default of one."
+    },
+    "GLM23-SNUTILS": {
+      "title": "SGLang HIP preshuffle selection",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/0d07f7bc315a9a45e8d27b736c1d5f4d0c7c18dd/python/sglang/srt/layers/attention/dsa/utils.py",
+      "retrieved_at": "2026-12-23T15:05:53Z",
+      "response_sha256": "fdc649f4a8a21b66b63e9159d4f3d3866ae77e405d4a9208779f711ff90eaa33",
+      "claim": "AITER, Gluon and Triton conditions for paged MQA."
+    },
+    "GLM23-SNHYBRID": {
+      "title": "SGLang GLM 5.3 Flash overrides",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/0d07f7bc315a9a45e8d27b736c1d5f4d0c7c18dd/python/sglang/srt/arg_groups/model_overrides/glm5_next.py",
+      "retrieved_at": "2026-12-23T15:04:52Z",
+      "response_sha256": "45fd2f6393c48564940759738569234023995afd7459c59afa2ea4552d5b945d",
+      "claim": "KDA state allocation and conditional lazy extra buffer defaults."
+    },
+    "GLM23-SFCOMMIT": {
+      "title": "SGLang AMD mixed precision change",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://api.github.com/repos/sgl-project/sglang/commits/654df43cbee108a81fa1736c34ba8c701f199285",
+      "retrieved_at": "2026-12-23T15:09:34Z",
+      "response_sha256": "548e9eb137d026aedc756d5bc532fb8d1746385335ac013c183e0684f4928de3",
+      "claim": "Exact loader and GLM-5.3 Flash weight handling commit pinned by AMD."
+    },
+    "GLM23-SFLOADER": {
+      "title": "SGLang Quark loader",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/654df43cbee108a81fa1736c34ba8c701f199285/python/sglang/srt/layers/quantization/quark/quark.py",
+      "retrieved_at": "2026-12-23T15:09:34Z",
+      "response_sha256": "efd13b2a303b173041164d8cd3d34a2e5a0555a3c663fe916b802935a7b9cd61",
+      "claim": "Block FP8 handling alongside Quark MXFP4."
+    },
+    "GLM23-SFMODEL": {
+      "title": "SGLang GLM-5.3 Flash weight mapping",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/654df43cbee108a81fa1736c34ba8c701f199285/python/sglang/srt/models/glm5_next.py",
+      "retrieved_at": "2026-12-23T15:09:34Z",
+      "response_sha256": "41c1b7ccd85722838d9a80c38c71845acabcea0d58041dae2f55a66888f1b1bd",
+      "claim": "Conditional scale key remap for excluded layers."
+    },
+    "GLM23-SFARGS": {
+      "title": "SGLang argument declarations",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/654df43cbee108a81fa1736c34ba8c701f199285/python/sglang/srt/server_args.py",
+      "retrieved_at": "2026-12-23T15:09:34Z",
+      "response_sha256": "e8508f1fb8d4546e57b517ae9d6f05c688999403168f4f99eeddb3a3f7e70b81",
+      "claim": "Model, scheduling, network and loader options for the AMD source revision."
+    },
+    "GLM23-SFMANIFEST": {
+      "title": "SGLang base image for AMD Flash Quark",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang/manifests/sha256:6d68cd19206716cb3f1e31e2ad89cd0852d7ae614a792773c30a4277f8955c72",
+      "retrieved_at": "2026-12-23T15:09:35Z",
+      "response_sha256": "6d68cd19206716cb3f1e31e2ad89cd0852d7ae614a792773c30a4277f8955c72",
+      "claim": "Manifest by digest from the later AMD card. Additional source is required."
+    },
+    "GLM23-SFCONFIG": {
+      "title": "SGLang AMD Flash Quark base image configuration",
+      "kind": "primary source",
+      "accessed_on": "2026-12-23",
+      "url": "https://registry-1.docker.io/v2/lmsysorg/sglang/blobs/sha256:2560b7d1e789692828287407c42a35023e31a32c31a3be4a8f04ebdc65003901",
+      "retrieved_at": "2026-12-23T15:09:36Z",
+      "response_sha256": "2560b7d1e789692828287407c42a35023e31a32c31a3be4a8f04ebdc65003901",
+      "claim": "Linux amd64, base command. Does not include the separate source mount."
     }
   }
 }

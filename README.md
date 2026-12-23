@@ -2,9 +2,11 @@
 
 **Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests.
 
-**Comparing parameter counts** · [Publisher sizes, active paths and checkpoint totals](reports/parameter-accounting.md). All 25 entries explain their accounting. Twenty-one have a family size and 16 have a separately reported active count.
+**Comparing parameter counts** · [Publisher sizes, active paths and checkpoint totals](reports/parameter-accounting.md). All 26 entries explain their accounting. Twenty-two have a family size and 16 have a separately reported active count.
 
-The atlas indexes **25 model and release records**, including 21 with B300 references. The MI355X index maps 33 distinct weight revisions to their model records. Use the architecture reports for memory and precision questions, and the platform-specific references for KServe runtime choices.
+The atlas indexes **26 model and release records**, including 21 with B300 references. The MI355X index maps 34 distinct weight revisions to their model records. Use the architecture reports for memory and precision questions, and the platform-specific references for KServe runtime choices.
+
+**GLM · December 23, 2026.** [GLM-5.4](companies/z-ai/glm-5.4/README.md) stores 78 decoder layers and executes 106 target slots. [Compare 22 MI355X candidates](companies/z-ai/glm-5.4/serving.md) for GLM-5.4, GLM 5.3 and Flash under KServe. The new references carry no measurement or ranking.
 
 **New release guides** · [Muse Glimmer 1.5 30B](companies/meta/muse-glimmer-1.5-30b/README.md) · [NemoChonk Nano 95B A7B Preview](companies/mistral-ai/nemochonk-nano-95b-a7b-preview/README.md) · [NemoChonk Flash 422B A24B Preview](companies/mistral-ai/nemochonk-flash-422b-a24b-preview/README.md)
 
@@ -16,7 +18,7 @@ The atlas indexes **25 model and release records**, including 21 with B300 refer
 
 The listed widths identify starting configurations. Compare [release and engine coverage](reports/december-21-serving.md) before choosing a build.
 
-**MI355X · December 21, 2026.** [Browse all 33 checkpoint revisions](reports/mi355x-checkpoints.md) by publisher, weight format, context and engine reference. [Download the public benchmark database and recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r3) for PostgreSQL, SQLite or CSV. A Git pull updates the catalog. [Fetch and verify revision 3 separately](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) to restore the measurements. The release preserves measured settings separately from the [KServe qualification guide](amd/inference/mi355x.md). The [model directory](#model-families) includes checkpoints with AMD-only coverage.
+**MI355X.** [Browse all 34 checkpoint revisions](reports/mi355x-checkpoints.md) by publisher, weight format, context and engine reference. [Download the public benchmark database and recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r3) for PostgreSQL, SQLite or CSV. A Git pull updates the catalog. [Fetch and verify revision 3 separately](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) to restore the measurements. The release preserves measured settings separately from the [KServe qualification guide](amd/inference/mi355x.md). The [model directory](#model-families) includes checkpoints with AMD-only coverage.
 
 [Superstorm Académie](frontend-academie/README.md) is the illustrated French companion. Follow an image to a detection, a prompt to its next token, a Git revision to a KServe service, or a container image from IBM Cloud Container Registry to an OpenShift worker. Two further paths trace a request through vLLM, SGLang and NVIDIA Dynamo and an operation from model tensors to a GPU kernel. Each lesson and paper includes a step-by-step illustrated example.
 
@@ -48,7 +50,7 @@ Choose the [workload and quality comparison](reports/optimization.md#nvfp4-compa
 
 | Area | Read |
 | --- | --- |
-| AMD MI355X | [ROCm, 33 reviewed checkpoint revisions and 50 engine references for coding and shared serving](amd/inference/mi355x.md) |
+| AMD MI355X | [ROCm, 34 reviewed checkpoint revisions and 72 engine references for coding and shared serving](amd/inference/mi355x.md) |
 | Hardware | [B300 memory, topology and bandwidth](hardware/B300-8GPU.md) |
 | Architecture | [Follow the next token through seven pairs of models](reports/comparison.md#follow-one-more-token-through-two-models). Each linked report includes an annotated diagram and a worked example. |
 | Memory | [Weights, KV, recurrent state and workspaces](reports/memory-math.md) |
@@ -75,12 +77,13 @@ Choose the [workload and quality comparison](reports/optimization.md#nvfp4-compa
 
 ## Model families
 
-The December 9 and 11 rows retain their historical scores and scope. The seven December 21 records below have no new Artificial Analysis score assigned here. A score for an earlier model or effort setting cannot establish quality on a newer checkpoint. [Score provenance](reports/intelligence-index.md)
+The December 9 and 11 rows retain their historical scores and scope. GLM-5.4 and the seven December 21 records below have no new Artificial Analysis score assigned here. A score for an earlier model or effort setting cannot establish quality on a newer checkpoint. [Score provenance](reports/intelligence-index.md)
 
 | Company | Model | Main systems question | [AA Intelligence Index v5.0.2](reports/intelligence-index.md) |
 | --- | --- | --- | --- |
 | Moonshot | [Kimi K3](companies/moonshot-ai/kimi-k3/README.md) | Huge expert residency, KDA/MLA state, mixed quantization and engine-specific drafts | 17.419 (Low); Max unscored |
 | Moonshot | [Kimi K3.1 Pro](companies/moonshot-ai/kimi-k3.1-pro/README.md) | K3 plus a DSA indexer on the 24 MLA layers; graduated into both vLLM v0.35.0 and SGLang v1.0.0 | 46.554 (Max) |
+| Z.ai | [GLM-5.4](companies/z-ai/glm-5.4/README.md) | Looped decoder, dual-bank sparse attention and [eight-GPU MXFP8 candidates](companies/z-ai/glm-5.4/serving.md) | Unscored here |
 | Z.ai | [GLM 5.3](companies/z-ai/glm-5.3/README.md) | Sparse MLA/indexer, exporter differences, MTP; catalog SGLang recipe (`--reasoning-parser glm45 --tool-call-parser glm47`) remains valid on v1.0.0 | 31.552 (Max) |
 | Z.ai | [GLM 5.3 Flash](companies/z-ai/glm-5.3-flash/README.md) | KDA plus sparse MLA, mixed draft precision; vLLM v0.35.0 enables `latency_specialized` by default on GB300 | 27.743 (Max) |
 | DeepSeek | [V4 Flash 0731](companies/deepseek/deepseek-v4-flash-0731/README.md) | Compressed history, exact July-31 serialization and bundled DSpark | none published |
@@ -107,7 +110,7 @@ The December 9 and 11 rows retain their historical scores and scope. The seven D
 
 The original eighteen family directories link **95 revision-pinned Hugging Face README snapshots** covering the earlier set of 67 concrete exports and the additional artifacts recorded at that time. The 18 newly linked MI355X variants use pinned source links. Their source IDs, retrieval times and SHA-256 hashes are recorded in the existing registry and catalogs. Upstream relative assets are not mirrored; each copy has a pinned upstream viewing link in the family overview.
 
-[GLOSSARY](GLOSSARY.md) explains the terminology. The [model catalog](catalog/models.json) and [configuration catalog](catalog/configurations.json) hold the consolidated machine-readable records. Read `latest_stable_review` for the latest model-specific assessment recorded here and `huggingface_readme` for each card's provenance.
+[GLOSSARY](GLOSSARY.md) explains the terminology. The [model catalog](catalog/models.json) and [configuration catalog](catalog/configurations.json) hold the consolidated machine-readable records. Where present, read `latest_stable_review` with its date and `huggingface_readme` for card provenance. For GLM-5.4, use the linked sources and `glm_december_23` in the artifact lock.
 
 ## Scope
 

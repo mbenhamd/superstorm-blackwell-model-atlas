@@ -1,5 +1,7 @@
 # GLM 5.3
 
+**MI355X · December 23.** [KServe comparisons and evidence limits](../glm-5.4/serving.md#glm-53-and-flash). Compare FP8 TP8 on vLLM and SGLang. The separate vLLM v0.31.0 pair tests AMD Quark MXFP4 experts with FP8 attention against native FP8.
+
 **December 9, 2026 update.** Upstream stable engine references are now **vLLM v0.35.0** (`4cc0dd4cb9`) and **SGLang v1.0.0** (`168f85b3a1`) under mandatory KServe. The catalog SGLang recipe's `--reasoning-parser glm45` and `--tool-call-parser glm47` both remain **valid** on `v1.0.0` (only legacy `--tool-call-parser glm45` was removed under `#51074`); admin routes now require `--admin-api-key`. Under live **Artificial Analysis Intelligence Index v5.0.2**, GLM 5.3 Max scores **31.552** (v5.0.1 `31.653`) and Low **23.108**; AA marks `glm-5-3` deprecated to `glm-5-4`. B300 execution remains unmeasured. [December 9 serving review](serving.md#december-9-2026-engine-review-vllm-v0350--sglang-v100) · [December 9 refresh](../../../reports/dec-2026-engine-and-model-refresh.md)
 
 **November 20, 2026 (prior baseline).** The RedHat NVFP4 head adds README evaluation details. The weight objects and configuration match the retained pin. Prior engine references were vLLM v0.34.0 and SGLang v0.5.23 under required KServe. [November 20 serving review](serving.md#november-20-engine-and-benchmark-review)
