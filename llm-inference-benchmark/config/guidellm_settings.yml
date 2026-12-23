@@ -1,0 +1,39 @@
+# Configuration GuideLLM 0.8.1 gelée pour le banc.
+# Le bloc `spec` est le schéma attendu par GuideLLM ; la cible, le modèle et
+# les chemins de données sont injectés à l'exécution par le moteur (019).
+# Aucun secret, compte ou point de terminaison opérateur n'appartient ici.
+spec:
+  profile:
+    kind: concurrent
+    streams: [1, 2, 4, 8, 16, 32, 48, 64, 96, 128, 160]
+    warmup: 0.2
+    cooldown: 0.2
+  backend:
+    kind: openai_http
+    multiturn_reasoning: "{reasoning}"
+    validate_backend: true
+    follow_redirects: false
+    api_routes:
+      "/health": health
+      "/v1/models": v1/models
+      "/v1/completions": v1/completions
+      "/v1/chat/completions": v1/chat/completions
+      "/v1/audio/transcriptions": v1/audio/transcriptions
+      "/v1/audio/translations": v1/audio/translations
+  constraints:
+    - kind: max_duration
+      seconds: 360
+  metrics:
+    kind: generative
+    sample_size: 1
+  tokenizer:
+    kind: huggingface_auto
+  data_preprocessors:
+    - kind: encode_media
+  data_loader:
+    kind: pytorch
+    num_workers: 1
+  outputs:
+    - kind: json
+    - kind: csv
+    - kind: html

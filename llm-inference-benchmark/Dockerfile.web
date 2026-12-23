@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1.7
+#
+# Web build image. Bun produces the static console under apps/web/public and
+# the compiled snapshot probe under /out/snapshot-probe. The API image copies
+# those prepared artifacts; this image does not need a Python runtime.
+#
+# Public base image by default. NPM_REGISTRY is optional and must be supplied
+# explicitly by the caller; no private index, token, site or release target is
+# embedded.
+ARG BUN_IMAGE=oven/bun:1.4.5-slim
+
+FROM ${BUN_IMAGE} AS build
+ARG NPM_REGISTRY=""
+WORKDIR /build/apps/web
+COPY apps/web/package.json apps/web/bun.lock ./
+RUN if [ -n "$NPM_REGISTRY" ]; then \
+        bun install --frozen-lockfile --registry "$NPM_REGISTRY"; \
+    else \
+        bun install --frozen-lockfile; \
+    fi
+COPY apps/web ./
+RUN bun run build
+RUN mkdir -p /out \
+    && bun build --compile scripts/snapshot-probe.ts --outfile /out/snapshot-probe
+
+# The artifacts remain available in a small final image for callers that copy
+# them into another build stage. `docker build --output` can also export them.
+FROM ${BUN_IMAGE} AS artifacts
+WORKDIR /artifacts
+COPY --from=build /build/apps/web/public ./public
+COPY --from=build /out/snapshot-probe ./snapshot-probe
+RUN chmod 0755 ./snapshot-probe
+CMD ["sh", "-c", "printf 'public/ and snapshot-probe are prepared\\n'"]

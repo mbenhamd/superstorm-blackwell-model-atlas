@@ -1,0 +1,19 @@
+# Pipeline générique du socle. Aucun runner, site, tenant ni pool de machines
+# n'est sélectionné ici : l'image de base et les commandes sont publiques.
+stages:
+  - check
+
+default:
+  image: python:3.13-slim
+  before_script:
+    - python -m pip install --no-cache-dir uv==0.11.28
+    - uv sync --frozen --all-groups
+
+python-checks:
+  stage: check
+  script:
+    - uv run ruff format --check .
+    - uv run ruff check .
+    - uv run ty check apps tests
+    # La sortie 5 de pytest signifie « aucun test collecté ».
+    - uv run pytest || [ $? -eq 5 ]

@@ -1,0 +1,567 @@
+{
+  "authority": "apps/engine/models/benchmark_sustainability.py",
+  "generatedBy": "apps/web/scripts/generate_slo_parity_golden.py",
+  "note": "Synthetic rows only; regenerate with the Python engine, never edit by hand.",
+  "scenarios": [
+    {
+      "expected": {
+        "capacityTpsPerGpu": 409.6,
+        "cmax": 4,
+        "levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "passes": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "saturated": false,
+        "sustainableTpmPerGpu": 73728.00000000001
+      },
+      "gpus": 1,
+      "name": "classic-balanced",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.0,
+          "itlP95Ms": 20.0,
+          "outputTps": 128.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1152.0,
+          "ttftP50Ms": 1800.0,
+          "ttftP95Ms": 3000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.7,
+          "itlP95Ms": 21.0,
+          "outputTps": 256.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1280.0,
+          "ttftP50Ms": 2400.0,
+          "ttftP95Ms": 4000.0
+        },
+        {
+          "concurrency": 4,
+          "inputTps": 1024.0,
+          "itlP50Ms": 15.399999999999999,
+          "itlP95Ms": 22.0,
+          "outputTps": 512.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1536.0,
+          "ttftP50Ms": 3000.0,
+          "ttftP95Ms": 5000.0
+        },
+        {
+          "concurrency": 8,
+          "inputTps": 1024.0,
+          "itlP50Ms": 16.099999999999998,
+          "itlP95Ms": 23.0,
+          "outputTps": 1024.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 2048.0,
+          "ttftP50Ms": 3900.0,
+          "ttftP95Ms": 6500.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 26.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 1300.0,
+        "preset": "classic"
+      }
+    },
+    {
+      "expected": {
+        "capacityTpsPerGpu": 204.8,
+        "cmax": 2,
+        "levels": [
+          1,
+          2,
+          4
+        ],
+        "passes": [
+          true,
+          true,
+          false
+        ],
+        "saturated": false,
+        "sustainableTpmPerGpu": 61440.0
+      },
+      "gpus": 1,
+      "name": "classic-isolated-final-failure",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.0,
+          "itlP95Ms": 20.0,
+          "outputTps": 128.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1152.0,
+          "ttftP50Ms": 1800.0,
+          "ttftP95Ms": 3000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.7,
+          "itlP95Ms": 21.0,
+          "outputTps": 256.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1280.0,
+          "ttftP50Ms": 2400.0,
+          "ttftP95Ms": 4000.0
+        },
+        {
+          "concurrency": 4,
+          "inputTps": 1024.0,
+          "itlP50Ms": 15.399999999999999,
+          "itlP95Ms": 22.0,
+          "outputTps": 512.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1536.0,
+          "ttftP50Ms": 4200.0,
+          "ttftP95Ms": 7000.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 26.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 1300.0,
+        "preset": "classic"
+      }
+    },
+    {
+      "expected": {
+        "capacityTpsPerGpu": 102.4,
+        "cmax": 1,
+        "levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "passes": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "saturated": true,
+        "sustainableTpmPerGpu": 55296.0
+      },
+      "gpus": 1,
+      "name": "classic-two-consecutive-failures",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.0,
+          "itlP95Ms": 20.0,
+          "outputTps": 128.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1152.0,
+          "ttftP50Ms": 1800.0,
+          "ttftP95Ms": 3000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.7,
+          "itlP95Ms": 21.0,
+          "outputTps": 256.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1280.0,
+          "ttftP50Ms": 4200.0,
+          "ttftP95Ms": 7000.0
+        },
+        {
+          "concurrency": 4,
+          "inputTps": 1024.0,
+          "itlP50Ms": 15.399999999999999,
+          "itlP95Ms": 22.0,
+          "outputTps": 512.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1536.0,
+          "ttftP50Ms": 4800.0,
+          "ttftP95Ms": 8000.0
+        },
+        {
+          "concurrency": 8,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.0,
+          "itlP95Ms": 20.0,
+          "outputTps": 1024.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 2048.0,
+          "ttftP50Ms": 1800.0,
+          "ttftP95Ms": 3000.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 26.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 1300.0,
+        "preset": "classic"
+      }
+    },
+    {
+      "expected": {
+        "capacityTpsPerGpu": null,
+        "cmax": null,
+        "levels": [
+          1,
+          2
+        ],
+        "passes": [
+          false,
+          false
+        ],
+        "saturated": true,
+        "sustainableTpmPerGpu": null
+      },
+      "gpus": 1,
+      "name": "classic-first-level-fails",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.0,
+          "itlP95Ms": 20.0,
+          "outputTps": 128.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1152.0,
+          "ttftP50Ms": 4200.0,
+          "ttftP95Ms": 7000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.7,
+          "itlP95Ms": 21.0,
+          "outputTps": 256.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1280.0,
+          "ttftP50Ms": 4800.0,
+          "ttftP95Ms": 8000.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 26.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 1300.0,
+        "preset": "classic"
+      }
+    },
+    {
+      "expected": {
+        "capacityTpsPerGpu": 409.6,
+        "cmax": 4,
+        "levels": [
+          1,
+          2,
+          4
+        ],
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "saturated": false,
+        "sustainableTpmPerGpu": 73728.00000000001
+      },
+      "gpus": 1,
+      "name": "classic-all-pass",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.0,
+          "itlP95Ms": 20.0,
+          "outputTps": 128.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1152.0,
+          "ttftP50Ms": 1800.0,
+          "ttftP95Ms": 3000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.7,
+          "itlP95Ms": 21.0,
+          "outputTps": 256.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1280.0,
+          "ttftP50Ms": 2400.0,
+          "ttftP95Ms": 4000.0
+        },
+        {
+          "concurrency": 4,
+          "inputTps": 1024.0,
+          "itlP50Ms": 15.399999999999999,
+          "itlP95Ms": 22.0,
+          "outputTps": 512.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1536.0,
+          "ttftP50Ms": 3000.0,
+          "ttftP95Ms": 5000.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 26.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 1300.0,
+        "preset": "classic"
+      }
+    },
+    {
+      "expected": {
+        "capacityTpsPerGpu": 102.4,
+        "cmax": 1,
+        "levels": [
+          1,
+          2,
+          4
+        ],
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "saturated": true,
+        "sustainableTpmPerGpu": 55296.0
+      },
+      "gpus": 1,
+      "name": "classic-success-floor",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.0,
+          "itlP95Ms": 20.0,
+          "outputTps": 128.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1152.0,
+          "ttftP50Ms": 1800.0,
+          "ttftP95Ms": 3000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 1024.0,
+          "itlP50Ms": 14.7,
+          "itlP95Ms": 21.0,
+          "outputTps": 256.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": false,
+          "totalTps": 1280.0,
+          "ttftP50Ms": 2400.0,
+          "ttftP95Ms": 4000.0
+        },
+        {
+          "concurrency": 4,
+          "inputTps": 1024.0,
+          "itlP50Ms": 15.399999999999999,
+          "itlP95Ms": 22.0,
+          "outputTps": 512.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": false,
+          "totalTps": 1536.0,
+          "ttftP50Ms": 3000.0,
+          "ttftP95Ms": 5000.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 26.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 1300.0,
+        "preset": "classic"
+      }
+    },
+    {
+      "expected": {
+        "capacityTpsPerGpu": 102.4,
+        "cmax": 1,
+        "levels": [
+          1,
+          2,
+          4
+        ],
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "saturated": true,
+        "sustainableTpmPerGpu": 55296.0
+      },
+      "gpus": 1,
+      "name": "low-latency",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 1024.0,
+          "itlP50Ms": 10.5,
+          "itlP95Ms": 15.0,
+          "outputTps": 128.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1152.0,
+          "ttftP50Ms": 1200.0,
+          "ttftP95Ms": 2000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 1024.0,
+          "itlP50Ms": 11.2,
+          "itlP95Ms": 16.0,
+          "outputTps": 256.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1280.0,
+          "ttftP50Ms": 1920.0,
+          "ttftP95Ms": 3200.0
+        },
+        {
+          "concurrency": 4,
+          "inputTps": 1024.0,
+          "itlP50Ms": 11.899999999999999,
+          "itlP95Ms": 17.0,
+          "outputTps": 512.0,
+          "promptTokens": 8192,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 1536.0,
+          "ttftP50Ms": 2040.0,
+          "ttftP95Ms": 3400.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 19.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 2600.0,
+        "preset": "low_latency"
+      }
+    },
+    {
+      "expected": {
+        "capacityTpsPerGpu": 204.8,
+        "cmax": 2,
+        "levels": [
+          1,
+          2,
+          4
+        ],
+        "passes": [
+          true,
+          true,
+          false
+        ],
+        "saturated": false,
+        "sustainableTpmPerGpu": 208896.00000000003
+      },
+      "gpus": 1,
+      "name": "frontier-long-prompt",
+      "rows": [
+        {
+          "concurrency": 1,
+          "inputTps": 4096.0,
+          "itlP50Ms": 31.499999999999996,
+          "itlP95Ms": 45.0,
+          "outputTps": 128.0,
+          "promptTokens": 32768,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 4224.0,
+          "ttftP50Ms": 18000.0,
+          "ttftP95Ms": 30000.0
+        },
+        {
+          "concurrency": 2,
+          "inputTps": 4096.0,
+          "itlP50Ms": 34.3,
+          "itlP95Ms": 49.0,
+          "outputTps": 256.0,
+          "promptTokens": 32768,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 4352.0,
+          "ttftP50Ms": 19200.0,
+          "ttftP95Ms": 32000.0
+        },
+        {
+          "concurrency": 4,
+          "inputTps": 4096.0,
+          "itlP50Ms": 38.5,
+          "itlP95Ms": 55.0,
+          "outputTps": 512.0,
+          "promptTokens": 32768,
+          "requestsPerSecond": 0.125,
+          "success": true,
+          "totalTps": 4608.0,
+          "ttftP50Ms": 19800.0,
+          "ttftP95Ms": 33000.0
+        }
+      ],
+      "slo": {
+        "itlP95Ms": 50.0,
+        "margin": 0.8,
+        "minSuccessRate": 0.99,
+        "prefillTps": 1000.0,
+        "preset": "frontier"
+      }
+    }
+  ],
+  "schema": 1
+}

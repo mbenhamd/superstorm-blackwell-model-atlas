@@ -1,0 +1,13 @@
+# Déclaration manuelle de secours, utilisée quand aucun manifeste de
+# déploiement n'est fourni. Les valeurs sont génériques et doivent être
+# remplacées par l'opérateur ; aucun secret ni cible propre à un client.
+gpu_type: B300
+num_gpus: 2
+max_system_replicas: 1
+runtime_version: vllm-openai-v0.8.1
+served_model_name: qwen3-8-fp8
+model: Qwen/Qwen3-8B
+target: http://127.0.0.1:8000
+max_model_len: 8192
+tensor_parallel_size: 2
+quantization: fp8

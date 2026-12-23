@@ -1,0 +1,38 @@
+[
+  {
+    "instance_id": "marshmallow-code__marshmallow-1343",
+    "repo": "marshmallow-code/marshmallow",
+    "base_commit": "2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0",
+    "image": "swebench/sweb.eval.x86_64.marshmallow-code_1776_marshmallow-1343@sha256:a61197e0b29461e34010cd83570424eb91a7f265574a81c82ff79e55c6c10f29"
+  },
+  {
+    "instance_id": "pvlib__pvlib-python-1072",
+    "repo": "pvlib/pvlib-python",
+    "base_commit": "04a523fafbd61bc2e49420963b84ed8e2bd1b3cf",
+    "image": "swebench/sweb.eval.x86_64.pvlib_1776_pvlib-python-1072@sha256:c8e43bebd10d7d2330820af520361dc6adc9642f98c7b7b7c415cca39852ffdd"
+  },
+  {
+    "instance_id": "pydicom__pydicom-1139",
+    "repo": "pydicom/pydicom",
+    "base_commit": "b9fb05c177b685bf683f7f57b2d57374eb7d882d",
+    "image": "swebench/sweb.eval.x86_64.pydicom_1776_pydicom-1139@sha256:a2344b4b6db428913523e14f576fe358d6ae0c349cd77ac82e616188955ddb3b"
+  },
+  {
+    "instance_id": "pylint-dev__astroid-1196",
+    "repo": "pylint-dev/astroid",
+    "base_commit": "39c2a9805970ca57093d32bbaf0e6a63e05041d8",
+    "image": "swebench/sweb.eval.x86_64.pylint-dev_1776_astroid-1196@sha256:ddf6350d124714cb8cc0f100e536479fa6376130ea4ec3afbd112debac4ac9b9"
+  },
+  {
+    "instance_id": "pyvista__pyvista-4315",
+    "repo": "pyvista/pyvista",
+    "base_commit": "db6ee8dd4a747b8864caae36c5d05883976a3ae5",
+    "image": "swebench/sweb.eval.x86_64.pyvista_1776_pyvista-4315@sha256:a4db159e27765081415adca36618f098657ed77ea3f8b5b384e0a5c17cccbabb"
+  },
+  {
+    "instance_id": "sqlfluff__sqlfluff-1517",
+    "repo": "sqlfluff/sqlfluff",
+    "base_commit": "304a197829f98e7425a46d872ada73176137e5ae",
+    "image": "swebench/sweb.eval.x86_64.sqlfluff_1776_sqlfluff-1517@sha256:6e93dc479c481210c7a9b8ee6662288bd6b8220203a43074e46b0764729a653b"
+  }
+]

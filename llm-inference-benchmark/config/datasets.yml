@@ -1,0 +1,230 @@
+# Registre gelé des douze workloads du banc v3.
+# Chaque entrée est soit synthétique (dataset_config), soit un fichier
+# épinglé par SHA-256 (file_dataset). Les surcharges GuideLLM restent
+# dans le fichier ; aucun secret, compte ou chemin opérateur n'y figure.
+datasets:
+  unique-prompts-smoke:
+    graded: false
+    is_run_by_default: false
+    request_format: chat
+    unique_prompt_prefix: true
+    dataset_config:
+      conversations: 200
+      turns: 1
+      prompt_tokens: 1024
+      output_tokens: 256
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 200
+      max_tokens: 256
+      extras:
+        ignore_eos: true
+  unique-prompts:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: true
+    dataset_config:
+      conversations: 4000
+      turns: 1
+      prompt_tokens: 8000
+      output_tokens: 500
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 4000
+      max_tokens: 500
+      extras:
+        ignore_eos: true
+  prefill-intensive-16k-for-slo-threshold:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    dataset_config:
+      conversations: 320
+      turns: 1
+      prompt_tokens: 16000
+      output_tokens: 100
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 320
+      max_tokens: 100
+      extras:
+        ignore_eos: true
+  prefill-intensive-32k-for-slo-threshold:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    dataset_config:
+      conversations: 320
+      turns: 1
+      prompt_tokens: 32000
+      output_tokens: 100
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 320
+      max_tokens: 100
+      extras:
+        ignore_eos: true
+  prefill-intensive-64k-for-slo-threshold:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    dataset_config:
+      conversations: 320
+      turns: 1
+      prompt_tokens: 64000
+      output_tokens: 100
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 320
+      max_tokens: 100
+      extras:
+        ignore_eos: true
+  prefill-intensive-128k-for-slo-threshold:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    dataset_config:
+      conversations: 320
+      turns: 1
+      prompt_tokens: 128000
+      output_tokens: 100
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 320
+      max_tokens: 100
+      extras:
+        ignore_eos: true
+  chatbot-multiturn:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    dataset_config:
+      conversations: 3500
+      turns: 8
+      prompt_tokens: 256
+      output_tokens: 256
+      prefix_buckets:
+        - bucket_weight: 100
+          prefix_count: 128
+          prefix_tokens: 2048
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 28000
+      max_tokens: 256
+      extras:
+        ignore_eos: true
+  agentic-code:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    dataset_config:
+      conversations: 512
+      turns: 48
+      prompt_tokens: 2048
+      output_tokens: 512
+      prefix_buckets:
+        - bucket_weight: 100
+          prefix_count: 64
+          prefix_tokens: 4096
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 24576
+      max_tokens: 512
+      extras:
+        ignore_eos: true
+  agentic-code-long:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    dataset_config:
+      conversations: 96
+      turns: 19
+      prompt_tokens: 10240
+      output_tokens: 512
+      prefix_buckets:
+        - bucket_weight: 100
+          prefix_count: 16
+          prefix_tokens: 32768
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 1824
+      max_tokens: 512
+      extras:
+        ignore_eos: true
+  agentic-code-long-v3:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    file_dataset:
+      conversations: 300
+      turns: 19
+      expected_sha256: 8add06276b91cfc50aa8f7f6fb90662293dfcc4ce640d4b68eb7bc617e02e234
+      prompt_tokens: 10240
+      output_tokens: 512
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.2
+      cooldown: 0.2
+      sample_requests: 5700
+      max_tokens: 1536
+      extras:
+        ignore_eos: true
+  agentic-code-long-v3-eval:
+    graded: true
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: false
+    file_dataset:
+      conversations: 300
+      turns: 3
+      expected_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+      prompt_tokens: 380000
+      output_tokens: 64
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.0
+      cooldown: 0.0
+      sample_requests: 900
+  agentic-code-long-v3-eval-sm:
+    graded: true
+    is_run_by_default: false
+    request_format: chat
+    unique_prompt_prefix: false
+    file_dataset:
+      conversations: 300
+      turns: 3
+      expected_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+      prompt_tokens: 110000
+      output_tokens: 64
+    guidellm_overrides:
+      max_seconds: 360
+      warmup: 0.0
+      cooldown: 0.0
+      sample_requests: 900

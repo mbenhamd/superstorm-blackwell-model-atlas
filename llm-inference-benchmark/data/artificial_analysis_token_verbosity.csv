@@ -1,0 +1,20 @@
+model,slug,verbosity
+Kimi K3.1 Pro,kimi-k3-1-pro,1.08
+DeepSeek V4.1 Flash 1017,deepseek-v4-1-flash-1017,1.04
+GLM 5.3,glm-5-3,1.11
+GLM 5.3 Flash,glm-5-3-flash,1.02
+Mistral Large 4,mistral-large-4,0.97
+Qwen 3.8 27B,qwen3-8-27b,0.94
+Kimi K3,kimi-k3,1.00
+Muse Glimmer 30B,muse-glimmer-30b,0.91
+Mistral Medium 3.5,mistral-medium-3-5,0.88
+Gemma 4 31B IT,gemma-4-31b-it,0.86
+DeepSeek V4 Flash 0731,deepseek-v4-flash-0731,1.00
+Qwen 3.8 Flash Next,qwen3-8-flash-next,0.95
+Claude Opus 5.5,claude-opus-5-5,1.21
+GPT-5.5 Pro,gpt-5-5-pro,1.16
+Gemini 4 Argon,gemini-4-argon,1.09
+Grok 5,grok-5,1.07
+Command A Plus,command-a-plus,0.99
+Llama 5 405B,llama-5-405b,1.03
+Nemotron 5 Ultra,nemotron-5-ultra,0.96

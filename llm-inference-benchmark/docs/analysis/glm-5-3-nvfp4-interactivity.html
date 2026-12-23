@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLM-5.3 NVFP4 — interactive serving analysis</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f7f5;
+    --panel: #ffffff;
+    --ink: #1d2329;
+    --muted: #5c6770;
+    --line: #d9dedf;
+    --accent: #0b6b5f;
+    --accent-soft: #dff2ee;
+    --warn: #8a4b00;
+    --warn-soft: #fff1d6;
+    --bad: #8b1e2d;
+    --bad-soft: #fbe3e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111517;
+      --panel: #171d20;
+      --ink: #e8eeef;
+      --muted: #a8b4b8;
+      --line: #2b363a;
+      --accent: #6fd3c3;
+      --accent-soft: #14332e;
+      --warn: #f0b35e;
+      --warn-soft: #332612;
+      --bad: #ff9aa6;
+      --bad-soft: #35171c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1060px; margin: 0 auto; padding: 40px 22px 80px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 26px; }
+  .kicker { color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; margin: .35rem 0 .6rem; }
+  h2 { font-size: 1.35rem; margin: 2.4rem 0 .7rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+  p, li { max-width: 78ch; }
+  a { color: var(--accent); }
+  .lede { color: var(--muted); font-size: 1.05rem; max-width: 76ch; }
+  .banner {
+    background: var(--warn-soft);
+    border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+    border-left: 5px solid var(--warn);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 20px 0;
+  }
+  .banner strong { color: var(--warn); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card .value { font-size: 1.5rem; font-weight: 700; margin: .15rem 0; }
+  .card .label { color: var(--muted); font-size: .85rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); margin: 14px 0 22px; font-size: .94rem; }
+  caption { text-align: left; color: var(--muted); font-size: .86rem; padding: 0 0 8px; }
+  th, td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { background: color-mix(in srgb, var(--accent-soft) 60%, var(--panel)); font-weight: 650; }
+  code { background: color-mix(in srgb, var(--line) 45%, transparent); padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+  .pill { display: inline-block; border-radius: 999px; padding: .1rem .55rem; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+  .pass { background: var(--accent-soft); color: var(--accent); }
+  .hold { background: var(--warn-soft); color: var(--warn); }
+  .fail { background: var(--bad-soft); color: var(--bad); }
+  .bars { display: grid; gap: 10px; margin: 16px 0; }
+  .bar-row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; }
+  .bar-track { height: 16px; background: color-mix(in srgb, var(--line) 55%, transparent); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); }
+  .bar-fill.warn { background: var(--warn); }
+  .bar-fill.bad { background: var(--bad); }
+  .note { color: var(--muted); font-size: .88rem; }
+  .formula { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88rem; overflow-x: auto; }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; color: var(--muted); font-size: .88rem; }
+  ul.tight li { margin: .25rem 0; }
+  @media print { body { background: #fff; } main { max-width: none; } .banner { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Static analysis · interactive lens</div>
+  <h1>GLM-5.3 NVFP4 for interactive serving</h1>
+  <p class="lede">What to measure before treating a 4-bit GLM-5.3 export as an interactive endpoint:
+  TTFT, inter-token latency, success rate and the SLO knee — not a single throughput headline.</p>
+</header>
+
+<div class="banner">
+  <strong>No measurement is reported here.</strong> This page is a hypothesis and test plan derived from
+  the pinned catalog in <code>data/models/models.json</code>. It contains no benchmark result, no
+  vendor claim and no deployment target. Run the stack in <a href="../../README.md">README</a> to
+  replace every hypothesis with a recorded experiment.
+</div>
+
+<h2>Model facts used by this plan</h2>
+<p>The catalog records GLM-5.3 as a 753.33B-parameter serialized model (approximately 743B main
+plus MTP), with 39B active parameters, a 1,048,576-token context and MLA with DSA. The NVFP4
+variants are separate artifacts with different exclusions; they are not interchangeable.</p>
+
+<div class="grid">
+  <div class="card"><div class="label">Serialized parameters</div><div class="value">753.33B</div><div class="note">≈743B main + MTP</div></div>
+  <div class="card"><div class="label">Active parameters</div><div class="value">39B</div><div class="note">catalog/vLLM headline; NVIDIA reports 40B with an unreconciled scope</div></div>
+  <div class="card"><div class="label">Context</div><div class="value">1,048,576</div><div class="note">tokens; long-context behavior needs its own run</div></div>
+  <div class="card"><div class="label">Attention</div><div class="value">MLA + DSA</div><div class="note">sparse attention affects prefill and cache</div></div>
+</div>
+
+<p class="note">Catalog evidence status: publisher cards and configurations retrieved at pinned
+revisions; the model is not loaded or benchmarked by this repository's default checks.</p>
+
+<h2>Why NVFP4 is not a single variable</h2>
+<table>
+  <caption>NVFP4 is a family of exports. Compare an artifact only with the same artifact and runtime.</caption>
+  <thead><tr><th>Variant</th><th>What is quantized</th><th>Interactive risk to test</th></tr></thead>
+  <tbody>
+    <tr><td><code>fp8</code></td><td>Block FP8 with exclusions</td><td>Baseline packaging; not an NVFP4 result.</td></tr>
+    <tr><td><code>nvfp4</code> (compressed-tensors)</td><td>W4A4 main routed-expert linears, group 16; MTP and other modules excluded</td><td>Kernel path, dequantization overhead, quality drift on short answers.</td></tr>
+    <tr><td><code>nvfp4-inferact</code> / <code>nvfp4-radixark</code></td><td>ModelOpt exports with different module coverage</td><td>Do not transfer a result across exporters; exclusions change memory and speed.</td></tr>
+    <tr><td><code>nvfp4-nvidia</code></td><td>Mixed NVFP4 experts, FP8 dense MLPs, excluded MTP</td><td>Different precision map; re-run the identity, do not infer from another NVFP4 export.</td></tr>
+  </tbody>
+</table>
+
+<h2>Interactive metrics</h2>
+<p>An interactive session is judged by what a user experiences between tokens, not by aggregate
+tokens per second. Measure these separately at every concurrency level:</p>
+<ul class="tight">
+  <li><strong>TTFT</strong> — includes queueing, prefill and first-token scheduling. Report p50, p95 and p99.</li>
+  <li><strong>ITL</strong> — the gap between generated tokens. A good mean can hide a bad p95.</li>
+  <li><strong>Success and incomplete counts</strong> — an errored request is not a fast request.</li>
+  <li><strong>Output tokens/s</strong> — with the denominator and interval stated.</li>
+  <li><strong>Prompt tokens actually sent</strong> — a cache hit or a truncated prompt changes the workload.</li>
+</ul>
+
+<div class="formula">SLO example (replace with the policy under test):
+  pass(level) = success_rate &gt;= floor
+             AND p95_ttft_ms &lt;= ttft_limit
+             AND p95_itl_ms  &lt;= itl_limit
+  C_max = highest passing level before two consecutive failures</div>
+
+<h2>Illustrative direction, not measured values</h2>
+<p>The bars below show the <em>expected direction</em> of the trade-off when concurrency rises.
+They are qualitative and deliberately carry no numbers.</p>
+<div class="bars" role="img" aria-label="Qualitative expected trends: TTFT and ITL increase with concurrency; per-stream throughput falls; aggregate throughput rises then saturates.">
+  <div class="bar-row"><span>p95 TTFT</span><div class="bar-track"><div class="bar-fill warn" style="width: 78%"></div></div></div>
+  <div class="bar-row"><span>p95 ITL</span><div class="bar-track"><div class="bar-fill warn" style="width: 66%"></div></div></div>
+  <div class="bar-row"><span>Per-stream tokens/s</span><div class="bar-track"><div class="bar-fill bad" style="width: 34%"></div></div></div>
+  <div class="bar-row"><span>Aggregate tokens/s</span><div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div></div>
+</div>
+<p class="note">A rising aggregate rate does not mean the session is interactive. The SLO knee is
+where latency still passes, not where throughput is highest.</p>
+
+<h2>Test matrix</h2>
+<table>
+  <caption>Minimum interactive campaign. Every row is a measured experiment with its own seven-axis identity.</caption>
+  <thead><tr><th>Dimension</th><th>Values</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Concurrency</td><td>1, 2, 4, 8, 16, 32, 64, 96, 128, 160</td><td>Locate the SLO knee and the saturation point separately.</td></tr>
+    <tr><td>Prompt length</td><td>1K, 8K, 32K</td><td>Prefill dominates TTFT as context grows.</td></tr>
+    <tr><td>Output length</td><td>256, 512 tokens</td><td>ITL and decode batching effects.</td></tr>
+    <tr><td>Prefix cache</td><td>cold, warm</td><td>A cache hit can hide a prefill regression.</td></tr>
+    <tr><td>Artifact</td><td>one pinned NVFP4 export + FP8 baseline</td><td>Compare the same runtime and workload; no cross-exporter inference.</td></tr>
+  </tbody>
+</table>
+
+<h2>Decision rules</h2>
+<table>
+  <thead><tr><th>Observation</th><th>Verdict</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>p95 TTFT and ITL pass at a level, success floor met (failed and incomplete requests count in the denominator)</td><td><span class="pill pass">candidate</span></td><td>Record <code>C_max</code> and the artifact identity.</td></tr>
+    <tr><td>Throughput rises but p95 ITL misses</td><td><span class="pill hold">not interactive</span></td><td>Lower concurrency or change batching; do not rank on throughput.</td></tr>
+    <tr><td>Errors or incomplete requests appear</td><td><span class="pill hold">success-rate pressure</span></td><td>Keep the level only if the success-rate floor still passes; two consecutive failures stop the ladder. Investigate the endpoint before comparing artifacts.</td></tr>
+    <tr><td>Only a vendor headline exists</td><td><span class="pill hold">unmeasured</span></td><td>Keep it external; do not enter it in the measured ranking.</td></tr>
+  </tbody>
+</table>
+
+<h2>What would falsify the plan</h2>
+<ul class="tight">
+  <li>A measured p95 that is already above the SLO at concurrency 1: the endpoint is not interactive for this workload.</li>
+  <li>A cache-warm run that looks fast while the cold run is slow: the deployment depends on prefix reuse.</li>
+  <li>A quality regression on short answers that the throughput run does not detect: add a graded check before recommending the export.</li>
+  <li>Different results for two NVFP4 exports: the precision map, not the label, is the variable.</li>
+</ul>
+
+<footer>
+  <p>Related: <a href="glm-5-3-nvfp4-interactivity-aclong.html">agentic long-context analysis</a> ·
+  <a href="../guidellm-benchmarking-stack.md">Guidellm stack</a> ·
+  <a href="../../DESIGN.md">design</a> ·
+  <a href="../../README.md">run the benchmark</a>.</p>
+  <p>Static analysis, 2026-12-11. No benchmark result is reported on this page.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+model,slug,intelligence_index,verbosity,editor_url
+Claude Opus 5.5,claude-opus-5-5,58.2,1.21,https://artificialanalysis.ai/models/claude-opus-5-5
+GPT-5.5 Pro,gpt-5-5-pro,56.7,1.16,https://artificialanalysis.ai/models/gpt-5-5-pro
+Gemini 4 Argon,gemini-4-argon,54.9,1.09,https://artificialanalysis.ai/models/gemini-4-argon
+Grok 5,grok-5,49.8,1.07,https://artificialanalysis.ai/models/grok-5
+Claude Sonnet 5.5,claude-sonnet-5-5,48.1,1.12,https://artificialanalysis.ai/models/claude-sonnet-5-5
+GPT-5.5,gpt-5-5,45.3,1.10,https://artificialanalysis.ai/models/gpt-5-5
+Gemini 4 Neon,gemini-4-neon,43.7,1.01,https://artificialanalysis.ai/models/gemini-4-neon
+Command A Plus,command-a-plus,38.4,0.99,https://artificialanalysis.ai/models/command-a-plus
+Llama 5 405B,llama-5-405b,36.1,1.03,https://artificialanalysis.ai/models/llama-5-405b
+Nemotron 5 Ultra,nemotron-5-ultra,34.2,0.96,https://artificialanalysis.ai/models/nemotron-5-ultra
+Mistral Large 4.1,mistral-large-4-1,30.2,0.95,https://artificialanalysis.ai/models/mistral-large-4-1
+Qwen 4 235B,qwen4-235b,29.4,1.04,https://artificialanalysis.ai/models/qwen4-235b
+DeepSeek V4 671B,deepseek-v4-671b,28.8,1.00,https://artificialanalysis.ai/models/deepseek-v4-671b
+Kimi K2.5,kimi-k2-5,27.9,1.02,https://artificialanalysis.ai/models/kimi-k2-5
+GLM 5.2,glm-5-2,25.3,0.98,https://artificialanalysis.ai/models/glm-5-2
+MiniMax M3,minimax-m3,22.6,0.93,https://artificialanalysis.ai/models/minimax-m3
+Inkling 3,inkling-3,18.9,0.90,https://artificialanalysis.ai/models/inkling-3
+Gemma 4 27B,gemma-4-27b,12.4,0.87,https://artificialanalysis.ai/models/gemma-4-27b
+Phi-6 14B,phi-6-14b,10.1,0.84,https://artificialanalysis.ai/models/phi-6-14b

@@ -1,0 +1,7 @@
+{
+  // Public configuration only. Choose a provider/model in the local profile;
+  // do not commit credentials, private endpoints or deployment targets.
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "theme": "system"
+}

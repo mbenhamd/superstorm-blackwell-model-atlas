@@ -1,0 +1,21 @@
+# Hooks locaux uniquement. Les dépôts publics épinglés sont résolus au premier
+# `pre-commit install --install-hooks`, jamais pendant les tests du socle.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        # Les actifs tokeniseur vendus pèsent 1,6 Mo et 4 Mo ; le seuil par
+        # défaut de 500 Ko bloquerait leur ajout initial.
+        args: [--maxkb=5120]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format

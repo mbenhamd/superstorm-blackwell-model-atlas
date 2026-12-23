@@ -1,0 +1,24 @@
+# Fixture locale de bout en bout, jamais chargée par défaut.
+# Elle ne remplace pas le registre gelé config/datasets.yml : le CLI la lit
+# seulement avec --datasets-file pour une preuve courte sur endpoint simulé.
+datasets:
+  unique-prompts-smoke:
+    graded: false
+    is_run_by_default: true
+    request_format: chat
+    unique_prompt_prefix: true
+    dataset_config:
+      conversations: 200
+      turns: 1
+      prompt_tokens: 1024
+      output_tokens: 256
+    guidellm_overrides:
+      max_seconds: 20
+      warmup: 0.0
+      cooldown: 0.0
+      sample_requests: 20
+      requests_per_concurrency:
+        1: 4
+        2: 4
+      extras:
+        ignore_eos: true

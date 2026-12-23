@@ -1,0 +1,43 @@
+/**
+ * Compiled snapshot probe: the only process that reads the authoritative
+ * PostgreSQL store for the console. The Python snapshot service runs this
+ * file (or the compiled `bin/snapshot-probe`) and serves its stdout bytes
+ * unchanged at /api/snapshot.
+ *
+ *   bun scripts/snapshot-probe.ts
+ *
+ * The document is `{ snapshot, mode }`, matching the client's loadSnapshot
+ * contract. `matchedRuns` and `unmatchedRuns` are top-level counts for the
+ * service summary; they are not part of the snapshot and do not alter the runs
+ * array. Connection parameters are never printed. The connect budget is 5 s and
+ * each query has an 18 s statement budget; failures exit non-zero with a short
+ * message.
+ */
+import { Pool } from "pg";
+import { poolConfig } from "../src/server/pg-connect.js";
+import { readAuthoritativeSnapshot, UnsupportedMetricsSchema } from "../src/server/authoritative.js";
+
+const connectionString = process.env.POSTGRES_DSN ?? process.env.DATABASE_URL;
+if (!connectionString) {
+  console.error("snapshot-probe: POSTGRES_DSN is required");
+  process.exit(2);
+}
+
+const pool = new Pool({ ...poolConfig(connectionString), connectionTimeoutMillis: 5000, query_timeout: 18000 });
+try {
+  const snapshot = await readAuthoritativeSnapshot(pool);
+  const document = {
+    snapshot,
+    mode: "postgres" as const,
+    matchedRuns: (snapshot.runs ?? []).filter((run) => run.configurationId !== null).length,
+    unmatchedRuns: (snapshot.runs ?? []).filter((run) => run.configurationId === null).length,
+  };
+  process.stdout.write(JSON.stringify(document));
+} catch (error) {
+  // Never echo the DSN or driver details that can contain connection targets.
+  const message = error instanceof UnsupportedMetricsSchema ? error.message : error instanceof Error ? error.name : "probe failed";
+  console.error(`snapshot-probe: ${message}`);
+  process.exitCode = 1;
+} finally {
+  await pool.end().catch(() => undefined);
+}

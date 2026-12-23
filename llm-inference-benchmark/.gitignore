@@ -1,0 +1,54 @@
+/*
+!/.gitignore
+!/AGENTS.md
+!/README.md
+
+# Outillage et artefacts locaux
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Chemins partageables du socle 001. Les répertoires sont ré-inclus car Git
+# ne descend jamais dans un répertoire exclu par /*.
+!/Dockerfile
+!/Dockerfile.local
+!/Dockerfile.web
+!/.dockerignore
+!/.env.template
+!/.gitlab-ci.yml
+!/.opencode/
+!/.pre-commit-config.yaml
+!/.python-version
+!/.vscode/
+!/DESIGN.md
+!/LICENSE
+!/NOTICE.md
+!/SECURITY.md
+!/apps/
+!/config/
+!/data/
+!/docs/
+!/opencode.jsonc
+!/public/
+!/pyproject.toml
+!/runs/
+/runs/*
+!/runs/e2e/
+!/pytest.ini
+!/scripts/
+!/taskfile.yaml
+!/tests/
+!/tokenizers/
+!/uv.lock
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md

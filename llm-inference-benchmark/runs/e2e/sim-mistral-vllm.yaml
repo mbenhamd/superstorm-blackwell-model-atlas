@@ -1,0 +1,26 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: mistral-vllm-sim
+  labels:
+    gpu-type: B300
+spec:
+  predictor:
+    maxReplicas: 1
+    model:
+      runtime: vllm-openai-v0.8.1
+      storageUri: mistralai/Mistral-Medium-3.5-128B
+      args:
+        - --served-model-name=gpt2
+        - --tensor-parallel-size=2
+        - --max-model-len=16384
+      resources:
+        limits:
+          cpu: "8"
+          memory: 32Gi
+          nvidia.com/gpu: "2"
+      env:
+        - name: RECIPE_VERSION
+          value: "2026.01"
+status:
+  url: http://127.0.0.1:18123

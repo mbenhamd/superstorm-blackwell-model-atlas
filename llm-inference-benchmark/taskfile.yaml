@@ -1,0 +1,51 @@
+version: '3'
+
+# Outillage local uniquement : aucun réseau, runner hébergé, site, tenant ni
+# cible de déploiement n'est sélectionné par ce fichier.
+tasks:
+  check-format:
+    desc: Vérifie le formatage Python avec Ruff
+    cmds:
+      - uv run ruff format --check .
+
+  check-lint:
+    desc: Vérifie le lint Python avec Ruff
+    cmds:
+      - uv run ruff check .
+
+  check-type:
+    desc: Vérifie les types de apps/ et tests/ avec ty
+    cmds:
+      - uv run ty check apps tests
+
+  unit-tests:
+    desc: Lance pytest (sortie 5 = aucun test collecté, admise au socle)
+    cmds:
+      # La sortie 5 de pytest signifie « aucun test collecté » ; Task la
+      # propagerait en échec. Toute autre sortie non nulle reste un échec.
+      - cmd: sh -c 'uv run pytest; rc=$?; [ "$rc" -eq 0 ] || [ "$rc" -eq 5 ]'
+
+  web:api:
+    desc: Sert l'API FastAPI locale sur 127.0.0.1:8888
+    cmds:
+      - uv run uvicorn apps.api.main:create_app --factory --host 127.0.0.1 --port 8888
+
+  web:dev:
+    desc: Lance le serveur de développement de la console
+    cmds:
+      - bun --cwd=apps/web run dev
+
+  web:build:
+    desc: Construit la console statique et l'aperçu hors ligne
+    cmds:
+      - bun --cwd=apps/web run build
+
+  web:check:
+    desc: Vérifie les deux projets TypeScript
+    cmds:
+      - bun --cwd=apps/web run typecheck
+
+  web:test:
+    desc: Lance les suites unitaires web déclarées
+    cmds:
+      - bun --cwd=apps/web run test:unit
