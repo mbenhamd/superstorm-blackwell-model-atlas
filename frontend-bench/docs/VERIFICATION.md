@@ -1,5 +1,11 @@
 # Verification record
 
+## December 23, 2026 · MI355X revision 4 release links
+
+The source registry at `57118dd` pins the [revision 4 release assets](../../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer). Regenerating the console catalog changed only the source commit. The B300 snapshot retains 21 models, 72 exports and 106 configurations. MI355X measurements remain separate.
+
+Bun 1.4.5 checked the frozen install, both atlas snapshots and the external dataset (610 records from 182 sources, without a new source export). Both TypeScript checks passed. The test runner reported Bun 1.4.4, with 224 unit tests and 87 browser tests passing. The production build regenerated the portable preview. Design lint reported no errors or warnings. The release restore was checked separately in a fresh PostgreSQL 18 database. Console database migrations were outside this check.
+
 ## December 23, 2026 · GLM catalog
 
 The importer checked all 34 MI355X weight pins at `87bf353` before selecting 21 B300 models, 72 exports and 106 B300 configurations. Only the catalog commit and date changed in the console snapshot. The [22 GLM candidates](../../companies/z-ai/glm-5.4/serving.md) have no new measurements attached.
