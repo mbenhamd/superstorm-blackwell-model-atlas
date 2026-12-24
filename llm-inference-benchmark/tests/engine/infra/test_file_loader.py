@@ -69,6 +69,9 @@ def test_rate_grid_reads_the_frozen_file() -> None:
         96,
         128,
         160,
+        192,
+        224,
+        256,
     ]
 
 

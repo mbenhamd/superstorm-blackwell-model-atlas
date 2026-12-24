@@ -157,6 +157,9 @@
     "apps/engine/infra/console_logging.py",
     "apps/engine/infra/endpoint_probe.py",
     "apps/engine/infra/file_loader.py",
+    "apps/engine/infra/guidellm_dag_memory.py",
+    "apps/engine/infra/guidellm_goodput.py",
+    "apps/engine/infra/guidellm_measurement_window.py",
     "apps/engine/infra/guidellm_multiturn_memory.py",
     "apps/engine/infra/guidellm_streaming.py",
     "apps/engine/infra/postgres.py",
@@ -171,6 +174,7 @@
     "apps/engine/models/benchmark_sustainability.py",
     "apps/engine/models/dataset.py",
     "apps/engine/models/early_stop_settings.py",
+    "apps/engine/models/goodput.py",
     "apps/engine/models/manifest_inspection.py",
     "apps/engine/models/metadata.py",
     "apps/engine/models/model_catalog.py",
@@ -414,6 +418,7 @@
     "config/datasets.e2e.yml",
     "config/datasets.yml",
     "config/guidellm_settings.yml",
+    "config/slo_presets.json",
     "config/system_metadata/manual/system_metadata.yml",
     "data/artificial_analysis_as_of.json",
     "data/artificial_analysis_intelligence_leaderboard.csv",
@@ -466,9 +471,11 @@
     "docs/adr/0010-mi355x-runtime-evidence.md",
     "docs/adr/0011-generation-metrics.md",
     "docs/adr/0012-pinned-atlas-import.md",
+    "docs/adr/0013-generation-parity.md",
     "docs/amd-benchmark-backlog.md",
     "docs/analysis/glm-5-3-nvfp4-interactivity-aclong.html",
     "docs/analysis/glm-5-3-nvfp4-interactivity.html",
+    "docs/benchmark-parity-playbook.md",
     "docs/edition-reproduction.md",
     "docs/guidellm-benchmarking-stack.md",
     "docs/mi355x-campaign.md",
@@ -511,6 +518,7 @@
     "scripts/mi355x_rotation.py",
     "scripts/parity_check.py",
     "scripts/quality/verify_edition.py",
+    "scripts/quality/verify_performance_inputs.py",
     "taskfile.yaml",
     "tests/__init__.py",
     "tests/acceptance/edition-build.sh",
@@ -535,6 +543,7 @@
     "tests/engine/domains/benchmarks/test_perf_workloads.py",
     "tests/engine/domains/benchmarks/test_progress.py",
     "tests/engine/domains/benchmarks/test_storage.py",
+    "tests/engine/domains/benchmarks/test_tokenizer_parity.py",
     "tests/engine/domains/campaigns/__init__.py",
     "tests/engine/domains/campaigns/test_dispatch.py",
     "tests/engine/domains/campaigns/test_packing.py",
@@ -557,6 +566,7 @@
     "tests/engine/infra/test_console_logging.py",
     "tests/engine/infra/test_endpoint_probe.py",
     "tests/engine/infra/test_file_loader.py",
+    "tests/engine/infra/test_guidellm_goodput.py",
     "tests/engine/infra/test_guidellm_multiturn_memory.py",
     "tests/engine/infra/test_guidellm_streaming.py",
     "tests/engine/infra/test_postgres.py",
@@ -841,22 +851,22 @@
       "sha256": "a8ea5861c9cd70e98c1ca9013dfc68e00820421ab0e7d5b3cce256c3c9401cdc"
     },
     "Dockerfile": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "0bfb17c56fa27608e9f1d152786f690d3c2c1677",
+      "at_revision": null,
+      "git_blob": "770886ae9dbbc09f409667dc219da9e7462522f8",
       "git_mode": "100644",
-      "sha256": "b8f03d678247fc27a2ae2ce2471a10678f1c36e395a24dc66b6705de38ca0b98"
+      "sha256": "fab97d89cea930b796812952612af53e63efe85dea5837cb5e85c0ac9b90d5cd"
     },
     "Dockerfile.local": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "5ce327f95fe0f29d8b924a62490f1c0db14a1576",
+      "at_revision": null,
+      "git_blob": "6058c526c5efc655a61fbacc32ad94cedb9d964a",
       "git_mode": "100644",
-      "sha256": "b61f86c638bb4835ad3eeeb0debcadd992084081606014879bab88f168beae86"
+      "sha256": "f2d55d920512fcb918a32d27ceab2562f919378df4e221c853578aa6e58a91b4"
     },
     "Dockerfile.web": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "d7ffdaf519338bb8ce560da642c7f02b23cc2201",
+      "at_revision": null,
+      "git_blob": "f5285c03a54f391f452d085e118bd29a0e4e01c3",
       "git_mode": "100644",
-      "sha256": "2dca70658a355cf8c74d3f0b002011cd11f79c7a87c9d06c915e94e3303f56a0"
+      "sha256": "ea80863abbbecee4e2da7d034389605032ec14db6a7fec977f33d3e9d8f4f043"
     },
     "LICENSE": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -872,9 +882,9 @@
     },
     "README.md": {
       "at_revision": null,
-      "git_blob": "7eed6c01256b644fff610f9fe7a991865132fb04",
+      "git_blob": "c8b7835d620a1132922c61bab64f7020d9ae1856",
       "git_mode": "100644",
-      "sha256": "b0e8516a73f103b4dc83a5def01729e550a76c21993fcb8e97484ef42b4e45c2"
+      "sha256": "5c97660e968dddfb7b4a634c589093fc2d2e8e6f1c564734d603419ad0c08b21"
     },
     "SECURITY.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -997,10 +1007,10 @@
       "sha256": "5d19403020f09328b9edf95bad16d056c67258693081fc3ce29b7df794fc9ca0"
     },
     "apps/web/tests/fixtures/slo-parity-golden.json": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "aaec0f1cdabb1c4c4ce394014d618cfd2327ffb1",
+      "at_revision": null,
+      "git_blob": "c27cfa341feabe77b8ac746c29cecc427205def5",
       "git_mode": "100644",
-      "sha256": "ba06e8e619d9b962b718cdd034173c62307a3ebf50409c3ebd1489962ad99d98"
+      "sha256": "9c639097e15499abf96ad7e104901a7c497478b72a4487826426a6210c8f1128"
     },
     "apps/web/tsconfig.client.json": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1057,16 +1067,22 @@
       "sha256": "71891027506ae3500f5b4ed25b68ac23b278b942872be6b4f882333f9c2949e9"
     },
     "config/datasets.yml": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "adc6220b2793f8516bd193b3610f3859937bc46b",
+      "at_revision": null,
+      "git_blob": "5b2a79828599fa7619e31aca3227bb42fa6eb9a0",
       "git_mode": "100644",
-      "sha256": "f5e50b15277ab498c7ba5ff04960c9aa8c21344833e78a662f883d25a4fe6ec8"
+      "sha256": "119186af2e524a3c1df1f7397cc5bfaa43d26971592990398225de71b76aeae8"
     },
     "config/guidellm_settings.yml": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "fb1b6f482fb0778f2b96f45df63ba8456c645d88",
+      "at_revision": null,
+      "git_blob": "cde0e2403cd92c5a2862242ef2be384184276522",
       "git_mode": "100644",
-      "sha256": "fa5a29704e3206cb82f48f9c336054ab8d10c22dba784ac90492d7e2151c7e71"
+      "sha256": "61154d8b9407a71a1838a72a73470555a2f1f12981a3c0355c8ec18559bc3162"
+    },
+    "config/slo_presets.json": {
+      "at_revision": null,
+      "git_blob": "bcca128c1af7993b999973bb07847524ea0fbacb",
+      "git_mode": "100644",
+      "sha256": "4c0b3702b817424d9be65c25f16ad428104d5277791c80b01f4a656e912d1fad"
     },
     "config/system_metadata/manual/system_metadata.yml": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1315,10 +1331,10 @@
       "sha256": "691e3f44293b50288b8ac29c6188d3d1a6eb5cf91a0393d25e77580e460ab1bf"
     },
     "docs/adr/0002-evidence-and-metrics.md": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "71d14b56019eec5754aa704e5843afd4a6be31e8",
+      "at_revision": null,
+      "git_blob": "482497dfa532d6036e1bacf82998a2deb225dc96",
       "git_mode": "100644",
-      "sha256": "6be4c94a1dfd61415ec8a6a29666e95a5427dc1c65fafd8e39c0886564431009"
+      "sha256": "1e6e628fd441cf8f715e17d86550f1c826563effd94460567b5b55afd0f21a7c"
     },
     "docs/adr/0003-postgres.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1369,16 +1385,22 @@
       "sha256": "bf3189ca487b325429d523fa04c0c115c4ccf71a7d2ad068f6a8b9f9ef992e25"
     },
     "docs/adr/0011-generation-metrics.md": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "4d05342bb1e72747b0841b6553eeb8ca6118ca3f",
+      "at_revision": null,
+      "git_blob": "d71678409b61813813c5e92bebe06ff156bc16a9",
       "git_mode": "100644",
-      "sha256": "c9e8c14eb79e1aa30f08d5bd098375489cd53a61824939975c445c92d4636fd4"
+      "sha256": "5659738d5309c87b912540e612396c50f98ad45d8b65dfcd2d0835258bd2474c"
     },
     "docs/adr/0012-pinned-atlas-import.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
       "git_blob": "3ee353559677a5913ad3e4dc37fc673982da6a93",
       "git_mode": "100644",
       "sha256": "a9360269e170a103e9c6d23de953b36aaedda86d2fc54d2875a16843c42ad124"
+    },
+    "docs/adr/0013-generation-parity.md": {
+      "at_revision": null,
+      "git_blob": "4f1bff89882fef4690dec4a944b94f6ff02074c2",
+      "git_mode": "100644",
+      "sha256": "fbb40bd89ff1f997b2afb244746c6a1fc80a5b21c7a4507e97d077c0b73d7c1d"
     },
     "docs/amd-benchmark-backlog.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1398,6 +1420,12 @@
       "git_mode": "100644",
       "sha256": "e840533c07a256b6ac9e61fe2a86f27db61fee29ebb71b3f524945c0a2e8eaa1"
     },
+    "docs/benchmark-parity-playbook.md": {
+      "at_revision": null,
+      "git_blob": "c73b47f492388dc7b218c2fe1cf78280801fb50a",
+      "git_mode": "100644",
+      "sha256": "64800d4e8d3528cba71d873c11fce6f3241820a66622402d934c6e0ecd472003"
+    },
     "docs/edition-reproduction.md": {
       "at_revision": null,
       "git_blob": "0beda5aae5504166d20f76481baff289b5e2c779",
@@ -1405,10 +1433,10 @@
       "sha256": "174da6452698b76733bc6ffd24e205ff4b141acb03b295419206a8fda99bd92c"
     },
     "docs/guidellm-benchmarking-stack.md": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "a996d06612b6a796aad76ef1e16e38fbc7c1dfad",
+      "at_revision": null,
+      "git_blob": "6d8b51432690cdd4898fd365d37b3227d5ea08b6",
       "git_mode": "100644",
-      "sha256": "e3de6abc45404f21979ae72248b58226e0034ce050ebbd1cccb92872c982c1a3"
+      "sha256": "f6da5383764daf9809647fa67f6a83ee9d79aa2988a2d1ede34f6ee7f42c6393"
     },
     "docs/mi355x-campaign.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1489,22 +1517,22 @@
       "sha256": "522aa275962aa5f639b42707e316cea19ff954d577bb22603169b464c8d2894f"
     },
     "tokenizers/cl100k_base/special_tokens_map.json": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "0078c3ab7e7286bb4ca90ab0ad2c0f48270dc4f5",
+      "at_revision": null,
+      "git_blob": "d1ab115d21311e5e4cbcf17cef9a03428072dfee",
       "git_mode": "100644",
-      "sha256": "7003e1e385ae2f4b32ca9ca8637c352553922adad120266cf82238155a21dd16"
+      "sha256": "2ae4a372c4d7935a95cbb1ae853f4e47ba7a11c0f35b30fc6d953d1c6f094d7c"
     },
     "tokenizers/cl100k_base/tokenizer.json": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "09604d3a100c292d8571d62ee35e4afc8480d61b",
+      "at_revision": null,
+      "git_blob": "b39f1e3b933e3a7b682294c55226b25a8f2de499",
       "git_mode": "100644",
-      "sha256": "239eb2359f79c38497476671aaa835e01fb43d42743c612a8514a0dfa2ac93a2"
+      "sha256": "8bdf17887a64cc2e0dcaa51022660ea0038b9cc2a18a93b2cd374948b6793e75"
     },
     "tokenizers/cl100k_base/tokenizer_config.json": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "95c5342b30d48d3b7648223d07db9895af8e87d5",
+      "at_revision": null,
+      "git_blob": "db27d60d31c18a514dcf39e8383ef6cd285e89fd",
       "git_mode": "100644",
-      "sha256": "185a09e9fcc9892ff26caf97e586f16a80a49cf9ec849d10d008890332881428"
+      "sha256": "990f92fd19ec5106da2747cedc1967e6133f9c158ea3e8d7a797778a5556b261"
     },
     "uv.lock": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",

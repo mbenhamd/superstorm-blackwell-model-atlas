@@ -18,6 +18,7 @@ from decimal import Decimal
 from typing import Any
 
 from apps.engine.infra.postgres import get_postgres_connection
+from apps.engine.models.run_identity import _normalize_amendments
 from apps.engine.settings import ProjectSettings
 from scripts.db.audit_name_knobs import NameKnobError, canonicalize_runtime_config
 
@@ -226,7 +227,12 @@ def canonical_rows(connection: Any) -> tuple[list[dict[str, Any]], list[tuple[An
         exact_config = _runtime_config_for_key(row)
         try:
             canonical = canonicalize_runtime_config(exact_config)
-        except NameKnobError as error:
+            canonical = {
+                k: list(_normalize_amendments(v)) if k == "request_body_amendments" else v
+                for k, v in canonical.items()
+                if v is not None
+            }
+        except (NameKnobError, ValueError) as error:
             raise MigrationError(
                 f"runtime_config invalide pour id={row.get('id')}: {error}"
             ) from error

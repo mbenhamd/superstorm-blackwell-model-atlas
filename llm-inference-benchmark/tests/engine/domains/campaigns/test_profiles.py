@@ -451,7 +451,8 @@ def test_mi355x_workload_screen_includes_history_output_and_missing_pins() -> No
         check_campaign_workloads(small, {evaluation: workloads[evaluation]})
     with pytest.raises(CampaignProfileError, match="exige un fichier"):
         check_campaign_workloads(
-            large, {"invalid": workloads["agentic-code"].model_copy(update={"graded": True})}
+            large,
+            {"invalid": workloads["unique-prompts-smoke"].model_copy(update={"graded": True})},
         )
 
 

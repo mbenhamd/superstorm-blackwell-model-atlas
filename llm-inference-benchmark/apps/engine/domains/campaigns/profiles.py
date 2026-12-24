@@ -18,11 +18,15 @@ import json
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 from typing import Any
 
-from apps.engine.constants import PROJECT_ROOT
-from apps.engine.domains.benchmarks.dataset import GRADED_WORKLOAD_MIN_MODEL_LEN
+from apps.engine.constants import DATASETS_SETTINGS_PATH, PROJECT_ROOT
+from apps.engine.domains.benchmarks.dataset import (
+    GRADED_WORKLOAD_MIN_MODEL_LEN,
+    load_datasets_from_yml,
+)
 from apps.engine.domains.benchmarks.datasets_v3.perf_workloads import PERF_WORKLOAD_SHAPES
 from apps.engine.domains.benchmarks.datasets_v3.spec import V2_WORST_CASE_CONTEXT_TOKENS
 from apps.engine.domains.campaigns.launch import launch_sha256
@@ -468,6 +472,16 @@ def apply_campaign_profile(metadata: SystemMetadata, profile: CampaignProfile) -
     return metadata
 
 
+@cache
+def _pinned_workload_names() -> dict[str, str]:
+    """Resolve renamed files by content, never by approximate shape."""
+    return {
+        item.file_dataset.expected_sha256.lower(): key
+        for key, item in load_datasets_from_yml(DATASETS_SETTINGS_PATH).items()
+        if item.file_dataset and item.file_dataset.expected_sha256.strip("0")
+    }
+
+
 def workload_issues(profile: CampaignProfile, name: str, dataset: Dataset) -> list[str]:
     """Filtre statique du registre, avant la tokenisation réelle du service."""
     issues = []
@@ -488,15 +502,19 @@ def workload_issues(profile: CampaignProfile, name: str, dataset: Dataset) -> li
         # Le corpus PERF v3 contient des préfixes et 19 tours de tailles
         # variables. Le résumé d'un seul tour ne suffit pas pour l'admettre.
         budget = file.prompt_tokens + (cap or file.output_tokens)
-        if name in PERF_WORKLOAD_SHAPES:
+        # Aliases must not bypass the complete conversation budget.
+        if not dataset.graded:
+            budget = file.turns * (file.prompt_tokens + max(file.output_tokens, cap or 0))
+        pinned_name = _pinned_workload_names().get(file.expected_sha256.lower(), name)
+        shape = PERF_WORKLOAD_SHAPES.get(pinned_name)
+        if shape is not None:
             # Le JSONL conserve tout l'historique et ses budgets de sortie par
             # tour. Un max_tokens global inférieur ne réduit pas ces budgets.
-            shape = PERF_WORKLOAD_SHAPES[name]
             prefix = shape.shared_prefix.prefix_tokens if shape.shared_prefix else 0
             prompt = max(file.prompt_tokens, shape.prompt_tokens)
             output = max(file.output_tokens, shape.output_tokens, cap or 0)
             budget = prefix + max(file.turns, shape.turns) * (prompt + output)
-        elif name == "agentic-code-long-v3":
+        elif pinned_name == "agentic-code-long-v3":
             budget = max(budget, V2_WORST_CASE_CONTEXT_TOKENS)
         if dataset.graded:
             floor = GRADED_WORKLOAD_MIN_MODEL_LEN.get(name)

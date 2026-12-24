@@ -20,6 +20,7 @@ RUN if [ -n "$NPM_REGISTRY" ]; then \
     else \
         bun install --frozen-lockfile; \
     fi
+COPY config/slo_presets.json /build/config/slo_presets.json
 COPY apps/web ./
 RUN bun run build
 RUN mkdir -p /out \
@@ -36,7 +37,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_CACHE_DIR=/tmp/uv-cache \
     HOST=0.0.0.0 \
-    PORT=8888
+    PORT=8888 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1 \
+    TOKENIZERS_PARALLELISM=false
 
 COPY --from=uv-bin /uv /uvx /bin/
 WORKDIR /app
@@ -68,4 +74,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 # The importable factory is the application entrypoint. The static console was
 # copied above, so the API serves the prepared local bundle.
-CMD ["uv", "run", "--no-sync", "uvicorn", "apps.api.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8888"]
+CMD ["uv", "run", "--no-sync", "uvicorn", "apps.api.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8888", "--timeout-graceful-shutdown", "5"]

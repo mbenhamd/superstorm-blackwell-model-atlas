@@ -1,6 +1,6 @@
 {
   "authority": "apps/engine/models/benchmark_sustainability.py",
-  "generatedBy": "apps/web/scripts/generate_slo_parity_golden.py",
+  "generatedBy": "scripts/generate_slo_parity_golden.py",
   "note": "Synthetic rows only; regenerate with the Python engine, never edit by hand.",
   "scenarios": [
     {
@@ -376,7 +376,7 @@
         "sustainableTpmPerGpu": 55296.0
       },
       "gpus": 1,
-      "name": "classic-success-floor",
+      "name": "classic-no-observations",
       "rows": [
         {
           "concurrency": 1,

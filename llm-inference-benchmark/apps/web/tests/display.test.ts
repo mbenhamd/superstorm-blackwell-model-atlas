@@ -62,7 +62,7 @@ describe("configuration labels", () => {
     expect(hardwareShape(qwen)).toBe("1× B300");
     expect(gpuTotals(qwen)).toBe("1 GPU per replica · 1 GPU total (1 replica)");
     expect(gpuTotals({ ...qwen, replicas: 1 })).toBe("1 GPU per replica · 1 GPU total");
-    expect(gpuTotals({ ...qwen, replicas: 4, measuredDeploymentGpus: undefined })).toBe("Recorded num_gpus 1 · total unknown");
+    expect(gpuTotals({ ...qwen, replicas: 4, measuredDeploymentGpus: undefined })).toBe("1 GPU per replica · 4 GPUs configured");
     expect(gpuTotals({ ...qwen, replicas: 4, measuredDeploymentGpus: 4 })).toBe("4 GPUs in the measured deployment");
   });
 

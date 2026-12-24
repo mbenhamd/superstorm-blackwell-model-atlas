@@ -44,12 +44,14 @@ class LevelMetrics:
 
 def assess_level(level: LevelMetrics, expectation: LatencyPerformanceExpectation) -> bool:
     """Un niveau passe si ses p95 TTFT et ITL respectent les seuils SLO."""
-    if not level.success:
+    if not level.success or level.prompt_tokens <= 0:
         return False
     if level.ttft_p95_ms is None or level.itl_p95_ms is None:
         return False
     ttft_limit_ms = expectation.ttft_threshold_ms(level.prompt_tokens)
-    return level.ttft_p95_ms <= ttft_limit_ms and level.itl_p95_ms <= expectation.max_itl_ms
+    return (
+        0 <= level.ttft_p95_ms <= ttft_limit_ms and 0 <= level.itl_p95_ms <= expectation.max_itl_ms
+    )
 
 
 def assess_concurrency_points(

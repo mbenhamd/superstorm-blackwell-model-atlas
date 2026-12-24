@@ -29,7 +29,8 @@ Metrics follow explicit units and denominators. A rate without a stated
 denominator is not a rate. Missing values stay missing; they are not replaced
 by zero or by a neighbouring configuration. Total tokens must equal input plus
 output tokens where both are known. SLO verdicts use the stated percentiles,
-success floor and two-consecutive-failure rule for `C_max`.
+successful-observation guard and two-consecutive-failure rule for `C_max`
+under [ADR 0013](0013-generation-parity.md).
 
 ## Consequences
 

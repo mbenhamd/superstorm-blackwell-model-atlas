@@ -1,13 +1,16 @@
 """Constantes partagées du moteur : chemins, défauts et règles de nommage."""
 
+import json
 from datetime import date
 from pathlib import Path
 
 from apps.engine.types_ import PerformanceModeRaw, WorkloadProfileRaw
 
 PROJECT_ROOT = Path(__file__).parents[2]
+GOODPUT_SIDECAR_FILENAME = "goodput.json"
+SESSION_AFFINITY_HEADER = "X-Session-Id"
 
-# Capability payload contract shared by the writer, readers and schema migration.
+# Flat generation fields that can be projected from historical typed columns.
 GENERATION_METRIC_COLUMNS: tuple[str, ...] = (
     "ttft_ms",
     "itl_ms",
@@ -23,6 +26,8 @@ GENERATION_METRIC_COLUMNS: tuple[str, ...] = (
     "output_tok_s_per_user_p50",
     "output_tok_s_per_user_p95",
 )
+# JSONB-only fields are omitted when not measured. They have no typed-column analogue.
+GENERATION_OPTIONAL_FIELDS = ("goodput", "tpot_ms", "output_tokens_per_iteration_mean")
 GENERATION_DISTRIBUTION_COLUMNS = ("ttft_ms", "itl_ms")
 GENERATION_NUMERIC_METRIC_COLUMNS = tuple(
     column for column in GENERATION_METRIC_COLUMNS if column not in GENERATION_DISTRIBUTION_COLUMNS
@@ -86,13 +91,15 @@ RUNS_PATH = PROJECT_ROOT / "runs"
 # Reference parameters for saturation and reporting. The concurrency ladder
 # uses its own explicit stop policy.
 ITL_UX_ABSOLUTE_UPPER_BOUND = 35
-TTFT_UX_ABSOLUTE_UPPER_BOUND = 10_000
+SLO_PRESETS_PATH = BENCHMARK_CONFIG_PATH / "slo_presets.json"
+_SLO = json.loads(SLO_PRESETS_PATH.read_text(encoding="utf-8"))
+SLO_MIN_SUCCESS_RATE = float(_SLO["min_success_rate"])
 SATURATION_BY_ERROR_RATE_THRESHOLD = 0.90
 SATURATION_BY_TTFT_METRICS_UPPER_BOUND_FACTOR = 5
 SATURATION_BY_ITL_METRICS_UPPER_BOUND_FACTOR = 10
 PROCESSED_REQUESTS_SATURATION_RATE_THRESHOLD = 0.8
 SATURATION_RATE_TO_SLO_SAFETY_MARGIN_FACTOR = 0.8
-SUSTAINABLE_THROUGHPUT_SAFETY_MARGIN_FACTOR = 0.8
+SUSTAINABLE_THROUGHPUT_SAFETY_MARGIN_FACTOR = float(_SLO["safety_margin"])
 TOKEN_EFFICIENCY_BASELINE_K_TOKENS_PER_TASK = 12.58
 EFFECTIVE_THROUGHPUT_RAW_WEIGHT = 0.5
 SECONDS_PER_MINUTE = 60
@@ -106,26 +113,20 @@ BENCH_WATCHDOG_HOURS = 12.0
 CANCEL_POLL_INTERVAL_SECONDS = 5.0
 PROBE_TIMEOUT_SECONDS = 10
 
-CLASSIC_SLO_RAW: PerformanceModeRaw = {
-    "name": "classic",
-    "min_prefill": 1300.0,
-    "max_itl": 26.0,
-    "description": "Débit de préremplissage soutenu et latence inter-jetons modérée.",
-}
 
-LOW_LATENCY_SLO_RAW: PerformanceModeRaw = {
-    "name": "low_latency",
-    "min_prefill": 2600.0,
-    "max_itl": 19.0,
-    "description": "Latence inter-jetons réduite au prix d'un préremplissage plus exigeant.",
-}
+def _load_slo_mode(name: str) -> PerformanceModeRaw:
+    raw = _SLO["presets"][name]
+    return {
+        "name": name,
+        "min_prefill": float(raw["min_prefill_speed_tok_s"]),
+        "max_itl": float(raw["max_itl_ms"]),
+        "description": str(raw["description"]),
+    }
 
-FRONTIER_SLO_RAW: PerformanceModeRaw = {
-    "name": "frontier",
-    "min_prefill": 1000.0,
-    "max_itl": 50.0,
-    "description": "Préremplissage modéré et latence inter-jetons tolérante.",
-}
+
+CLASSIC_SLO_RAW = _load_slo_mode("classic")
+LOW_LATENCY_SLO_RAW = _load_slo_mode("low_latency")
+FRONTIER_SLO_RAW = _load_slo_mode("frontier")
 
 # Presets d'analyse du débit soutenable, indépendants du registre des datasets.
 WORKLOAD_PROFILE_RAW: dict[str, WorkloadProfileRaw] = {

@@ -138,7 +138,7 @@ def test_shared_prefix_buckets_match_the_contract() -> None:
         shared_prefix=SharedPrefixShape(prefix_tokens=4096, prefix_count=64),
     )
     assert PERF_WORKLOAD_SHAPES["agentic-code-long"] == PerfWorkloadShape(
-        conversations=96,
+        conversations=256,
         turns=19,
         prompt_tokens=10240,
         output_tokens=512,
@@ -150,14 +150,14 @@ def test_shared_prefix_texts_are_distinct_deterministic_and_cycled(
     tmp_path: Path,
 ) -> None:
     shape = _shape(conversations=5, turns=1, shared_prefix=SharedPrefixShape(16, 3))
-    first = _shared_prefix_texts(shape, 42)
-    second = _shared_prefix_texts(shape, 42)
+    first = _shared_prefix_texts(shape, 42, "shared")
+    second = _shared_prefix_texts(shape, 42, "shared")
 
     assert first == second
     assert len(first) == 3
     assert len(set(first)) == 3
     assert all(count_tokens(text) == 16 for text in first)
-    assert _shared_prefix_texts(_shape(shared_prefix=None), 42) == ()
+    assert _shared_prefix_texts(_shape(shared_prefix=None), 42, "shared") == ()
 
     report = build_perf_workload_dataset(
         tmp_path / "shared.jsonl",
@@ -174,9 +174,9 @@ def test_shared_prefix_texts_are_distinct_deterministic_and_cycled(
 
 def test_build_is_deterministic_for_a_seed_and_changes_with_another(tmp_path: Path) -> None:
     shape = _shape(shared_prefix=SharedPrefixShape(16, 2))
-    first = build_perf_workload_dataset(tmp_path / "first.jsonl", "first", 42, shape)
-    second = build_perf_workload_dataset(tmp_path / "second.jsonl", "second", 42, shape)
-    other = build_perf_workload_dataset(tmp_path / "other.jsonl", "other", 43, shape)
+    first = build_perf_workload_dataset(tmp_path / "first.jsonl", "same", 42, shape)
+    second = build_perf_workload_dataset(tmp_path / "second.jsonl", "same", 42, shape)
+    other = build_perf_workload_dataset(tmp_path / "other.jsonl", "same", 43, shape)
 
     assert first.output_path.read_bytes() == second.output_path.read_bytes()
     assert first.output_sha256 == second.output_sha256
@@ -244,4 +244,7 @@ def test_concurrency_levels_of_uses_budget_keys_not_alphabetical_strings() -> No
         96,
         128,
         160,
+        192,
+        224,
+        256,
     ]

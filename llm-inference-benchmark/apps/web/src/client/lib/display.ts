@@ -92,7 +92,7 @@ export const gpuTotals = (deployment: Deployment): string => {
   const per = gpusOf(deployment), plural = (n: number) => `${n} GPU${n === 1 ? "" : "s"}`;
   if (deployment.replicas === null) return `${plural(per)} per replica · ${plural(per)} total (1 replica)`;
   if (deployment.replicas === 1) return `${plural(per)} per replica · ${plural(per)} total`;
-  return deployment.measuredDeploymentGpus === undefined ? `Recorded num_gpus ${per} · total unknown` : `${plural(deployment.measuredDeploymentGpus)} in the measured deployment`;
+  return deployment.measuredDeploymentGpus === undefined ? `${plural(per)} per replica · ${plural(per * deployment.replicas)} configured` : `${plural(deployment.measuredDeploymentGpus)} in the measured deployment`;
 };
 /**
  * Naming convention for a benchmarked configuration:

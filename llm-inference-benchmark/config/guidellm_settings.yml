@@ -5,7 +5,7 @@
 spec:
   profile:
     kind: concurrent
-    streams: [1, 2, 4, 8, 16, 32, 48, 64, 96, 128, 160]
+    streams: [1, 2, 4, 8, 16, 32, 48, 64, 96, 128, 160, 192, 224, 256]
     warmup: 0.2
     cooldown: 0.2
   backend:
@@ -14,10 +14,13 @@ spec:
     validate_backend: true
     follow_redirects: false
     api_routes:
-      "/health": health
+      "/health": v1/models
       "/v1/models": v1/models
       "/v1/completions": v1/completions
       "/v1/chat/completions": v1/chat/completions
+      "/v1/embeddings": v1/embeddings
+      "/v1/rerank": v1/rerank
+      "/v1/systemone": v1/systemone
       "/v1/audio/transcriptions": v1/audio/transcriptions
       "/v1/audio/translations": v1/audio/translations
   constraints:
@@ -28,6 +31,7 @@ spec:
     sample_size: 1
   tokenizer:
     kind: huggingface_auto
+    load_kwargs: {}
   data_preprocessors:
     - kind: encode_media
   data_loader:

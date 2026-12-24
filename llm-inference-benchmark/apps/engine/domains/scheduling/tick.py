@@ -350,8 +350,8 @@ class BenchScheduler:
             stop_event = self._stop_event
             loop_thread = self._loop_thread
             self._loop_thread = None
-        if stop_event is not None:
-            stop_event.set()
+            if stop_event is not None:
+                stop_event.set()
         if loop_thread is not None and loop_thread is not threading.current_thread():
             loop_thread.join(timeout=_STOP_JOIN_TIMEOUT_SECONDS)
 
@@ -482,7 +482,8 @@ class BenchScheduler:
     def _start_card(self, card_id: Any) -> bool:
         try:
             with self._lock:
-                if card_id in self._running:
+                generation = self._stop_event
+                if card_id in self._running or (generation and generation.is_set()):
                     return False
                 self._running.add(card_id)
         except TypeError:
@@ -494,23 +495,25 @@ class BenchScheduler:
             with self._lock:
                 self._running.discard(card_id)
             return False
+        # A database claim can outlive stop() or a restart. Serialize the
+        # handoff with stop and release a stale claim outside the mutex.
         with self._lock:
-            thread = threading.Thread(
-                target=self._run_card,
-                args=(card_id, claim_deadline),
-                name=f"bench-card-{card_id}",
-                daemon=True,
-            )
-            self._threads.add(thread)
-        try:
-            thread.start()
-        except Exception:
-            with self._lock:
-                self._running.discard(card_id)
-                self._threads.discard(thread)
-            self._release_card(card_id)
-            return False
-        return True
+            if generation is self._stop_event and not (generation and generation.is_set()):
+                thread = threading.Thread(
+                    target=self._run_card,
+                    args=(card_id, claim_deadline),
+                    name=f"bench-card-{card_id}",
+                    daemon=True,
+                )
+                self._threads.add(thread)
+                try:
+                    thread.start()
+                    return True
+                except Exception:
+                    self._threads.discard(thread)
+            self._running.discard(card_id)
+        self._release_card(card_id)
+        return False
 
     def _run_card(self, card_id: Any, claim_deadline: float | None = None) -> None:
         heartbeat_stop = threading.Event()

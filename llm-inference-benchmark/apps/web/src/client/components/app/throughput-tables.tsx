@@ -24,7 +24,7 @@ function Gate({ pass, label, title, detail }: { pass: boolean; label: string; ti
 const gateTitle = (point: PointMetrics, gate: "TTFT" | "ITL" | "Success", slo: SloPolicy): string => {
   if (gate === "TTFT") return point.ttftP95Ms === null || point.ttftCeilingMs === null ? "Missing TTFT p95 or ceiling: never passes" : `TTFT p95 ${num(point.ttftP95Ms)} ms vs ceiling ${num(point.ttftCeilingMs)} ms`;
   if (gate === "ITL") return point.itlP95Ms === null ? "Missing ITL p95: never passes" : `ITL p95 ${num(point.itlP95Ms, 1)} ms vs ceiling ${num(slo.itlP95Ms)} ms`;
-  return `Success ${pct(point.successRate)} vs floor ${pct(point.successFloor, 0)}`;
+  return `Success ${pct(point.successRate)} · at least one successful request required`;
 };
 
 /**
@@ -48,7 +48,7 @@ export function SloEvaluationTable({ row, slo }: { row: RankedDeployment; slo: S
             <TableHead className="text-right" title="p95 inter-token latency, ms per token">ITL p95 <span className="font-normal text-muted-foreground">ms</span></TableHead>
             <TableHead className="text-center max-sm:hidden">TTFT</TableHead>
             <TableHead className="text-center max-sm:hidden">ITL</TableHead>
-            <TableHead className="text-center max-sm:hidden" title="Request success rate against its floor">Success</TableHead>
+            <TableHead className="text-center max-sm:hidden" title="At least one successful request">Success</TableHead>
             <TableHead className="text-center">Overall</TableHead>
           </TableRow>
         </TableHeader>

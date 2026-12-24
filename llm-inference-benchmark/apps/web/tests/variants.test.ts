@@ -95,19 +95,19 @@ describe("variant rows: measured variants plus planning rows", () => {
   test("rankings and load curves use the effective GPU allocation of each run", () => {
     const single = runs.find((item) => item.configurationId === FP8_VLLM && item.identity.dataset === DATASET)!;
     const multi = { ...single, identity: { ...single.identity, maxSystemReplicas: 2 } };
-    for (const measuredDeploymentGpus of [undefined, 2]) {
+    for (const measuredDeploymentGpus of [undefined, 4]) {
       const scopedRun = { ...multi, measuredDeploymentGpus };
       const applied = applyRuns(createCatalogSnapshot(), [scopedRun]);
       const variant = variantRows(applied, DATASET).find((item) => item.variant !== null)!;
       const row = rank(applied, "unique-prompts").find((item) => item.deployment.configurationId === FP8_VLLM)!;
       expect(row.capacity).toEqual(variant.capacity);
       expect(row.capacity.highestPassingConcurrency).not.toBeNull();
-      expect(row.capacity.participatingGpus).toBe(measuredDeploymentGpus ?? null);
+      expect(row.capacity.participatingGpus).toBe(measuredDeploymentGpus ?? 2);
       const point = variant.capacity.selectedPoint!;
       if (point.totalTps === null) throw new Error("Fixture must include total throughput");
-      expect(point.totalTpsPerGpu).toBe(measuredDeploymentGpus ? point.totalTps / measuredDeploymentGpus : null);
+      expect(point.totalTpsPerGpu).toBe(point.totalTps / (measuredDeploymentGpus ?? 2));
       const [entry] = setupStandings([variant]);
-      expect(entry!.standing.kind).toBe(measuredDeploymentGpus ? "best" : "unknown-allocation");
+      expect(entry!.standing.kind).toBe("best");
     }
   });
   const rows = variantRows(snapshot, DATASET, DEFAULT_SLO, { modelId: MODEL });

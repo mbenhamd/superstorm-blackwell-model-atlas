@@ -10,10 +10,13 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
+import zlib
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
-from apps.engine.domains.benchmarks.datasets_v3.tokenizer import count_tokens
+from apps.engine.domains.benchmarks.datasets_v3.tokenizer import load_cl100k_tokenizer
 
 __all__ = [
     "PERF_WORKLOAD_SHAPES",
@@ -101,7 +104,7 @@ PERF_WORKLOAD_SHAPES: dict[str, PerfWorkloadShape] = {
         shared_prefix=SharedPrefixShape(prefix_tokens=4096, prefix_count=64),
     ),
     "agentic-code-long": PerfWorkloadShape(
-        conversations=96,
+        conversations=256,
         turns=19,
         prompt_tokens=10240,
         output_tokens=512,
@@ -137,12 +140,14 @@ def build_perf_workload_dataset(
     target = _target_path(Path(output_path))
     target.parent.mkdir(parents=True, exist_ok=True)
 
-    prefix_texts = _shared_prefix_texts(shape, random_seed)
+    prefix_texts = _shared_prefix_texts(shape, random_seed, workload_name)
     temp = target.with_name(f"{target.name}.part")
     try:
         with temp.open("w", encoding="utf-8", newline="\n") as handle:
             for conversation_index in range(shape.conversations):
-                row = _build_row(shape, conversation_index, prefix_texts, random_seed)
+                row = _build_row(
+                    shape, conversation_index, prefix_texts, random_seed, workload_name
+                )
                 handle.write(json.dumps(row, ensure_ascii=False) + "\n")
         os.replace(temp, target)
     finally:
@@ -176,14 +181,74 @@ def _validate_shape(shape: PerfWorkloadShape) -> None:
             raise ValueError("un préfixe partagé doit être non vide")
 
 
-def _shared_prefix_texts(shape: PerfWorkloadShape, random_seed: int) -> tuple[str, ...]:
+# Ordre et ponctuation font partie du contrat de reproduction des JSONL.
+_WORDS = (
+    "def return class import from async await yield if else "
+    "elif for while try except raise with lambda None True "
+    "False self cls super init parser config handler router client "
+    "server request response session cache queue worker scheduler backend frontend "
+    "module package library service adapter model schema buffer stream token "
+    "vector index shard replica primary secondary cluster node gateway proxy "
+    "retry timeout latency throughput bandwidth payload header footer metadata registry "
+    "factory builder reader writer locker snapshot checkpoint rollback commit merge "
+    "rebase branch trunk tag release deploy pipeline stage phase gate "
+    "test fixture assert mock stub spy coverage benchmark profile trace "
+    "span metric gauge counter histogram percentile average median quantile variance "
+).split()
+
+
+@lru_cache(maxsize=2)
+def _corpus(seed: int) -> list[int]:
+    rng = random.Random(seed + 1)
+    lines = []
+    size = 0
+    while size < 240_000:
+        words = (rng.choice(_WORDS) for _ in range(rng.randint(4, 12)))
+        line = " ".join(words) + rng.choice((";", ".", " {", " (", ""))
+        lines.append(line)
+        size += len(line) + 1
+    return load_cl100k_tokenizer().encode_ordinary("\n".join(lines))
+
+
+def _text_with_tokens(header: str, key: str, target: int, seed: int) -> str:
+    """Recompter après décodage, y compris à la jonction en-tête/corpus."""
+    encoding = load_cl100k_tokenizer()
+    corpus = _corpus(seed)
+    offset = zlib.crc32(key.encode()) % len(corpus)
+    head = encoding.encode_ordinary(header)
+    size = max(target - len(head), 1)
+
+    def window(start: int, count: int) -> list[int]:
+        pos = start % len(corpus)
+        if pos + count <= len(corpus):
+            return corpus[pos : pos + count]
+        return (corpus * (1 + (pos + count) // len(corpus)))[pos : pos + count]
+
+    ids = head + window(offset, size)
+    for _ in range(50):
+        text = encoding.decode(ids)
+        ids = encoding.encode_ordinary(text)
+        if len(ids) == target:
+            return text
+        if len(ids) > target:
+            ids = ids[:target]
+        else:
+            ids.extend(window(offset + size, target - len(ids)))
+    raise ValueError(f"Impossible de produire {target} jetons pour {key}")
+
+
+def _shared_prefix_texts(
+    shape: PerfWorkloadShape, random_seed: int, workload_name: str
+) -> tuple[str, ...]:
     prefix = shape.shared_prefix
     if prefix is None:
         return ()
     return tuple(
         _text_with_tokens(
-            _prompt_header(f"shared-prefix:{random_seed}:{index}"),
+            f"[{workload_name}] shared prefix {index}:\n",
+            f"{workload_name}:prefix:{index}",
             prefix.prefix_tokens,
+            random_seed,
         )
         for index in range(prefix.prefix_count)
     )
@@ -194,46 +259,20 @@ def _build_row(
     conversation_index: int,
     prefix_texts: tuple[str, ...],
     random_seed: int,
+    workload_name: str,
 ) -> dict[str, object]:
-    if prefix_texts:
-        prefix = prefix_texts[conversation_index % len(prefix_texts)]
-    else:
-        prefix = ""
+    prefix = prefix_texts[conversation_index % len(prefix_texts)] if prefix_texts else ""
     row: dict[str, object] = {"prefix": prefix}
-    for turn_index in range(shape.turns):
-        header = _prompt_header(f"{random_seed}:{conversation_index}:{turn_index}")
-        prompt = _text_with_tokens(header, shape.prompt_tokens)
-        row[f"prompt_{turn_index}"] = prompt
-        row[f"prompt_tokens_count_{turn_index}"] = count_tokens(prompt)
-        row[f"output_tokens_count_{turn_index}"] = shape.output_tokens
+    for turn in range(shape.turns):
+        row[f"prompt_{turn}"] = _text_with_tokens(
+            f"[{workload_name}] conversation {conversation_index} turn {turn}:\n",
+            f"{workload_name}:conversation:{conversation_index}:turn:{turn}",
+            shape.prompt_tokens,
+            random_seed,
+        )
+        row[f"prompt_tokens_count_{turn}"] = shape.prompt_tokens
+        row[f"output_tokens_count_{turn}"] = shape.output_tokens
     return row
-
-
-def _text_with_tokens(header: str, token_count: int) -> str:
-    header_tokens = count_tokens(header)
-    body_tokens = max(0, token_count - header_tokens)
-    body = " the" * body_tokens
-    text = f"{header}{body}"
-    actual = count_tokens(text)
-    if actual == token_count:
-        return text
-    if actual < token_count:
-        return f"{text}{' the' * (token_count - actual)}"
-    trimmed = body_tokens - (actual - token_count)
-    return f"{header}{' the' * max(0, trimmed)}"
-
-
-def _prompt_header(key: str) -> str:
-    """En-tête déterministe et unique par requête."""
-    return f"[request {key}]\n"
-
-
-def _corpus_offset(key: str, corpus_length: int) -> int:
-    """Offset déterministe dans le corpus pour une clé de requête."""
-    if corpus_length <= 0:
-        raise ValueError("la longueur du corpus doit être positive")
-    digest = hashlib.sha256(key.encode("utf-8")).digest()
-    return int.from_bytes(digest[:8], "big") % corpus_length
 
 
 def _file_sha256(path: Path) -> str:

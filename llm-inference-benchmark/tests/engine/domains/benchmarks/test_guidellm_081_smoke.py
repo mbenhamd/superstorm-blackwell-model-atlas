@@ -114,8 +114,8 @@ def test_081_report_extracts_documented_metric_columns(tmp_path: Path) -> None:
     assert record.total_tok_s_p50 == 220.0
     assert record.output_tok_s_per_user_p50 == 35.0
     assert record.output_tok_s_per_user_p95 == 45.0
-    assert record.raw_results["prompt_tokens_mean"] == 1024.0
-    assert record.raw_results["goodput"] == 0.15
+    assert "prompt_tokens_mean" not in record.raw_results
+    assert "goodput" not in record.raw_results
     assert "request_args" not in json.dumps(record.raw_results)
 
 
@@ -126,3 +126,29 @@ def test_all_declared_datasets_fold_to_one_shape_section() -> None:
         assert len(sections) == 1, name
         assert shape["request_format"] == "chat"
         assert shape["kind"] in {"synthetic_text", "json_file"}
+
+
+def test_v7_extraction_accepts_only_matching_joint_observations(tmp_path: Path) -> None:
+    from scripts.extract_run_metrics import extract_records
+
+    report = json.loads(json.dumps(_report_081()))
+    benchmark = report["benchmarks"][0]
+    benchmark["scheduler_metrics"] = {"request_start_time": 10, "request_end_time": 15}
+    path = tmp_path / "benchmarks.json"
+    path.write_text(json.dumps(report))
+    goodput = {
+        "total_requests": 2,
+        "evaluated_successful_requests": 2,
+        "presets": {
+            "classic": {"passing_requests": 1, "attainment_rate": 0.5, "goodput_rps": 0.25}
+        },
+    }
+    sidecar = tmp_path / "goodput.json"
+    sidecar.write_text(json.dumps({"levels": {"8": goodput}}))
+    (row,) = extract_records(path)
+    assert row["generation_metrics"]["goodput"] == goodput
+    assert row["requests_per_second"] == 0.4
+    assert "raw_results" not in row
+    for invalid in [dict(goodput, evaluated_successful_requests=1), dict(goodput, unknown="value")]:
+        sidecar.write_text(json.dumps({"levels": {"8": invalid}}))
+        assert "goodput" not in extract_records(path)[0]["generation_metrics"]

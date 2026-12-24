@@ -398,3 +398,53 @@ def test_native_to_double_generation_preserves_exact_common_rates(
     assert (
         import_bundle(conflict, _dsn(settings), schema=schema)["summary"]["metric_conflicts"] == 1
     )
+
+
+def test_joint_goodput_export_and_replay(
+    target: tuple[ProjectSettings, str], tmp_path: Path
+) -> None:
+    settings, schema = target
+    experiment = _experiment()
+    metric = _v7_metric(normalize_experiment(experiment)["identity_hash"])
+    metric.update(
+        {
+            "goodput": {
+                "total_requests": 100,
+                "evaluated_successful_requests": 100,
+                "presets": {
+                    "classic": {"passing_requests": 50, "attainment_rate": 0.5, "goodput_rps": 2.5}
+                },
+            },
+            "tpot_ms": {"p50": 5.5},
+            "output_tokens_per_iteration_mean": 1.5,
+        }
+    )
+    bundle = _bundle(tmp_path, experiment, metric)
+    kwargs: dict[str, Any] = {"schema": schema, "checkpoint_dir": tmp_path / "checkpoints"}
+    assert import_bundle(bundle, _dsn(settings), apply=True, **kwargs)["verified"]
+    export_bundle(_dsn(settings), tmp_path / "export", schema=schema)
+    result = load_bundle(tmp_path / "export")
+    for field in ("goodput", "tpot_ms", "output_tokens_per_iteration_mean"):
+        assert result.metrics[0][field] == metric[field]
+    replay = import_bundle(tmp_path / "export", _dsn(settings), apply=True, **kwargs)
+    assert replay["summary"]["metric_identical"] == 1
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        1.5,
+        {
+            "total_requests": 2,
+            "evaluated_successful_requests": 2,
+            "presets": {
+                "classic": {"passing_requests": 1, "attainment_rate": 0.5, "goodput_rps": 1}
+            },
+        },
+    ],
+)
+def test_bad_joint_goodput_is_refused(tmp_path: Path, bad: object) -> None:
+    experiment = _experiment()
+    metric = _v7_metric(normalize_experiment(experiment)["identity_hash"])
+    with pytest.raises(BackfillError, match="goodput"):
+        _bundle(tmp_path, experiment, metric | {"goodput": bad})

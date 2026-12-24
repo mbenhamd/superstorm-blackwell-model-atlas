@@ -6,8 +6,8 @@ attendues sont calculées par les fonctions Python faisant autorité, puis le te
 que `findMaxSustainableConcurrency` / `sweepCapacity` produisent les mêmes verdicts.
 
 Usage :
-    uv run python apps/web/scripts/generate_slo_parity_golden.py            # écrit le témoin
-    uv run python apps/web/scripts/generate_slo_parity_golden.py --check    # échoue si dérive
+    uv run python scripts/generate_slo_parity_golden.py            # écrit le témoin
+    uv run python scripts/generate_slo_parity_golden.py --check    # échoue si dérive
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from apps.engine.constants import SLO_MIN_SUCCESS_RATE, SUSTAINABLE_THROUGHPUT_SAFETY_MARGIN_FACTOR  # noqa: E402
 from apps.engine.models.benchmark_catalog import LatencySummary, MetricRow  # noqa: E402
 from apps.engine.models.benchmark_sustainability import (  # noqa: E402
     LevelMetrics,
@@ -31,7 +32,7 @@ from apps.engine.models.benchmark_sustainability import (  # noqa: E402
 from apps.engine.models.sustainable_throughput import EXPECTATIONS_BY_NAME  # noqa: E402
 
 DEFAULT_OUT = PROJECT_ROOT / "apps" / "web" / "tests" / "fixtures" / "slo-parity-golden.json"
-MARGIN = 0.8
+MARGIN = SUSTAINABLE_THROUGHPUT_SAFETY_MARGIN_FACTOR
 GPUS = 1
 PROMPT_TOKENS = {"balanced": 8192, "long": 32768}
 
@@ -79,7 +80,7 @@ def scenario(
             "preset": slo_name,
             "prefillTps": expectation.min_prefill_speed_tok_s,
             "itlP95Ms": expectation.max_itl_ms,
-            "minSuccessRate": 0.99,
+            "minSuccessRate": SLO_MIN_SUCCESS_RATE,
             "margin": MARGIN,
         },
         "gpus": GPUS,
@@ -166,7 +167,7 @@ def build_document() -> dict[str, object]:
             ],
         ),
         scenario(
-            "classic-success-floor",
+            "classic-no-observations",
             "classic",
             "balanced",
             [
@@ -198,7 +199,7 @@ def build_document() -> dict[str, object]:
     ]
     return {
         "schema": 1,
-        "generatedBy": "apps/web/scripts/generate_slo_parity_golden.py",
+        "generatedBy": "scripts/generate_slo_parity_golden.py",
         "authority": "apps/engine/models/benchmark_sustainability.py",
         "note": "Synthetic rows only; regenerate with the Python engine, never edit by hand.",
         "scenarios": scenarios,

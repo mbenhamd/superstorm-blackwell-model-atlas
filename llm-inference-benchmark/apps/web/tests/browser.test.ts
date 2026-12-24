@@ -751,7 +751,7 @@ describeBrowser("offline console (atlas, Hugging Face and Artificial Analysis da
     await go("throughput?tab=configuration");
     await page.getByTestId("slo-trigger").click();
     await page.getByTestId("slo-popover").waitFor();
-    expect(await page.getByTestId("slo-popover").innerText()).toContain("100% v7 · 99% legacy");
+    expect(await page.getByTestId("slo-popover").innerText()).toContain("Successful requests");
     const prefill = page.locator('[data-slo="prefill"]');
     await prefill.fill("2000");
     await prefill.press("Enter");

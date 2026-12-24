@@ -219,7 +219,7 @@ export function IdentityLine({ row, latestRunDate }: { row: RankedDeployment; la
           {measured ? <IncompleteBadge count={row.capacity.incomplete} /> : null}
           {measured ? <ErroredBadge count={row.capacity.errored} /> : null}
           {d.topologyMismatch ? <Badge variant="warning" title={`Run used ${gpusOf(d)} GPUs; the catalog shape has ${d.gpus}.`}>GPU count differs</Badge> : null}
-          {gpuDivisorUnconfirmed(d) ? <Badge variant="warning" data-testid="gpu-divisor-unconfirmed" title="Per-GPU comparisons need the total GPUs behind the service-wide rates during this run.">Deployment GPU count unknown</Badge> : null}
+          {gpuDivisorUnconfirmed(d) ? <Badge variant="warning" data-testid="gpu-divisor-unconfirmed" title="Per-GPU rates use GPUs per replica times the configured replica limit. Actual participation was not measured.">Configured GPU divisor</Badge> : null}
         </span>
         <span className="ml-auto flex flex-wrap items-center gap-1">
           <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" asChild>

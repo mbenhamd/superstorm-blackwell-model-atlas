@@ -368,3 +368,18 @@ def test_gate_instances_do_not_share_their_assessment_list() -> None:
 
     assert len(first.assessments) == 1
     assert second.assessments == []
+
+
+def test_rate_and_observations_match_the_pinned_latency_policy() -> None:
+    from apps.engine.domains.benchmarks.database import build_metric_records
+    from apps.engine.models.benchmark_sustainability import assess_level
+    from apps.engine.models.sustainable_throughput import CLASSIC_EXPECTATION
+
+    for kind in ("async_poisson", "constant"):
+        report = _benchmark(128, prompt_tokens=26000, ttft_p95=20000, itl_p95=26, successful=1)
+        report["config"]["strategy"].update(type_=kind, rate=4.2)
+        report["metrics"]["request_totals"].update(errored=9, total=10)
+        level = _level_metrics_of(report)
+        assert level.concurrency == build_metric_records([report])[0].concurrency == 4
+        assert assess_level(level, CLASSIC_EXPECTATION)
+    assert not assess_level(_level_metrics_of(_benchmark(prompt_tokens=0)), CLASSIC_EXPECTATION)

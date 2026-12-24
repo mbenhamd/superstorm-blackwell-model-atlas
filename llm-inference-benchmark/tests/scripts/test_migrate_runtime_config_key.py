@@ -307,3 +307,28 @@ def test_main_commits_when_migration_succeeds(monkeypatch: Any) -> None:
 
     assert migration.main(["--apply"]) == 0
     assert context.committed is True
+
+
+def test_canonical_rows_detect_legacy_pairs_colliding_with_flags() -> None:
+    base = dict(
+        model_name="demo",
+        gpu_type="demo",
+        num_gpus=1,
+        max_system_replicas=1,
+        runtime_version="demo",
+        dataset="demo",
+    )
+    rows = [
+        dict(
+            base,
+            id=1,
+            runtime_config={
+                "request_body_amendments": [["x", "0"], ["flag", ""]],
+                "max_model_len": None,
+            },
+        ),
+        dict(base, id=2, runtime_config={"request_body_amendments": ["flag", "x=0"]}),
+    ]
+    canonical, collisions = canonical_rows(_RowsConnection(rows))
+    assert canonical[0]["runtime_config_canonical"] == rows[1]["runtime_config"]
+    assert collisions == [(1, 2)]

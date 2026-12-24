@@ -42,6 +42,7 @@ export interface LatencyStats { mean: number | null; p50: number | null; p95: nu
 export interface MetricRow {
   /** Tool-reported request goodput in requests/s. Older documents may omit it. */
   goodput?: number | null;
+  jointGoodput?: Record<string, { passingRequests: number; attainmentRate: number; goodputRps: number }>;
   /** V7 uses a measured prompt mean. Null is unknown. Only legacy rows omit this property. */
   promptTokensMean?: number | null;
   concurrency: number;
@@ -157,7 +158,7 @@ export interface Snapshot {
 }
 /**
  * Service-level objective. TTFT ceiling = prompt tokens ÷ prefill speed; sustainable throughput counts only
- * concurrency levels where the TTFT ceiling, the ITL p95 ceiling and the success floor all hold, then applies
+ * concurrency levels where both p95 ceilings hold and at least one request succeeds, then applies
  * the safety margin (a multiplier, e.g. ×0.8).
  */
 export interface SloPolicy {
@@ -170,7 +171,7 @@ export interface PointMetrics {
   ttftP50Ms: number | null; ttftP95Ms: number | null; ttftCeilingMs: number | null;
   itlP50Ms: number | null; itlP95Ms: number | null; outputTpsPerUser: number | null;
   /** successful ÷ (successful + errored + incomplete); null when the level recorded no requests. */
-  successRate: number | null; successFloor: number; passes: boolean; requestCount: number; promptTokens: number | null;
+  successRate: number | null; passes: boolean; requestCount: number; promptTokens: number | null;
   successful: number; errored: number; incomplete: number;
   /** Failed checks of this level, e.g. ["TTFT", "ITL"]; empty when it passes. */
   failures: string[];

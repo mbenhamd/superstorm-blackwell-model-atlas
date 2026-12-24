@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from apps.engine.constants import GENERATION_METRIC_COLUMNS
+from apps.engine.constants import GENERATION_METRIC_COLUMNS, GENERATION_OPTIONAL_FIELDS
 from apps.engine.domains.benchmarks import database as db
 from apps.engine.infra.postgres import generation_payload_expression
 from tests.engine.domains.benchmarks.test_database import _benchmark
@@ -24,7 +24,10 @@ def test_generation_formulas_and_field_contract() -> None:
     level = generation_level()
     record = db.build_generation_metric(level)
     payload = record.generation_metrics
-    assert tuple(field.name for field in fields(payload)) == GENERATION_METRIC_COLUMNS
+    assert tuple(field.name for field in fields(payload)) == (
+        *GENERATION_METRIC_COLUMNS,
+        *GENERATION_OPTIONAL_FIELDS,
+    )
     assert tuple(db._generation_metrics_document(payload)) == GENERATION_METRIC_COLUMNS
     assert record.concurrency == 8
     assert record.duration_s == 360
@@ -36,7 +39,7 @@ def test_generation_formulas_and_field_contract() -> None:
     assert payload.output_tok_s_p95 == 24
     assert len(db._metric_row_params("experiment", record)) == 13
     typed = db.build_metric_records([level])[0]
-    assert (typed.duration_s, typed.requests_per_second) == (216, 2)
+    assert (typed.duration_s, typed.requests_per_second) == (360, 1.2)
 
 
 def test_absent_or_nonpositive_quantiles_and_zero_span() -> None:

@@ -28,9 +28,10 @@ milliseconds, with p50 latency for median speed and p05 latency for p95 speed.
 Missing or nonpositive rate quantiles are omitted. Request latency is stored
 in milliseconds.
 
-A non-null JSON object holds the 13 generation measurements. Only present
-keys are type-checked. TTFT and ITL are objects and the other known values
-are numbers. The reader guards casts and preserves zero. If prompt length
+A non-null JSON object holds the original 13 generation measurements
+and optional fields described in [ADR 0013](0013-generation-parity.md).
+TTFT, ITL and TPOT are distributions. Joint goodput is an object with
+per-preset summaries. The remaining fields are numeric. The reader guards casts and preserves zero. If prompt length
 is missing, it tries the successful prompt-token mean in the raw GuideLLM
 metrics, then the legacy top-level raw mean.
 
@@ -77,7 +78,7 @@ The importer checks all destination capabilities before attaching a new
 level to a matching seven-axis identity.
 
 A typed `authoritative-v1` bundle retains its original measurement conventions.
-A v7 import refuses measured goodput, missing required phase durations or
+A v7 import refuses legacy scalar goodput, missing required phase durations or
 unrepresentable numbers. It retains an exact numeric copy of common rates
 that narrow to REAL or DOUBLE PRECISION in `raw_results.portable_original_rates`. Export checks
 each copy against the stored scalar before using it. Only the aggregate values

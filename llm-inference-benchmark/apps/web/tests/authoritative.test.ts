@@ -252,13 +252,23 @@ describe("generation measurements", () => {
     expect((await read(1401.5)).selectedPoint?.promptTokens).toBe(1402);
   });
 
-  test("v7 requires successful requests with no errors or incomplete requests", async () => {
+  test("joint goodput is separate from the legacy rate and checked against request counts", async () => {
+    const goodput = { total_requests: 100, evaluated_successful_requests: 100,
+      presets: { classic: { passing_requests: 50, attainment_rate: 0.5, goodput_rps: 2.5 } } };
+    const row = { ...metric, generation_metrics: { ...payload, goodput } };
+    const [run] = await readAuthoritativeRuns(fake([experiment], columns, [row], true), narrow);
+    expect(run!.metrics[0]?.jointGoodput?.classic).toEqual({ passingRequests: 50, attainmentRate: 0.5, goodputRps: 2.5 });
+    await expect(readAuthoritativeRuns(fake([experiment], columns, [{ ...row, errored: 1 }], true), narrow)).rejects.toThrow("counts");
+  });
+
+  test("v7 and legacy use success rate for display", async () => {
     const generation_metrics = { ...payload, ttft_ms: metric.ttft_ms, prompt_tokens_mean: 8000 };
     for (const counts of [{ errored: 1 }, { incomplete: 1 }]) {
       const row = { ...metric, generation_metrics, successful: 99, ...counts };
       const [run] = await readAuthoritativeRuns(fake([experiment], columns, [row], true), narrow);
       const cap = sweepCapacity(run!.metrics, 2);
-      expect(cap.points[0]?.failures).toEqual(["Success"]);
+      expect(cap.points[0]?.failures).toEqual([]);
+      expect(sweepCapacity([{ ...run!.metrics[0]!, successful: 98, errored: 2, incomplete: 0 }], 2).points[0]?.failures).toEqual([]);
       const [legacy] = await readAuthoritativeRuns(fake([experiment], undefined, [row]), narrow);
       expect(sweepCapacity(legacy!.metrics, 2).passingLevels).toBe(1);
     }

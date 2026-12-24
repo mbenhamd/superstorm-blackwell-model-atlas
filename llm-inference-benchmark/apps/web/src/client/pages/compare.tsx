@@ -217,9 +217,6 @@ export function ComparePage() {
     : measured.length < deployments.length ? <Badge variant="warning">{measured.length} of {deployments.length} measured</Badge>
     : <Badge variant="good">Measured · {state.workload}</Badge>;
   // Charts use fixed colours per selected configuration, so unmeasured ones keep their slot (no series drawn).
-  const floors = new Set(measured.flatMap((item) => item.points.map((row) =>
-    row.promptTokensMean === undefined ? state.slo.minSuccessRate : 1)));
-  const floor = floors.size > 1 ? undefined : ([...floors][0] ?? state.slo.minSuccessRate) * 100;
   const charts: { title: string; node: (expanded: boolean) => React.ReactNode; description?: React.ReactNode }[] = [
     { title: "Total throughput per GPU", description: <Term name="SLO capacity">observed tok/s/GPU per level · ring: C_max</Term>,
       node: (expanded) => <SweepChart expanded={expanded} legend={false} title="Total throughput per GPU" deployments={deployments} metric="totalTpsPerGpu" markCapacity yAxisTitle="Total tok/s per GPU" unit="tok/s/GPU" /> },
@@ -227,8 +224,8 @@ export function ComparePage() {
       node: (expanded) => <SweepChart expanded={expanded} legend={false} title="ITL" deployments={deployments} metric="itlP95Ms" secondary={{ metric: "itlP50Ms", label: "ITL p50" }} yAxisTitle="ITL, ms" unit="ms" threshold={state.slo.itlP95Ms} thresholdLabel={`ITL p95 ≤ ${num(state.slo.itlP95Ms)} ms`} digits={0} /> },
     { title: "TTFT p95", description: measured.length ? "Dashed ceiling uses the prompt-length estimate for each level" : nominal !== null ? "Ceiling nominal (budget ÷ prefill)" : "Ceiling estimated per level from token and request rates",
       node: (expanded) => <SweepChart expanded={expanded} legend={false} title="TTFT p95" deployments={deployments} metric="ttftP95Ms" secondary={{ metric: "ttftCeilingMs", label: "ceiling" }} yAxisTitle="TTFT p95, ms" unit="ms" threshold={measured.length ? undefined : nominal} thresholdLabel={nominal !== null ? `Nominal ${num(nominal)} ms` : undefined} /> },
-    { title: "Success rate", description: <Tooltip><TooltipTrigger asChild><span tabIndex={0} className="cursor-help underline decoration-dotted underline-offset-[3px]">{floor == null ? "Different success floors" : `Floor ${num(floor)}%`}</span></TooltipTrigger><TooltipContent className="max-w-64 text-pretty">Successful ÷ (successful + errored + incomplete) per level. V7 requires all requests to succeed. The legacy console applies its own success floor.</TooltipContent></Tooltip>,
-      node: (expanded) => <SweepChart expanded={expanded} legend={false} title="Success rate" deployments={deployments} metric="successRate" percent yAxisTitle="Success rate, %" unit="%" threshold={floor} thresholdLabel={floor == null ? undefined : `Floor ${num(floor)}%`} /> },
+    { title: "Success rate", description: <Tooltip><TooltipTrigger asChild><span tabIndex={0} className="cursor-help underline decoration-dotted underline-offset-[3px]">Diagnostic</span></TooltipTrigger><TooltipContent className="max-w-64 text-pretty">Successful ÷ (successful + errored + incomplete) per level. A level needs at least one successful request.</TooltipContent></Tooltip>,
+      node: (expanded) => <SweepChart expanded={expanded} legend={false} title="Success rate" deployments={deployments} metric="successRate" percent yAxisTitle="Success rate, %" unit="%" /> },
   ];
   return (
     <div className="space-y-4">

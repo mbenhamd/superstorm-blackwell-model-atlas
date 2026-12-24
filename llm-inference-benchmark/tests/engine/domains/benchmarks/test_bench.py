@@ -411,3 +411,13 @@ def test_run_pins_sub_benchmark_null_and_remote_hf_overrides(
     assert cast(Any, resolved[2].tokenizer).load_kwargs.get("local_files_only") is True
     assert cast(Any, resolved[3].tokenizer).model == expected
     assert cast(Any, resolved[3].tokenizer).load_kwargs.get("local_files_only") is True
+
+
+def test_http_clients_share_run_ca_and_restore_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    from apps.engine.domains.benchmarks.bench import _temporary_environment
+
+    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
+    monkeypatch.setenv("REQUESTS_CA_BUNDLE", "test-bundle")
+    with _temporary_environment(None):
+        assert os.environ["SSL_CERT_FILE"] == "test-bundle"
+    assert "SSL_CERT_FILE" not in os.environ

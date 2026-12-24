@@ -215,8 +215,7 @@ def test_load_selected_workloads_accepts_a_sealed_registry(tmp_path: Path) -> No
 
 def test_load_selected_workloads_default_all_and_named() -> None:
     default = cli._load_selected_workloads()
-    assert "agentic-code-long-v3-eval" in default
-    assert "agentic-code-long-v3-eval-sm" not in default
+    assert set(default) == {"unique-prompts", "chatbot-multiturn", "agentic-code"}
 
     every = cli._load_selected_workloads("all")
     assert len(every) == len(_registry())
@@ -386,7 +385,7 @@ def test_load_configuration_uses_compat_handlers_for_manual_amendments(
         early_stop_expectation=None,
     )
 
-    configuration = cli._load_configuration(invocation, dataset, None, tmp_path)
+    configuration = cli._load_configuration(invocation, dataset, tmp_path / "perf.jsonl", tmp_path)
 
     handlers = configuration.spec.backend._request_handlers
     assert handlers["/v1/chat/completions"] is CompatReasoningChatCompletionsRequestHandler
@@ -406,7 +405,7 @@ def test_load_configuration_keeps_native_handlers_after_a_successful_probe(
         early_stop_expectation=None,
     )
 
-    configuration = cli._load_configuration(invocation, dataset, None, tmp_path)
+    configuration = cli._load_configuration(invocation, dataset, tmp_path / "perf.jsonl", tmp_path)
 
     handlers = configuration.spec.backend._request_handlers
     assert handlers["/v1/chat/completions"] is ReasoningChatCompletionsRequestHandler

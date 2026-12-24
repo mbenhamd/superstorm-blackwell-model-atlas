@@ -26,7 +26,8 @@ datasets:
     is_run_by_default: true
     request_format: chat
     unique_prompt_prefix: true
-    dataset_config:
+    file_dataset:
+      expected_sha256: "ef8cf017c4c5bd60d63de3f13257dc5d233e2baf1f3b12937c3f37063ba3371d"
       conversations: 4000
       turns: 1
       prompt_tokens: 8000
@@ -41,7 +42,7 @@ datasets:
         ignore_eos: true
   prefill-intensive-16k-for-slo-threshold:
     graded: false
-    is_run_by_default: true
+    is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: false
     dataset_config:
@@ -59,7 +60,7 @@ datasets:
         ignore_eos: true
   prefill-intensive-32k-for-slo-threshold:
     graded: false
-    is_run_by_default: true
+    is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: false
     dataset_config:
@@ -77,7 +78,7 @@ datasets:
         ignore_eos: true
   prefill-intensive-64k-for-slo-threshold:
     graded: false
-    is_run_by_default: true
+    is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: false
     dataset_config:
@@ -95,7 +96,7 @@ datasets:
         ignore_eos: true
   prefill-intensive-128k-for-slo-threshold:
     graded: false
-    is_run_by_default: true
+    is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: false
     dataset_config:
@@ -116,15 +117,12 @@ datasets:
     is_run_by_default: true
     request_format: chat
     unique_prompt_prefix: false
-    dataset_config:
+    file_dataset:
+      expected_sha256: "319629a09df43ed1225409982b91131c2784f2018e178aec9bd9298693ccf015"
       conversations: 3500
       turns: 8
       prompt_tokens: 256
       output_tokens: 256
-      prefix_buckets:
-        - bucket_weight: 100
-          prefix_count: 128
-          prefix_tokens: 2048
     guidellm_overrides:
       max_seconds: 360
       warmup: 0.2
@@ -138,15 +136,12 @@ datasets:
     is_run_by_default: true
     request_format: chat
     unique_prompt_prefix: false
-    dataset_config:
+    file_dataset:
+      expected_sha256: "54b9a48b27febae744b6c668dbc61af46bb81b1baf4c01d57a5047aca6226270"
       conversations: 512
       turns: 48
       prompt_tokens: 2048
       output_tokens: 512
-      prefix_buckets:
-        - bucket_weight: 100
-          prefix_count: 64
-          prefix_tokens: 4096
     guidellm_overrides:
       max_seconds: 360
       warmup: 0.2
@@ -157,29 +152,37 @@ datasets:
         ignore_eos: true
   agentic-code-long:
     graded: false
-    is_run_by_default: true
+    is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: false
-    dataset_config:
-      conversations: 96
+    file_dataset:
+      expected_sha256: "08830af50643aebab17477b85f15134d1b368c6ab970db86bbada8a979aa4d95"
+      conversations: 256
       turns: 19
       prompt_tokens: 10240
       output_tokens: 512
-      prefix_buckets:
-        - bucket_weight: 100
-          prefix_count: 16
-          prefix_tokens: 32768
     guidellm_overrides:
-      max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 1824
+      max_seconds: 1800
+      warmup: 0
+      cooldown: 0
+      sample_requests: 4864
+      requests_per_concurrency:
+        1: 152
+        2: 152
+        4: 152
+        8: 152
+        16: 304
+        32: 608
+        48: 912
+        64: 1216
+        96: 1824
+        128: 2432
       max_tokens: 512
       extras:
         ignore_eos: true
   agentic-code-long-v3:
     graded: false
-    is_run_by_default: true
+    is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: false
     file_dataset:
@@ -198,7 +201,7 @@ datasets:
         ignore_eos: true
   agentic-code-long-v3-eval:
     graded: true
-    is_run_by_default: true
+    is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: false
     file_dataset:

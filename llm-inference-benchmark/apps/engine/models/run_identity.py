@@ -280,44 +280,43 @@ def _amendment_text(value: object) -> str:
     return _text_of(value)
 
 
-def _normalize_amendments(value: object) -> tuple[tuple[str, str], ...]:
-    """Convertit des amendements en tuple stable de paires de chaînes."""
+def _normalize_amendments(value: object) -> tuple[str, ...]:
+    """Accept probe mappings, canonical strings and historical key/value pairs."""
     if value is None:
         return ()
     if isinstance(value, str):
         text = value.strip()
         if not text:
             return ()
-        try:
-            decoded = json.loads(text)
-        except (TypeError, ValueError):
-            if "=" in text:
-                key, value = text.split("=", 1)
-                return ((key.strip(), value.strip()),)
-            return ((text, ""),)
-        return _normalize_amendments(decoded)
+        if text.startswith(("[", "{")):
+            try:
+                return _normalize_amendments(json.loads(text))
+            except json.JSONDecodeError:
+                pass
+        value = [text]
     if isinstance(value, Mapping):
-        return tuple(
-            (str(key), _amendment_text(item))
-            for key, item in sorted(value.items(), key=lambda kv: str(kv[0]))
-        )
-    if isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray)):
-        pairs: list[tuple[str, str]] = []
-        for item in value:
-            if isinstance(item, Mapping):
-                path = item.get("path", item.get("key", item.get("name", "")))
-                raw = item.get("value", item.get("content", ""))
-                pairs.append((_text_of(path), _amendment_text(raw)))
-            elif isinstance(item, Sequence) and not isinstance(item, (str, bytes, bytearray)):
-                parts = list(item)
-                if len(parts) >= 2:
-                    # Paires déjà normalisées : ne pas re-typer ``str:...``.
-                    pairs.append((_text_of(parts[0]), _text_of(parts[1])))
-            elif isinstance(item, str) and "=" in item:
-                key, value = item.split("=", 1)
-                pairs.append((key.strip(), value.strip()))
-        return tuple(pairs)
-    return ()
+        value = [{"path": key, "value": item} for key, item in value.items()]
+    if not isinstance(value, Sequence) or isinstance(value, (bytes, bytearray)):
+        raise ValueError("Invalid request body amendments")
+    entries: list[str] = []
+    for item in value:
+        if isinstance(item, str):
+            name, sep, raw = item.strip().partition("=")
+            if name.strip():
+                entries.append(name.strip() + sep + raw.strip())
+            continue
+        if isinstance(item, Mapping):
+            name = _text_of(item.get("path", item.get("key", item.get("name", ""))))
+            content = _amendment_text(item.get("value", item.get("content", "")))
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            # Existing pairs have already encoded string literals with the str: prefix.
+            name, content = _text_of(item[0]), _text_of(item[1])
+        else:
+            raise ValueError("Invalid request body amendment")
+        if not name or "=" in name:
+            raise ValueError("Invalid request body amendment name")
+        entries.append(f"{name}={content}" if content else name)
+    return tuple(sorted(entries))
 
 
 def _clean_text(value: object) -> str:
@@ -694,7 +693,7 @@ class RuntimeConfig(BaseModel):
     scheduler_round_robin: bool = False
     enable_ssm: bool = False
     radix_attention: bool = False
-    request_body_amendments: tuple[tuple[str, str], ...] = ()
+    request_body_amendments: tuple[str, ...] = ()
 
     # Absence sérialisée comme avant pour les identités hors campagne.
     campaign_recipe_sha256: str | None = Field(
@@ -737,7 +736,7 @@ class RuntimeConfig(BaseModel):
 
     @field_validator("request_body_amendments", mode="before")
     @classmethod
-    def _validate_request_body_amendments(cls, value: object) -> tuple[tuple[str, str], ...]:
+    def _validate_request_body_amendments(cls, value: object) -> tuple[str, ...]:
         return _normalize_amendments(value)
 
 
@@ -935,8 +934,8 @@ def runtime_config_of(system_config: object) -> RuntimeConfig:
 def runtime_config_key(config: object) -> str:
     """Clé canonique de seize hexadécimaux : SHA-256 tronqué d'un JSON trié."""
     runtime_config = runtime_config_of(config)
-    payload = runtime_config.model_dump(mode="json")
-    return hashlib.sha256(_compact_json(payload).encode("utf-8")).hexdigest()[:16]
+    payload = json.dumps(runtime_config.model_dump(mode="json", exclude_none=True), sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 
 
 def runtime_config_label(config: object) -> str:
@@ -954,7 +953,7 @@ def runtime_config_label(config: object) -> str:
         if isinstance(value, bool):
             parts.append(key)
         elif field_name == "request_body_amendments":
-            body = _compact_json([list(pair) for pair in value])
+            body = _compact_json(list(value))
             parts.append(f"{key}={body}")
         elif isinstance(value, float):
             parts.append(f"{key}={value:g}")

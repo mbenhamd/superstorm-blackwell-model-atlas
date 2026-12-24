@@ -25,10 +25,17 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Literal, cast
 
+from loguru import logger
 from psycopg.errors import UndefinedColumn, UndefinedTable
 
-from apps.engine.constants import GENERATION_CAPABILITY, GPU_TYPE_LEGACY_RENAMES, MS_PER_SECOND
+from apps.engine.constants import (
+    GENERATION_CAPABILITY,
+    GOODPUT_SIDECAR_FILENAME,
+    GPU_TYPE_LEGACY_RENAMES,
+    MS_PER_SECOND,
+)
 from apps.engine.domains.benchmarks.dataset import load_datasets_from_yml
+from apps.engine.domains.benchmarks.early_stop import async_level_rate
 from apps.engine.domains.benchmarks.eval_grader import (
     EVAL_SCORES_FILE_NAME,
     load_eval_scores,
@@ -45,8 +52,9 @@ from apps.engine.infra.postgres import (
     require_typed_metrics,
 )
 from apps.engine.models.dataset import Dataset
+from apps.engine.models.goodput import GoodputSidecar, LevelGoodput
 from apps.engine.models.metadata import SystemMetadata
-from apps.engine.models.run_identity import residual_identity_of, runtime_config_of
+from apps.engine.models.run_identity import RuntimeConfig, residual_identity_of, runtime_config_of
 from apps.engine.models.sweep_stop import (
     SWEEP_STOP_SIDECAR_FILENAME,
     SweepStopRecord,
@@ -477,7 +485,7 @@ class GenerationMetricsPayload:
     itl_ms: dict[str, float]
     output_tokens_per_sec: float
     total_tokens_per_sec: float
-    prompt_tokens_mean: float
+    prompt_tokens_mean: float | None
     prefill_tok_s_p50: float | None
     prefill_tok_s_p95: float | None
     output_tok_s_p50: float | None
@@ -486,6 +494,9 @@ class GenerationMetricsPayload:
     total_tok_s_p95: float | None
     output_tok_s_per_user_p50: float | None
     output_tok_s_per_user_p95: float | None
+    goodput: dict[str, Any] | None = None
+    tpot_ms: dict[str, float] | None = None
+    output_tokens_per_iteration_mean: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -571,6 +582,8 @@ class _CellWriteKey:
         """Construit la clé depuis un enregistrement et son runtime calculé."""
         if runtime_config is None:
             runtime_config = runtime_config_of(record.system_config)
+        if isinstance(runtime_config, RuntimeConfig):
+            runtime_config = runtime_config.model_dump(mode="json", exclude_none=True)
         if isinstance(runtime_config, str):
             try:
                 parsed_config = json.loads(runtime_config)
@@ -1532,6 +1545,8 @@ def parse_benchmarks_report(source: object) -> list[dict[str, Any]]:
 def _concurrency_of(config: object) -> int:
     """Concurrence d'un palier, depuis la stratégie ou son profil."""
     strategy = _field(config, "strategy", {})
+    if (rate := async_level_rate(strategy)) is not None:
+        return rate
     for candidate in (
         _field(strategy, "max_concurrency"),
         _field(strategy, "streams"),
@@ -1765,24 +1780,22 @@ def _metric_record_of(benchmark: object) -> MetricRecord:
 
     concurrency = _concurrency_of(config)
     successful, errored, incomplete = _counts_of(metrics)
-    duration = _duration_of(benchmark)
-    prompt_tokens_mean = _mean_of(metrics, "prompt_token_count") or 0.0
+    scheduler = _field(benchmark, "scheduler_metrics")
+    # Only genuinely older reports without scheduler timestamps need duration.
+    duration = (
+        _generation_request_span_seconds(benchmark)
+        if _field(scheduler, "request_start_time") is not None
+        or _field(scheduler, "request_end_time") is not None
+        else _duration_of(benchmark)
+    )
+    prompt_tokens_mean = _mean_of(metrics, "prompt_token_count")
     total_tokens_per_second = _mean_of(metrics, "tokens_per_second")
     if total_tokens_per_second is None:
         total_tokens_per_second = _mean_of(metrics, "total_tokens_per_second")
 
     requests_per_second = successful / duration if duration > 0 else 0.0
-    if requests_per_second == 0.0:
-        fallback = _mean_of(metrics, "requests_per_second")
-        if fallback is not None:
-            requests_per_second = fallback
-
     user_p50, user_p95 = _per_user_percentiles(benchmark)
     raw_results = _raw_results_of(benchmark)
-    raw_results["prompt_tokens_mean"] = prompt_tokens_mean
-    goodput = _mean_of(metrics, "request_goodput")
-    if goodput is not None:
-        raw_results["goodput"] = goodput
     termination = _extract_termination(benchmark)
     if termination is not None:
         raw_results[TERMINATION_KEY] = termination
@@ -1873,7 +1886,16 @@ def _latency_summary(latency: object, scale: float = 1.0) -> dict[str, float]:
     }
 
 
-def build_generation_metric(benchmark: object) -> GenerationMetricRecord:
+def _optional_summary(distribution: object) -> dict[str, float] | None:
+    successful = _field(distribution, "successful")
+    values = {"mean": _field(successful, "mean")}
+    values.update({q: _field(_field(successful, "percentiles"), q) for q in ("p50", "p95", "p99")})
+    return {k: v for k, x in values.items() if (v := _number(x)) is not None} or None
+
+
+def build_generation_metric(
+    benchmark: object, *, goodput: LevelGoodput | None = None
+) -> GenerationMetricRecord:
     """Keep the request span separate from the scored-window token measurements."""
 
     metrics = _field(benchmark, "metrics")
@@ -1881,6 +1903,14 @@ def build_generation_metric(benchmark: object) -> GenerationMetricRecord:
     prompt = _field(metrics, "prompt_tokens_per_second")
     output = _field(metrics, "output_tokens_per_second")
     total = _field(metrics, "tokens_per_second")
+    if goodput is not None:
+        successful = _request_count(totals, "successful")
+        count = (
+            successful + _request_count(totals, "errored") + _request_count(totals, "incomplete")
+        )
+        if goodput.total_requests != count or goodput.evaluated_successful_requests != successful:
+            logger.warning("Ignoring goodput with mismatched request counts")
+            goodput = None
     raw = _raw_results_of(benchmark)
     termination = _extract_termination(benchmark)
     if termination is not None:
@@ -1902,9 +1932,10 @@ def build_generation_metric(benchmark: object) -> GenerationMetricRecord:
             itl_ms=_latency_summary(_field(metrics, "inter_token_latency_ms")),
             output_tokens_per_sec=_measurement(_field(output, "successful"), "mean"),
             total_tokens_per_sec=_measurement(_field(total, "successful"), "mean"),
-            prompt_tokens_mean=_measurement(
-                _field(_field(metrics, "prompt_token_count"), "successful"), "mean"
-            ),
+            prompt_tokens_mean=_mean_of(metrics, "prompt_token_count"),
+            goodput=goodput.model_dump() if goodput is not None else None,
+            tpot_ms=_optional_summary(_field(metrics, "time_per_output_token_ms")),
+            output_tokens_per_iteration_mean=_mean_of(metrics, "output_tokens_per_iteration"),
             prefill_tok_s_p50=_rate_percentile(prompt, "p50"),
             prefill_tok_s_p95=_rate_percentile(prompt, "p95"),
             output_tok_s_p50=_rate_percentile(output, "p50"),
@@ -1915,6 +1946,39 @@ def build_generation_metric(benchmark: object) -> GenerationMetricRecord:
             output_tok_s_per_user_p95=_per_user_decode_speed(metrics, "p05"),
         ),
     )
+
+
+def _load_goodput_sidecar(folder: Path) -> dict[int, LevelGoodput]:
+    path = folder / GOODPUT_SIDECAR_FILENAME
+    try:
+        sidecar = GoodputSidecar.model_validate_json(path.read_bytes())
+        return {
+            int(k): value
+            for k, value in sidecar.levels.items()
+            if re.fullmatch(r"[1-9][0-9]{0,8}", k)
+        }
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError):
+        logger.warning("Ignoring unreadable goodput sidecar")
+        return {}
+
+
+def build_generation_records(
+    benchmarks: object, *, folder: Path | None = None
+) -> list[GenerationMetricRecord]:
+    """Read an optional per-level sidecar only from the associated run folder."""
+    if folder is None and isinstance(benchmarks, (str, Path)):
+        path = Path(benchmarks)
+        if path.is_dir() or path.name == BENCHMARKS_FILE_NAME:
+            folder = path if path.is_dir() else path.parent
+    summaries = _load_goodput_sidecar(folder) if folder is not None else {}
+
+    def extract(benchmark: object) -> GenerationMetricRecord:
+        concurrency = _concurrency_of(_field(benchmark, "config"))
+        return build_generation_metric(benchmark, goodput=summaries.get(concurrency))
+
+    return _build_records(benchmarks, extract)
 
 
 def build_metric_records(benchmarks: object) -> list[MetricRecord]:
@@ -2024,6 +2088,7 @@ def build_experiment_record(
     metadata: SystemMetadata | None = None,
     dataset_name: str | None = None,
     report: object = None,
+    goodput_folder: Path | None = None,
     run_date: date | None = None,
     guidellm_tokenizer: str | None = None,
     sweep_stop: SweepStopRecord | Mapping[str, Any] | None = None,
@@ -2055,7 +2120,7 @@ def build_experiment_record(
         raise ValueError("le rapport de benchmarks est obligatoire")
     loaded_source = _read_benchmarks_source(source)
     metric_records: Sequence[MetricRecord | GenerationMetricRecord] = (
-        _build_records(loaded_source, build_generation_metric)
+        build_generation_records(loaded_source, folder=goodput_folder)
         if postgres_metrics_layout == "v7"
         else build_metric_records(loaded_source)
     )
@@ -2144,6 +2209,7 @@ def build_experiment_record_from_run_folder(
         dataset,
         report,
         guidellm_tokenizer=guidellm_tokenizer,
+        goodput_folder=folder,
         sweep_stop=sweep_stop,
         postgres_metrics_layout=postgres_metrics_layout,
     )

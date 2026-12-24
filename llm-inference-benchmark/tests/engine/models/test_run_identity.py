@@ -152,12 +152,12 @@ def _golden_config() -> RuntimeConfig:
         scheduler_round_robin=True,
         enable_ssm=True,
         radix_attention=True,
-        request_body_amendments=(("max_tokens", "4096"), ("temperature", "0")),
+        request_body_amendments=("max_tokens=4096", "temperature=0"),
     )
 
 
 # Reconstruction locale, volontairement différente de la golden de référence.
-GOLDEN_RUNTIME_CONFIG_KEY = "68752b0b2d09c6aa"
+GOLDEN_RUNTIME_CONFIG_KEY = "698d1f3428cffd4d"
 
 
 class TestRuntimeSplit:
@@ -439,7 +439,7 @@ class TestRuntimeConfig:
         assert config.speculative_method == "mtp"
         assert config.attention_backend == "triton"
         assert config.limit_mm_per_prompt == '{"image":2}'
-        assert config.request_body_amendments == (("max_tokens", "4096"), ("temperature", "0"))
+        assert config.request_body_amendments == ("max_tokens=4096", "temperature=0")
         assert (
             RuntimeConfig(
                 weights_quantization="fp8", attention_backend="FLASHMLA_SPARSE"
@@ -480,8 +480,8 @@ class TestRuntimeConfig:
         assert config.enable_ssm is True
         assert config.radix_attention is True
         assert config.request_body_amendments == (
-            ("max_tokens", "4096"),
-            ("temperature", "0"),
+            "max_tokens=4096",
+            "temperature=0",
         )
 
     def test_runtime_config_of_is_idempotent(self) -> None:
@@ -752,3 +752,17 @@ class TestResidualIdentity:
         assert residual_identity_of(first)["manifest_sha256"] == "a" * 64
         assert residual_identity_of(second)["manifest_sha256"] == "b" * 64
         assert residual_identity_key(first) != residual_identity_key(second)
+
+
+def test_amendment_flags_and_historical_pairs_share_a_key() -> None:
+    canonical = ["flag", "max_tokens=4096", "temperature=0"]
+    for raw in (
+        [["temperature", "0"], ["max_tokens", "4096"], ["flag", ""]],
+        {"max_tokens": 4096, "flag": "", "temperature": 0},
+        list(reversed(canonical)),
+    ):
+        config = runtime_config_of({"request_body_amendments": raw})
+        assert list(config.request_body_amendments) == canonical
+        assert runtime_config_key(config) == runtime_config_key(
+            {"request_body_amendments": canonical}
+        )

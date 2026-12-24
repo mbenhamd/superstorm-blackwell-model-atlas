@@ -125,15 +125,15 @@ export function ConfigChips({ deployment, max = 3, className }: { deployment: Pi
 
 /* ── SLO chips ─────────────────────────────────────────────────────────────────────────────── */
 
-/** The active policy as chips: Prefill ≥, ITL p95 ≤, v7 and legacy success floors, ×margin. */
+/** The active policy as chips: Prefill ≥, ITL p95 ≤, observations, ×margin. */
 export function SloChips({ slo, direction = "row", className }: { slo: SloPolicy; direction?: "row" | "column"; className?: string }) {
   return (
     <span className={cn("flex flex-wrap gap-1", direction === "column" && "flex-col items-end", className)} data-testid="slo-chips">
       <Badge variant="outline">Prefill ≥ {num(slo.prefillTps)} tok/s</Badge>
       <Badge variant="outline">ITL p95 ≤ {num(slo.itlP95Ms)} ms</Badge>
       <Tooltip>
-        <TooltipTrigger asChild><Badge variant="outline" tabIndex={0} className="cursor-default">Success 100% v7 · ≥ {pct(slo.minSuccessRate, 0)} legacy</Badge></TooltipTrigger>
-        <TooltipContent className="max-w-64 text-pretty">V7 requires all requests to succeed. The legacy floor counts errors and incomplete requests against the success rate.</TooltipContent>
+        <TooltipTrigger asChild><Badge variant="outline" tabIndex={0} className="cursor-default">≥ 1 success</Badge></TooltipTrigger>
+        <TooltipContent className="max-w-64 text-pretty">A level needs at least one successful request. The success percentage is diagnostic.</TooltipContent>
       </Tooltip>
       <Badge variant="outline">×{slo.margin} margin</Badge>
     </span>
@@ -244,7 +244,7 @@ export function PerformanceStrip({ row, workload, slo, action, className }: Perf
   ];
   const header = (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-normal">
-      <Badge variant="info" data-testid="strip-slo" title={`Prefill ≥ ${num(slo.prefillTps)} tok/s · ITL p95 ≤ ${num(slo.itlP95Ms)} ms · ${c.points[0] ? `success ≥ ${pct(c.points[0].successFloor, 0)}` : `success 100% v7 · ≥ ${pct(slo.minSuccessRate, 0)} legacy`} · ×${slo.margin} margin`}>{PRESET_LABEL[slo.preset]} SLO</Badge>
+      <Badge variant="info" data-testid="strip-slo" title={`Prefill ≥ ${num(slo.prefillTps)} tok/s · ITL p95 ≤ ${num(slo.itlP95Ms)} ms · ≥ 1 success · ×${slo.margin} margin`}>{PRESET_LABEL[slo.preset]} SLO</Badge>
       <ProfileBadge workload={workload} />
       <span className="text-muted-foreground inline-flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums" data-testid="strip-budget">
         {budget ? <span className="text-foreground">{budget}</span> : null}

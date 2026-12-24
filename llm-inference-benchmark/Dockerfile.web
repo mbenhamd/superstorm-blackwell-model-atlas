@@ -18,6 +18,7 @@ RUN if [ -n "$NPM_REGISTRY" ]; then \
     else \
         bun install --frozen-lockfile; \
     fi
+COPY config/slo_presets.json /build/config/slo_presets.json
 COPY apps/web ./
 RUN bun run build
 RUN mkdir -p /out \

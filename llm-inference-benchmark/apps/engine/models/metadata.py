@@ -171,7 +171,7 @@ class SystemMetadata(BaseModel):
     quantization: str | None = None
 
     # Champs libres et traces.
-    request_body_amendments: dict[str, Any] = Field(default_factory=dict)
+    request_body_amendments: list[str] | dict[str, Any] = Field(default_factory=list)
     extra_args: dict[str, Any] = Field(default_factory=dict)
     engine_setting_conflicts: dict[str, Any] = Field(default_factory=dict)
 

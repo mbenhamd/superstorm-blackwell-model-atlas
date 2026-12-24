@@ -30,7 +30,7 @@ const metric = (row: GoldenRow): MetricRow => ({
   requestLatencyMs: { mean: null, p50: null, p95: null, p99: null },
   requestsPerSecond: row.requestsPerSecond, inputTps: row.inputTps, outputTps: row.outputTps,
   totalTps: row.totalTps, outputTpsPerUserP50: null,
-  successful: row.success ? 100 : 98, errored: row.success ? 0 : 2, incomplete: 0, durationSeconds: 60,
+  successful: row.success ? 100 : 0, errored: row.success ? 0 : 100, incomplete: 0, durationSeconds: 60,
 });
 const saturated = (passes: readonly boolean[]) => passes.some((passed, index) => index > 0 && !passed && !passes[index - 1]);
 
@@ -39,7 +39,7 @@ describe("Python ↔ TypeScript C_max parity", () => {
     expect(golden.schema).toBe(1);
     expect(golden.scenarios.map((scenario) => scenario.name)).toEqual([
       "classic-balanced", "classic-isolated-final-failure", "classic-two-consecutive-failures",
-      "classic-first-level-fails", "classic-all-pass", "classic-success-floor",
+      "classic-first-level-fails", "classic-all-pass", "classic-no-observations",
       "low-latency", "frontier-long-prompt",
     ]);
   });

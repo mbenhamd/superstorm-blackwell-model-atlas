@@ -1,12 +1,17 @@
+import thresholds from "../../../../config/slo_presets.json";
 import { bucketOwner } from "./catalog.js";
 import type { Capacity, Deployment, Evaluation, MetricRow, PointMetrics, RankedDeployment, SloPolicy, Snapshot, Workload } from "./types.js";
 
-/** SLO presets: prefill speed (tok/s per request) and ITL p95 ceiling, ×0.8 safety margin. */
+function preset(key: keyof typeof thresholds.presets): SloPolicy {
+  const values = thresholds.presets[key];
+  return { preset: values.ts_key as SloPolicy["preset"], prefillTps: values.min_prefill_speed_tok_s,
+    itlP95Ms: values.max_itl_ms, minSuccessRate: thresholds.min_success_rate, margin: thresholds.safety_margin };
+}
 export const SLO_PRESETS = {
-  classic: { preset: "classic", prefillTps: 1300, itlP95Ms: 26, minSuccessRate: 0.99, margin: 0.8 },
-  "low-latency": { preset: "low-latency", prefillTps: 2600, itlP95Ms: 19, minSuccessRate: 0.99, margin: 0.8 },
-  frontier: { preset: "frontier", prefillTps: 1000, itlP95Ms: 50, minSuccessRate: 0.99, margin: 0.8 },
-} as const satisfies Record<string, SloPolicy>;
+  classic: preset("classic"),
+  "low-latency": preset("low_latency"),
+  frontier: preset("frontier"),
+};
 export const DEFAULT_SLO: SloPolicy = { ...SLO_PRESETS.classic };
 /** Nearest-rank percentile. No interpolation across requests or missing observations. */
 export function percentile(values: readonly number[], p: number): number | null {
@@ -70,11 +75,9 @@ export function measurePoint(row: MetricRow, slo: SloPolicy, participatingGpus: 
   const ceiling = ttftCeilingMs(promptTokens, slo);
   const ttft = row.ttftMs.p95, itl = row.itlMs.p95;
   const failures: string[] = [];
-  if (ttft === null || ceiling === null || ttft > ceiling) failures.push("TTFT");
-  if (itl === null || itl > slo.itlP95Ms) failures.push("ITL");
-  // The generation dashboard requires every request to complete successfully.
-  const successFloor = row.promptTokensMean === undefined ? slo.minSuccessRate : 1;
-  if (successRate === null || successRate < successFloor) failures.push("Success");
+  if (ttft === null || !validRate(ttft) || ceiling === null || ttft > ceiling) failures.push("TTFT");
+  if (itl === null || !validRate(itl) || itl > slo.itlP95Ms) failures.push("ITL");
+  if (row.successful <= 0 || successRate === null) failures.push("Success");
   return {
     concurrency: row.concurrency, outputTps: row.outputTps, inputTps: row.inputTps, totalTps: row.totalTps, requestsPerSecond: row.requestsPerSecond,
     inputTpsPerGpu: participatingGpus === null ? null : row.inputTps / participatingGpus,
@@ -83,7 +86,7 @@ export function measurePoint(row: MetricRow, slo: SloPolicy, participatingGpus: 
     ttftP50Ms: row.ttftMs.p50, ttftP95Ms: ttft, ttftCeilingMs: ceiling,
     itlP50Ms: row.itlMs.p50, itlP95Ms: itl, outputTpsPerUser: row.outputTpsPerUserP50, successRate, requestCount: count, promptTokens,
     successful: row.successful, errored: row.errored, incomplete: row.incomplete,
-    failures, successFloor, passes: failures.length === 0,
+    failures, passes: failures.length === 0,
   };
 }
 /**
@@ -94,12 +97,12 @@ export function measurePoint(row: MetricRow, slo: SloPolicy, participatingGpus: 
 export function capacity(deployment: Deployment, slo: SloPolicy = DEFAULT_SLO): Capacity {
   return sweepCapacity(deployment.points, participatingGpuCount(deployment.runGpus ?? deployment.gpus, deployment.replicas, deployment.measuredDeploymentGpus), slo);
 }
-/**
- * A replica limit does not establish how many replicas supplied a reported rate or how many GPUs they used. A GPU
- * count of zero is the adapter's "unknown allocation" marker: the per-GPU rate is then unknown, never an error.
- */
+/** Prefer measured allocation. Otherwise normalize by configured capacity across replicas. */
 export function participatingGpuCount(gpus: number, replicas: number | null, measuredDeploymentGpus?: number): number | null {
-  return measuredDeploymentGpus ?? ((replicas ?? 1) === 1 && Number.isSafeInteger(gpus) && gpus > 0 ? gpus : null);
+  if (measuredDeploymentGpus !== undefined) return Number.isSafeInteger(measuredDeploymentGpus) && measuredDeploymentGpus > 0 ? measuredDeploymentGpus : null;
+  const count = replicas ?? 1;
+  if (!Number.isSafeInteger(gpus) || gpus <= 0 || !Number.isSafeInteger(count) || count <= 0) return null;
+  return Number.isSafeInteger(gpus * count) ? gpus * count : null;
 }
 /** Raw observations and concurrency gates stay available even when the service-wide rate scope is missing. */
 export function sweepCapacity(rows: readonly MetricRow[], gpus: number | null, slo: SloPolicy = DEFAULT_SLO): Capacity {

@@ -2,6 +2,8 @@
 
 This framework ships in the [atlas](../README.md). From the atlas root, run `cd llm-inference-benchmark` before using the commands below. A normal clone includes the source, tests and pinned inputs. The [MI355X restore guide](../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) covers the separate database download and checksum verification.
 
+Read the [benchmark parity playbook](docs/benchmark-parity-playbook.md) for the three default workloads, the optional long-code input, latency policy, migration checks and known limits. Run `uv run python -m scripts.quality.verify_performance_inputs` to rebuild the four pinned files and check every prompt and prefix offline.
+
 A portable benchmark and evidence console for LLM inference endpoints. The
 repository measures an already-running endpoint under controlled workloads,
 stores the results in PostgreSQL and renders the measured and reference views
@@ -139,6 +141,7 @@ cannot be silently skipped. Browser tests are opt-in:
 
 ```sh
 bun --cwd=apps/web run browser:install
+bun --cwd=apps/web run build
 BENCH_BROWSER=1 bun --cwd=apps/web run test:browser
 ```
 

@@ -41,8 +41,10 @@ from apps.engine.constants import (
     GENERATION_CAPABILITY,
     GENERATION_METRIC_COLUMNS,
     GENERATION_METRICS_PRESENT_CONSTRAINT,
+    GENERATION_OPTIONAL_FIELDS,
 )
 from apps.engine.domains.benchmarks.database import dataset_shape_of
+from apps.engine.models.goodput import LevelGoodput
 from apps.engine.models.run_identity import residual_identity_of
 from apps.engine.models.sweep_stop import SweepStopRecord
 from scripts.db.audit_name_knobs import NameKnobError, canonicalize_runtime_config
@@ -103,6 +105,9 @@ METRIC_VALUE_FIELDS: tuple[str, ...] = (
     "output_tok_s_per_user_p95",
 )
 
+# Optional JSONB fields introduced after the first portable v7 bundles.
+# Absent fields stay absent, including when re-exporting older bundles.
+GENERATION_EXTRAS = frozenset(GENERATION_OPTIONAL_FIELDS) - {"goodput"}
 METRIC_FIELDS: tuple[str, ...] = ("identity_hash", *METRIC_VALUE_FIELDS)
 GENERATION_COMMON = tuple(
     name for name in METRIC_VALUE_FIELDS if name not in {*GENERATION_METRIC_COLUMNS, "goodput"}
@@ -1305,8 +1310,6 @@ def normalize_metric(row: Mapping[str, Any], *, generation: bool = False) -> dic
     }
     for key in ("ttft_ms", "itl_ms"):
         result[key] = None if generation and row.get(key) is None else _metric_mapping(row, key)
-    if generation and row.get("goodput") is not None:
-        raise BackfillError("generation-v7 has no goodput column")
     required_numbers = (
         "requests_per_second",
         "input_tokens_per_sec",
@@ -1324,7 +1327,6 @@ def normalize_metric(row: Mapping[str, Any], *, generation: bool = False) -> dic
     for key in ("successful_requests", "errored_requests", "incomplete_requests"):
         result[key] = _require_int(row, key, minimum=0)
     for key in (
-        "goodput",
         "warmup_duration_s",
         "cooldown_duration_s",
         "prompt_tokens_mean",
@@ -1338,6 +1340,32 @@ def normalize_metric(row: Mapping[str, Any], *, generation: bool = False) -> dic
         "output_tok_s_per_user_p95",
     ):
         result[key] = _require_number(row.get(key), key, nullable=True)
+    goodput = row.get("goodput")
+    if generation:
+        if goodput is not None:
+            try:
+                level = LevelGoodput.model_validate(goodput)
+            except ValueError:
+                raise BackfillError("Invalid v7 joint goodput") from None
+            if level.evaluated_successful_requests != result[
+                "successful_requests"
+            ] or level.total_requests != sum(
+                result[k]
+                for k in ("successful_requests", "errored_requests", "incomplete_requests")
+            ):
+                raise BackfillError("Mismatched v7 joint goodput counts")
+        # Preserve the decoded JSONB decimals exactly after validation.
+        result["goodput"] = goodput
+        if "tpot_ms" in row:
+            tpot = _mapping(row, "tpot_ms")
+            if not tpot or set(tpot) - {"mean", "p50", "p95", "p99"}:
+                raise BackfillError("Invalid TPOT summary")
+            result["tpot_ms"] = {k: _require_number(v, k) for k, v in tpot.items()}
+        if "output_tokens_per_iteration_mean" in row:
+            key = "output_tokens_per_iteration_mean"
+            result[key] = _require_number(row[key], key)
+    else:
+        result["goodput"] = _require_number(goodput, "goodput", nullable=True)
     return result
 
 
@@ -1357,7 +1385,7 @@ def validate_experiment_row(row: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def validate_metric_row(row: Mapping[str, Any], *, generation: bool = False) -> dict[str, Any]:
-    if set(row) != set(METRIC_FIELDS):
+    if set(row) - (GENERATION_EXTRAS if generation else set()) != set(METRIC_FIELDS):
         raise BundleIntegrityError("colonnes de métrique inattendues")
     return normalize_metric(row, generation=generation)
 
@@ -1718,7 +1746,10 @@ def _require_representable(bundle: Bundle, layout: StorageLayout) -> None:
         raise BackfillError("A generation-v7 bundle needs a v7 destination")
     if layout.generation:
         for metric in bundle.metrics:
-            if metric.get("goodput") is not None:
+            if (
+                metric.get("goodput") is not None
+                and bundle.manifest.get("schema") != GENERATION_SCHEMA
+            ):
                 raise BackfillError("Cannot discard measured goodput in v7")
             if any(metric.get(name) is None for name in layout.required_phases):
                 raise BackfillError("Missing phase duration required by the destination")
@@ -1803,7 +1834,9 @@ def plan_import(bundle: Bundle, state: DestinationState) -> dict[str, Any]:
         # un NULL dans le bundle ne doit pas devenir un conflit au replay si la
         # destination porte la valeur dérivée. Une valeur explicite reste
         # comparée strictement.
-        compared_fields = METRIC_VALUE_FIELDS
+        compared_fields = METRIC_VALUE_FIELDS + (
+            tuple(sorted(GENERATION_EXTRAS)) if state.layout.generation else ()
+        )
         if metric.get("prompt_tokens_mean") is None and not state.layout.generation:
             compared_fields = tuple(
                 field for field in METRIC_VALUE_FIELDS if field != "prompt_tokens_mean"
@@ -1817,7 +1850,9 @@ def plan_import(bundle: Bundle, state: DestinationState) -> dict[str, Any]:
                 existing.get(field),
                 metric.get(field),
                 "jsonb"
-                if state.layout.generation and field in {*GENERATION_METRIC_COLUMNS, *COMMON_RATES}
+                if state.layout.generation
+                and field
+                in {*GENERATION_METRIC_COLUMNS, *GENERATION_EXTRAS, "goodput", *COMMON_RATES}
                 else str(metric_types.get(field, "")),
             )
         ]
@@ -2130,7 +2165,7 @@ def _read_metric(row: dict[str, Any], layout: StorageLayout) -> dict[str, Any]:
     row = _hydrate_metric_jsonb(row)
     if layout.generation:
         payload = _decode_jsonb_text(row.pop("generation_raw"), "generation_metrics")
-        if set(payload) - set(GENERATION_METRIC_COLUMNS) or any(
+        if set(payload) - {*GENERATION_METRIC_COLUMNS, *GENERATION_EXTRAS, "goodput"} or any(
             v is None for v in payload.values()
         ):
             raise BackfillError("Unknown or null generation payload keys")
@@ -2536,7 +2571,11 @@ def _metric_params(
             value = _stored_rate(column, value, layout)
         values.append(value)
     if layout.generation:
-        payload = {name: row[name] for name in GENERATION_METRIC_COLUMNS if row[name] is not None}
+        payload = {
+            name: row[name]
+            for name in (*GENERATION_METRIC_COLUMNS, *GENERATION_EXTRAS, "goodput")
+            if row.get(name) is not None
+        }
         originals = _original_rates(row, layout)
         values.append(canonical_json(payload))
         values.append(canonical_json({"portable_original_rates": originals}) if originals else None)

@@ -563,3 +563,19 @@ def test_attached_handlers_survive_deep_copy_and_pickle_on_loaded_scenario() -> 
         ReasoningUniquePrefixChatCompletionsRequestHandler
     )
     assert handlers[COMPLETIONS_REQUEST_TYPE] is UniquePrefixTextCompletionsRequestHandler
+
+
+@pytest.mark.parametrize(
+    "handler",
+    [ReasoningChatCompletionsRequestHandler, CompatReasoningChatCompletionsRequestHandler],
+)
+def test_multiturn_session_affinity(handler: Any) -> None:
+    first = request()
+    first.request_id = "request-one"
+    second = request()
+    second.request_id = "request-two"
+    formatter = handler()
+    initial = formatter.format(first, model="m")
+    followup = formatter.format(second, model="m", history=[(first, response(text="ok"))])
+    assert initial.headers["X-Session-Id"] == followup.headers["X-Session-Id"] == "request-one"
+    assert formatter.format(second, model="m").headers["X-Session-Id"] == "request-two"

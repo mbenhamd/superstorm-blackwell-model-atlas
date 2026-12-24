@@ -462,17 +462,7 @@ def _distribution_median(value: Any) -> float | None:
 
 
 def _success(values: Mapping[str, Any]) -> bool:
-    successful = values.get("successful_requests")
-    errored = values.get("errored_requests")
-    incomplete = values.get("incomplete_requests")
-    if errored is not None and _integer(errored, default=0) > 0:
-        return False
-    if incomplete is not None and _integer(incomplete, default=0) > 0:
-        return False
-    if successful is not None:
-        return _integer(successful, default=0) > 0
-    # Sans compteurs, le succès n'est pas établi : ne pas le supposer.
-    return False
+    return _integer(values.get("successful_requests"), default=0) > 0
 
 
 def _mapping(value: Any) -> dict[str, Any]:

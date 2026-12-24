@@ -82,7 +82,7 @@ export function SloPopover() {
       <PopoverContent align="end" className="w-[min(360px,calc(100vw-32px))] p-0" data-testid="slo-popover">
         <div className="border-b px-4 pt-3.5 pb-3">
           <h2 className="text-sm font-semibold">SLO expectancy</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">A concurrency level passes when TTFT p95 ≤ prompt tokens ÷ prefill speed, ITL p95 is under its ceiling and the success floor holds. C_max is the last passing level.</p>
+          <p className="text-muted-foreground mt-0.5 text-xs">A concurrency level passes when TTFT p95 ≤ prompt tokens ÷ prefill speed, ITL p95 is at or below its ceiling and at least one request succeeded. C_max is the last passing level before two consecutive failures.</p>
         </div>
         <div className="grid gap-4 p-4">
           <ToggleGroup
@@ -110,8 +110,8 @@ export function SloPopover() {
             {ceiling !== null ? <span className="text-muted-foreground"> ({num(workload?.inputTokens)} tok ÷ {num(slo.prefillTps)} tok/s)</span> : null}
           </div>
           <div className="flex items-center justify-between text-xs">
-            <span className="text-ink-2 font-medium">Success floor</span>
-            <span className="tabular-nums">100% v7 · {num(slo.minSuccessRate * 100)}% legacy</span>
+            <span className="text-ink-2 font-medium">Successful requests</span>
+            <span className="tabular-nums">≥ 1</span>
           </div>
           <div className="grid gap-2.5">
             <div className="flex items-center justify-between text-xs">

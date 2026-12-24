@@ -12,18 +12,23 @@ d'époque — mais remplace le préchargement par le générateur paresseux.
 from __future__ import annotations
 
 import contextlib
+import json
 import os
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from typing import Any, TypeVar, cast
+from unittest.mock import patch
 
 import torch
+from guidellm.data.deserializers import DatasetDeserializerFactory
 from guidellm.data.deserializers.synthetic import SyntheticTextDataset
 from guidellm.data.loaders import torch as guidellm_torch
 from guidellm.data.loaders.torch import DatasetsIterator
 from guidellm.data.schemas import DatasetType
 from guidellm.logger import logger
+from guidellm.schemas.data.deserializers import FileDataArgs
 
 __all__ = [
     "StreamingDatasetsIterator",
@@ -37,6 +42,32 @@ try:
 except PackageNotFoundError:  # pragma: no cover - only source checkouts
     _GUIDELLM_VERSION = ""
 _LAZY_SYNTHETIC_VERSION = "0.8.1"
+
+
+class _StreamingJsonlRows:
+    """Expose the column metadata used by GuideLLM without building an Arrow table."""
+
+    info = None
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        with path.open(encoding="utf-8") as source:
+            self.column_names = list(self._row(source.readline(), 1))
+
+    @staticmethod
+    def _row(line: str, number: int) -> dict[str, Any]:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            raise ValueError(f"Invalid JSONL at line {number}") from None
+        if not isinstance(row, dict) or not row:
+            raise ValueError(f"Expected a JSON object at line {number}")
+        return row
+
+    def __iter__(self) -> Iterator[dict[str, Any]]:
+        with self.path.open(encoding="utf-8") as source:
+            for number, line in enumerate(source, start=1):
+                yield self._row(line, number)
 
 
 class StreamingDatasetsIterator(DatasetsIterator[DataT]):
@@ -69,6 +100,7 @@ class StreamingDatasetsIterator(DatasetsIterator[DataT]):
         # époque. On conserve ce comportement avec un cache borné par le
         # budget, sans matérialiser le dataset complet.
         self._replay_cache: list[DataT] | None = None
+        self._stream_file = len(datasets) == 1 and isinstance(datasets[0], _StreamingJsonlRows)
         self._lazy_synthetic = (
             os.getenv("BENCH_STREAM_SYNTHETIC") == "1"
             and _GUIDELLM_VERSION == _LAZY_SYNTHETIC_VERSION
@@ -146,6 +178,8 @@ class StreamingDatasetsIterator(DatasetsIterator[DataT]):
                 except StopIteration:
                     raise
                 except Exception as err:  # noqa: BLE001
+                    if self._stream_file:
+                        raise
                     error_count += 1
                     if row_fetched:
                         # Une ligne invalide ne consomme pas le budget demandé :
@@ -191,6 +225,18 @@ class StreamingDatasetsIterator(DatasetsIterator[DataT]):
         worker_info = torch.utils.data.get_worker_info()
         worker_modulus = worker_info.num_workers if worker_info is not None else 1
         worker_index = worker_info.id if worker_info is not None else 0
+        if self._stream_file:
+            # Reopen the deterministic corpus each epoch. Never cache formatted
+            # requests. Only an unbounded run may loop across the file boundary.
+            while True:
+                yield from self.generator(
+                    max_items=self.data_samples if self.data_samples > 0 else None,
+                    modulus=worker_modulus,
+                    offset=worker_index,
+                    epoch=self.epoch,
+                )
+                if self.data_samples > 0:
+                    return
         if self.data_samples > 0:
             if self._lazy_synthetic and self._replay_cache is None:
                 # Ne publier le cache qu'après la dernière ligne. Une époque
@@ -222,16 +268,21 @@ class StreamingDatasetsIterator(DatasetsIterator[DataT]):
 
 @contextmanager
 def streaming_request_loader() -> Generator[None]:
-    """Active l'itérateur streaming pour les loaders GuideLLM créés pendant le bloc.
+    """Scope both class replacements to this benchmark, including on failure."""
+    original = DatasetDeserializerFactory.deserialize
 
-    Le point de remplacement est le symbole importé par ``TorchDataLoader`` :
-    GuideLLM construit l'itérateur dans ``guidellm.data.loaders.torch``, donc
-    patcher cette classe suffit à couvrir ``benchmark_generative_text`` sans
-    toucher au reste du pipeline de données.
-    """
-    original = guidellm_torch.DatasetsIterator
-    cast(Any, guidellm_torch).DatasetsIterator = StreamingDatasetsIterator
-    try:
+    def deserialize(config: Any, processor_factory: Any, random_seed: int) -> Any:
+        if (
+            isinstance(config, FileDataArgs)
+            and config.kind == "json_file"
+            and config.path.suffix.lower() == ".jsonl"
+            and not config.load_kwargs
+        ):
+            return _StreamingJsonlRows(config.path)
+        return original(config=config, processor_factory=processor_factory, random_seed=random_seed)
+
+    with (
+        patch.object(guidellm_torch, "DatasetsIterator", StreamingDatasetsIterator),
+        patch.object(DatasetDeserializerFactory, "deserialize", staticmethod(deserialize)),
+    ):
         yield
-    finally:
-        cast(Any, guidellm_torch).DatasetsIterator = original

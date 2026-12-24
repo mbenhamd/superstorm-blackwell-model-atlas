@@ -179,7 +179,7 @@ function Sweep({ row, base, onPickRun }: { row: RankedDeployment; base: Deployme
         />
         <Panel
           title="SLO evaluation"
-          description={<>TTFT p95 ≤ prompt ÷ prefill · ITL p95 ≤ {num(state.slo.itlP95Ms)} ms · success ≥ {num((c.points[0]?.successFloor ?? state.slo.minSuccessRate) * 100)}%</>}
+          description={<>TTFT p95 ≤ prompt ÷ prefill · ITL p95 ≤ {num(state.slo.itlP95Ms)} ms · ≥ 1 success</>}
           actions={<LevelsBadge capacity={c} />}
           // The level ticks stay on the title row (the shared header wraps actions under a long description).
           className="[&>div:first-child]:flex-nowrap [&>div:first-child]:items-start"

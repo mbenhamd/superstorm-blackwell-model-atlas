@@ -31,11 +31,13 @@ from guidellm.schemas.backends import OpenAIHTTPBackendArgs
 from guidellm.utils.dict import deep_filter
 from pydantic import PrivateAttr, SecretStr
 
+from apps.engine.constants import SESSION_AFFINITY_HEADER
 from apps.engine.infra.endpoint_probe import EndpointProbeError, endpoint_token
-from apps.engine.infra.guidellm_multiturn_memory import install_worker_retention
+from apps.engine.infra.guidellm_dag_memory import (
+    install_dag_history_compaction,
+    restore_dag_history_compaction,
+)
 from apps.engine.models.dataset import Dataset
-
-install_worker_retention()
 
 __all__ = [
     "CHAT_COMPLETIONS_REQUEST_TYPE",
@@ -68,8 +70,8 @@ def _configure_endpoint_auth(backend: OpenAIHTTPBackendArgs) -> None:
     if token:
         backend.api_key = SecretStr(token)
         backend.follow_redirects = False
-        if urlsplit(str(backend.target)).scheme.lower() == "https":
-            backend.verify = True
+    if urlsplit(str(backend.target)).scheme.lower() == "https":
+        backend.verify = True
 
 
 class OpenAIBackendArgs(OpenAIHTTPBackendArgs):
@@ -88,6 +90,18 @@ class ReasoningChatCompletionsRequestHandler(ChatCompletionsRequestHandler):
     GuideLLM compte déjà les jetons de raisonnement ; la validation par défaut
     rejette pourtant une réponse dont le texte et les jetons d'usage manquent.
     """
+
+    def format(
+        self, data: GenerationRequest, history: Any = None, **kwargs: Any
+    ) -> GenerationRequestArguments:
+        """Route each turn to the same session without mutating caller headers."""
+        arguments = super().format(data, history=history, **kwargs)
+        session_id = history[0][0].request_id if history else data.request_id
+        headers = dict(arguments.headers or {})
+        if session_id and not any(k.lower() == SESSION_AFFINITY_HEADER.lower() for k in headers):
+            headers[SESSION_AFFINITY_HEADER] = session_id
+            arguments.headers = headers
+        return arguments
 
     def post_validation(self, response: GenerationResponse) -> None:
         """Accepte un raisonnement non vide même si l'usage est omis."""
@@ -318,6 +332,20 @@ class HandlerOverrideOpenAIHTTPBackend(OpenAIHTTPBackend):
         # token to another target or re-enable redirects.
         _configure_endpoint_auth(arguments)
         super().__init__(arguments)
+        self._compacting = False
+
+    async def process_startup(self) -> None:
+        await super().process_startup()
+        install_dag_history_compaction()
+        self._compacting = True
+
+    async def process_shutdown(self) -> None:
+        try:
+            await super().process_shutdown()
+        finally:
+            if self._compacting:
+                self._compacting = False
+                restore_dag_history_compaction()
 
     async def _prepare_resolve_request(
         self,

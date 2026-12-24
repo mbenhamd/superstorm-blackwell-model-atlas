@@ -751,3 +751,23 @@ def test_scheduler_upgrade_preserves_existing_card() -> None:
             " FROM scheduled_experiments WHERE slug='existing'"
         )
         assert cur.fetchall() == [(0, 1, 2, {})]
+
+
+def test_shutdown_during_claim_releases_lease_without_starting_pipeline(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    released = []
+    calls = []
+    scheduler = BenchScheduler(SimpleNamespace(), lambda *args: calls.append(args))
+    scheduler._stop_event = threading.Event()
+
+    def claim(card_id: Any) -> bool:
+        scheduler.stop()
+        return True
+
+    monkeypatch.setattr(scheduler, "_claim_card", claim)
+    monkeypatch.setattr(scheduler, "_release_card", released.append)
+    assert not scheduler._start_card("one")
+    assert not scheduler._start_card("two")
+    assert released == ["one"]
+    assert not calls and not scheduler._running

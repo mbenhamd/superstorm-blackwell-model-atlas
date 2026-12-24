@@ -87,10 +87,11 @@ describe("SLO arithmetic", () => {
     expect(nominalTtftCeilingMs({ inputTokens: 8000, turns: 8, sharedPrefixes: null }, DEFAULT_SLO)).toBeNull();
   });
 
-  test("a level passes only when TTFT p95, ITL p95 and the success floor all hold", () => {
+  test("a level passes only when TTFT p95, ITL p95 and at least one success all hold", () => {
     expect(sweepCapacity([row(1)], 1).selectedPoint?.passes).toBe(true);
     expect(sweepCapacity([failing(1)], 1).points[0]?.passes).toBe(false);
-    expect(sweepCapacity([row(1, { successful: 90, errored: 10 })], 1).points[0]?.passes).toBe(false);
+    expect(sweepCapacity([row(1, { successful: 90, errored: 10 })], 1).points[0]?.passes).toBe(true);
+    expect(sweepCapacity([row(1, { successful: 0, errored: 10 })], 1).points[0]?.passes).toBe(false);
     expect(sweepCapacity([row(1, { ttftMs: stats(400, 9000) })], 1).points[0]?.passes).toBe(false);
     expect(sweepCapacity([row(1, { ttftMs: stats(400, null) })], 1).points[0]?.passes).toBe(false);
   });

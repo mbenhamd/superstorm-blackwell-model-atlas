@@ -3,14 +3,19 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from pathlib import Path
 from typing import Any, cast
 
 import pytest
 import torch
+from guidellm.benchmark.schemas.accumulator import GenerativeBenchmarkTimings
+from guidellm.data.deserializers import DatasetDeserializerFactory
 from guidellm.data.loaders import torch as guidellm_torch
 from guidellm.data.loaders.torch import DatasetsIterator
+from guidellm.schemas.data.deserializers import FileDataArgs
 
 import apps.engine.infra.guidellm_streaming as streaming_module
+from apps.engine.infra.guidellm_measurement_window import bounded_measurement_window
 from apps.engine.infra.guidellm_streaming import (
     StreamingDatasetsIterator,
     streaming_request_loader,
@@ -284,3 +289,34 @@ def test_all_fetch_errors_raise_the_zero_yield_error_without_negative_count() ->
 
     with pytest.raises(ValueError, match="processed 1 rows but yielded zero results"):
         list(built)
+
+
+def test_jsonl_deserializer_is_lazy_repeatable_and_restored(tmp_path: Path) -> None:
+    path = tmp_path / "requests.jsonl"
+    path.write_text('{"prompt": "a"}\n{"prompt": "b"}\ninvalid\n')
+    config = FileDataArgs(kind="json_file", path=path)
+    factory = DatasetDeserializerFactory
+    original = vars(factory)["deserialize"]
+    with pytest.raises(ValueError, match="line 3"), streaming_request_loader():
+        rows = factory.deserialize(config, cast(Any, None), 42)
+        assert rows.column_names == ["prompt"]
+        loader = iterator(rows, samples=2)
+        assert list(loader) == list(loader) == [{"prompt": "a"}, {"prompt": "b"}]
+        assert loader._replay_cache is None
+        list(iterator(rows, samples=3))
+    assert vars(factory)["deserialize"] is original
+
+
+def test_measurement_window_clamps_only_known_times() -> None:
+    timings = GenerativeBenchmarkTimings(measure_end=100)
+    original = GenerativeBenchmarkTimings.finalized_measure_end
+    with pytest.raises(RuntimeError), bounded_measurement_window():
+        assert timings.finalized_measure_end == 100
+        timings.request_end = 12
+        assert timings.finalized_measure_end == 12
+        timings.request_end = 120
+        assert timings.finalized_measure_end == 100
+        timings.measure_end = -1
+        assert timings.finalized_measure_end == -1
+        raise RuntimeError
+    assert GenerativeBenchmarkTimings.finalized_measure_end is original

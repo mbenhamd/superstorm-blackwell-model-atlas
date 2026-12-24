@@ -41,16 +41,36 @@ def _level_benchmark(value: Any) -> Any:
     return benchmarks[0]
 
 
-def _max_concurrency_of(level_benchmark: Any) -> int:
+def _level_concurrency_of(level_benchmark: Any) -> int:
     """Lit la concurrence effective du niveau, sans valeur de repli silencieuse."""
     strategy = _field(_field(level_benchmark, "config"), "strategy")
+    rate = async_level_rate(strategy)
+    if rate is not None:
+        return rate
     concurrency = _field(strategy, "max_concurrency")
     if isinstance(concurrency, bool) or not isinstance(concurrency, int) or concurrency <= 0:
         raise ValueError(
             "config.strategy.max_concurrency est obligatoire pour évaluer "
-            f"un niveau, reçu {concurrency!r}"
+            f"un niveau sans taux valide, reçu {concurrency!r}"
         )
     return concurrency
+
+
+def async_level_rate(strategy: Any) -> int | None:
+    """Group open-loop constant and Poisson traffic by target arrival rate."""
+    strategy_type = str(
+        _field(strategy, "type", "") or _field(strategy, "type_", "") or type(strategy).__name__
+    ).lower()
+    rate = _field(strategy, "rate")
+    if (
+        ("poisson" in strategy_type or "constant" in strategy_type)
+        and isinstance(rate, (int, float))
+        and not isinstance(rate, bool)
+        and math.isfinite(rate)
+        and rate > 0
+    ):
+        return max(1, round(rate))
+    return None
 
 
 def _successful_count(metrics: Any) -> int | None:
@@ -110,12 +130,13 @@ def _level_metrics_of(level_benchmark: Any) -> LevelMetrics:
     ``success`` est faux, ce qui sature le sweep après deux niveaux.
     """
     benchmark = _level_benchmark(level_benchmark)
-    concurrency = _max_concurrency_of(benchmark)
+    concurrency = _level_concurrency_of(benchmark)
     metrics = _field(benchmark, "metrics")
     if metrics is None:
         raise ValueError("le benchmark de niveau ne porte pas de métriques")
 
-    if _successful_count(metrics) == 0:
+    successful = _successful_count(metrics)
+    if successful is None or successful <= 0:
         return LevelMetrics(
             concurrency=concurrency,
             prompt_tokens=0,

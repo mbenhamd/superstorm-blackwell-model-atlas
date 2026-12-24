@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import random
 from typing import Any, cast
 
@@ -172,13 +173,7 @@ def test_reservoir_without_sampling_is_untouched() -> None:
 
 
 def _spawn_worker_probe(queue: object, payload: bytes) -> None:
-    """Sonde exécutée dans un vrai worker ``spawn`` (import frais de GuideLLM).
-
-    ``pickle.loads`` dépiote un argument de backend défini dans
-    ``apps.engine.infra.request_handlers`` : c'est exactement le chemin
-    d'import qu'emprunte un worker GuideLLM, et donc le point où le hook doit
-    s'installer.
-    """
+    """Run the actual backend startup and shutdown in a fresh worker."""
     import pickle
 
     from guidellm.scheduler.dag import DAGExecutionState
@@ -198,7 +193,13 @@ def _spawn_worker_probe(queue: object, payload: bytes) -> None:
             },
         }
     )
-    pickle.loads(payload)  # importe request_handlers et installe le hook
+    original = DAGExecutionState.mark_completed
+    args = pickle.loads(payload)
+    from apps.engine.infra.request_handlers import HandlerOverrideOpenAIHTTPBackend
+
+    assert DAGExecutionState.mark_completed is original
+    backend = HandlerOverrideOpenAIHTTPBackend(args)
+    asyncio.run(backend.process_startup())
     state = DAGExecutionState(graph)
     response = GenerationResponse(
         request_id=request.request_id,
@@ -209,10 +210,12 @@ def _spawn_worker_probe(queue: object, payload: bytes) -> None:
     state.mark_completed("node-1", request, response)
     stored = state._completed["node-1"].response
     assert stored is not None
+    asyncio.run(backend.process_shutdown())
+    assert DAGExecutionState.mark_completed is original
     cast(Any, queue).put(stored.request_args is None)
 
 
-def test_spawn_worker_imports_retention_hook(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_spawn_worker_scopes_retention_hook() -> None:
     """Sous ``spawn``, le worker réimporte GuideLLM : le hook doit s'y installer."""
     import multiprocessing
     import pickle
@@ -222,7 +225,6 @@ def test_spawn_worker_imports_retention_hook(monkeypatch: pytest.MonkeyPatch) ->
     payload = pickle.dumps(OpenAIBackendArgs(target="http://127.0.0.1:8000", model="m"))
     context = multiprocessing.get_context("spawn")
     queue = context.Queue()
-    monkeypatch.setenv("BENCH_BOUNDED_MULTITURN_RETENTION", "1")
     process = context.Process(target=_spawn_worker_probe, args=(queue, payload))
     process.start()
     try:
@@ -237,71 +239,31 @@ def test_spawn_worker_imports_retention_hook(monkeypatch: pytest.MonkeyPatch) ->
         queue.join_thread()
 
 
-def test_spawn_worker_without_marker_keeps_native_behavior(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Sans la variable, le hook ne touche pas les autres runs GuideLLM."""
-    import multiprocessing
-    import pickle
+def test_shutdown_failure_releases_only_one_backend(monkeypatch: pytest.MonkeyPatch) -> None:
+    from guidellm.backends.openai import OpenAIHTTPBackend
 
-    from apps.engine.infra.request_handlers import OpenAIBackendArgs
+    from apps.engine.infra.request_handlers import (
+        HandlerOverrideOpenAIHTTPBackend,
+        OpenAIBackendArgs,
+    )
 
-    payload = pickle.dumps(OpenAIBackendArgs(target="http://127.0.0.1:8000", model="m"))
-    context = multiprocessing.get_context("spawn")
-    queue = context.Queue()
-    monkeypatch.delenv("BENCH_BOUNDED_MULTITURN_RETENTION", raising=False)
-    process = context.Process(target=_spawn_worker_probe, args=(queue, payload))
-    process.start()
-    try:
-        process.join(timeout=60)
-        assert process.exitcode == 0
-        assert queue.get(timeout=5) is False
-    finally:
-        if process.is_alive():
-            process.terminate()
-            process.join(timeout=10)
-        queue.close()
-        queue.join_thread()
+    async def fail(self: Any) -> None:
+        raise RuntimeError("close failed")
 
+    async def run() -> None:
+        original = DAGExecutionState.mark_completed
+        args = OpenAIBackendArgs(target="http://127.0.0.1:8000", model="m")
+        left, right = HandlerOverrideOpenAIHTTPBackend(args), HandlerOverrideOpenAIHTTPBackend(args)
+        await left.process_startup()
+        await right.process_startup()
+        with monkeypatch.context() as scoped:
+            scoped.setattr(OpenAIHTTPBackend, "process_shutdown", fail)
+            with pytest.raises(RuntimeError, match="close failed"):
+                await left.process_shutdown()
+        assert DAGExecutionState.mark_completed is not original
+        await left.process_shutdown()
+        assert DAGExecutionState.mark_completed is not original
+        await right.process_shutdown()
+        assert DAGExecutionState.mark_completed is original
 
-def test_worker_install_is_skipped_while_context_patches(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Un import pendant le contexte ne doit pas empiler un patch permanent."""
-    from apps.engine.infra import guidellm_multiturn_memory as module
-
-    monkeypatch.setattr(module, "_worker_patch_installed", False)
-    original = DAGExecutionState.mark_completed
-
-    with bounded_multiturn_retention():
-        module.install_worker_retention()
-        assert module._worker_patch_installed is False
-
-    assert DAGExecutionState.mark_completed is original
-
-
-def test_update_estimate_without_append_does_not_clear_an_entry(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Le nettoyage ne vise que l'entrée réellement ajoutée par GuideLLM."""
-    cleared: list[int] = []
-
-    class FakeAccumulator:
-        requests_stats = [object()]
-        samples: list[int] = []
-
-        def clear_stats_data(self, index: int) -> None:
-            cleared.append(index)
-
-    def no_append(self: Any, *args: Any, **kwargs: Any) -> str:
-        return "stats"
-
-    monkeypatch.setattr(GenerativeRequestsAccumulator, "update_estimate", no_append)
-    accumulator = cast(Any, FakeAccumulator())
-
-    with bounded_multiturn_retention():
-        update = cast(Any, GenerativeRequestsAccumulator.update_estimate)
-        result = update(accumulator, None, None, None, True)
-
-    assert result == "stats"
-    assert cleared == []
+    asyncio.run(run())

@@ -77,11 +77,33 @@ function latency(value: unknown): MetricDbRow["ttft_ms"] {
   return { mean: optional(stats.mean), p50: optional(stats.p50), p95: optional(stats.p95), p99: optional(stats.p99) };
 }
 
-/** V7 has no goodput. Missing per-user data must not be estimated from aggregate throughput. */
+/** Joint per-preset goodput is distinct from the scalar legacy GuideLLM rate. */
+function jointGoodput(value: unknown, row: AuthoritativeMetricRow): MetricRow["jointGoodput"] {
+  const level = measurementObject(value);
+  const presets = measurementObject(level.presets);
+  const count = row.successful + row.errored + row.incomplete;
+  if (!Object.keys(presets).length || count <= 0 || count !== level.total_requests ||
+      row.successful !== level.evaluated_successful_requests) {
+    throw new UnsupportedMetricsSchema("Inconsistent goodput counts.");
+  }
+  const result: NonNullable<MetricRow["jointGoodput"]> = {};
+  for (const [key, raw] of Object.entries(presets)) {
+    if (!["classic", "low_latency", "frontier"].includes(key)) throw new UnsupportedMetricsSchema("Invalid goodput preset.");
+    const metrics = measurementObject(raw);
+    const passingRequests = measuredNumber(metrics.passing_requests);
+    const attainmentRate = measuredNumber(metrics.attainment_rate);
+    if (!Number.isInteger(passingRequests) || passingRequests > row.successful ||
+        Math.abs(attainmentRate - passingRequests / count) > 1e-12) {
+      throw new UnsupportedMetricsSchema("Inconsistent joint goodput.");
+    }
+    result[key] = { passingRequests, attainmentRate, goodputRps: measuredNumber(metrics.goodput_rps) };
+  }
+  return result;
+}
+
 function generationRow(row: AuthoritativeMetricRow): AuthoritativeMetricRow {
   const metrics = measurementObject(row.generation_metrics);
   const optionalRate = (n: unknown) => n === undefined ? null : measuredNumber(n);
-  if (metrics.goodput != null) throw new UnsupportedMetricsSchema("Unexpected goodput in generation metrics.");
   return {
     ...row, goodput: null, request_latency_ms: latency(row.request_latency_ms ?? {}),
     prompt_mean: optionalRate(metrics.prompt_tokens_mean ?? row.prompt_mean ?? undefined),
@@ -186,7 +208,11 @@ export async function readAuthoritativeRuns(db: Queryable, catalog: Snapshot = c
       output_tokens_per_second_per_user_p50: row.output_tps_per_user_p50, successful: row.successful,
       errored: row.errored, incomplete: row.incomplete, duration_seconds: row.duration_seconds,
     });
-    if (dialect === "generation") converted.promptTokensMean = row.prompt_mean ?? null;
+    if (dialect === "generation") {
+      converted.promptTokensMean = row.prompt_mean ?? null;
+      const goodput = measurementObject(source.generation_metrics).goodput;
+      if (goodput != null) converted.jointGoodput = jointGoodput(goodput, row);
+    }
     list.push(converted);
     byExperiment.set(row.experiment_id, list);
   }

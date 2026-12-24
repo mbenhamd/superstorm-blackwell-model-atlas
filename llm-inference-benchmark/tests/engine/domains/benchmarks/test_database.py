@@ -724,8 +724,8 @@ def test_build_experiment_record_uses_recorded_name_and_metadata_hardware() -> N
     assert record.benchmark_tool == BENCHMARK_TOOL == "guidellm"
     assert record.run_date == date(2026, 2, 23)
     assert len(record.metrics) == 1
-    assert record.metrics[0].raw_results["goodput"] == 1.5
-    assert record.metrics[0].raw_results["prompt_tokens_mean"] == 128.0
+    assert "goodput" not in record.metrics[0].raw_results
+    assert "prompt_tokens_mean" not in record.metrics[0].raw_results
 
 
 def test_build_experiment_record_slims_graded_raw_results() -> None:

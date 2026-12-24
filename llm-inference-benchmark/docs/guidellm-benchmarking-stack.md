@@ -37,29 +37,30 @@ The ladder is one experiment with many metric rows, not many experiments.
 The frozen profile is `concurrent` with streams:
 
 ```
-1, 2, 4, 8, 16, 32, 48, 64, 96, 128, 160
+1, 2, 4, 8, 16, 32, 48, 64, 96, 128, 160, 192, 224, 256
 ```
 
-Warmup and cooldown are 20% of the run. A run has a 360-second duration
-constraint. The profile is deliberately coarse enough to finish a sweep and
+The default warmup and cooldown are each 20% of the run. The default duration
+constraint is 360 seconds. Explicit request budgets replace the time limit. The profile is deliberately coarse enough to finish a sweep and
 fine enough to locate the SLO knee; it is not a per-request latency benchmark.
 
 ## Workloads
 
-`config/datasets.yml` defines twelve workloads. Ten run by default; the smoke
-and the small graded workload are opt-in.
+`config/datasets.yml` defines twelve workloads. The defaults are `unique-prompts`,
+`chatbot-multiturn` and `agentic-code`. See the [parity playbook](benchmark-parity-playbook.md)
+for optional workloads and the exact reconstruction checks.
 
 | Workload | Shape | Purpose |
 |---|---|---|
 | `unique-prompts-smoke` | 200 conversations, 1 turn, 1K/256 | fast wiring check |
 | `unique-prompts` | 4,000 conversations, 1 turn, 8K/500 | general throughput |
-| `prefill-intensive-16k` | 320 conversations, 16K/100 | prefill and TTFT |
-| `prefill-intensive-32k` | 320 conversations, 32K/100 | prefill scaling |
-| `prefill-intensive-64k` | 320 conversations, 64K/100 | long prefill |
-| `prefill-intensive-128k` | 320 conversations, 128K/100 | very long prefill |
+| `prefill-intensive-16k-for-slo-threshold` | 320 conversations, 16K/100 | prefill and TTFT |
+| `prefill-intensive-32k-for-slo-threshold` | 320 conversations, 32K/100 | prefill scaling |
+| `prefill-intensive-64k-for-slo-threshold` | 320 conversations, 64K/100 | long prefill |
+| `prefill-intensive-128k-for-slo-threshold` | 320 conversations, 128K/100 | very long prefill |
 | `chatbot-multiturn` | 3,500 conversations, 8 turns, 256/256, prefix cache | interactive chat |
 | `agentic-code` | 512 conversations, 48 turns, 2K/512, prefix cache | coding agent loop |
-| `agentic-code-long` | 96 conversations, 19 turns, 10K/512, 32K prefix | long agentic loop |
+| `agentic-code-long` | 256 conversations, 19 turns, 10K/512, 32K prefix | long agentic loop |
 | `agentic-code-long-v3` | 300 conversations, 19 turns, 10K/512, pinned file | long agentic loop, reproducible corpus |
 | `agentic-code-long-v3-eval` | 300 conversations, 3 turns, 380K/64 | graded long-context evaluation |
 | `agentic-code-long-v3-eval-sm` | 300 conversations, 3 turns, 110K/64 | smaller graded evaluation |
@@ -94,11 +95,9 @@ from a label.
 
 ## SLO and capacity
 
-The SLO policy states:
-
-- the latency percentile and its TTFT/ITL thresholds;
-- the success-rate floor;
-- the quality floor for a "fastest acceptable" pick.
+A level needs a positive prompt length, a successful request and passing
+TTFT and ITL p95 values. The observed success percentage is diagnostic.
+The quality floor for a fastest acceptable pick is a separate filter.
 
 `C_max` is the highest concurrency that passes before two consecutive failures.
 A single failure is not enough to stop the ladder; two in a row are. A level

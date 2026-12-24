@@ -7,8 +7,8 @@ rapports de niveau sont ensuite fusionnés en un seul
 invocation unique, afin que le stockage et la lecture en base restent
 inchangés.
 
-La porte d'arrêt précoce (étape 023) est optionnelle : sans elle, aucun niveau
-n'est évalué et aucun sidecar n'est écrit. Avec elle, chaque niveau terminé est
+Le bilan de goodput est indépendant de la porte d'arrêt précoce (étape 023).
+Lorsque la porte est active, chaque niveau terminé est
 enregistré, et deux échecs consécutifs arrêtent l'échelle ; les niveaux sautés
 ne sont ni exécutés ni fusionnés.
 """
@@ -28,6 +28,7 @@ from guidellm.schemas.scheduler.constraints import (
 from loguru import logger
 from pydantic import ValidationError
 
+from apps.engine.constants import GOODPUT_SIDECAR_FILENAME
 from apps.engine.domains.benchmarks import bench as _bench
 from apps.engine.domains.benchmarks.early_stop import EarlyStopGate
 from apps.engine.domains.benchmarks.progress import BenchRunProgress
@@ -39,9 +40,11 @@ from apps.engine.infra.file_loader import (
     pin_guidellm_tokenizer,
     set_guidellm_output_directory,
 )
+from apps.engine.infra.guidellm_goodput import collect_per_request_goodput
 from apps.engine.models.bench_progress import BenchWorkItem
 from apps.engine.models.benchmark_sustainability import sweep_is_saturated
 from apps.engine.models.dataset import Dataset
+from apps.engine.models.goodput import GoodputSidecar, LevelGoodput
 from apps.engine.models.sweep_stop import (
     SWEEP_STOP_SIDECAR_FILENAME,
     SweepStopLevelAssessment,
@@ -163,6 +166,9 @@ def run_benchmark_ladder(
     # nouveau rapport, surtout si celle-ci n'active pas la porte d'arrêt.
     (base_directory / SWEEP_STOP_SIDECAR_FILENAME).unlink(missing_ok=True)
 
+    goodput_path = base_directory / GOODPUT_SIDECAR_FILENAME
+    goodput_path.unlink(missing_ok=True)
+    goodput: dict[str, LevelGoodput] = {}
     reports: list[Any] = []
     shipped_levels: list[int] = []
     skipped_levels: list[int] = []
@@ -187,9 +193,14 @@ def run_benchmark_ladder(
                 progress.start_level(dataset_name, int(level))
 
             try:
-                report = _report_of(run_guidellm_benchmark(level_configuration, env_variables))
+                with collect_per_request_goodput() as collector:
+                    report = _report_of(run_guidellm_benchmark(level_configuration, env_variables))
                 if report is not None:
                     reports.append(report)
+                    if getattr(report, "benchmarks", None):
+                        summary = collector.summarize(report.benchmarks[0])
+                        if summary is not None:
+                            goodput[str(int(level))] = summary
                 shipped_levels.append(int(level))
 
                 if early_stop_gate is not None:
@@ -220,6 +231,10 @@ def run_benchmark_ladder(
 
         merged = _merge_reports(configuration, reports)
         merged.save_file(base_directory)
+        if goodput:
+            goodput_path.write_text(
+                GoodputSidecar(levels=goodput).model_dump_json(indent=2) + "\n", encoding="utf-8"
+            )
         if early_stop_gate is not None:
             _write_sweep_stop(
                 base_directory,

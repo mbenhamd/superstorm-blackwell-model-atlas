@@ -29,6 +29,7 @@ from apps.engine.infra.file_loader import (
     guidellm_output_directory,
     pin_guidellm_tokenizer,
 )
+from apps.engine.infra.guidellm_measurement_window import bounded_measurement_window
 from apps.engine.infra.guidellm_multiturn_memory import bounded_multiturn_retention
 from apps.engine.infra.guidellm_streaming import streaming_request_loader
 
@@ -67,6 +68,7 @@ def run_guidellm_benchmark(
 
     with (
         _temporary_environment(env_variables),
+        bounded_measurement_window(),
         streaming_request_loader(),
         bounded_multiturn_retention(),
     ):
@@ -141,6 +143,13 @@ def _temporary_environment(
     variables: Mapping[str, str] | None,
 ) -> Generator[None]:
     """Pose des variables d'environnement et restaure l'état précédent."""
+    # Requests and HTTPX consult different CA variables. Keep the trust
+    # roots identical in the parent and spawned workers for this run only.
+    variables = dict(variables or {})
+    bundle = variables.get("REQUESTS_CA_BUNDLE") or variables.get("SSL_CERT_FILE")
+    bundle = bundle or os.getenv("REQUESTS_CA_BUNDLE") or os.getenv("SSL_CERT_FILE")
+    if bundle:
+        variables.update(REQUESTS_CA_BUNDLE=bundle, SSL_CERT_FILE=bundle)
     if not variables:
         yield
         return

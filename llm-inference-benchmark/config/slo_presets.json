@@ -1,0 +1,24 @@
+{
+  "safety_margin": 0.8,
+  "min_success_rate": 0.99,
+  "presets": {
+    "classic": {
+      "ts_key": "classic",
+      "min_prefill_speed_tok_s": 1300.0,
+      "max_itl_ms": 26.0,
+      "description": "Débit de préremplissage soutenu et latence inter-jetons modérée."
+    },
+    "low_latency": {
+      "ts_key": "low-latency",
+      "min_prefill_speed_tok_s": 2600.0,
+      "max_itl_ms": 19.0,
+      "description": "Latence inter-jetons réduite au prix d'un préremplissage plus exigeant."
+    },
+    "frontier": {
+      "ts_key": "frontier",
+      "min_prefill_speed_tok_s": 1000.0,
+      "max_itl_ms": 50.0,
+      "description": "Préremplissage modéré et latence inter-jetons tolérante."
+    }
+  }
+}
