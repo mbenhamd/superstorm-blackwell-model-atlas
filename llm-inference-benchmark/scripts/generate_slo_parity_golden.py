@@ -44,6 +44,7 @@ def row(
     ttft_p95: float,
     itl_p95: float,
     success: bool = True,
+    successful: int = 100,
     requests_per_second: float = 0.125,
 ) -> MetricRow:
     """Une ligne dont les débits dérivent exactement le prompt attendu côté TypeScript."""
@@ -58,6 +59,7 @@ def row(
         output_tokens_per_second=output_tps,
         total_tokens_per_second=input_tps + output_tps,
         success=success,
+        success_rate=successful / 100 if success else 0.0,
     )
 
 
@@ -81,6 +83,7 @@ def scenario(
             "prefillTps": expectation.min_prefill_speed_tok_s,
             "itlP95Ms": expectation.max_itl_ms,
             "minSuccessRate": SLO_MIN_SUCCESS_RATE,
+            "maxTtftMs": expectation.max_ttft_ms,
             "margin": MARGIN,
         },
         "gpus": GPUS,
@@ -96,6 +99,7 @@ def scenario(
                 "outputTps": item.output_tokens_per_second,
                 "totalTps": item.total_tokens_per_second,
                 "success": item.success,
+                "successful": round(100 * (item.success_rate or 0)),
                 "requestsPerSecond": item.prefill_tokens_per_second / item.prompt_tokens,
             }
             for item in rows
@@ -184,6 +188,17 @@ def build_document() -> dict[str, object]:
                 row(1, prompt_tokens=balanced, ttft_p95=2000, itl_p95=15),
                 row(2, prompt_tokens=balanced, ttft_p95=3200, itl_p95=16),
                 row(4, prompt_tokens=balanced, ttft_p95=3400, itl_p95=17),
+            ],
+        ),
+        scenario(
+            "classic-cap-and-success",
+            "classic",
+            "long",
+            [
+                row(1, prompt_tokens=long_prompt, ttft_p95=10000, itl_p95=26, successful=99),
+                row(2, prompt_tokens=long_prompt, ttft_p95=10001, itl_p95=26),
+                row(4, prompt_tokens=long_prompt, ttft_p95=9000, itl_p95=26, successful=98),
+                row(8, prompt_tokens=long_prompt, ttft_p95=9000, itl_p95=26),
             ],
         ),
         scenario(

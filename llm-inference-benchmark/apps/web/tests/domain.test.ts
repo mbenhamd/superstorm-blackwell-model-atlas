@@ -87,10 +87,16 @@ describe("SLO arithmetic", () => {
     expect(nominalTtftCeilingMs({ inputTokens: 8000, turns: 8, sharedPrefixes: null }, DEFAULT_SLO)).toBeNull();
   });
 
-  test("a level passes only when TTFT p95, ITL p95 and at least one success all hold", () => {
+  test("a level passes only when TTFT p95, ITL p95 and the minimum success rate all hold", () => {
     expect(sweepCapacity([row(1)], 1).selectedPoint?.passes).toBe(true);
     expect(sweepCapacity([failing(1)], 1).points[0]?.passes).toBe(false);
-    expect(sweepCapacity([row(1, { successful: 90, errored: 10 })], 1).points[0]?.passes).toBe(true);
+    expect(sweepCapacity([row(1, { successful: 90, errored: 10 })], 1).points[0]?.failures).toEqual(["SUCCESS_RATE"]);
+    expect(sweepCapacity([row(1, { successful: 99, incomplete: 1 })], 1).points[0]?.passes).toBe(true);
+    expect(sweepCapacity([row(1, { successful: 98, incomplete: 2 })], 1).points[0]?.passes).toBe(false);
+    expect(sweepCapacity([row(1, { successful: 100, incomplete: -1 })], 1).points[0]?.passes).toBe(false);
+    expect(ttftCeilingMs(66_000, DEFAULT_SLO)).toBe(10_000);
+    expect(ttftCeilingMs(66_000, { ...DEFAULT_SLO, maxTtftMs: 0 })).toBeNull();
+    expect(ttftCeilingMs(66_000, { ...DEFAULT_SLO, maxTtftMs: undefined })).toBe(10_000);
     expect(sweepCapacity([row(1, { successful: 0, errored: 10 })], 1).points[0]?.passes).toBe(false);
     expect(sweepCapacity([row(1, { ttftMs: stats(400, 9000) })], 1).points[0]?.passes).toBe(false);
     expect(sweepCapacity([row(1, { ttftMs: stats(400, null) })], 1).points[0]?.passes).toBe(false);
@@ -103,6 +109,10 @@ describe("SLO arithmetic", () => {
     expect(findMaxSustainableConcurrency([failing(1), row(2), row(4)])).toBe(4);
     expect(findMaxSustainableConcurrency([])).toBeNull();
     expect(findMaxSustainableConcurrency([row(4), row(2), row(1)])).toBe(4);
+    expect(findMaxSustainableConcurrency([failing(2), row(1), failing(4), row(8)])).toBe(1);
+    const repeated = sweepCapacity([failing(2), row(2, { outputTps: 125 })], 1);
+    expect(repeated.selectedPoint?.passes).toBe(true);
+    expect(repeated.selectedPoint?.outputTps).toBe(125);
   });
 
   test("capacity uses total tokens at C_max, margin and participating GPUs", () => {

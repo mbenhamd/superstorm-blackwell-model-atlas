@@ -111,8 +111,9 @@ output tokens are both known, their sum must match the reported total.
 
 ## 6. SLO and capacity
 
-The pinned generation SLO requires a successful observation, a positive
-prompt mean and both p95 latency thresholds. Report success rate separately.
+The generation SLO requires at least 99% successful requests, a positive
+prompt mean and both p95 latency thresholds. Count errors and incomplete
+requests in the denominator. Cap the prompt-based TTFT limit at 10 seconds.
 Joint per-request goodput retains its own evaluated count and divides passes
 by all requests. See [the measurement rules](docs/benchmark-parity-playbook.md#p3-joint-goodput).
 `C_max` is the highest passing concurrency before two consecutive failures.

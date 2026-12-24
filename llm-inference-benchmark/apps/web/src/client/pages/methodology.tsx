@@ -80,9 +80,9 @@ function Definitions() {
             ["C_max", "Last measured concurrency level inside the SLO; never interpolated"],
             ["Per-user speed", "Output tok/s of one request, p50, at C_max (tok/s/user)"],
             ["Deployment-wide", "Total tok/s at C_max × margin × 60 across a known service allocation. Multi-replica runs must identify the GPUs participating in the aggregate."],
-            ["TTFT ceiling", "V7 uses the measured mean prompt length, rounded to whole tokens, divided by the target prefill speed. If the mean is missing, the level cannot pass. Legacy rows use input tok/s ÷ requests/s as a proxy."],
+            ["TTFT ceiling", "V7 uses the measured mean prompt length, rounded to whole tokens, divided by the target prefill speed and capped at 10 seconds. If the mean is missing, the level cannot pass. Legacy rows use input tok/s ÷ requests/s as a proxy."],
             ["Joint attainment", "Separate passing p95s can hide different requests missing each objective. Joint latency or graded goodput requires per-request or per-task outcomes."],
-            ["Successful requests", <>A level needs at least one successful request. The success rate is diagnostic.</>],
+            ["Successful requests", <>At least 99% of all requests must succeed. Errors and incomplete requests count against the level.</>],
             ["Ties", "Within ±3% of the best setup reads as a tie: assumed single-run noise, not a measured interval"],
           ]} />
         </TabsContent>
@@ -372,7 +372,7 @@ export function MethodologyPage() {
               ))}
             </TableBody>
           </Table>
-          <p className="text-muted-foreground border-t px-4 py-2.5 text-xs">TTFT p95 ≤ prompt tokens ÷ prefill · at least one successful request</p>
+          <p className="text-muted-foreground border-t px-4 py-2.5 text-xs">TTFT p95 ≤ min(prompt tokens ÷ prefill, 10 s) · success rate ≥ 99%</p>
         </Panel>
         <DatasetsPanel />
       </div>
@@ -384,7 +384,7 @@ export function MethodologyPage() {
           <li><span className="font-medium">Per-user speed</span> · the GuideLLM field behind it; p95 and rate p50/p95 not imported</li>
           <li><span className="font-medium">Multi-replica rates</span> · per-GPU and deployment-wide planning estimates require {mono("systemConfig.measuredDeploymentGpus")} from the measured service.</li>
           <li><span className="font-medium">Tie band</span> · ±3% single-run noise is assumed, not measured</li>
-          <li><span className="font-medium">Successful requests</span> · at least one is required</li>
+          <li><span className="font-medium">Successful requests</span> · at least 99% of all requests must succeed</li>
         </ul>
       </Panel>
       <div className="grid gap-4 lg:grid-cols-2">

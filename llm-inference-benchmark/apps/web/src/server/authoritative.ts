@@ -211,13 +211,26 @@ export async function readAuthoritativeRuns(db: Queryable, catalog: Snapshot = c
     });
     if (dialect === "generation") {
       converted.promptTokensMean = row.prompt_mean ?? null;
-      const goodput = measurementObject(source.generation_metrics).goodput;
+      const payload = measurementObject(source.generation_metrics);
+      const goodput = payload.goodput;
+      if (payload.spec_decode_mean_acceptance_length != null) {
+        converted.specDecodeMeanAcceptanceLength = measuredNumber(payload.spec_decode_mean_acceptance_length);
+      }
+      if (payload.prefix_cache_hit_rate != null) {
+        converted.prefixCacheHitRate = measuredNumber(payload.prefix_cache_hit_rate);
+        if (converted.prefixCacheHitRate > 1) throw new UnsupportedMetricsSchema("Invalid prefix cache hit fraction.");
+      }
       if (goodput != null) Object.assign(converted, jointGoodput(goodput, row));
     }
     list.push(converted);
     byExperiment.set(row.experiment_id, list);
   }
   return experiments.rows.map((row) => {
+    for (const field of ["num_gpus", "max_system_replicas"] as const) {
+      if (!Number.isSafeInteger(row[field]) || row[field] <= 0) {
+        throw new UnsupportedMetricsSchema(`Invalid ${field}. Expected a positive integer.`);
+      }
+    }
     let identity: RunIdentity;
     let identityWarning: string | undefined;
     try {

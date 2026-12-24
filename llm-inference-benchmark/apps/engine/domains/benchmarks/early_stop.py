@@ -16,6 +16,7 @@ from typing import Any
 from apps.engine.models.benchmark_sustainability import (
     LevelMetrics,
     assess_level,
+    request_success_rate,
     sweep_is_saturated,
 )
 from apps.engine.models.sustainable_throughput import (
@@ -135,19 +136,24 @@ def _level_metrics_of(level_benchmark: Any) -> LevelMetrics:
     if metrics is None:
         raise ValueError("le benchmark de niveau ne porte pas de métriques")
 
+    totals = _field(metrics, "request_totals")
+    rate = request_success_rate(
+        _field(totals, "successful"), _field(totals, "errored"), _field(totals, "incomplete")
+    )
     successful = _successful_count(metrics)
     if successful is None or successful <= 0:
         return LevelMetrics(
             concurrency=concurrency,
             prompt_tokens=0,
-            ttft_p50_ms=0.0,
-            ttft_p95_ms=0.0,
-            itl_p50_ms=0.0,
-            itl_p95_ms=0.0,
+            ttft_p50_ms=None,
+            ttft_p95_ms=None,
+            itl_p50_ms=None,
+            itl_p95_ms=None,
             prefill_tokens_per_second=0.0,
             output_tokens_per_second=0.0,
             total_tokens_per_second=0.0,
             success=False,
+            success_rate=rate,
         )
 
     prompt_tokens = int(round(_mean(metrics, "prompt_token_count")))
@@ -167,6 +173,7 @@ def _level_metrics_of(level_benchmark: Any) -> LevelMetrics:
         output_tokens_per_second=_mean(metrics, "output_tokens_per_second"),
         total_tokens_per_second=_mean(metrics, total_name),
         success=True,
+        success_rate=rate,
     )
 
 

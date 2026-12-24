@@ -2,7 +2,11 @@
 
 This framework ships in the [atlas](../README.md). From the atlas root, run `cd llm-inference-benchmark` before using the commands below. A normal clone includes the source, tests and pinned inputs. The [MI355X restore guide](../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) covers the separate database download and checksum verification.
 
-Read the [benchmark parity playbook](docs/benchmark-parity-playbook.md) for the three default workloads, the optional long-code input, latency policy, migration checks and known limits. Run `uv run python -m scripts.quality.verify_performance_inputs` to rebuild the four pinned files and check every prompt and prefix offline.
+Read the [benchmark parity playbook](docs/benchmark-parity-playbook.md) for the three default workloads, the optional long-code input, latency policy, migration checks and known limits. Run `uv run python -m scripts.quality.verify_performance_inputs` to rebuild the four core files and check every prompt and prefix offline.
+Add `--include-probes` for the six optional pinned files. Five probe hashes
+still need full external confirmation. The default SLO requires 99% success
+and caps the prompt-based TTFT limit at 10 seconds. Re-score historical
+levels under the same policy before comparing capacity.
 The reconstructed fast tokenizer has a different file digest. Add
 `--require-reference-tokenizer` to enforce byte identity. This strict check
 currently fails. See [the two tokenizer checks](docs/benchmark-parity-playbook.md#d4-tokenization).

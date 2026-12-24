@@ -183,7 +183,7 @@ def test_system_config_scrubs_model_uri_and_duplicate_amendments() -> None:
 
 def test_normalize_experiment_accepts_all_registered_datasets() -> None:
     registry = yaml.safe_load(Path("config/datasets.yml").read_text(encoding="utf-8"))["datasets"]
-    assert len(registry) == 12
+    assert len(registry) == 13
     for name, definition in registry.items():
         experiment = _experiment(dataset=name)
         experiment["dataset_config"] = dataset_shape_of({"dataset": name, **definition})
@@ -1449,6 +1449,10 @@ def test_capability_schema_refused_before_any_transfer() -> None:
     cases = (
         ("capability", "capability text", "id uuid"),
         ("generation_metrics", "", "generation_metrics jsonb"),
+        *(
+            (payload, "capability text", f"generation_metrics jsonb, {payload} jsonb")
+            for payload in ("embedding_metrics", "rerank_metrics", "decision_metrics")
+        ),
     )
     with psycopg.connect(TARGET_DSN) as conn:
         for name, extra_experiment, metrics_columns in cases:

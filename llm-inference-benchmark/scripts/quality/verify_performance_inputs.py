@@ -1,4 +1,4 @@
-"""Rebuild the four pinned performance corpora and compare every ordinary token ID."""
+"""Rebuild pinned performance corpora and compare every ordinary token ID."""
 
 import argparse
 import hashlib
@@ -71,6 +71,11 @@ def main() -> None:
         action="store_true",
         help="Fail before rebuilding if tokenizer.json differs from the reference bytes.",
     )
+    parser.add_argument(
+        "--include-probes",
+        action="store_true",
+        help="Also rebuild the optional smoke, decode and four prefill probes.",
+    )
     args = parser.parse_args()
     check_tokenizer_file(
         Path(DEFAULT_GUIDELLM_TOKENIZER_PATH) / "tokenizer.json",
@@ -84,7 +89,11 @@ def main() -> None:
     )
     if tokenizer is None:
         raise ValueError("Missing local tokenizer")
-    for name in (*DEFAULTS, "agentic-code-long"):
+    names = [*DEFAULTS, "agentic-code-long"]
+    if args.include_probes:
+        names.extend(["unique-prompts-smoke", "decode-intensive"])
+        names.extend(f"prefill-intensive-{size}k-for-slo-threshold" for size in (16, 32, 64, 128))
+    for name in names:
         with TemporaryDirectory() as tmp:
             dataset = datasets[name]
             built = build_declared_file_dataset(name, dataset, Path(tmp))

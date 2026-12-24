@@ -42,6 +42,7 @@ from apps.engine.constants import (
     GENERATION_METRIC_COLUMNS,
     GENERATION_METRICS_PRESENT_CONSTRAINT,
     GENERATION_OPTIONAL_FIELDS,
+    NON_GENERATION_PAYLOAD_COLUMNS,
 )
 from apps.engine.domains.benchmarks.database import dataset_shape_of
 from apps.engine.models.goodput import LevelGoodput
@@ -2005,6 +2006,8 @@ def assert_schema(connection: Any, *, destination: bool = True) -> StorageLayout
     details: list[str] = []
     experiments = _column_rows(connection, "experiments")
     metrics = _column_rows(connection, "metrics")
+    if set(metrics).intersection(NON_GENERATION_PAYLOAD_COLUMNS):
+        raise BackfillError("Multi-capability metrics require a verified mapping for backfill.")
     generation = "capability" in experiments
     if generation != ("generation_metrics" in metrics):
         raise BackfillError(

@@ -10,6 +10,16 @@ from apps.engine.models.sustainable_throughput import (
 )
 
 
+def request_success_rate(successful: object, errored: object, incomplete: object) -> float | None:
+    """Calculate the measured fraction only when all three counters are usable."""
+    total = 0
+    for count in (successful, errored, incomplete):
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+            return None
+        total += count
+    return successful / total if isinstance(successful, int) and total else None
+
+
 @dataclass(frozen=True)
 class LevelMetrics:
     """Mesures agrégées d'un niveau de concurrence."""
@@ -24,6 +34,7 @@ class LevelMetrics:
     output_tokens_per_second: float
     total_tokens_per_second: float
     success: bool = True
+    success_rate: float | None = None
 
     @classmethod
     def of_metric_row(cls, row: MetricRow) -> "LevelMetrics":
@@ -39,12 +50,15 @@ class LevelMetrics:
             output_tokens_per_second=row.output_tokens_per_second,
             total_tokens_per_second=row.total_tokens_per_second,
             success=row.success,
+            success_rate=row.success_rate,
         )
 
 
 def assess_level(level: LevelMetrics, expectation: LatencyPerformanceExpectation) -> bool:
-    """Un niveau passe si ses p95 TTFT et ITL respectent les seuils SLO."""
+    """Le taux de réussite et les deux latences p95 doivent respecter le SLO."""
     if not level.success or level.prompt_tokens <= 0:
+        return False
+    if level.success_rate is None or not expectation.min_success_rate <= level.success_rate <= 1:
         return False
     if level.ttft_p95_ms is None or level.itl_p95_ms is None:
         return False
@@ -60,7 +74,7 @@ def assess_concurrency_points(
 ) -> list[ConcurrencyPointAssessment]:
     """Évalue chaque point de concurrence sans dépendre d'un motif de charge."""
     assessments: list[ConcurrencyPointAssessment] = []
-    for row in metrics:
+    for row in sorted(metrics, key=lambda item: item.concurrency):
         level = LevelMetrics.of_metric_row(row)
         assessments.append(
             ConcurrencyPointAssessment(
@@ -89,7 +103,7 @@ def find_max_sustainable_concurrency(
     """
     last_passing: int | None = None
     consecutive_failures = 0
-    for assessment in assessments:
+    for assessment in sorted(assessments, key=lambda item: item.concurrency):
         if assessment.passed:
             last_passing = assessment.concurrency
             consecutive_failures = 0
@@ -106,8 +120,9 @@ def sweep_is_saturated(assessments: list[ConcurrencyPointAssessment]) -> bool:
     Un échec isolé est du bruit : la saturation n'est acquise qu'après une
     paire d'échecs adjacents, comme la frontière C_max.
     """
+    ordered = sorted(assessments, key=lambda item: item.concurrency)
     return any(
-        not previous.passed and not current.passed for previous, current in pairwise(assessments)
+        not previous.passed and not current.passed for previous, current in pairwise(ordered)
     )
 
 
@@ -126,4 +141,4 @@ def meets_slo_at_min_concurrency(
 ) -> bool:
     """Vérifie que le premier niveau du sweep respecte l'attente SLO."""
     del expectation
-    return bool(assessments) and assessments[0].passed
+    return bool(assessments) and min(assessments, key=lambda item: item.concurrency).passed

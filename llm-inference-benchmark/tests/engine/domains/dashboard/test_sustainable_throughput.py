@@ -108,6 +108,7 @@ def test_unknown_latency_never_passes_the_slo() -> None:
     experiment = _balanced()
     metrics = [
         MetricRow(
+            success_rate=1.0,
             concurrency=1,
             ttft=LatencySummary(p50=None, p95=None),
             itl=LatencySummary(p50=None, p95=None),

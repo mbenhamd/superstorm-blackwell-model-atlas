@@ -6,10 +6,10 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { DEFAULT_SLO, nominalTtftCeilingMs, SLO_PRESETS } from "../../../domain/metrics.js";
+import { DEFAULT_SLO, nominalTtftCeilingMs, SLO_PRESETS, TTFT_UX_ABSOLUTE_UPPER_BOUND_MS } from "../../../domain/metrics.js";
 import type { SloPolicy } from "../../../domain/types.js";
 import { appState, update, useAppState } from "../../state.js";
-import { compactNum, num, workloadOf } from "../../lib/display.js";
+import { compactNum, num, pct, workloadOf } from "../../lib/display.js";
 import { toast } from "../../lib/toast.js";
 import { Term } from "./primitives.js";
 
@@ -82,7 +82,7 @@ export function SloPopover() {
       <PopoverContent align="end" className="w-[min(360px,calc(100vw-32px))] p-0" data-testid="slo-popover">
         <div className="border-b px-4 pt-3.5 pb-3">
           <h2 className="text-sm font-semibold">SLO expectancy</h2>
-          <p className="text-muted-foreground mt-0.5 text-xs">A concurrency level passes when TTFT p95 ≤ prompt tokens ÷ prefill speed, ITL p95 is at or below its ceiling and at least one request succeeded. C_max is the last passing level before two consecutive failures.</p>
+          <p className="text-muted-foreground mt-0.5 text-xs">A level passes when both p95 latencies meet their ceilings and at least {pct(slo.minSuccessRate)} of requests succeed. C_max is the last passing level before two consecutive failures.</p>
         </div>
         <div className="grid gap-4 p-4">
           <ToggleGroup
@@ -107,11 +107,11 @@ export function SloPopover() {
           <div className="bg-subtle rounded-md border px-3 py-2 text-xs" data-testid="ttft-ceiling">
             <span className="text-ink-2 font-medium">TTFT p95 ceiling on {workload?.name ?? state.workload}: </span>
             <span className="tabular-nums">{ceiling === null ? "based on prompt length per level" : `${num(ceiling)} ms nominal`}</span>
-            {ceiling !== null ? <span className="text-muted-foreground"> ({num(workload?.inputTokens)} tok ÷ {num(slo.prefillTps)} tok/s)</span> : null}
+            <span className="text-muted-foreground"> · capped at {num(slo.maxTtftMs ?? TTFT_UX_ABSOLUTE_UPPER_BOUND_MS)} ms</span>
           </div>
           <div className="flex items-center justify-between text-xs">
             <span className="text-ink-2 font-medium">Successful requests</span>
-            <span className="tabular-nums">≥ 1</span>
+            <span className="tabular-nums">≥ {pct(slo.minSuccessRate)}</span>
           </div>
           <div className="grid gap-2.5">
             <div className="flex items-center justify-between text-xs">

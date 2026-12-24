@@ -130,7 +130,7 @@ const definitions: Record<string, string> = {
   SLO: "The console separately checks a load level’s TTFT p95, ITL p95 and request success fraction. Joint attainment and quality-adjusted goodput require request-level outcomes.",
   TTFT: "Client time from dispatch to the first generated token. V7 uses the recorded mean prompt length. Legacy rows use input tok/s ÷ requests/s as a proxy.",
   ITL: "GuideLLM divides each request’s time from first to last generated token by N − 1. Its percentiles weight each request average by those N − 1 token gaps.",
-  "Prefill speed": "Prompt tokens processed per second for one request. The TTFT ceiling for a level is its prompt tokens divided by this speed.",
+  "Prefill speed": "Prompt tokens processed per second for one request. Divide the level’s prompt tokens by this speed for the TTFT limit in seconds, up to 10 seconds.",
   "tok/s/GPU": "Tokens per second divided by the GPUs of the run. Labels say whether the figure is total (input + output) or output only.",
   "SLO capacity": "A planning rate. Total input and output tok/s at the highest tested concurrency passing the three separate gates × margin × 60 ÷ participating GPUs. A multi-replica rate requires the measured service-wide GPU allocation.",
   "Sustainable throughput": "The console’s planning estimate in tok/min/GPU uses total input and output tok/s at C_max × margin × 60 ÷ participating GPUs. Sustainable arrival-rate capacity requires a separate test of arrivals, backlog and outcomes.",

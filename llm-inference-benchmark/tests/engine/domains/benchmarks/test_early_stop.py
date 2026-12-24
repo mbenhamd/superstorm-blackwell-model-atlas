@@ -125,6 +125,7 @@ def test_level_metrics_reads_the_exact_report_paths() -> None:
 
     assert level == LevelMetrics(
         concurrency=8,
+        success_rate=1.0,
         prompt_tokens=1301,
         ttft_p50_ms=11.0,
         ttft_p95_ms=22.0,
@@ -176,10 +177,10 @@ def test_level_metrics_without_successful_request_fails_and_saturates() -> None:
     assert level == LevelMetrics(
         concurrency=16,
         prompt_tokens=0,
-        ttft_p50_ms=0.0,
-        ttft_p95_ms=0.0,
-        itl_p50_ms=0.0,
-        itl_p95_ms=0.0,
+        ttft_p50_ms=None,
+        ttft_p95_ms=None,
+        itl_p50_ms=None,
+        itl_p95_ms=None,
         prefill_tokens_per_second=0.0,
         output_tokens_per_second=0.0,
         total_tokens_per_second=0.0,
@@ -370,7 +371,7 @@ def test_gate_instances_do_not_share_their_assessment_list() -> None:
     assert second.assessments == []
 
 
-def test_rate_and_observations_match_the_pinned_latency_policy() -> None:
+def test_rate_and_observations_match_the_capped_latency_policy() -> None:
     from apps.engine.domains.benchmarks.database import build_metric_records
     from apps.engine.models.benchmark_sustainability import assess_level
     from apps.engine.models.sustainable_throughput import CLASSIC_EXPECTATION
@@ -381,5 +382,30 @@ def test_rate_and_observations_match_the_pinned_latency_policy() -> None:
         report["metrics"]["request_totals"].update(errored=9, total=10)
         level = _level_metrics_of(report)
         assert level.concurrency == build_metric_records([report])[0].concurrency == 4
-        assert assess_level(level, CLASSIC_EXPECTATION)
+        assert level.success_rate == 0.1
+        assert not assess_level(level, CLASSIC_EXPECTATION)
     assert not assess_level(_level_metrics_of(_benchmark(prompt_tokens=0)), CLASSIC_EXPECTATION)
+
+
+@pytest.mark.parametrize("error", ["errored", "incomplete"])
+def test_cap_and_success_floor_close_the_live_ladder(error: str) -> None:
+    gate = EarlyStopGate(CLASSIC_EXPECTATION)
+    for clients, successful, ttft, passed in [
+        (1, 99, 10000, True),
+        (2, 98, 10000, False),
+        (4, 100, 10001, False),
+    ]:
+        report = _benchmark(clients, prompt_tokens=26000, successful=successful, ttft_p95=ttft)
+        totals = report["metrics"]["request_totals"]
+        totals[error] = 100 - successful
+        totals["total"] = 100
+        assert gate.record(report).passed is passed
+    assert gate.should_stop()
+    assert find_max_sustainable_concurrency(gate.assessments) == 1
+
+
+@pytest.mark.parametrize("invalid", [None, -1, True, 1.5])
+def test_unusable_counts_never_pass(invalid: object) -> None:
+    report = _benchmark(successful=100)
+    report["metrics"]["request_totals"]["incomplete"] = invalid
+    assert not EarlyStopGate(CLASSIC_EXPECTATION).record(report).passed

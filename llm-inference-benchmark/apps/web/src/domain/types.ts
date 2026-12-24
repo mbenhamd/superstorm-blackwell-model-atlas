@@ -42,6 +42,8 @@ export interface LatencyStats { mean: number | null; p50: number | null; p95: nu
 export interface MetricRow {
   /** Tool-reported request goodput in requests/s. Older documents may omit it. */
   goodput?: number | null;
+  specDecodeMeanAcceptanceLength?: number;
+  prefixCacheHitRate?: number;
   goodputEvaluatedRequests?: number;
   jointGoodput?: Record<string, { passingRequests: number; attainmentRate: number; goodputRps: number }>;
   /** V7 uses a measured prompt mean. Null is unknown. Only legacy rows omit this property. */
@@ -158,13 +160,13 @@ export interface Snapshot {
   testData?: boolean;
 }
 /**
- * Service-level objective. TTFT ceiling = prompt tokens ÷ prefill speed; sustainable throughput counts only
- * concurrency levels where both p95 ceilings hold and at least one request succeeds, then applies
+ * The TTFT ceiling is bounded by the policy cap. Sustainable throughput counts only
+ * levels where both p95 ceilings and the minimum success rate hold, then applies
  * the safety margin (a multiplier, e.g. ×0.8).
  */
 export interface SloPolicy {
   preset: "classic" | "low-latency" | "frontier" | "custom";
-  prefillTps: number; itlP95Ms: number; minSuccessRate: number; margin: number;
+  prefillTps: number; itlP95Ms: number; minSuccessRate: number; maxTtftMs?: number; margin: number;
 }
 export interface PointMetrics {
   concurrency: number; outputTps: number | null; inputTps: number; totalTps: number | null; requestsPerSecond: number;

@@ -482,3 +482,29 @@ def test_zero_warmup_and_cooldown_disable_transient_phases_for_budgeted_runs(
     from_yaml = load_guidellm_configuration_from_yml(zero_yaml, synthetic_dataset(), metadata())
     assert from_yaml.spec.profile.warmup.compute_limits(4, None) == (None, None)
     assert from_yaml.spec.profile.cooldown.compute_limits(4, None) == (None, None)
+
+
+def test_pinned_probes_use_explicit_request_budgets(tmp_path: Path) -> None:
+    from apps.engine.domains.benchmarks.dataset import load_datasets_from_yml
+    from apps.engine.domains.benchmarks.ladder import concurrency_levels_of
+
+    registry = load_datasets_from_yml(BENCHMARK_CONFIG_PATH / "datasets.yml")
+    for name in [
+        "unique-prompts-smoke",
+        *(f"prefill-intensive-{size}k-for-slo-threshold" for size in (16, 32, 64, 128)),
+    ]:
+        smoke = name == "unique-prompts-smoke"
+        dataset = registry[name]
+        assert dataset.file_dataset and dataset.file_dataset.expected_sha256
+        assert dataset.unique_prompt_prefix and not dataset.is_run_by_default
+        budgets = {1: 100, 2: 150} if smoke else {8: 160}
+        assert concurrency_levels_of(dataset) == list(budgets)
+        assert dataset.guidellm_overrides
+        assert dataset.guidellm_overrides.requests_per_concurrency == budgets
+        assert dataset.guidellm_overrides.max_seconds == (300 if smoke else 3600)
+        config = load_guidellm_configuration_from_yml(
+            GUIDELLM_SETTINGS, dataset, metadata(), dataset_path=tmp_path / "input.jsonl"
+        )
+        profile = cast(Any, config.spec.profile)
+        assert profile.warmup.value == profile.cooldown.value == (5 if smoke else 10)
+        assert config.spec.data_loader.samples == (200 if smoke else 320)

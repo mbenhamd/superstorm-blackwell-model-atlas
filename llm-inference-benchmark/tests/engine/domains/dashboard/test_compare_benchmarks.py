@@ -27,6 +27,7 @@ from apps.engine.models.benchmark_comparison import BasketCard
 
 def _row(concurrency: int, *, ttft: float = 100.0, itl: float = 10.0) -> MetricRow:
     return MetricRow(
+        success_rate=1.0,
         concurrency=concurrency,
         ttft=LatencySummary(p50=ttft, p95=ttft * 1.2),
         itl=LatencySummary(p50=itl, p95=itl * 1.2),

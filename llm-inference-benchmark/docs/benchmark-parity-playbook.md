@@ -9,11 +9,11 @@ rewrite for the Atlas implementation. It preserves the findings, decisions,
 checks and unresolved items. It does not reproduce the original patch text or
 certify a line-by-line transcription.
 
-The baseline policy requires observed successful requests, a positive prompt
-length and two passing latency percentiles. A later policy adds a 99% success
-gate and a 10,000 ms TTFT cap. The audit discusses both. This edition uses the
-first policy throughout. See [the decision record](adr/0013-generation-parity.md)
-before comparing results from another edition.
+The 24 December recheck supersedes the earlier latency-only decision.
+Require at least 99% successful requests, a positive prompt length and
+both p95 latency checks. Cap the prompt-dependent TTFT limit at 10,000 ms.
+See [the decision record](adr/0013-generation-parity.md) and
+[the boundary cases](#c2-policy-boundary) before comparing editions.
 
 ## Executive summary
 
@@ -65,11 +65,12 @@ adapting this edition, then run the [verification gates](#5-verification-gates).
 
 #### D1. File identity and request shape
 
-The reference inventory has 13 workloads, including three non-generation
-capabilities. Atlas retains its twelve-entry registry, its `datasets` root and
-its `chat` shorthand. The engine converts this shorthand to the chat
-completions endpoint. This playbook covers the following four generation
-inputs in [datasets.yml](../config/datasets.yml).
+Atlas keeps 13 entries under the `datasets` root. Equal registry sizes do
+not establish equal coverage. Atlas includes three long-code variants
+where the reference has embedding, rerank and decision workloads. The
+`chat` shorthand selects the chat completions endpoint. These four
+generation files have matching reference pins in
+[datasets.yml](../config/datasets.yml).
 
 | Workload | Default | Conversations | Turns | Turn requests | Prompt per turn | Output budget per turn | Shared prefix tokens × variants |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -102,6 +103,26 @@ writing it straight back into the registry defeats this check.
 These are file contents. A run can stop before consuming the file or
 replay it to meet a budget. A shared prefix is checked every time it
 occurs. Counts of distinct strings will therefore be lower.
+
+##### Optional generation probes
+
+All six probes are opt-in files with a fresh inline prefix per request.
+Use the same builder and seed as the four files above.
+
+| Probe | Rows × turns | Input / output tokens | Concurrency → requests | Warmup / cooldown | Duration fallback |
+|---|---:|---:|---|---|---:|
+| unique-prompts-smoke | 200 × 1 | 1,024 / 256 | 1 → 100, 2 → 150 | 5 / 5 | 300 s |
+| prefill-intensive-{16,32,64,128}k-for-slo-threshold | 320 × 1 each | 16,000 to 128,000 / 100 | 8 → 160 | 10 / 10 | 3,600 s |
+| decode-intensive | 2,000 × 1 | 500 / 2,500 | Shared grid | 20% / 20% | 360 s |
+
+Request budgets select the levels and replace the duration constraint.
+GuideLLM interprets absolute phase values using the active constraint.
+The decode grid and time settings are Atlas defaults. Its reference
+budget is unknown. The complete 16K SHA-256 matches the reference. Only
+the leading eight hex digits of the smoke hash were available. The smoke,
+decode and remaining three prefill files use digests computed locally.
+Require independent full hashes before treating those files as equivalent
+across editions. The bounded synthetic test fixture is separate.
 
 #### D2. Default selection
 
@@ -180,7 +201,9 @@ upstream deserializer. Save the original factory method before installing the
 hook, delegate unsupported inputs to that saved method and restore it on exit.
 Reopen the file for replay. Keep the first row available after schema
 discovery. Propagate malformed rows and short reads. Worker assignment follows
-the index of valid results. Check finite budgets separately from replay.
+the index of valid results. In a Torch worker the Hugging Face iterable
+uses single-row batches to avoid a second worker split. Check finite
+budgets separately from replay.
 
 #### R3. Conversation affinity
 
@@ -190,6 +213,19 @@ regardless of case. Verify that independent conversations receive distinct
 IDs, that compatibility formatting preserves the header and that unique
 prompt prefixes do not mutate caller-owned lists. A header can enable
 routing affinity only when the serving infrastructure honors it.
+
+For unique chat prompts, prepend eight lowercase hexadecimal digits from
+a fresh UUID4, enclosed in brackets and followed by a space. For example,
+`[ab1234cd] hello` stays in the first user text block. Preserve the number
+of parts, images, system message and original input. The prefix provides
+32 random bits, so collisions remain possible. Older full UUID blocks
+change the rendered prompt and token count. The plain completions handler
+retains its own format.
+
+The compatibility handler renames `max_completion_tokens`. It refuses
+unsupported request semantics instead of silently dropping stop conditions,
+`ignore_eos` or `stream_options`. Record any endpoint-specific changes
+before comparing results.
 
 #### R4. TLS and credentials
 
@@ -202,8 +238,8 @@ credentials or a private trust bundle.
 
 #### R5. Early stopping
 
-Require a successful observation and a positive prompt length. Use the same
-latency rules as the console. Preserve failed levels in the sweep, including
+Require a positive prompt length and the [shared success and latency checks](#p4-shared-slo-presets).
+Use the same verdict as the console. Preserve failed levels in the sweep, including
 levels with no completions. Two adjacent failures terminate the search when
 the early-stop gate is enabled. Record skipped levels separately. A skipped
 level has no measured throughput.
@@ -353,8 +389,11 @@ joint attainment if treated as two joint successes.
 #### P4. Shared SLO presets
 
 Python and TypeScript load [one policy file](../config/slo_presets.json).
-The minimum success-rate field is retained as reference metadata. The
-pinned verdict uses successful observation presence and latency.
+Every level needs at least 99% success. Divide successful requests by
+successful plus errored plus incomplete requests. Missing counters or a
+zero denominator cannot pass. This is a level check. For individual
+goodput, keep the full denominator and apply the latency limits to each
+observed completion as specified in [P3](#p3-joint-goodput).
 
 | Preset | Prefill tokens/s | Maximum p95 ITL in ms |
 |---|---:|---:|
@@ -362,11 +401,12 @@ pinned verdict uses successful observation presence and latency.
 | Low latency | 2,600 | 19 |
 | Frontier | 1,000 | 50 |
 
-For a measured mean prompt length rounded to the nearest integer with ties
-to even, the p95 TTFT ceiling in milliseconds is 1,000 × prompt tokens ÷
-prefill tokens per second. Both ceilings are inclusive. For example, a
-26,000-token prompt at the classic preset permits 20,000 ms. Applying the
-later 10,000 ms cap would change that result.
+Round the measured mean prompt length to the nearest integer with ties
+to even. The p95 TTFT ceiling in milliseconds is
+`min(10,000, 1,000 × prompt tokens ÷ prefill tokens per second)`. Both
+latency limits are inclusive. At 26,000 prompt tokens, Classic permits
+10,000 ms. Shorter prompts still have a tighter ceiling when their
+calculated limit falls below the cap.
 
 #### P5. Timing and identity
 
@@ -390,6 +430,15 @@ changes and collisions. Stop on a collision. Preserve a backup and verify a
 second dry run is empty after an approved migration. Historic bundles retain
 their original identities. Migrate a restored copy before comparing new
 writes. Never silently re-key a published export.
+
+Atlas writes generation-only v7. Its typed runtime fields and key
+serialization differ from the multi-capability v10 format. The writer
+and backfill reject the additional embedding, rerank and decision payload
+columns. Keep databases separate. To compare exports, match the exact
+model revision, GPU type and count, replica count, runtime build, dataset,
+request policy and normalized serving parameters. A short key alone cannot
+establish a match. A cross-edition migration still needs the target schema,
+canonical field rules and verified test vectors.
 
 #### P6. Console verdict
 
@@ -535,8 +584,8 @@ of the client count. For measured GPU totals, use the measured divisor.
 1. Compare Python and TypeScript on passing levels, missing observations,
    partial failures, an isolated failure followed by recovery, and a pair
    of failures followed by an apparent recovery.
-2. Verify that long prompts use the uncapped threshold and that a valid
-   observation can pass with a success rate below 99%. Show that rate.
+2. Check the inclusive 10,000 ms and 99% boundaries. Fail either a
+   10,001 ms long-prompt TTFT or 98 successes in 100 requests.
 3. Check a multi-replica run with and without a measured GPU total. Verify
    both the numeric divisor and its label. Keep the aggregate rate visible.
 4. Rebuild the web bundle before browser tests. Verify the capacity view,
@@ -562,6 +611,9 @@ BENCH_BROWSER=1 bun --cwd=apps/web run test:browser
 uv run python -m scripts.quality.verify_edition verify
 ```
 
+Add `--include-probes` to the input command to verify the six optional
+files as well. This adds 6,960 fields to the four-file total of 69,708.
+
 The default input command prints the identity comparison and continues
 through the corpus tests. For strict G1 verification run the following
 command. It exits unsuccessfully with the current reconstruction. Report
@@ -577,7 +629,7 @@ uv run python -m scripts.quality.verify_performance_inputs --require-reference-t
 | G2. Tokenizer | Boundary tests, four pinned dataset digests and 69,708 prompt and prefix fields with zero ID discrepancies |
 | G3. Shared SLO | The generated fixture matches byte for byte |
 | G4. Web | Unit tests consume the fixture. The built console passes the browser suite on narrow and wide layouts |
-| G5. Sustainability | Zero successful requests or a missing or nonpositive prompt mean fails the level. Check the two-failure stop rule |
+| G5. Sustainability | Require 99% success, positive prompt length and capped p95 latencies. Check the two-failure stop rule |
 | G6. Edition | Every tracked path has the correct mode and required hash |
 | G7. Datasets and storage | Check default selection, long-code sizing, request span, generation payload, paired goodput, identity, isolated PostgreSQL import, re-export, collision and replay. Other capabilities remain open |
 | Rotation | Each of the three tasks resolves a duration and fits its admitted profiles |
@@ -609,7 +661,7 @@ and stage new tracked files before refreshing the inventory.
 
 | ID | Checkpoint | Phase | Atlas disposition |
 |---|---|---|---|
-| D1 | Input contracts | 2 | Four generation files pinned. Other capabilities remain open |
+| D1 | Input contracts | 2 | Four core files and six probes pinned. Five probe reference hashes remain open |
 | D2 | Defaults | 2 | Three selected |
 | D3 | Long code | 2 | 256 conversations and explicit level budgets |
 | D4 | Tokenizer | 2 | ID comparison implemented. Serialized identity open |
@@ -618,7 +670,7 @@ and stage new tracked files before refreshing the inventory.
 | R2 | Memory | 3 | Single JSONL streaming and restoration |
 | R3 | Routing | 3 | Chat affinity header |
 | R4 | TLS | 3 | Shared CA configuration. Deployment check open |
-| R5 | Sustainability | 4 | Positive observations and rate-level handling |
+| R5 | Sustainability | 4 | Success floor, TTFT cap and rate-level handling |
 | R6 | Workers | 3 | Retention, thread limits and stop handling. Production limits open |
 | R7 | Sampling | 2 | Turn requests converted to conversation samples |
 | R8 | Routes | 3 | Same profile as D5 |
@@ -627,7 +679,7 @@ and stage new tracked files before refreshing the inventory.
 | P3 | Joint SLO | 4 | Single-token completions, window boundaries and partial coverage through replay |
 | P4 | Presets | 4 | Shared JSON and golden fixture |
 | P5 | Identity | 4 | Sorted amendments and migration collision check |
-| P6 | Verdict | 5 | Successful observation and latency checks |
+| P6 | Verdict | 5 | 99% success floor and capped TTFT |
 | P7 | GPU count | 5 | Measured total or configured fallback |
 | P8 | Capacity | 5 | Two-failure boundary and edition checks |
 
@@ -661,12 +713,13 @@ applying unrelated gateway, telemetry or serving changes from a larger patch.
 
 ### C2. Policy boundary
 
-Compare the same fixture under each policy before switching versions. At a
-26,000-token prompt, 15,000 ms TTFT p95 and 20 ms ITL p95 pass Classic
-under the pinned policy. The later cap alone would reject this level. At
-a shorter prompt that passes latency, 98 successful requests out of 100
-pass the pinned observation check and fail a 99% minimum. Zero successes
-fail both. Never combine one policy in the runner with the other in the UI.
+Recompute both policies from the same ordered levels. Keep the archived
+summary separate. With a 26,000-token prompt and 100% success, 15,000 ms
+TTFT p95 and 20 ms ITL p95 passed Classic before the recheck. The new
+ceiling rejects that level. With both latencies inside their limits,
+98 successes in 100 requests now fail and 99 pass. Two consecutive
+failures still end the search. Re-scoring cannot recover unmeasured levels
+or infer joint request goodput from aggregate percentiles.
 
 ### C3. Corrections to check during review
 

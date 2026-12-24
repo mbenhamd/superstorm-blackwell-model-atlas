@@ -2,10 +2,13 @@ import thresholds from "../../../../config/slo_presets.json";
 import { bucketOwner } from "./catalog.js";
 import type { Capacity, Deployment, Evaluation, MetricRow, PointMetrics, RankedDeployment, SloPolicy, Snapshot, Workload } from "./types.js";
 
+export const TTFT_UX_ABSOLUTE_UPPER_BOUND_MS = thresholds.max_ttft_ms;
+
 function preset(key: keyof typeof thresholds.presets): SloPolicy {
   const values = thresholds.presets[key];
   return { preset: values.ts_key as SloPolicy["preset"], prefillTps: values.min_prefill_speed_tok_s,
-    itlP95Ms: values.max_itl_ms, minSuccessRate: thresholds.min_success_rate, margin: thresholds.safety_margin };
+    itlP95Ms: values.max_itl_ms, minSuccessRate: thresholds.min_success_rate,
+    maxTtftMs: TTFT_UX_ABSOLUTE_UPPER_BOUND_MS, margin: thresholds.safety_margin };
 }
 export const SLO_PRESETS = {
   classic: preset("classic"),
@@ -36,8 +39,12 @@ export function composite(evaluation: Evaluation | null): { score: number | null
   return { score: coverage === 1 ? Math.round(weighted / total * 10) / 10 : null, coverage };
 }
 /** TTFT ceiling in ms for a prompt of `promptTokens` at the SLO prefill speed. */
-export const ttftCeilingMs = (promptTokens: number | null, slo: SloPolicy): number | null =>
-  promptTokens === null || !(promptTokens > 0) ? null : (promptTokens / slo.prefillTps) * 1000;
+export function ttftCeilingMs(promptTokens: number | null, slo: SloPolicy): number | null {
+  const cap = slo.maxTtftMs ?? TTFT_UX_ABSOLUTE_UPPER_BOUND_MS;
+  if (promptTokens === null || !Number.isFinite(promptTokens) || promptTokens <= 0 ||
+      !Number.isFinite(slo.prefillTps) || slo.prefillTps <= 0 || !Number.isFinite(cap) || cap <= 0) return null;
+  return Math.min((promptTokens / slo.prefillTps) * 1000, cap);
+}
 
 /**
  * Nominal TTFT ceiling from a workload's per-turn input budget, before any measurement (callers label it
@@ -70,14 +77,15 @@ export function measurePoint(row: MetricRow, slo: SloPolicy, participatingGpus: 
   }
   if (![slo.prefillTps, slo.itlP95Ms, slo.minSuccessRate, slo.margin].every(Number.isFinite) || slo.prefillTps <= 0 || slo.itlP95Ms <= 0 || slo.minSuccessRate < 0 || slo.minSuccessRate > 1) throw new RangeError("Invalid service-level objective");
   const count = row.successful + row.errored + row.incomplete;
-  const successRate = count ? row.successful / count : null;
+  const countsValid = [row.successful, row.errored, row.incomplete, count].every((n) => Number.isSafeInteger(n) && n >= 0);
+  const successRate = countsValid && count > 0 ? row.successful / count : null;
   const promptTokens = promptLength(row);
   const ceiling = ttftCeilingMs(promptTokens, slo);
   const ttft = row.ttftMs.p95, itl = row.itlMs.p95;
   const failures: string[] = [];
   if (ttft === null || !validRate(ttft) || ceiling === null || ttft > ceiling) failures.push("TTFT");
   if (itl === null || !validRate(itl) || itl > slo.itlP95Ms) failures.push("ITL");
-  if (row.successful <= 0 || successRate === null) failures.push("Success");
+  if (row.successful <= 0 || successRate === null || successRate < slo.minSuccessRate) failures.push("SUCCESS_RATE");
   return {
     concurrency: row.concurrency, outputTps: row.outputTps, inputTps: row.inputTps, totalTps: row.totalTps, requestsPerSecond: row.requestsPerSecond,
     inputTpsPerGpu: participatingGpus === null ? null : row.inputTps / participatingGpus,
@@ -111,8 +119,7 @@ export function sweepCapacity(rows: readonly MetricRow[], gpus: number | null, s
   const points = rows.map((point) => measurePoint(point, slo, gpus)).sort((a, b) => a.concurrency - b.concurrency);
   const passing = points.filter((point) => point.passes);
   // C_max suit la règle 008 (deux échecs consécutifs), pas le dernier point passant.
-  const cmax = findMaxSustainableConcurrency(rows, gpus, slo);
-  const p = cmax === null ? null : points.find((point) => point.concurrency === cmax) ?? null;
+  const p = lastSustainablePoint(points);
   const measuredOutputs = points.flatMap((point) => point.outputTps === null ? [] : [point.outputTps]);
   const perMinute = (tps: number) => tps * slo.margin * 60;
   const sum = (key: "incomplete" | "errored") => points.length ? points.reduce((total, point) => total + point[key], 0) : null;
@@ -145,11 +152,16 @@ export function findMaxSustainableConcurrency(
   const policy = typeof gpus === "object" && gpus !== null ? gpus : slo;
   const gpuCount = typeof gpus === "number" || gpus === null ? gpus : null;
   const ordered = [...rows].sort((a, b) => a.concurrency - b.concurrency);
-  let lastPassing: number | null = null;
+  return lastSustainablePoint(ordered.map((row) => measurePoint(row, policy, gpuCount)))?.concurrency ?? null;
+}
+
+/** Keep the actual passing observation, even if an imported sweep repeats a level. */
+function lastSustainablePoint(ordered: readonly PointMetrics[]): PointMetrics | null {
+  let lastPassing: PointMetrics | null = null;
   let consecutiveFailures = 0;
-  for (const row of ordered) {
-    if (measurePoint(row, policy, gpuCount).passes) {
-      lastPassing = row.concurrency;
+  for (const point of ordered) {
+    if (point.passes) {
+      lastPassing = point;
       consecutiveFailures = 0;
     } else {
       consecutiveFailures += 1;

@@ -835,8 +835,9 @@ def test_build_dataset_file_skips_builder_for_synthetic_workloads(
 
     monkeypatch.setattr(cli, "build_declared_file_dataset", fake_builder)
 
+    e2e = load_datasets_from_yml(DATASETS_SETTINGS_PATH.with_name("datasets.e2e.yml"))
     synthetic_path, synthetic_sha = cli._build_dataset_file(
-        invocation, "unique-prompts-smoke", registry["unique-prompts-smoke"], tmp_path
+        invocation, "unique-prompts-smoke", e2e["unique-prompts-smoke"], tmp_path
     )
     assert (synthetic_path, synthetic_sha) == (None, "")
     assert called == []

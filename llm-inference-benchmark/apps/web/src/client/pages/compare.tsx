@@ -21,7 +21,7 @@ import { MetricList } from "@/components/ui/metric-list";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { configurationIdOf, MAX_COMPARE, routeUrl, syncUrl, updateView, useAppState } from "../state.js";
-import { configDetail, configName, isMeasured, modelOf, num, rankedRows, workloadOf } from "../lib/display.js";
+import { configDetail, configName, isMeasured, modelOf, num, pct, rankedRows, workloadOf } from "../lib/display.js";
 import { aaHeadline, effortLabel, intelligence } from "../lib/atlas.js";
 import { exportCompared } from "../lib/export.js";
 import { toast } from "../lib/toast.js";
@@ -224,7 +224,7 @@ export function ComparePage() {
       node: (expanded) => <SweepChart expanded={expanded} legend={false} title="ITL" deployments={deployments} metric="itlP95Ms" secondary={{ metric: "itlP50Ms", label: "ITL p50" }} yAxisTitle="ITL, ms" unit="ms" threshold={state.slo.itlP95Ms} thresholdLabel={`ITL p95 ≤ ${num(state.slo.itlP95Ms)} ms`} digits={0} /> },
     { title: "TTFT p95", description: measured.length ? "Dashed ceiling uses the prompt-length estimate for each level" : nominal !== null ? "Ceiling nominal (budget ÷ prefill)" : "Ceiling estimated per level from token and request rates",
       node: (expanded) => <SweepChart expanded={expanded} legend={false} title="TTFT p95" deployments={deployments} metric="ttftP95Ms" secondary={{ metric: "ttftCeilingMs", label: "ceiling" }} yAxisTitle="TTFT p95, ms" unit="ms" threshold={measured.length ? undefined : nominal} thresholdLabel={nominal !== null ? `Nominal ${num(nominal)} ms` : undefined} /> },
-    { title: "Success rate", description: <Tooltip><TooltipTrigger asChild><span tabIndex={0} className="cursor-help underline decoration-dotted underline-offset-[3px]">Diagnostic</span></TooltipTrigger><TooltipContent className="max-w-64 text-pretty">Successful ÷ (successful + errored + incomplete) per level. A level needs at least one successful request.</TooltipContent></Tooltip>,
+    { title: "Success rate", description: <Tooltip><TooltipTrigger asChild><span tabIndex={0} className="cursor-help underline decoration-dotted underline-offset-[3px]">≥ {pct(state.slo.minSuccessRate)}</span></TooltipTrigger><TooltipContent className="max-w-64 text-pretty">Successful ÷ (successful + errored + incomplete) per level. A level requires at least {pct(state.slo.minSuccessRate)} success.</TooltipContent></Tooltip>,
       node: (expanded) => <SweepChart expanded={expanded} legend={false} title="Success rate" deployments={deployments} metric="successRate" percent yAxisTitle="Success rate, %" unit="%" /> },
   ];
   return (

@@ -6,6 +6,8 @@ from apps.engine.constants import (
     CLASSIC_SLO_RAW,
     FRONTIER_SLO_RAW,
     LOW_LATENCY_SLO_RAW,
+    SLO_MAX_TTFT_MS,
+    SLO_MIN_SUCCESS_RATE,
     WORKLOAD_PROFILE_RAW,
 )
 
@@ -28,10 +30,12 @@ class LatencyPerformanceExpectation:
     min_prefill_speed_tok_s: float
     max_itl_ms: float
     description: str
+    max_ttft_ms: float = SLO_MAX_TTFT_MS
+    min_success_rate: float = SLO_MIN_SUCCESS_RATE
 
-    def ttft_threshold_ms(self, prompt_tokens: int) -> float:
-        """Délai maximal avant le premier jeton pour un prompt donné."""
-        return prompt_tokens / self.min_prefill_speed_tok_s * 1000.0
+    def ttft_threshold_ms(self, prompt_tokens: float) -> float:
+        """Le plafond absolu limite le délai calculé à partir du débit de préremplissage."""
+        return min(prompt_tokens / self.min_prefill_speed_tok_s * 1000.0, self.max_ttft_ms)
 
 
 @dataclass(frozen=True)
@@ -62,6 +66,8 @@ class SloPreset:
     min_prefill_speed_tok_s: float
     max_itl_ms: float
     description: str
+    max_ttft_ms: float = SLO_MAX_TTFT_MS
+    min_success_rate: float = SLO_MIN_SUCCESS_RATE
 
 
 WORKLOAD_PATTERNS: dict[str, WorkloadPattern] = {
@@ -118,6 +124,8 @@ def build_slo_presets() -> list[SloPreset]:
             min_prefill_speed_tok_s=expectation.min_prefill_speed_tok_s,
             max_itl_ms=expectation.max_itl_ms,
             description=expectation.description,
+            max_ttft_ms=expectation.max_ttft_ms,
+            min_success_rate=expectation.min_success_rate,
         )
         for expectation in EXPECTATIONS_BY_NAME.values()
     ]

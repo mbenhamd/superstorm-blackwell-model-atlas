@@ -27,7 +27,7 @@ const TAGS: { match: (tag: string) => boolean; icon: LucideIcon; hint: string; t
   { match: (t) => t === "prefix-immune", icon: ShieldCheck, hint: "Every request has a different prefix: prefix caching cannot inflate throughput." },
   { match: (t) => t === "default run", icon: Play, hint: "Dataset the bench runs by default." },
   { match: (t) => t.startsWith("costly"), icon: Timer, hint: "Long run: adds wall-clock time per sweep." },
-  { match: (t) => t === "multi-turn", icon: MessagesSquare, hint: "Conversations carry history: prompts grow per turn and prefixes are shared, so the TTFT ceiling is estimated per level from the reported token and request rates." },
+  { match: (t) => t === "multi-turn", icon: MessagesSquare, hint: "Conversations carry history: prompts grow per turn and prefixes are shared, so TTFT uses the recorded mean prompt length at each level, capped at 10 seconds." },
   { match: (t) => t === "KV-saturation", icon: HardDrive, hint: "Fills the KV cache; point measurements only." },
   { match: (t) => t === "balanced profile", icon: Scale, hint: "8,000 input / 500 output tokens per request." },
   { match: (t) => t === "legacy", icon: TriangleAlert, hint: "V1 profile, not prefix-immune: compare with care.", tone: "warning" },
@@ -132,8 +132,8 @@ export function SloChips({ slo, direction = "row", className }: { slo: SloPolicy
       <Badge variant="outline">Prefill ≥ {num(slo.prefillTps)} tok/s</Badge>
       <Badge variant="outline">ITL p95 ≤ {num(slo.itlP95Ms)} ms</Badge>
       <Tooltip>
-        <TooltipTrigger asChild><Badge variant="outline" tabIndex={0} className="cursor-default">≥ 1 success</Badge></TooltipTrigger>
-        <TooltipContent className="max-w-64 text-pretty">A level needs at least one successful request. The success percentage is diagnostic.</TooltipContent>
+        <TooltipTrigger asChild><Badge variant="outline" tabIndex={0} className="cursor-default">Success ≥ {pct(slo.minSuccessRate)}</Badge></TooltipTrigger>
+        <TooltipContent className="max-w-64 text-pretty">Successful requests divided by all requests must reach {pct(slo.minSuccessRate)}. Errors and incomplete requests count against this threshold.</TooltipContent>
       </Tooltip>
       <Badge variant="outline">×{slo.margin} margin</Badge>
     </span>
@@ -244,7 +244,7 @@ export function PerformanceStrip({ row, workload, slo, action, className }: Perf
   ];
   const header = (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-normal">
-      <Badge variant="info" data-testid="strip-slo" title={`Prefill ≥ ${num(slo.prefillTps)} tok/s · ITL p95 ≤ ${num(slo.itlP95Ms)} ms · ≥ 1 success · ×${slo.margin} margin`}>{PRESET_LABEL[slo.preset]} SLO</Badge>
+      <Badge variant="info" data-testid="strip-slo" title={`Prefill ≥ ${num(slo.prefillTps)} tok/s · ITL p95 ≤ ${num(slo.itlP95Ms)} ms · Success ≥ ${pct(slo.minSuccessRate)} · ×${slo.margin} margin`}>{PRESET_LABEL[slo.preset]} SLO</Badge>
       <ProfileBadge workload={workload} />
       <span className="text-muted-foreground inline-flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums" data-testid="strip-budget">
         {budget ? <span className="text-foreground">{budget}</span> : null}

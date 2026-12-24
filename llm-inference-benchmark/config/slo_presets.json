@@ -1,6 +1,7 @@
 {
   "safety_margin": 0.8,
   "min_success_rate": 0.99,
+  "max_ttft_ms": 10000,
   "presets": {
     "classic": {
       "ts_key": "classic",

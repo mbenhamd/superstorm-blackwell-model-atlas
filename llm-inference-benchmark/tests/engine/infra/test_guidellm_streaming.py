@@ -320,3 +320,22 @@ def test_measurement_window_clamps_only_known_times() -> None:
         assert timings.finalized_measure_end == -1
         raise RuntimeError
     assert GenerativeBenchmarkTimings.finalized_measure_end is original
+
+
+@pytest.mark.parametrize("samples", [0, 6])
+def test_huggingface_rows_are_sharded_only_once(
+    monkeypatch: pytest.MonkeyPatch, samples: int
+) -> None:
+    from types import SimpleNamespace
+
+    from datasets import Dataset
+
+    source = Dataset.from_dict({"value": list(range(6)), "text": [["a", "b"]] * 6})
+    for worker_id in (0, 1):
+        info = SimpleNamespace(num_workers=2, id=worker_id)
+        monkeypatch.setattr(torch.utils.data, "get_worker_info", lambda info=info: info)
+        stream = iterator(source.to_iterable_dataset(num_shards=1), samples=samples)
+        expected = [{"value": i, "text": ["a", "b"]} for i in range(worker_id, 6, 2)]
+        assert list(stream) == expected
+        assert list(stream) == expected
+        assert torch.utils.data.get_worker_info() is info

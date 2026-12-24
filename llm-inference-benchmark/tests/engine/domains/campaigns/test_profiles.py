@@ -449,10 +449,11 @@ def test_mi355x_workload_screen_includes_history_output_and_missing_pins() -> No
         check_campaign_workloads(large, {evaluation: workloads[evaluation]})
     with pytest.raises(CampaignProfileError, match="131072 > contexte 16384"):
         check_campaign_workloads(small, {evaluation: workloads[evaluation]})
+    synthetic = load_datasets_from_yml(DATASETS_SETTINGS_PATH.with_name("datasets.e2e.yml"))
     with pytest.raises(CampaignProfileError, match="exige un fichier"):
         check_campaign_workloads(
             large,
-            {"invalid": workloads["unique-prompts-smoke"].model_copy(update={"graded": True})},
+            {"invalid": synthetic["unique-prompts-smoke"].model_copy(update={"graded": True})},
         )
 
 

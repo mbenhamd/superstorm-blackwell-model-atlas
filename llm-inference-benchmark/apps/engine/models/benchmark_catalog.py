@@ -29,6 +29,7 @@ class MetricRow(BaseModel):
     output_tokens_per_second: float
     total_tokens_per_second: float
     success: bool = True
+    success_rate: float | None = Field(default=None, ge=0, le=1, strict=True)
 
 
 class ExperimentSummary(BaseModel):

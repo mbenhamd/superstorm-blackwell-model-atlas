@@ -2,12 +2,17 @@
 
 ## Decision
 
-Use the audited latency-only comparison policy and the three pinned generation
-workloads in the [parity playbook](../benchmark-parity-playbook.md). Require
-at least one successful request and a positive prompt length. Enforce both
-p95 ceilings. Report success rate separately. The later 99% gate and absolute
-TTFT cap are outside this comparison policy. An isolated passing result with a
-low success rate is insufficient for a production reliability decision.
+Amended 24 December 2026. The generation runner, early stop, catalog and
+console enforce the [shared policy](../benchmark-parity-playbook.md#p4-shared-slo-presets).
+Require 99% success, a positive prompt length, the preset ITL p95 ceiling
+and a TTFT p95 ceiling capped at 10 seconds. Count errors and incomplete
+requests in the denominator. This supersedes the original latency-only
+decision. The three default workloads remain unchanged.
+
+Apply the same TTFT limit to each observed completion for goodput. The
+success floor belongs to the aggregate level. Compare historical sweeps
+by re-scoring the measured levels under one policy, keeping the recorded
+results and run identities intact.
 
 The generation writer and portable format can retain optional joint goodput,
 TPOT, positive mean output tokens per iteration, mean speculative acceptance

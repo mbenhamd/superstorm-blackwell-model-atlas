@@ -57,7 +57,7 @@ def test_snapshot_is_unavailable_without_probe(client: TestClient) -> None:
     assert response.json()["detail"]
 
 
-def test_datasets_returns_thirteen_cards_including_legacy_profile(
+def test_datasets_returns_fourteen_cards_including_legacy_profile(
     client: TestClient,
 ) -> None:
     response = client.get("/api/datasets")
@@ -65,7 +65,8 @@ def test_datasets_returns_thirteen_cards_including_legacy_profile(
     assert response.status_code == 200
     cards = response.json()
     names = [card["name"] for card in cards]
-    assert len(cards) == 13
+    assert len(cards) == 14
+    assert "decode-intensive" in names
     assert "in-avg-8000-out-500" in names
     assert len(set(names)) == len(names)
     with_buckets = [card for card in cards if card["prefix_buckets"]]
@@ -131,7 +132,7 @@ def test_new_benchmark_page_uses_registry_defaults(client: TestClient) -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["cards"] == []
-    assert len(payload["available_datasets"]) == 13
+    assert len(payload["available_datasets"]) == 14
     assert payload["default_early_stop_mode"] == "recommended"
     assert payload["default_datasets"]
     assert set(payload["default_datasets"]) <= {

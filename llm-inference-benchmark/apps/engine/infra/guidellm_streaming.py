@@ -18,7 +18,7 @@ from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 from unittest.mock import patch
 
 import torch
@@ -29,6 +29,8 @@ from guidellm.data.loaders.torch import DatasetsIterator
 from guidellm.data.schemas import DatasetType
 from guidellm.logger import logger
 from guidellm.schemas.data.deserializers import FileDataArgs
+
+from datasets import IterableDataset as HuggingFaceIterableDataset
 
 __all__ = [
     "StreamingDatasetsIterator",
@@ -68,6 +70,17 @@ class _StreamingJsonlRows:
         with self.path.open(encoding="utf-8") as source:
             for number, line in enumerate(source, start=1):
                 yield self._row(line, number)
+
+
+def _dataset_rows(dataset: Any) -> Iterator[Any]:
+    """Let GuideLLM partition valid rows exactly once, including in Torch workers."""
+    if isinstance(dataset, HuggingFaceIterableDataset) and torch.utils.data.get_worker_info():
+        # Dataset.__iter__ shards in a worker. The public batch iterator bypasses
+        # that hook while retaining formatting and distributed source selection.
+        for batch in dataset.iter(batch_size=1):
+            yield {name: values[0] for name, values in batch.items()}
+        return
+    yield from dataset
 
 
 class StreamingDatasetsIterator(DatasetsIterator[DataT]):
@@ -138,7 +151,7 @@ class StreamingDatasetsIterator(DatasetsIterator[DataT]):
                 if callable(set_epoch):
                     with contextlib.suppress(Exception):
                         set_epoch(epoch)
-                dataset_iters.append(iter(cast(Any, dataset)))
+                dataset_iters.append(_dataset_rows(dataset))
 
             while max_items is None or gen_count < max_items:
                 row_fetched = False

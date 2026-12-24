@@ -472,3 +472,24 @@ def test_invalid_telemetry_is_refused(tmp_path: Path, key: str, value: object) -
     metric = _v7_metric(normalize_experiment(experiment)["identity_hash"])
     with pytest.raises(BackfillError, match=key):
         _bundle(tmp_path, experiment, metric | {key: value})
+
+
+@pytest.mark.parametrize("column", ["embedding_metrics", "rerank_metrics", "decision_metrics"])
+def test_generation_writer_refuses_mixed_payloads(
+    target: tuple[ProjectSettings, str], column: str
+) -> None:
+    from apps.engine.infra.postgres import (
+        UnsupportedMetricsSchema,
+        require_generation_metrics,
+        require_v7_metrics,
+    )
+
+    settings, schema = target
+    with psycopg.connect(_dsn(settings), options=f"-c search_path={schema}") as connection:
+        connection.execute(
+            sql.SQL("ALTER TABLE metrics ADD COLUMN {} jsonb").format(sql.Identifier(column))
+        )
+        with connection.cursor() as cursor:
+            for check in (require_v7_metrics, require_generation_metrics):
+                with pytest.raises(UnsupportedMetricsSchema):
+                    check(cursor)

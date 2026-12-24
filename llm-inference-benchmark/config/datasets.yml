@@ -1,4 +1,4 @@
-# Registre gelé des douze workloads du banc v3.
+# Registre des treize workloads du banc v3.
 # Chaque entrée est soit synthétique (dataset_config), soit un fichier
 # épinglé par SHA-256 (file_dataset). Les surcharges GuideLLM restent
 # dans le fichier ; aucun secret, compte ou chemin opérateur n'y figure.
@@ -8,19 +8,19 @@ datasets:
     is_run_by_default: false
     request_format: chat
     unique_prompt_prefix: true
-    dataset_config:
+    file_dataset:
+      expected_sha256: "6bdcc23177be3d3d6711d70aafcceb461d0d71b554d2df63deed66867867e1f5"
       conversations: 200
       turns: 1
       prompt_tokens: 1024
       output_tokens: 256
     guidellm_overrides:
-      max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 200
-      max_tokens: 256
-      extras:
-        ignore_eos: true
+      max_seconds: 300
+      warmup: 5
+      cooldown: 5
+      requests_per_concurrency:
+        1: 100
+        2: 150
   unique-prompts:
     graded: false
     is_run_by_default: true
@@ -44,72 +44,87 @@ datasets:
     graded: false
     is_run_by_default: false
     request_format: chat
-    unique_prompt_prefix: false
-    dataset_config:
+    unique_prompt_prefix: true
+    file_dataset:
+      expected_sha256: "aac29e7b0bff5811710cf877490067c65d987548d877412fe6515e8990076034"
       conversations: 320
       turns: 1
       prompt_tokens: 16000
       output_tokens: 100
     guidellm_overrides:
-      max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 320
-      max_tokens: 100
-      extras:
-        ignore_eos: true
+      max_seconds: 3600
+      warmup: 10
+      cooldown: 10
+      requests_per_concurrency:
+        8: 160
   prefill-intensive-32k-for-slo-threshold:
     graded: false
     is_run_by_default: false
     request_format: chat
-    unique_prompt_prefix: false
-    dataset_config:
+    unique_prompt_prefix: true
+    file_dataset:
+      expected_sha256: "4ac58d116160804246c2f5e78aa7f211f5a84ab1761a4a77be083892186ee600"
       conversations: 320
       turns: 1
       prompt_tokens: 32000
       output_tokens: 100
     guidellm_overrides:
-      max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 320
-      max_tokens: 100
-      extras:
-        ignore_eos: true
+      max_seconds: 3600
+      warmup: 10
+      cooldown: 10
+      requests_per_concurrency:
+        8: 160
   prefill-intensive-64k-for-slo-threshold:
     graded: false
     is_run_by_default: false
     request_format: chat
-    unique_prompt_prefix: false
-    dataset_config:
+    unique_prompt_prefix: true
+    file_dataset:
+      expected_sha256: "078e85f06427e4a045b141e978c17083ce4129bb9f45ee9bc38755362ffc17a5"
       conversations: 320
       turns: 1
       prompt_tokens: 64000
       output_tokens: 100
     guidellm_overrides:
-      max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 320
-      max_tokens: 100
-      extras:
-        ignore_eos: true
+      max_seconds: 3600
+      warmup: 10
+      cooldown: 10
+      requests_per_concurrency:
+        8: 160
   prefill-intensive-128k-for-slo-threshold:
     graded: false
     is_run_by_default: false
     request_format: chat
-    unique_prompt_prefix: false
-    dataset_config:
+    unique_prompt_prefix: true
+    file_dataset:
+      expected_sha256: "b2726dc858f35effad306d37fa3628eb92400a38b94947bf11966d4439656c57"
       conversations: 320
       turns: 1
       prompt_tokens: 128000
       output_tokens: 100
     guidellm_overrides:
+      max_seconds: 3600
+      warmup: 10
+      cooldown: 10
+      requests_per_concurrency:
+        8: 160
+  decode-intensive:
+    graded: false
+    is_run_by_default: false
+    request_format: chat
+    unique_prompt_prefix: true
+    file_dataset:
+      expected_sha256: "b8711342722364d4eb825a01639a0b813ee1624532def499dd06e272dddc07a5"
+      conversations: 2000
+      turns: 1
+      prompt_tokens: 500
+      output_tokens: 2500
+    guidellm_overrides:
       max_seconds: 360
       warmup: 0.2
       cooldown: 0.2
-      sample_requests: 320
-      max_tokens: 100
+      sample_requests: 2000
+      max_tokens: 2500
       extras:
         ignore_eos: true
   chatbot-multiturn:

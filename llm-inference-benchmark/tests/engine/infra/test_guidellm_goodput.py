@@ -182,3 +182,17 @@ def test_nonpositive_report_duration_preserves_attainment(duration: int) -> None
     assert result and result.presets["classic"].goodput_rps == 0
     assert result.presets["classic"].attainment_rate == 0.25
     assert _completed().summarize(_report(None, None, None)) is None
+
+
+@pytest.mark.parametrize(("ttft", "passing"), [(10000, 1), (10001, 0), (15000, 0)])
+def test_long_prompt_joint_goodput_caps_ttft(ttft: int, passing: int) -> None:
+    result = _completed(
+        prompt_tokens=66000,
+        output_tokens=10,
+        time_to_first_token_ms=ttft,
+        inter_token_latency_ms=20,
+    ).summarize(_report(5, 7))
+    assert result is not None
+    assert result.presets["classic"].passing_requests == passing
+    assert result.presets["frontier"].passing_requests == passing
+    assert result.presets["low_latency"].passing_requests == 0

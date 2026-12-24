@@ -751,7 +751,10 @@ describeBrowser("offline console (atlas, Hugging Face and Artificial Analysis da
     await go("throughput?tab=configuration");
     await page.getByTestId("slo-trigger").click();
     await page.getByTestId("slo-popover").waitFor();
-    expect(await page.getByTestId("slo-popover").innerText()).toContain("Successful requests");
+    const policy = await page.getByTestId("slo-popover").innerText();
+    expect(policy).toContain("Successful requests");
+    expect(policy).toMatch(/99(?:\.0+)?%/);
+    expect(policy).toContain("capped at 10,000 ms");
     const prefill = page.locator('[data-slo="prefill"]');
     await prefill.fill("2000");
     await prefill.press("Enter");
@@ -829,6 +832,7 @@ describeBrowser("offline console (atlas, Hugging Face and Artificial Analysis da
     expect(await strip.getByTestId("strip-budget").innerText()).toContain("ITL p95 ≤ 26 ms");
     // The thresholds are stated once, in the strip header (the top bar owns the full SLO popover); the preset badge
     // carries the prefill threshold in its title.
+    expect(await strip.getByTestId("strip-slo").getAttribute("title")).toMatch(/Success ≥ 99(?:\.0+)?%/);
     expect(await strip.getByTestId("strip-slo").getAttribute("title")).toMatch(/^Prefill ≥ [\d,]+ tok\/s · ITL p95 ≤ 26 ms/);
     expect(await strip.locator('[data-strip-preset="classic"]').getAttribute("data-state")).toBe("on");
     await strip.locator('[data-strip-preset="low-latency"]').click();
@@ -1181,10 +1185,12 @@ describeBrowser("offline console (atlas, Hugging Face and Artificial Analysis da
     expect(await detail.locator('[data-testid="published-ladder-legend"] [data-derived]').innerText()).toBe("Derived: aggregate ÷ 8 GPUs");
     // 390 px: hovering the last point keeps the tooltip inside the viewport.
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(200);
-    const chart = detail.getByTestId("published-ladder-chart").locator(".recharts-surface");
-    await chart.scrollIntoViewIfNeeded();
-    const box = await chart.boundingBox();
+    // The mobile layout remounts the table. Wait for its own toolbar before
+    // locating the chart so we cannot scroll the detached desktop SVG.
+    await page.getByTestId("published-sort").waitFor();
+    const figure = detail.getByTestId("published-ladder-chart");
+    await figure.scrollIntoViewIfNeeded();
+    const box = await figure.locator(".recharts-surface").boundingBox();
     let shown = 0;
     for (const fraction of [0.97, 0.9, 0.8, 0.5, 0.2]) {
       await page.mouse.move(box!.x + box!.width * fraction, box!.y + box!.height / 2);

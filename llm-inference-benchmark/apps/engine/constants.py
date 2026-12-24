@@ -10,6 +10,8 @@ PROJECT_ROOT = Path(__file__).parents[2]
 GOODPUT_SIDECAR_FILENAME = "goodput.json"
 SESSION_AFFINITY_HEADER = "X-Session-Id"
 
+NON_GENERATION_PAYLOAD_COLUMNS = ("embedding_metrics", "rerank_metrics", "decision_metrics")
+
 # Flat generation fields that can be projected from historical typed columns.
 GENERATION_METRIC_COLUMNS: tuple[str, ...] = (
     "ttft_ms",
@@ -99,6 +101,7 @@ RUNS_PATH = PROJECT_ROOT / "runs"
 ITL_UX_ABSOLUTE_UPPER_BOUND = 35
 SLO_PRESETS_PATH = BENCHMARK_CONFIG_PATH / "slo_presets.json"
 _SLO = json.loads(SLO_PRESETS_PATH.read_text(encoding="utf-8"))
+SLO_MAX_TTFT_MS = float(_SLO["max_ttft_ms"])
 SLO_MIN_SUCCESS_RATE = float(_SLO["min_success_rate"])
 SATURATION_BY_ERROR_RATE_THRESHOLD = 0.90
 SATURATION_BY_TTFT_METRICS_UPPER_BOUND_FACTOR = 5

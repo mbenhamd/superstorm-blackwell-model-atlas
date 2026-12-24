@@ -20,6 +20,7 @@ from apps.engine.domains.benchmarks.ladder import concurrency_levels_of
 from apps.engine.models.dataset import Dataset, DatasetConfig, GuidellmOverrides
 
 _EXPECTED_KEYS = {
+    "decode-intensive",
     "unique-prompts-smoke",
     "unique-prompts",
     "prefill-intensive-16k-for-slo-threshold",
@@ -75,6 +76,7 @@ def test_perf_workload_shapes_have_exactly_the_contract_geometry() -> None:
         "shared_prefix",
     ]
 
+    assert PERF_WORKLOAD_SHAPES["decode-intensive"] == PerfWorkloadShape(2000, 1, 500, 2500, None)
     assert PERF_WORKLOAD_SHAPES["unique-prompts-smoke"] == PerfWorkloadShape(
         conversations=200,
         turns=1,

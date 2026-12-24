@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import multiprocessing
 import pickle
+import re
 import uuid
 from typing import Any, cast
 
@@ -296,7 +297,11 @@ def test_compat_handler_keeps_stream_flag() -> None:
     assert cast(dict[str, Any], arguments.body)["stream"] is True
 
 
-def test_unique_prefix_prepends_a_fresh_uuid4_each_send() -> None:
+def _assert_chat_nonce(text: str) -> None:
+    assert re.match(r"^\[[0-9a-f]{8}\] ", text)
+
+
+def test_unique_prefix_prepends_a_fresh_nonce_each_send() -> None:
     handler = UniquePrefixChatCompletionsRequestHandler()
 
     first = cast(dict[str, Any], handler.format(request(), model="m").body)
@@ -305,8 +310,8 @@ def test_unique_prefix_prepends_a_fresh_uuid4_each_send() -> None:
     first_text = _first_user_text(first)
     second_text = _first_user_text(second)
     assert first_text != second_text
-    assert uuid.UUID(first_text.split()[0])
-    assert uuid.UUID(second_text.split()[0])
+    _assert_chat_nonce(first_text)
+    _assert_chat_nonce(second_text)
     assert first_text.endswith("bonjour")
 
 
@@ -317,7 +322,7 @@ def test_unique_prefix_nonce_is_visible_in_string_content() -> None:
     body = cast(dict[str, Any], handler.format(req, model="m").body)
 
     text = _first_user_text(body)
-    assert text.split()[0] == str(uuid.UUID(text.split()[0]))
+    _assert_chat_nonce(text)
     assert text.endswith("salut")
 
 
@@ -334,7 +339,7 @@ def test_unique_prefix_leaves_system_message_untouched() -> None:
 
     assert body["messages"][0]["role"] == "system"
     assert "uuid" not in str(body["messages"][0]["content"]).lower()
-    assert uuid.UUID(_first_user_text(body).split()[0])
+    _assert_chat_nonce(_first_user_text(body))
 
 
 def test_unique_prefix_is_not_shared_between_requests() -> None:
@@ -349,14 +354,32 @@ def test_unique_prefix_is_not_shared_between_requests() -> None:
     assert len(texts) == 5
 
 
-def test_unique_prefix_nonce_is_a_real_uuid4() -> None:
-    body = cast(
-        dict[str, Any],
-        UniquePrefixChatCompletionsRequestHandler().format(request(), model="m").body,
-    )
-    value = uuid.UUID(_first_user_text(body).split()[0])
+def test_unique_prefix_keeps_multipart_shape_and_source(monkeypatch: pytest.MonkeyPatch) -> None:
+    from apps.engine.infra.request_handlers import _prepend_unique_nonce
 
-    assert value.version == 4
+    fixed = uuid.UUID("abcd1234-2222-4333-8444-555555555555")
+    monkeypatch.setattr(uuid, "uuid4", lambda: fixed)
+    image = {"type": "image_url", "image_url": {"url": "test"}}
+    text = {"type": "text", "text": "hello"}
+    messages = [{"role": "user", "content": [image, text, text]}]
+    for _ in range(2):
+        body = {"messages": messages}
+        _prepend_unique_nonce(body)
+        assert body["messages"][0]["content"] == [
+            image,
+            {"type": "text", "text": "[abcd1234] hello"},
+            text,
+        ]
+    mixed: dict[str, Any] = {"messages": [{"role": "user", "content": [image]}, *messages]}
+    _prepend_unique_nonce(mixed)
+    assert mixed["messages"][0]["content"] == [image]
+    assert mixed["messages"][1]["content"] == [
+        image,
+        {"type": "text", "text": "[abcd1234] hello"},
+        text,
+    ]
+    assert text["text"] == "hello"
+    assert messages[0]["content"] == [image, text, text]
 
 
 def test_unique_prefix_ignores_a_body_without_messages() -> None:
@@ -408,7 +431,7 @@ def test_prepare_resolve_request_uses_the_attached_handlers() -> None:
 
     assert isinstance(handler, ReasoningUniquePrefixChatCompletionsRequestHandler)
     assert kwargs["url"] == "http://127.0.0.1:8000/v1/chat/completions"
-    assert uuid.UUID(_first_user_text(cast(dict[str, Any], arguments.body)).split()[0])
+    _assert_chat_nonce(_first_user_text(cast(dict[str, Any], arguments.body)))
 
 
 def test_prepare_resolve_request_without_mapping_uses_native_factory() -> None:

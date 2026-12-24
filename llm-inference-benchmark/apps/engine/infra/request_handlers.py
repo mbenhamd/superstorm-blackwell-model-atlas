@@ -3,8 +3,7 @@
 La sélection est pilotée par la CAPACITÉ de l'endpoint, jamais par le nom du
 modèle : une sonde qui accepte le corps standard garde le formateur natif, une
 sonde qui le refuse reçoit la variante compatible. Les variantes unique-prefix
-ajoutent un nonce UUID4 neuf à chaque envoi pour qu'aucun préfixe KV ne soit
-partagé entre requêtes, débits ou exécutions.
+ajoutent un nonce dérivé d'un UUID4 pour limiter la réutilisation du cache KV.
 """
 
 from __future__ import annotations
@@ -134,7 +133,7 @@ class CompatReasoningChatCompletionsRequestHandler(ReasoningChatCompletionsReque
 
 
 class UniquePrefixChatCompletionsRequestHandler(ChatCompletionsRequestHandler):
-    """Formateur qui rend chaque préfixe unique avec un nonce UUID4."""
+    """Formateur qui ajoute un nonce court au premier texte utilisateur."""
 
     def format(
         self,
@@ -214,23 +213,32 @@ def _prepend_unique_prompt_nonce(body: Any) -> None:
 
 
 def _prepend_unique_nonce(body: Any) -> None:
-    """Insère un UUID4 au début du premier message utilisateur du corps."""
-    if not isinstance(body, dict):
+    """Préfixe le texte en place dans le flux sans modifier les messages source."""
+    if not isinstance(body, dict) or not isinstance(messages := body.get("messages"), list):
         return
-    messages = body.get("messages")
-    if not isinstance(messages, list):
-        return
-    for message in messages:
+    for index, message in enumerate(messages):
         if not isinstance(message, dict) or message.get("role") != "user":
             continue
         content = message.get("content")
-        nonce = str(uuid.uuid4())
+        nonce = f"[{uuid.uuid4().hex[:8]}] "
         if isinstance(content, str):
-            message["content"] = f"{nonce} {content}"
+            updated = nonce + content
         elif isinstance(content, list):
-            content.insert(0, {"type": "text", "text": nonce})
-        elif content is None:
-            message["content"] = nonce
+            updated = content.copy()
+            for position, part in enumerate(content):
+                if (
+                    isinstance(part, dict)
+                    and part.get("type") == "text"
+                    and isinstance(part.get("text"), str)
+                ):
+                    updated[position] = {**part, "text": nonce + part["text"]}
+                    break
+            else:
+                continue
+        else:
+            continue
+        body["messages"] = messages.copy()
+        body["messages"][index] = {**message, "content": updated}
         return
 
 

@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { capacity, nominalTtftCeilingMs } from "../../domain/metrics.js";
+import { capacity, nominalTtftCeilingMs, TTFT_UX_ABSOLUTE_UPPER_BOUND_MS } from "../../domain/metrics.js";
 import type { BenchmarkRun, Deployment, RankedDeployment, SloPolicy } from "../../domain/types.js";
 import { InteractivityChart, SweepChart, TokenMixChart } from "../components/app/charts.js";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -179,7 +179,7 @@ function Sweep({ row, base, onPickRun }: { row: RankedDeployment; base: Deployme
         />
         <Panel
           title="SLO evaluation"
-          description={<>TTFT p95 ≤ prompt ÷ prefill · ITL p95 ≤ {num(state.slo.itlP95Ms)} ms · ≥ 1 success</>}
+          description={<>TTFT p95 ≤ min(prompt ÷ prefill, {num((state.slo.maxTtftMs ?? TTFT_UX_ABSOLUTE_UPPER_BOUND_MS) / 1000)} s) · ITL p95 ≤ {num(state.slo.itlP95Ms)} ms · ≥ {num(state.slo.minSuccessRate * 100)}% success</>}
           actions={<LevelsBadge capacity={c} />}
           // The level ticks stay on the title row (the shared header wraps actions under a long description).
           className="[&>div:first-child]:flex-nowrap [&>div:first-child]:items-start"

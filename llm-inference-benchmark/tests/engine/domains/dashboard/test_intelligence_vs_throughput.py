@@ -38,6 +38,7 @@ def _experiment(**overrides: object) -> CatalogExperiment:
 
 def _metric(concurrency: int, *, passed: bool = True) -> MetricRow:
     return MetricRow(
+        success_rate=1.0,
         concurrency=concurrency,
         prompt_tokens=8000,
         ttft=LatencySummary(p50=100.0, p95=200.0),

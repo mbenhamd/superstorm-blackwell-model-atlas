@@ -71,9 +71,9 @@ def test_load_datasets_accepts_a_sealed_payload(tmp_path: Path) -> None:
     assert datasets == load_datasets_from_yml(DATASETS_SETTINGS_PATH)
 
 
-def test_registry_declares_twelve_workloads() -> None:
+def test_registry_declares_thirteen_workloads() -> None:
     datasets = load_datasets_from_yml(DATASETS_SETTINGS_PATH)
-    assert len(datasets) == 12
+    assert len(datasets) == 13
     assert set(PERF_WORKLOAD_SHAPES) <= set(datasets)
     assert EVAL_WORKLOAD_NAME in datasets
     assert EVAL_SMOKE_WORKLOAD_NAME in datasets

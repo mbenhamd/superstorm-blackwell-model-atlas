@@ -847,9 +847,9 @@
     },
     "DESIGN.md": {
       "at_revision": null,
-      "git_blob": "ec0d31dfd5c74b6987bff41a25fed0c0044648b3",
+      "git_blob": "704654fbabbeb42de959f7be8d6b5697db30054a",
       "git_mode": "100644",
-      "sha256": "b701d26fba506dbed56291dd55c565fca2a5460abac2a7bebaf38d68a3ff1f16"
+      "sha256": "6f63999f3e232e0cbdffcbee20f5854fbbd84e3a6cdef5843dc2ed9ae28219d8"
     },
     "Dockerfile": {
       "at_revision": null,
@@ -883,9 +883,9 @@
     },
     "README.md": {
       "at_revision": null,
-      "git_blob": "4de56f2c35a86fd1378c6c461dae57be4e6999f0",
+      "git_blob": "e0502799178eca2cf405eff3e3831e0b36fa6722",
       "git_mode": "100644",
-      "sha256": "100f0dd323d6547d5f4b3672981f740182bfe50eb58281698279f1a83c7cdcc7"
+      "sha256": "f72b5c32a683faf2f2796caf45224b7dd2221bd1eb9cc4bcecef34b07f322709"
     },
     "SECURITY.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1009,9 +1009,9 @@
     },
     "apps/web/tests/fixtures/slo-parity-golden.json": {
       "at_revision": null,
-      "git_blob": "c27cfa341feabe77b8ac746c29cecc427205def5",
+      "git_blob": "33cf66b2f90d21d245c10fc68dd03041ea2116a3",
       "git_mode": "100644",
-      "sha256": "9c639097e15499abf96ad7e104901a7c497478b72a4487826426a6210c8f1128"
+      "sha256": "4ae7248c40ca90091e5d3c73e16ecb1ab37d2dbc8821cfb56bae45c198cf9f32"
     },
     "apps/web/tsconfig.client.json": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1069,9 +1069,9 @@
     },
     "config/datasets.yml": {
       "at_revision": null,
-      "git_blob": "5b2a79828599fa7619e31aca3227bb42fa6eb9a0",
+      "git_blob": "3cf690d16c1fd2e844c9cd58b211eb6df0bad4a9",
       "git_mode": "100644",
-      "sha256": "119186af2e524a3c1df1f7397cc5bfaa43d26971592990398225de71b76aeae8"
+      "sha256": "eca04c54d6f5356007f81517c84963e110ad4f66197407227e930dfe7b88b495"
     },
     "config/guidellm_settings.yml": {
       "at_revision": null,
@@ -1081,9 +1081,9 @@
     },
     "config/slo_presets.json": {
       "at_revision": null,
-      "git_blob": "bcca128c1af7993b999973bb07847524ea0fbacb",
+      "git_blob": "f380c65067e90be09e791e7cd43a326deb073e81",
       "git_mode": "100644",
-      "sha256": "4c0b3702b817424d9be65c25f16ad428104d5277791c80b01f4a656e912d1fad"
+      "sha256": "5c2e9cb0e42adf09c8c02a4f2ea3eecc546d3f21b80735654b44932bde49f920"
     },
     "config/system_metadata/manual/system_metadata.yml": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1399,9 +1399,9 @@
     },
     "docs/adr/0013-generation-parity.md": {
       "at_revision": null,
-      "git_blob": "1bf263ff6b052244ec32ee11c1997374c9919a02",
+      "git_blob": "06bd4d33f5cbc1155daca9a5707c43f03a805718",
       "git_mode": "100644",
-      "sha256": "e417708c11a1b16faba462b42905dbfc65c752956aa71925412a6d8d693e5519"
+      "sha256": "23d68e4830dcf84fe30823c71c786d398602772a7818fed84dbe3d775da0bbce"
     },
     "docs/amd-benchmark-backlog.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1423,9 +1423,9 @@
     },
     "docs/benchmark-parity-playbook.md": {
       "at_revision": null,
-      "git_blob": "bb01e7e6b90a02fd78f57e30d22f4900c2f94cce",
+      "git_blob": "9ccc935ccde4696ed166e60fc6bfdbdece7dac6c",
       "git_mode": "100644",
-      "sha256": "f241a807c6854d61bb5804136f15a108d05286dc52fbeaacca19b0c376aefa59"
+      "sha256": "4ffdfd26afebbec355c9341a563b53e7ddacd8c0fae1bb5842832aa303e8f720"
     },
     "docs/edition-reproduction.md": {
       "at_revision": null,

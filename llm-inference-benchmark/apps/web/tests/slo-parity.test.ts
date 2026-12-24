@@ -9,7 +9,7 @@ import type { MetricRow, SloPolicy } from "../src/domain/types.js";
 
 interface GoldenRow {
   concurrency: number; promptTokens: number; ttftP50Ms: number; ttftP95Ms: number; itlP50Ms: number;
-  itlP95Ms: number; inputTps: number; outputTps: number; totalTps: number; success: boolean;
+  itlP95Ms: number; inputTps: number; outputTps: number; totalTps: number; success: boolean; successful: number;
   requestsPerSecond: number;
 }
 interface GoldenScenario {
@@ -30,7 +30,7 @@ const metric = (row: GoldenRow): MetricRow => ({
   requestLatencyMs: { mean: null, p50: null, p95: null, p99: null },
   requestsPerSecond: row.requestsPerSecond, inputTps: row.inputTps, outputTps: row.outputTps,
   totalTps: row.totalTps, outputTpsPerUserP50: null,
-  successful: row.success ? 100 : 0, errored: row.success ? 0 : 100, incomplete: 0, durationSeconds: 60,
+  successful: row.successful, errored: 100 - row.successful, incomplete: 0, durationSeconds: 60,
 });
 const saturated = (passes: readonly boolean[]) => passes.some((passed, index) => index > 0 && !passed && !passes[index - 1]);
 
@@ -40,7 +40,7 @@ describe("Python ↔ TypeScript C_max parity", () => {
     expect(golden.scenarios.map((scenario) => scenario.name)).toEqual([
       "classic-balanced", "classic-isolated-final-failure", "classic-two-consecutive-failures",
       "classic-first-level-fails", "classic-all-pass", "classic-no-observations",
-      "low-latency", "frontier-long-prompt",
+      "low-latency", "classic-cap-and-success", "frontier-long-prompt",
     ]);
   });
 

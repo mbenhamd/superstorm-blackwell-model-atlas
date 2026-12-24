@@ -557,3 +557,26 @@ def test_compare_separates_pinned_recipes_with_identical_model_runtime_and_tp() 
         profile = "MI-001" if card.deployment_key.endswith("a" * 64) else "MI-003"
         assert profile in card.label and profile in series.label
         assert series.points[0].output_tokens_per_second == (61 if profile == "MI-001" else 73)
+
+
+def test_stored_levels_apply_the_same_success_floor_and_ttft_cap(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from apps.engine.models.benchmark_sustainability import assess_concurrency_points
+    from apps.engine.models.sustainable_throughput import CLASSIC_EXPECTATION
+
+    metrics = [
+        _metric_row(successful_requests=99, errored_requests=1),
+        _metric_row(concurrency=2, successful_requests=98, incomplete_requests=2),
+        _metric_row(concurrency=4, prompt_tokens_mean=26000, ttft_ms=_latency(1, 10001)),
+        _metric_row(concurrency=8, incomplete_requests=None),
+    ]
+    monkeypatch.setattr(
+        catalog_module, "fetch_experiments_rows", lambda settings: [_experiment_row()]
+    )
+    monkeypatch.setattr(catalog_module, "fetch_metrics_rows", lambda settings: metrics)
+    catalog = get_benchmark_catalog(_Settings())
+    rows = catalog.metrics[catalog.experiments[0].deployment_key]
+    assert [row.success_rate for row in rows] == [0.99, 0.98, 1, None]
+    verdicts = assess_concurrency_points(rows, CLASSIC_EXPECTATION)
+    assert [point.passed for point in verdicts] == [True, False, False, False]

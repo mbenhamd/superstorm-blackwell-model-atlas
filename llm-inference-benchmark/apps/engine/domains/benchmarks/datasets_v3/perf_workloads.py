@@ -47,6 +47,13 @@ class PerfWorkloadShape:
 
 
 PERF_WORKLOAD_SHAPES: dict[str, PerfWorkloadShape] = {
+    "decode-intensive": PerfWorkloadShape(
+        conversations=2000,
+        turns=1,
+        prompt_tokens=500,
+        output_tokens=2500,
+        shared_prefix=None,
+    ),
     "unique-prompts-smoke": PerfWorkloadShape(
         conversations=200,
         turns=1,

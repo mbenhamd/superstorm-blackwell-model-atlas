@@ -18,6 +18,7 @@ def metric_row(
 ) -> MetricRow:
     """Construit une ligne de mesure avec des valeurs neutres surchargeables."""
     return MetricRow(
+        success_rate=1.0,
         concurrency=concurrency,
         prompt_tokens=prompt_tokens,
         ttft=LatencySummary(p50=ttft_p50, p95=ttft_p95),

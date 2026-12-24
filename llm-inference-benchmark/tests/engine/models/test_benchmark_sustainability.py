@@ -40,6 +40,7 @@ def test_level_metrics_from_metric_row() -> None:
 
 def test_assess_level_respects_ttft_and_itl_thresholds() -> None:
     passing = LevelMetrics(
+        success_rate=1.0,
         concurrency=1,
         prompt_tokens=1300,
         ttft_p50_ms=500.0,
@@ -51,6 +52,7 @@ def test_assess_level_respects_ttft_and_itl_thresholds() -> None:
         total_tokens_per_second=1100.0,
     )
     failing_ttft = LevelMetrics(
+        success_rate=1.0,
         concurrency=2,
         prompt_tokens=1300,
         ttft_p50_ms=500.0,
@@ -62,6 +64,7 @@ def test_assess_level_respects_ttft_and_itl_thresholds() -> None:
         total_tokens_per_second=1100.0,
     )
     failing_itl = LevelMetrics(
+        success_rate=1.0,
         concurrency=3,
         prompt_tokens=1300,
         ttft_p50_ms=500.0,
@@ -182,3 +185,14 @@ def test_failed_level_never_passes_even_with_good_latencies() -> None:
     level = LevelMetrics.of_metric_row(metric_row(4, success=False))
 
     assert assess_level(level, CLASSIC_EXPECTATION) is False
+
+
+def test_offline_verdict_uses_concurrency_order_without_mutating_input() -> None:
+    levels = [_assessment(n, ok) for n, ok in [(2, False), (1, True), (4, False), (8, True)]]
+    assert find_max_sustainable_concurrency(levels) == 1
+    assert sweep_is_saturated(levels)
+    assert meets_slo_at_min_concurrency(levels, CLASSIC_EXPECTATION)
+    assert [level.concurrency for level in levels] == [2, 1, 4, 8]
+    rows = [metric_row(n) for n in (4, 2, 1)]
+    points = assess_concurrency_points(rows, CLASSIC_EXPECTATION)
+    assert [level.concurrency for level in points] == [1, 2, 4]

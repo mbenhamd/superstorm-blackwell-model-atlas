@@ -10,7 +10,6 @@ import type { BenchmarkRun, MetricRow, RunIdentity } from "../src/domain/types.j
 import { setupStandings } from "../src/domain/setups.js";
 import { engineVerdict } from "../src/client/components/app/engine-data.js";
 import { rank, sweepCapacity } from "../src/domain/metrics.js";
-import { groupVariants } from "../src/domain/variants.js";
 
 const snapshot = createCatalogSnapshot();
 const qwen = (snapshot.configurations ?? []).find((item) => item.id === "qwen3.8-27b.bf16.vllm.v031.fi-bf16-kv")!;
@@ -178,17 +177,12 @@ describe("authoritative runs", () => {
     expect(row?.identityWarning).toContain("conflicts");
   });
 
-  test("an invalid GPU count stays unknown instead of becoming one GPU", async () => {
-    const invalid = { ...experiment, id: "33333333-3333-3333-3333-333333333333", num_gpus: 0 };
-    const runs = await readAuthoritativeRuns(fake([invalid]), narrow);
-    expect(runs[0]?.identity.numGpus).toBe(0);
-    expect(allocationLabel(runs[0]!)).toBe("unknown allocation");
-    expect(runs[0]?.identityWarning).toBeTruthy();
-    // One unknown allocation must not take down the variant views: its per-GPU rate is unknown, not an error.
-    const measured = await readAuthoritativeSnapshot(fake([invalid]), narrow);
-    const variants = groupVariants(measured);
-    expect(variants).toHaveLength(1);
-    expect(variants[0]?.best.capacity.sustainableTpmPerGpu ?? null).toBeNull();
+  test("invalid allocation counts cannot enter per-GPU calculations", async () => {
+    for (const field of ["num_gpus", "max_system_replicas"]) {
+      for (const n of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+        await expect(readAuthoritativeRuns(fake([{ ...experiment, [field]: n }]), narrow)).rejects.toThrow(field);
+      }
+    }
   });
 
   test("a matched run becomes exactly one measured deployment", async () => {
@@ -216,6 +210,15 @@ describe("generation measurements", () => {
     });
     const withZero = await readAuthoritativeRuns(generation({ ...payload, output_tok_s_per_user_p50: 0 }));
     expect(withZero[0]?.metrics[0]?.outputTpsPerUserP50).toBe(0);
+  });
+
+  test("measured server telemetry preserves zero, missing fields and units", async () => {
+    const [run] = await readAuthoritativeRuns(generation({ ...payload, prefix_cache_hit_rate: 0, spec_decode_mean_acceptance_length: 2.5 }));
+    expect(run!.metrics[0]).toMatchObject({ prefixCacheHitRate: 0, specDecodeMeanAcceptanceLength: 2.5 });
+    const [missing] = await readAuthoritativeRuns(generation(payload));
+    expect(missing!.metrics[0]?.prefixCacheHitRate).toBeUndefined();
+    await expect(readAuthoritativeRuns(generation({ ...payload, prefix_cache_hit_rate: 20 }))).rejects.toThrow("fraction");
+    await expect(readAuthoritativeRuns(generation({ ...payload, spec_decode_mean_acceptance_length: -1 }))).rejects.toThrow("measurement");
   });
 
   test("sparse v7 levels stay visible without manufacturing latency, throughput or capacity", async () => {
@@ -270,14 +273,14 @@ describe("generation measurements", () => {
     await expect(readAuthoritativeRuns(fake([experiment], columns, [{ ...row, errored: 1 }], true), narrow)).rejects.toThrow("counts");
   });
 
-  test("v7 and legacy use success rate for display", async () => {
+  test("v7 and legacy require at least 99% success", async () => {
     const generation_metrics = { ...payload, ttft_ms: metric.ttft_ms, prompt_tokens_mean: 8000 };
     for (const counts of [{ errored: 1 }, { incomplete: 1 }]) {
       const row = { ...metric, generation_metrics, successful: 99, ...counts };
       const [run] = await readAuthoritativeRuns(fake([experiment], columns, [row], true), narrow);
       const cap = sweepCapacity(run!.metrics, 2);
       expect(cap.points[0]?.failures).toEqual([]);
-      expect(sweepCapacity([{ ...run!.metrics[0]!, successful: 98, errored: 2, incomplete: 0 }], 2).points[0]?.failures).toEqual([]);
+      expect(sweepCapacity([{ ...run!.metrics[0]!, successful: 98, errored: 2, incomplete: 0 }], 2).points[0]?.failures).toEqual(["SUCCESS_RATE"]);
       const [legacy] = await readAuthoritativeRuns(fake([experiment], undefined, [row]), narrow);
       expect(sweepCapacity(legacy!.metrics, 2).passingLevels).toBe(1);
     }

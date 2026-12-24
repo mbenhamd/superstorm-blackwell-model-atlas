@@ -33,6 +33,7 @@ from apps.engine.models.benchmark_catalog import (
     LatencySummary,
     MetricRow,
 )
+from apps.engine.models.benchmark_sustainability import request_success_rate
 from apps.engine.models.run_identity import runtime_config_of
 
 __all__ = [
@@ -388,6 +389,11 @@ def _parse_metric_row(row: Any) -> tuple[str | None, MetricRow]:
         output_tokens_per_second=max(output, 0.0),
         total_tokens_per_second=max(total, 0.0),
         success=success,
+        success_rate=request_success_rate(
+            values.get("successful_requests"),
+            values.get("errored_requests"),
+            values.get("incomplete_requests"),
+        ),
     )
 
 

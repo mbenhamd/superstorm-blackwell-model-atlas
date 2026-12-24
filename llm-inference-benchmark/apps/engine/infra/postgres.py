@@ -20,6 +20,7 @@ from apps.engine.constants import (
     GENERATION_METRIC_COLUMNS,
     GENERATION_METRICS_PRESENT_CONSTRAINT,
     GENERATION_NUMERIC_METRIC_COLUMNS,
+    NON_GENERATION_PAYLOAD_COLUMNS,
 )
 from apps.engine.settings import ProjectSettings
 
@@ -287,7 +288,14 @@ def require_v7_metrics(cursor: Any) -> None:
             )
         )
         """,
-        ([*GENERATION_METRIC_COLUMNS, "goodput", "input_tokens_per_second"],),
+        (
+            [
+                *GENERATION_METRIC_COLUMNS,
+                *NON_GENERATION_PAYLOAD_COLUMNS,
+                "goodput",
+                "input_tokens_per_second",
+            ],
+        ),
     )
     if cursor.fetchone() is not None:
         raise UnsupportedMetricsSchema(
@@ -318,10 +326,12 @@ def require_generation_metrics(cursor: Any) -> None:
         SELECT attname FROM pg_attribute
         WHERE attrelid = 'metrics'::regclass AND NOT attisdropped AND attname = ANY(%s)
         """,
-        ([*GENERATION_METRIC_COLUMNS, "goodput"],),
+        ([*GENERATION_METRIC_COLUMNS, *NON_GENERATION_PAYLOAD_COLUMNS, "goodput"],),
     )
     if cursor.fetchall():
-        raise UnsupportedMetricsSchema("Legacy columns remain. Complete the v7 migration first.")
+        raise UnsupportedMetricsSchema(
+            "Incompatible metric columns. Select a generation-only v7 database."
+        )
     cursor.execute(
         """
         SELECT 1 FROM pg_constraint

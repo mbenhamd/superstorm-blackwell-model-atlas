@@ -24,7 +24,7 @@ function Gate({ pass, label, title, detail }: { pass: boolean; label: string; ti
 const gateTitle = (point: PointMetrics, gate: "TTFT" | "ITL" | "Success", slo: SloPolicy): string => {
   if (gate === "TTFT") return point.ttftP95Ms === null || point.ttftCeilingMs === null ? "Missing TTFT p95 or ceiling: never passes" : `TTFT p95 ${num(point.ttftP95Ms)} ms vs ceiling ${num(point.ttftCeilingMs)} ms`;
   if (gate === "ITL") return point.itlP95Ms === null ? "Missing ITL p95: never passes" : `ITL p95 ${num(point.itlP95Ms, 1)} ms vs ceiling ${num(slo.itlP95Ms)} ms`;
-  return `Success ${pct(point.successRate)} · at least one successful request required`;
+  return `Success ${pct(point.successRate)} · minimum ${pct(slo.minSuccessRate)}`;
 };
 
 /**
@@ -48,7 +48,7 @@ export function SloEvaluationTable({ row, slo }: { row: RankedDeployment; slo: S
             <TableHead className="text-right" title="p95 inter-token latency, ms per token">ITL p95 <span className="font-normal text-muted-foreground">ms</span></TableHead>
             <TableHead className="text-center max-sm:hidden">TTFT</TableHead>
             <TableHead className="text-center max-sm:hidden">ITL</TableHead>
-            <TableHead className="text-center max-sm:hidden" title="At least one successful request">Success</TableHead>
+            <TableHead className="text-center max-sm:hidden" title={`Minimum success rate ${pct(slo.minSuccessRate)}`}>Success</TableHead>
             <TableHead className="text-center">Overall</TableHead>
           </TableRow>
         </TableHeader>
@@ -68,10 +68,10 @@ export function SloEvaluationTable({ row, slo }: { row: RankedDeployment; slo: S
                 <TableCell className="py-1.5 text-right tabular-nums"><span className={cn(fails("ITL") && "text-critical-text font-medium")}>{num(point.itlP95Ms, 1)}</span></TableCell>
                 <TableCell className="py-1.5 text-center max-sm:hidden"><Gate pass={!fails("TTFT")} label="TTFT" title={gateTitle(point, "TTFT", slo)} /></TableCell>
                 <TableCell className="py-1.5 text-center max-sm:hidden"><Gate pass={!fails("ITL")} label="ITL" title={gateTitle(point, "ITL", slo)} /></TableCell>
-                <TableCell className="py-1.5 text-center max-sm:hidden"><Gate pass={!fails("Success")} label="Success" title={gateTitle(point, "Success", slo)} /></TableCell>
+                <TableCell className="py-1.5 text-center max-sm:hidden"><Gate pass={!fails("SUCCESS_RATE")} label="Success" title={gateTitle(point, "Success", slo)} /></TableCell>
                 <TableCell className="py-1.5 text-center">
                   <Gate pass={point.passes} label="Overall" title={point.passes ? "All gates hold" : `Failed: ${point.failures.join(", ")}`} detail={point.passes ? undefined : `failed ${point.failures.join(", ")}`} />
-                  {!point.passes && fails("Success") ? <span className="text-critical-text block text-[11px] font-medium sm:hidden" data-narrow-failure="Success">success {pct(point.successRate)}</span> : null}
+                  {!point.passes && fails("SUCCESS_RATE") ? <span className="text-critical-text block text-[11px] font-medium sm:hidden" data-narrow-failure="Success">success {pct(point.successRate)}</span> : null}
                 </TableCell>
               </TableRow>
             );
