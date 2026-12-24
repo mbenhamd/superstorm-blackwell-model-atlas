@@ -79,6 +79,8 @@ _GPU_PRODUCT_METADATA_KEYS: tuple[str, ...] = (
 _GPU_PRODUCT_KEYS: tuple[str, ...] = (
     "nvidia.com/gpu.product",
     "amd.com/gpu.product",
+    "beta.amd.com/gpu-product-name",
+    "amd.com/gpu.device-id",
     "gpu.product",
     "gpu-type",
     "gpu_type",
@@ -97,9 +99,20 @@ _GPU_PRODUCT_ENV_NAMES: tuple[str, ...] = (
 # Arguments vLLM à valeurs multiples : seule la première valeur est conservée
 # et le drapeau est replié en ``--flag=premiere``.
 _NARGS_ARG_NAMES: frozenset[str] = frozenset({"served_model_name"})
+_BOOLEAN_ARG_NAMES: frozenset[str] = frozenset(
+    {
+        "enable_expert_parallel",
+        "enable_prefix_caching",
+        "enforce_eager",
+        "enable_chunked_prefill",
+        "enable_async_output",
+        "trust_remote_code",
+    }
+)
 
 # Alias d'arguments reconnus vers les champs de SystemMetadata.
 _OPTION_ALIASES: dict[str, str] = {
+    "tp": "tensor_parallel_size",
     "context_length": "max_model_len",
     "tp_size": "tensor_parallel_size",
     "max_running_requests": "max_num_seqs",
@@ -394,10 +407,13 @@ def extract_gpu_type(source: object) -> str | None:
     if explicit:
         return _match_gpu_product_to_type(explicit) or explicit
 
-    for product in _collect_gpu_products(service):
-        canonical = _match_gpu_product_to_type(product)
-        if canonical:
-            return canonical
+    canonical_products = {
+        canonical
+        for product in _collect_gpu_products(service)
+        if (canonical := _match_gpu_product_to_type(product))
+    }
+    if len(canonical_products) == 1:
+        return next(iter(canonical_products))
     return None
 
 
@@ -726,10 +742,10 @@ def _unpack_model_args(args: Sequence[str]) -> dict[str, Any]:
 def _unpack_one_arg(tokens: Sequence[str], index: int) -> tuple[str, Any, int]:
     """Dépile l'argument à ``index`` et renvoie ``(nom, valeur, index suivant)``."""
     token = str(tokens[index]).strip()
-    if not token.startswith("--"):
+    if not token.startswith("-"):
         return "", None, index + 1
 
-    body = token[2:]
+    body = token[2:] if token.startswith("--") else token[1:]
     if "=" in body:
         name, _, raw_value = body.partition("=")
         return _normalize_arg_name(name), _typed_arg_value(raw_value), index + 1
@@ -737,18 +753,33 @@ def _unpack_one_arg(tokens: Sequence[str], index: int) -> tuple[str, Any, int]:
     if body.startswith(("no-", "no_")):
         return _normalize_arg_name(body[3:]), False, index + 1
 
+    name = _normalize_arg_name(body)
+    if name in _BOOLEAN_ARG_NAMES:
+        if index + 1 < len(tokens):
+            candidate = str(tokens[index + 1]).strip().lower()
+            if candidate in {"true", "false", "yes", "no", "on", "off"}:
+                return name, _typed_arg_value(candidate), index + 2
+        return name, True, index + 1
+
     values: list[str] = []
     cursor = index + 1
-    while cursor < len(tokens) and not str(tokens[cursor]).strip().startswith("--"):
+    while cursor < len(tokens) and not _is_option_token(tokens[cursor]):
         values.append(str(tokens[cursor]).strip())
         cursor += 1
 
-    name = _normalize_arg_name(body)
     if name in _NARGS_ARG_NAMES:
         return name, _collapse_served_model_name(values), cursor
     if values:
         return name, _typed_arg_value(values[0]), cursor
     return name, True, index + 1
+
+
+def _is_option_token(value: object) -> bool:
+    """Treat negative numeric values as values, not short option names."""
+    text = str(value).strip()
+    if re.fullmatch(r"-\d+(?:\.\d+)?", text):
+        return False
+    return text.startswith("-")
 
 
 def _split_model_arg(element: str) -> list[str]:
@@ -760,7 +791,7 @@ def _split_model_arg(element: str) -> list[str]:
     text = str(element).strip()
     if not text:
         return []
-    if not text.startswith("--"):
+    if not text.startswith("-"):
         return [text]
 
     flag, separator, remainder = text.partition(" ")
@@ -1067,7 +1098,8 @@ def _runtime_version_of(runtime: str, image: str) -> str:
     if candidate and parse_runtime(candidate) is not None:
         return candidate
     if image:
-        name, _, tag = image.rsplit("/", 1)[-1].partition(":")
+        image_ref = image.rsplit("/", 1)[-1].split("@", 1)[0]
+        name, _, tag = image_ref.partition(":")
         name = name.lower().replace("_", "-")
         for assembled in (f"{name}-{tag}", f"{name}-v{tag}"):
             if parse_runtime(assembled) is not None:
@@ -1166,7 +1198,10 @@ def _node_affinity_values(service: object, key: str) -> list[str]:
         )
         for expression in _node_affinity_expressions(node_affinity):
             entry = _mapping_of(expression)
-            if _first_text(entry.get("key")) != key:
+            if (
+                _first_text(entry.get("key")) != key
+                or _first_text(entry.get("operator"), "In") != "In"
+            ):
                 continue
             for value in _sequence_of(entry.get("values")):
                 text = _first_text(value)
@@ -1178,10 +1213,7 @@ def _node_affinity_values(service: object, key: str) -> list[str]:
 def _node_affinity_expressions(node_affinity: Mapping[str, Any]) -> list[object]:
     """Expressions d'affinité, y compris les termes requis et préférés."""
     expressions: list[object] = list(_sequence_of(node_affinity.get("matchExpressions")))
-    for section_key in (
-        "requiredDuringSchedulingIgnoredDuringExecution",
-        "preferredDuringSchedulingIgnoredDuringExecution",
-    ):
+    for section_key in ("requiredDuringSchedulingIgnoredDuringExecution",):
         section = _mapping_of(node_affinity.get(section_key))
         for term in _sequence_of(section.get("nodeSelectorTerms")):
             expressions.extend(_sequence_of(_mapping_of(term).get("matchExpressions")))

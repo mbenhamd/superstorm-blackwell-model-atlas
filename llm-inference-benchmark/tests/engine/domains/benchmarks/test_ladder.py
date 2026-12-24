@@ -68,9 +68,16 @@ def _streams(configuration: BenchmarkScenario) -> list[int]:
     return list(cast(Any, configuration.spec.profile).streams)
 
 
+def _measured(level: int) -> SimpleNamespace:
+    return SimpleNamespace(
+        config={"strategy": {"max_concurrency": level}},
+        scheduler_state=SimpleNamespace(end_processing_constraints={"max_duration": True}),
+    )
+
+
 def _level_report(level: int) -> SimpleNamespace:
     return SimpleNamespace(
-        benchmarks=[f"benchmark-{level}"],
+        benchmarks=[_measured(level)],
         conclusions=[f"conclusion-{level}"],
         metadata=_METADATA,
         level=level,
@@ -285,7 +292,7 @@ def test_level_configuration_is_isolated_from_caller_and_siblings(
     assert seen == [[1], [2]]
 
 
-def test_budgeted_levels_drop_requests_and_duration_constraints(
+def test_budget_replaces_request_count_and_keeps_duration(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     merged_report_class: type[Any],
@@ -297,7 +304,7 @@ def test_budgeted_levels_drop_requests_and_duration_constraints(
             MaxDurationConstraintArgs(seconds=120),
         ],
     )
-    runner = _Runner([_level_report(2)])
+    runner = _Runner([_budget_report(2, 7)])
     monkeypatch.setattr(ladder, "run_guidellm_benchmark", runner)
 
     ladder.run_benchmark_ladder(
@@ -306,7 +313,10 @@ def test_budgeted_levels_drop_requests_and_duration_constraints(
         output_directory=tmp_path / "run",
     )
 
-    assert runner.configs[0].spec.constraints == [MaxRequestsConstraintArgs(count=7)]
+    assert runner.configs[0].spec.constraints == [
+        MaxDurationConstraintArgs(seconds=120),
+        MaxRequestsConstraintArgs(count=7),
+    ]
 
 
 def test_unbudgeted_levels_are_duration_bound(
@@ -418,9 +428,9 @@ def test_merge_preserves_order_shape_and_base_config(
 
     assert merged.config is configuration
     assert merged.benchmarks == [
-        "benchmark-1",
-        "benchmark-2",
-        "benchmark-4",
+        _measured(1),
+        _measured(2),
+        _measured(4),
     ]
     assert merged.conclusions == [
         "conclusion-1",
@@ -507,7 +517,7 @@ def test_progress_skips_levels_after_a_gate_stop(
         ("skip", "agentic-code", 8),
         ("finish",),
     ]
-    assert merged.benchmarks == ["benchmark-1", "benchmark-2"]
+    assert merged.benchmarks == [_measured(1), _measured(2)]
     assert [report.level for report in gate.recorded] == [1, 2]
 
 
@@ -516,7 +526,7 @@ def test_reused_gate_stops_only_on_assessments_from_this_invocation(
     monkeypatch: pytest.MonkeyPatch,
     merged_report_class: type[Any],
 ) -> None:
-    configuration = _scenario((1, 2, 4))
+    configuration = _scenario((2, 3, 4))
     runner = _Runner([_level_report(2), _level_report(3)])
     monkeypatch.setattr(ladder, "run_guidellm_benchmark", runner)
     gate = _Gate(stop_after=0)
@@ -533,7 +543,7 @@ def test_reused_gate_stops_only_on_assessments_from_this_invocation(
         output_directory=tmp_path / "run",
     )
 
-    assert merged.benchmarks == ["benchmark-2", "benchmark-3"]
+    assert merged.benchmarks == [_measured(2), _measured(3)]
     assert [report.level for report in gate.recorded] == [2, 3]
     assert not (tmp_path / "run" / "concurrency-4").exists()
     payload = json.loads((tmp_path / "run" / "sweep_stop.json").read_text(encoding="utf-8"))
@@ -556,7 +566,7 @@ def test_gate_stop_writes_sidecar_and_omits_skipped_levels(
         output_directory=base,
     )
 
-    assert merged.benchmarks == ["benchmark-1", "benchmark-2"]
+    assert merged.benchmarks == [_measured(1), _measured(2)]
     assert not (base / "concurrency-4").exists()
     assert not (base / "concurrency-8").exists()
 
@@ -701,7 +711,7 @@ def test_runner_may_return_a_report_and_outputs_tuple(
         output_directory=tmp_path / "run",
     )
 
-    assert merged.benchmarks == ["benchmark-1"]
+    assert merged.benchmarks == [_measured(1)]
 
 
 def test_merge_falls_back_for_non_pydantic_benchmarks() -> None:
@@ -870,51 +880,76 @@ def test_ladder_fails_loudly_when_vendored_tokenizer_missing(
     assert runner.configs == []
 
 
-def test_ladder_warns_only_when_budgeted_level_actually_runs(
+def _budget_report(level: int, count: int, stopped: str = "max_requests") -> SimpleNamespace:
+    report = _level_report(level)
+    report.benchmarks = [
+        SimpleNamespace(
+            config=_measured(level).config,
+            scheduler_state=SimpleNamespace(
+                processed_requests=count,
+                successful_requests=count,
+                errored_requests=0,
+                end_queuing_constraints={"max_requests": True},
+                end_processing_constraints={stopped: True},
+            ),
+        )
+    ]
+    return report
+
+
+@pytest.mark.parametrize(
+    ("count", "reason"), [(6, "max_requests"), (7, "max_duration"), (3, "requests_exhausted")]
+)
+def test_unfinished_budget_cannot_be_merged(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     merged_report_class: type[Any],
+    count: int,
+    reason: str,
 ) -> None:
-    from loguru import logger
-
-    messages: list[str] = []
-    sink_id = logger.add(lambda msg: messages.append(str(msg)), level="WARNING")
-    try:
-        dataset = Dataset(
-            graded=False,
-            is_run_by_default=False,
-            dataset_config=DatasetConfig(
-                conversations=4, turns=1, prompt_tokens=8, output_tokens=2
-            ),
-            guidellm_overrides=GuidellmOverrides(
-                max_seconds=20.0,
-                requests_per_concurrency={2: 4},
-            ),
-        )
-        # forced_rates=[1] n'est pas budgété -> aucun avertissement.
-        runner1 = _Runner([_level_report(1)])
-        monkeypatch.setattr(ladder, "run_guidellm_benchmark", runner1)
+    runner = _Runner([_budget_report(2, count, reason)])
+    monkeypatch.setattr(ladder, "run_guidellm_benchmark", runner)
+    with pytest.raises(ValueError, match="Incomplete request budget"):
         ladder.run_benchmark_ladder(
-            _scenario((1, 2)),
-            dataset=dataset,
-            dataset_name="smoke",
-            output_directory=tmp_path / "r1",
-            forced_rates=[1],
+            _scenario(), dataset=_dataset({2: 7}), output_directory=tmp_path
         )
-        assert not any("requests_per_concurrency" in msg for msg in messages)
+    assert not (tmp_path / "benchmarks.json").exists()
 
-        # Niveau 2 budgété -> avertissement explicite.
-        runner2 = _Runner([_level_report(2)])
-        monkeypatch.setattr(ladder, "run_guidellm_benchmark", runner2)
-        ladder.run_benchmark_ladder(
-            _scenario((1, 2)),
-            dataset=dataset,
-            dataset_name="smoke",
-            output_directory=tmp_path / "r2",
-        )
-        assert any("requests_per_concurrency" in msg for msg in messages)
-    finally:
-        logger.remove(sink_id)
+
+def test_explicit_workload_grid_and_forced_file_levels(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, merged_report_class: type[Any]
+) -> None:
+    from apps.engine.constants import BENCHMARK_CONFIG_PATH
+    from apps.engine.domains.benchmarks.dataset import load_datasets_from_yml
+    from apps.engine.infra.file_loader import load_guidellm_configuration_from_yml
+
+    custom = _dataset().model_copy(
+        update={"guidellm_overrides": GuidellmOverrides(concurrencies=[8, 2])}
+    )
+    assert ladder.concurrency_levels_of(custom, [1]) == [2, 8]
+    dataset = load_datasets_from_yml(BENCHMARK_CONFIG_PATH / "datasets.yml")[
+        "prefill-intensive-16k-for-slo-threshold"
+    ]
+    from apps.engine.models.metadata import SystemMetadata
+
+    configuration = load_guidellm_configuration_from_yml(
+        BENCHMARK_CONFIG_PATH,
+        dataset,
+        SystemMetadata(target="https://example.test", served_model_name="model"),
+        dataset_path=tmp_path / "perf.jsonl",
+    )
+    runner = _Runner([_budget_report(1, 200, "max_duration"), _budget_report(8, 160)])
+    monkeypatch.setattr(ladder, "run_guidellm_benchmark", runner)
+    ladder.run_benchmark_ladder(
+        configuration, dataset=dataset, forced_rates=[1, 8], output_directory=tmp_path
+    )
+    timed, budgeted = [scenario.spec for scenario in runner.configs]
+    assert timed.data_loader.samples == 0
+    assert budgeted.data_loader.samples == 320
+    assert configuration.spec.data_loader.samples == 320
+    assert cast(Any, budgeted.profile).warmup.compute_limits(160, 3600) == (None, 10)
+    assert cast(Any, budgeted.profile).cooldown.compute_limits(160, 3600) == (None, 10)
+    assert cast(Any, timed.profile).warmup.compute_limits(None, 3600) == (10, None)
 
 
 def test_server_telemetry_brackets_only_measured_levels(
@@ -945,7 +980,7 @@ def test_server_telemetry_brackets_only_measured_levels(
         level = _streams(config)[0]
         events.append(str(level))
         report = _level_report(level)
-        report.benchmarks = [{"config": {"strategy": {"max_concurrency": level}}}]
+        report.benchmarks = [_measured(level)]
         return report
 
     monkeypatch.setattr(ladder.telemetry, "scrape_engine_telemetry", scrape)
@@ -973,11 +1008,7 @@ def test_server_telemetry_never_reuses_stale_or_unattributed_measurements(
     saved = tmp_path / "server_telemetry.json"
     saved.write_text('{"1":{"prefix_cache_hit_rate":0.95}}')
     report = _level_report(1)
-    report.benchmarks = (
-        []
-        if mode == "empty"
-        else [{"config": {"strategy": {"max_concurrency": 2 if mode == "wrong_rate" else 1}}}]
-    )
+    report.benchmarks = [] if mode == "empty" else [_measured(2 if mode == "wrong_rate" else 1)]
 
     def scrape(*_a: Any, **_k: Any) -> Any:
         assert mode not in {"disabled", "unknown"}
@@ -1001,6 +1032,54 @@ def test_server_telemetry_never_reuses_stale_or_unattributed_measurements(
     if error is not None:
         with pytest.raises(RuntimeError, match="interrupted"):
             run()
+    elif mode in {"empty", "wrong_rate"}:
+        with pytest.raises(ValueError, match="GuideLLM report"):
+            run()
     else:
         run()
-    assert not saved.exists()
+    assert saved.exists() == (mode in {"empty", "wrong_rate", "failed"})
+
+
+def test_completed_failure_is_evidence_but_cancelled_work_is_not() -> None:
+    benchmark = _budget_report(1, 10).benchmarks[0]
+    state = benchmark.scheduler_state
+    state.successful_requests = 0
+    state.errored_requests = 10
+    ladder._check_completion(benchmark, 1, 10, None)
+    state.errored_requests = 9
+    state.cancelled_requests = 1
+    with pytest.raises(ValueError, match="Incomplete"):
+        ladder._check_completion(benchmark, 1, 10, None)
+
+
+def test_timed_file_exhaustion_and_graded_timeout_are_incomplete() -> None:
+    from apps.engine.constants import BENCHMARK_CONFIG_PATH
+    from apps.engine.domains.benchmarks.dataset import load_datasets_from_yml
+
+    dataset = load_datasets_from_yml(BENCHMARK_CONFIG_PATH / "datasets.yml")["unique-prompts"]
+    for invalid in [None, SimpleNamespace(), _budget_report(1, 5, "max_errors").benchmarks[0]]:
+        with pytest.raises(ValueError, match="Timed file"):
+            ladder._check_completion(invalid, 1, None, dataset)
+    with pytest.raises(ValueError, match="Timed file"):
+        ladder._check_completion(
+            _budget_report(1, 3, "requests_exhausted").benchmarks[0], 1, None, dataset
+        )
+    with pytest.raises(ValueError, match="Graded file"):
+        ladder._check_completion(
+            _budget_report(1, 3, "max_duration").benchmarks[0],
+            1,
+            None,
+            dataset.model_copy(update={"graded": True}),
+        )
+
+
+def test_incomplete_synthetic_level_is_not_a_completed_measurement() -> None:
+    with pytest.raises(ValueError, match="Missing completed stop"):
+        ladder._check_completion(SimpleNamespace(), 1, None, None)
+    with pytest.raises(ValueError, match="Missing completed stop"):
+        ladder._check_completion(
+            _budget_report(1, 1, "max_errors").benchmarks[0], 1, None, _dataset()
+        )
+    ladder._check_completion(
+        _budget_report(1, 4, "requests_exhausted").benchmarks[0], 1, None, _dataset()
+    )

@@ -2,7 +2,7 @@ import { Pool } from "pg";
 import { createCatalogSnapshot } from "../src/domain/catalog.js";
 import { ValidationError } from "../src/domain/validation.js";
 import { loadDatasetMap } from "../src/server/repository.js";
-import { describeMatch, METRIC_COLUMNS, metricParams, parseRunsFile, summarizeIdentity, type DatasetMap } from "../src/server/runs.js";
+import { describeMatch, METRIC_COLUMNS, metricParams, parseRunsFile, safeSystemConfig, summarizeIdentity, type DatasetMap } from "../src/server/runs.js";
 
 /**
  * Import measured benchmark runs exported by the execution repository.
@@ -42,7 +42,7 @@ try {
 
 const catalog = createCatalogSnapshot();
 for (const run of runs) {
-  const match = describeMatch(run.identity, run.configurationId, catalog);
+  const match = describeMatch(run.identity, run.configurationId, catalog, run.systemConfig);
   console.log(`${match.status === "matched" ? "matched  " : "unmatched"}  ${summarizeIdentity(run.identity)} · ${run.metrics.length} levels → ${match.status === "matched" ? match.configurationId : match.reason}`);
 }
 if (dryRun) { console.log(`Dry run: ${runs.length} run(s) validated, nothing written.`); process.exit(0); }
@@ -60,16 +60,16 @@ try {
     // ON CONFLICT ... WHERE: a stale run returns no row and leaves the stored cell untouched.
     const upsert = await client.query<{ id: string; inserted: boolean }>(
       `INSERT INTO experiments AS e (model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset, runtime_config,
-         configuration_id, benchmark_tool, run_date, system_config, dataset_config, raw_results)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+         configuration_id, benchmark_tool, capability, run_date, system_config, dataset_config, raw_results)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
        ON CONFLICT ON CONSTRAINT experiments_identity_key DO UPDATE SET
-         configuration_id = EXCLUDED.configuration_id, benchmark_tool = EXCLUDED.benchmark_tool, run_date = EXCLUDED.run_date,
+         configuration_id = EXCLUDED.configuration_id, benchmark_tool = EXCLUDED.benchmark_tool, capability = EXCLUDED.capability, run_date = EXCLUDED.run_date,
          system_config = EXCLUDED.system_config, dataset_config = EXCLUDED.dataset_config, raw_results = EXCLUDED.raw_results,
          updated_at = NOW()
-       WHERE $14::boolean OR e.run_date <= EXCLUDED.run_date
+       WHERE $15::boolean OR e.run_date <= EXCLUDED.run_date
        RETURNING id::text AS id, (xmax = 0) AS inserted`,
       [id.modelName, id.gpuType, id.numGpus, id.maxSystemReplicas, id.runtimeVersion, id.dataset, JSON.stringify(id.runtimeConfig),
-        run.configurationId, run.benchmarkTool, run.runDate, JSON.stringify(run.systemConfig), JSON.stringify(run.datasetConfig),
+        run.configurationId, run.benchmarkTool, run.capability, run.runDate, JSON.stringify(safeSystemConfig(run.systemConfig)), JSON.stringify(run.datasetConfig),
         run.rawResults === null ? null : JSON.stringify(run.rawResults), replaceOlder]);
     const row = upsert.rows[0];
     if (!row) {

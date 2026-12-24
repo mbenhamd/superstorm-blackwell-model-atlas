@@ -415,11 +415,11 @@ class SnapshotService:
                 self._last_success_at = self._clock()
                 self._last_error = None
             return True
-        except Exception as error:  # noqa: BLE001 - la panne ne doit pas remonter
+        except Exception:  # noqa: BLE001 - la panne ne doit pas remonter
             with self._lock:
-                self._last_error = str(error) or error.__class__.__name__
+                self._last_error = "snapshot probe failed"
                 self._negative_until = self._clock() + SNAPSHOT_NEGATIVE_BACKOFF_S
-            LOGGER.warning("sonde de snapshot en échec : %s", error)
+            LOGGER.warning("sonde de snapshot en échec")
             return False
         finally:
             with self._lock:
@@ -455,8 +455,8 @@ class SnapshotService:
     def _safe_signature(self) -> tuple[int, str | None] | None:
         try:
             return self._corpus_signature()
-        except Exception as error:  # noqa: BLE001 - dégradation volontaire
-            LOGGER.warning("signature du corpus en échec : %s", error)
+        except Exception:  # noqa: BLE001 - dégradation volontaire
+            LOGGER.warning("signature du corpus indisponible")
             return None
 
     def _resolve_probe(self) -> list[str] | None:
@@ -478,9 +478,9 @@ class SnapshotService:
             environment["DATABASE_URL"] = dsn
             environment["POSTGRES_DSN"] = dsn
         schema = str(_setting(self.settings, "postgres_schema", "") or "")
-        if schema:
-            options = environment.get("PGOPTIONS", "")
-            environment["PGOPTIONS"] = f"{options} -c search_path={schema}".strip()
+        # Pass data, never command-line options. The probe quotes this as one
+        # SQL identifier inside its read-only transaction, even behind a pool.
+        environment["BENCH_SNAPSHOT_SCHEMA"] = schema
         return environment
 
     def _run_probe(self) -> str | bytes:
@@ -508,28 +508,13 @@ class SnapshotService:
                 env=self._probe_environment(),
             )
         except FileNotFoundError as error:
-            raise SnapshotProbeError(f"sonde introuvable : {command[0]}") from error
+            raise SnapshotProbeError("snapshot probe unavailable") from error
         except subprocess.TimeoutExpired as error:
             raise SnapshotProbeError(f"sonde expirée après {timeout:.0f} s") from error
         except OSError as error:
-            raise SnapshotProbeError(f"sonde non exécutable : {error}") from error
+            raise SnapshotProbeError("snapshot probe could not be started") from error
         returncode = int(getattr(completed, "returncode", 1) or 0)
         stdout = getattr(completed, "stdout", b"") or b""
-        stderr = getattr(completed, "stderr", b"") or b""
         if returncode != 0:
-            tail = _stderr_tail(stderr)
-            raise SnapshotProbeError(
-                f"sonde sortie avec le code {returncode}" + (f" : {tail}" if tail else "")
-            )
+            raise SnapshotProbeError(f"snapshot probe failed with exit code {returncode}")
         return stdout
-
-
-def _stderr_tail(stderr: bytes | str) -> str:
-    if isinstance(stderr, bytes):
-        text = stderr.decode("utf-8", errors="replace")
-    else:
-        text = str(stderr)
-    text = text.strip()
-    if len(text) <= SNAPSHOT_STDERR_TAIL_CHARACTERS:
-        return text
-    return text[-SNAPSHOT_STDERR_TAIL_CHARACTERS:]

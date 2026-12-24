@@ -100,7 +100,7 @@ export function parseDatasets(input: unknown, snapshot?: Snapshot, fallback = ""
   return datasets;
 }
 
-/** Empreinte GPU d'une carte : puissance de deux entre 1 et 8, défaut 1. */
+/** Empreinte GPU d'une carte : entier PostgreSQL positif, défaut 1. */
 export function gpuFootprint(input: unknown = 1): number {
   let value: unknown = input;
   if (isRecord(input)) {
@@ -110,8 +110,8 @@ export function gpuFootprint(input: unknown = 1): number {
   if (typeof value !== "number" || !Number.isFinite(value) || !Number.isInteger(value)) {
     throw new ValidationError("gpu_footprint doit être un entier");
   }
-  if (value < 1 || value > 8 || (value & (value - 1)) !== 0) {
-    throw new ValidationError("gpu_footprint doit être une puissance de deux entre 1 et 8");
+  if (value < 1 || value > 2_147_483_647) {
+    throw new ValidationError("gpu_footprint doit être un entier PostgreSQL positif");
   }
   return value;
 }

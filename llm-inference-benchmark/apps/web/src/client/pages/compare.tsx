@@ -1,3 +1,4 @@
+import { consoleDatasetName, isEvaluationDataset } from "../../domain/catalog.js";
 import { catalogDeployments } from "../../domain/validation.js";
 import * as React from "react";
 import { cn } from "@/lib/utils";
@@ -20,11 +21,13 @@ import { CompareBuildSummary, CompareIdentityList, compareHeadToHeadMetrics, dis
 import { MetricList } from "@/components/ui/metric-list";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { configurationIdOf, MAX_COMPARE, routeUrl, syncUrl, updateView, useAppState } from "../state.js";
-import { configDetail, configName, isMeasured, modelOf, num, pct, rankedRows, workloadOf } from "../lib/display.js";
+import { configurationIdOf, MAX_COMPARE, navigate, routeUrl, syncUrl, updateView, useAppState } from "../state.js";
+import { configDetail, configName, isMeasured, modelOf, num, pct, workloadOf } from "../lib/display.js";
 import { aaHeadline, effortLabel, intelligence } from "../lib/atlas.js";
 import { exportCompared } from "../lib/export.js";
 import { toast } from "../lib/toast.js";
+import { UnmatchedMeasuredComparison } from "../components/app/unmatched-comparison.js";
+import { resolveCompareEntries } from "../../domain/compare.js";
 
 /** Below the sm breakpoint the radar shrinks so its spoke labels stay inside the panel. */
 const useNarrow = () => useMediaQuery(NARROW_SM);
@@ -201,16 +204,20 @@ function SloGrid({ deployments }: { deployments: Deployment[] }) {
 export function ComparePage() {
   const state = useAppState();
   // Each compared configuration resolves to its measured run on the active dataset when one exists.
-  const rows = rankedRows();
-  const deployments = state.compare.map((id) => rows.find((row) => row.deployment.id === id || row.deployment.configurationId === id)?.deployment).filter((d): d is Deployment => Boolean(d));
+  const compareEntries = resolveCompareEntries(state.snapshot, state.compare, state.workload, state.slo);
+  const deployments = compareEntries.map((entry) => entry.deployment).filter((d): d is Deployment => Boolean(d));
   const measured = deployments.filter(isMeasured);
   const workload = workloadOf(state.workload);
   // Nominal ceiling only before measurement and only for single-turn datasets; measured runs carry per-level ceilings.
   const nominal = nominalTtftCeilingMs(workload, state.slo);
   const base = deployments[0];
   const differences = base ? [...new Set(deployments.slice(1).flatMap((d) => comparability(base, d)))] : [];
-  // Compare stores base configuration ids; measured siblings (`<cfg>@<dataset>`) are never offered separately.
-  const available = catalogDeployments(state.snapshot).filter((d) => d.id === d.configurationId && !state.compare.includes(d.configurationId));
+  const selectedIds = compareEntries.map((entry) => entry.id);
+  const selectedConfigurations = new Set(compareEntries.map((entry) => entry.configurationId));
+  const measuredChoices = (state.snapshot.runs ?? []).filter((run) => run.configurationId
+    && !isEvaluationDataset(run.sourceDataset ?? run.identity.dataset)
+    && consoleDatasetName(run.identity.dataset) === state.workload && !selectedIds.includes(`run:${run.id}`));
+  const available = catalogDeployments(state.snapshot).filter((d) => d.id === d.configurationId && !selectedConfigurations.has(d.configurationId));
   const caps = deployments.map((d) => capacity(d, state.slo));
   const labels = distinctLabels(deployments);
   const evidence = measured.length === 0 ? <Badge variant="neutral" data-testid="not-measured-badge">Not measured</Badge>
@@ -239,26 +246,40 @@ export function ComparePage() {
           </>
         }
       />
+      <UnmatchedMeasuredComparison />
       <div className="flex flex-wrap items-center gap-2" aria-label="Compared configurations">
-        {deployments.map((d, index) => (
-          <span key={d.id} className="bg-card inline-flex h-8 max-w-full items-center gap-2 rounded-md border pr-1 pl-2.5 text-[13px]" data-compare-chip={d.id}>
+        {compareEntries.map((entry, index) => {
+          const d = entry.deployment;
+          return <span key={entry.id} className="bg-card inline-flex h-8 max-w-full items-center gap-2 rounded-md border pr-1 pl-2.5 text-[13px]" data-compare-chip={d.id}>
             <SeriesSwatch index={index} />
             <Tooltip>
               <TooltipTrigger asChild>
-                <button type="button" className="min-w-0 truncate font-medium hover:underline" onClick={() => openRun(d.id)}>{configName(d)}</button>
+                <button type="button" className="min-w-0 truncate font-medium hover:underline" onClick={() => entry.id.startsWith("run:") && d.runId ? navigate("throughput", { run: d.configurationId, rid: d.runId, workload: state.workload }) : openRun(d.id)}>{configName(d)}</button>
               </TooltipTrigger>
               <TooltipContent className="max-w-80"><CompareBuildSummary deployment={d} /></TooltipContent>
             </Tooltip>
             <span className="text-muted-foreground hidden truncate text-xs sm:inline">{configDetail(d)}</span>
-            <Button variant="ghost" size="icon-sm" className="size-6" aria-label={`Remove ${configName(d)} ${d.runtime}`} onClick={() => updateView((s) => { s.compare = s.compare.filter((id) => id !== d.id && id !== d.configurationId); })}><X aria-hidden="true" /></Button>
-          </span>
-        ))}
+            <Button variant="ghost" size="icon-sm" className="size-6" aria-label={`Remove ${configName(d)} ${d.runtime}`} onClick={() => updateView((s) => { s.compare = selectedIds.filter((id) => id !== entry.id); })}><X aria-hidden="true" /></Button>
+          </span>;
+        })}
+        {deployments.length < MAX_COMPARE && measuredChoices.length > 0 && (
+          <select aria-label="Add measured run" className="bg-card h-8 max-w-64 rounded-md border px-2 text-xs" value=""
+            onChange={(event) => {
+              const id = event.target.value;
+              if (id) updateView((s) => { s.compare = [...selectedIds, id]; });
+            }}>
+            <option value="">Add measured run</option>
+            {measuredChoices.map((run) => <option key={run.id} value={`run:${run.id}`}>
+              {run.identity.modelName} · {run.identity.runtimeVersion} · {run.identity.numGpus}×{run.identity.gpuType} · {run.runDate} · {run.id}
+            </option>)}
+          </select>
+        )}
         {deployments.length < MAX_COMPARE ? (
           <Combobox
             label="Add configuration"
             testId="add-compare"
             value=""
-            onChange={(value) => updateView((s) => { const id = configurationIdOf(value); if (!s.compare.includes(id) && s.compare.length < MAX_COMPARE) s.compare = [...s.compare, id]; })}
+            onChange={(value) => updateView((s) => { const id = configurationIdOf(value); if (!selectedIds.includes(id) && selectedIds.length < MAX_COMPARE) s.compare = [...selectedIds, id]; })}
             options={configOptions(available, true)}
             triggerLabel={<span className="text-ink-2 inline-flex items-center gap-1.5"><Plus className="size-3.5" aria-hidden="true" />Add configuration</span>}
             searchPlaceholder="Search configurations…"

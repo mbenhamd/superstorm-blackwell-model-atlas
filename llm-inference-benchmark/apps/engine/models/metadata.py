@@ -423,12 +423,24 @@ def _scrape_deployment(source: object) -> dict[str, Any]:
     annotations = _as_mapping(metadata_block.get("annotations"))
     node_selector = _as_mapping(predictor.get("nodeSelector"))
     node_selector = {**node_selector, **_as_mapping(model_block.get("nodeSelector"))}
+    node_affinity = _as_mapping(_as_mapping(predictor.get("affinity")).get("nodeAffinity"))
+    containers = predictor.get("containers")
+    container = _as_mapping(containers[0]) if _is_sequence(containers) and containers else {}
 
-    args = _string_list(model_block.get("args") or predictor.get("args") or raw.get("args"))
-    env = _env_map(model_block.get("env") or predictor.get("env") or raw.get("env"))
+    args = _string_list(
+        model_block.get("args") or container.get("args") or predictor.get("args") or raw.get("args")
+    )
+    env = _env_map(
+        model_block.get("env") or container.get("env") or predictor.get("env") or raw.get("env")
+    )
     arg_fields = _parse_model_args(args)
 
-    resources = raw.get("resources") or model_block.get("resources") or predictor.get("resources")
+    resources = (
+        raw.get("resources")
+        or model_block.get("resources")
+        or container.get("resources")
+        or predictor.get("resources")
+    )
     quantities = _collect_resource_quantities(resources)
 
     runtime_version = _runtime_version_of(
@@ -439,7 +451,12 @@ def _scrape_deployment(source: object) -> dict[str, Any]:
             env.get("RUNTIME_VERSION"),
             env.get("RUNTIME"),
         ),
-        _first_text(model_block.get("image"), predictor.get("image"), raw.get("image")),
+        _first_text(
+            model_block.get("image"),
+            container.get("image"),
+            predictor.get("image"),
+            raw.get("image"),
+        ),
     )
 
     gpu_type = _first_text(
@@ -449,17 +466,22 @@ def _scrape_deployment(source: object) -> dict[str, Any]:
         labels.get("node-pool"),
         annotations.get("gpu-type"),
         annotations.get("accelerator"),
-        node_selector.get("nvidia.com/gpu.product"),
+        annotations.get("benchmark.io/gpu-product"),
+        annotations.get("benchmark/gpu-product"),
+        _gpu_product_from_selector(node_selector),
         node_selector.get("gpu-type"),
         node_selector.get("node-pool"),
         env.get("GPU_TYPE"),
     )
+    if not gpu_type:
+        gpu_type = _affinity_gpu_product(node_affinity)
     gpu_type = _canonical_gpu_type(gpu_type)
     if not gpu_type:
         gpu_type = _canonical_gpu_type(
             _first_text(
                 quantities.get("nvidia.com/gpu.product"),
                 quantities.get("amd.com/gpu.product"),
+                quantities.get("beta.amd.com/gpu-product-name"),
             )
         )
 
@@ -598,13 +620,25 @@ def _parse_model_args(args: Sequence[str]) -> dict[str, Any]:
     index = 0
     while index < len(args):
         token = str(args[index]).strip()
-        if not token.startswith("--"):
+        if not token.startswith("-"):
             index += 1
             continue
-        body = token[2:]
+        body = token[2:] if token.startswith("--") else token[1:]
         if "=" in body:
             name, value = body.split("=", 1)
-        elif index + 1 < len(args) and not str(args[index + 1]).startswith("--"):
+        elif (
+            body
+            not in {
+                "enable-expert-parallel",
+                "enable-prefix-caching",
+                "enforce-eager",
+                "enable-chunked-prefill",
+                "enable-async-output",
+                "trust-remote-code",
+            }
+            and index + 1 < len(args)
+            and not _is_option_token(args[index + 1])
+        ):
             name = body
             value = str(args[index + 1])
             index += 1
@@ -613,6 +647,24 @@ def _parse_model_args(args: Sequence[str]) -> dict[str, Any]:
             value = True
         index += 1
         name = name.strip().replace("-", "_")
+        if name == "tp":
+            name = "tensor_parallel_size"
+        if (
+            name
+            in {
+                "enable_expert_parallel",
+                "enable_prefix_caching",
+                "enforce_eager",
+                "enable_chunked_prefill",
+                "enable_async_output",
+                "trust_remote_code",
+            }
+            and value is True
+            and index < len(args)
+            and str(args[index]).strip().lower() in {"true", "false", "yes", "no", "on", "off"}
+        ):
+            value = str(args[index]).strip()
+            index += 1
         if name in _SENSITIVE_ARG_NAMES:
             continue
         if name.startswith("no_"):
@@ -662,6 +714,14 @@ def _typed_arg_value(value: object) -> object:
         except json.JSONDecodeError:
             return text
     return text
+
+
+def _is_option_token(value: object) -> bool:
+    """Treat negative numeric values as values, not short option names."""
+    text = str(value).strip()
+    if re.fullmatch(r"-\d+(?:\.\d+)?", text):
+        return False
+    return text.startswith("-")
 
 
 def _env_map(env: object) -> dict[str, str]:
@@ -734,7 +794,8 @@ def _runtime_version_of(runtime: str, image: str) -> str:
     if candidate and parse_runtime(candidate) is not None:
         return candidate
     if image:
-        name, _, tag = image.rsplit("/", 1)[-1].partition(":")
+        image_ref = image.rsplit("/", 1)[-1].split("@", 1)[0]
+        name, _, tag = image_ref.partition(":")
         name = name.lower().replace("_", "-")
         for assembled in (f"{name}-{tag}", f"{name}-v{tag}"):
             if parse_runtime(assembled) is not None:
@@ -751,6 +812,59 @@ def _canonical_gpu_type(value: object) -> str:
         if token in text:
             return canonical
     return _first_text(value)
+
+
+def _affinity_gpu_product(node_affinity: Mapping[str, Any]) -> str:
+    """Read GPU product values from required or preferred node affinity."""
+    keys = {
+        "nvidia.com/gpu.product",
+        "amd.com/gpu.product",
+        "benchmark.io/gpu-product",
+        "benchmark/gpu-product",
+        "beta.amd.com/gpu-product-name",
+        "amd.com/gpu.device-id",
+        "gpu-type",
+    }
+    section = _as_mapping(node_affinity.get("requiredDuringSchedulingIgnoredDuringExecution"))
+    if not section:
+        return ""
+    values: set[str] = set()
+    raw_terms = section.get("nodeSelectorTerms")
+    terms = raw_terms if _is_sequence(raw_terms) else ()
+    for term in terms:
+        term_values: set[str] = set()
+        raw_expressions = _as_mapping(term).get("matchExpressions")
+        expressions = raw_expressions if _is_sequence(raw_expressions) else ()
+        for expression in expressions:
+            entry = _as_mapping(expression)
+            if (
+                _first_text(entry.get("key")) in keys
+                and _first_text(entry.get("operator"), "In") == "In"
+            ):
+                raw_values = entry.get("values")
+                eligible = raw_values if _is_sequence(raw_values) else ()
+                term_values.update(_first_text(value) for value in eligible if _first_text(value))
+        # Required nodeSelectorTerms are OR alternatives. Every alternative
+        # must constrain exactly one GPU product before any inference is safe.
+        if len(term_values) != 1:
+            return ""
+        values.update(term_values)
+    return next(iter(values)) if len(values) == 1 else ""
+
+
+def _gpu_product_from_selector(selector: Mapping[str, Any]) -> str:
+    """Return a selector GPU product only when it is unambiguous."""
+    keys = (
+        "nvidia.com/gpu.product",
+        "amd.com/gpu.product",
+        "benchmark.io/gpu-product",
+        "benchmark/gpu-product",
+        "beta.amd.com/gpu-product-name",
+        "amd.com/gpu.device-id",
+    )
+    values = {_first_text(selector.get(key)) for key in keys}
+    values.discard("")
+    return next(iter(values)) if len(values) == 1 else ""
 
 
 def redact_sensitive_args(values: Mapping[str, object]) -> dict[str, object]:

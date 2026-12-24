@@ -105,6 +105,21 @@ describe("resolution and coverage", () => {
     expect(deploymentForRunId(measured, "unknown")).toBeUndefined();
   });
 
+  test("run ids preserve distinct measured knob/runtime variants of one configuration", () => {
+    const firstRun = runFor(first, "unique-prompts", [row(1)]);
+    const secondRun: BenchmarkRun = { ...firstRun, id: `${firstRun.id}-other`, runDate: "2026-11-02T00:00:00Z", identity: { ...firstRun.identity, runtimeVersion: "vllm-v0.32.0", runtimeConfig: { enable_prefix_caching: true } } };
+    const both = measuredSnapshot([firstRun, secondRun]);
+    const entries = resolveCompareEntries(both, [firstRun.id, secondRun.id], "unique-prompts");
+    expect(entries).toHaveLength(2);
+    expect(entries.map((entry) => entry.id)).toEqual([`run:${firstRun.id}`, `run:${secondRun.id}`]);
+    expect(resolveCompareEntries(both, entries.map((e) => e.id), "unique-prompts")).toEqual(entries);
+    expect(coverageMatrix(both, entries, ["unique-prompts", "agentic-code"])[0]?.[0]).toBe("measured");
+    expect(entries[0]?.deployment.runId).toBe(firstRun.id);
+    expect(entries[1]?.deployment.runId).toBe(secondRun.id);
+    expect(entries[0]?.deployment.runConfig).not.toEqual(entries[1]?.deployment.runConfig);
+    expect(resolveCompareEntries(both, [firstRun.id], "agentic-code")).toEqual([]);
+  });
+
   test("coverage distinguishes measured, no passing level and not run", () => {
     const matrix = coverageMatrix(measured, [first, second], ["unique-prompts", "agentic-code"]);
     expect(matrix.datasets).toEqual(["unique-prompts", "agentic-code"]);

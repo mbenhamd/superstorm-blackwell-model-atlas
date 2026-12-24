@@ -35,8 +35,14 @@ def endpoint_token(target: str) -> str:
     token = os.environ.get(ENDPOINT_API_KEY_ENV, "").strip()
     if not token:
         return ""
-    origin = urlsplit(os.environ.get(ENDPOINT_AUTH_ORIGIN_ENV, "").strip())
-    actual = urlsplit(target)
+    try:
+        origin = urlsplit(os.environ.get(ENDPOINT_AUTH_ORIGIN_ENV, "").strip())
+        actual = urlsplit(target)
+        # Accessing port validates the numeric range before a request is built.
+        if origin.port != actual.port:
+            raise EndpointProbeError(f"{ENDPOINT_AUTH_ORIGIN_ENV} missing or does not match target")
+    except ValueError:
+        raise EndpointProbeError("invalid endpoint origin") from None
     local_http = False
     if actual.hostname:
         try:
@@ -51,6 +57,8 @@ def endpoint_token(target: str) -> str:
         or origin.path not in ("", "/")
         or origin.query
         or origin.fragment
+        or actual.query
+        or actual.fragment
         or actual.username is not None
         or actual.scheme != origin.scheme
         or actual.netloc.lower() != origin.netloc.lower()
@@ -71,9 +79,11 @@ def endpoint_ready(target: str) -> bool:
     """Renvoie True si GET /v1/models répond 200 ; tout le reste attend encore."""
     try:
         response = requests.get(
-            f"{target}{MODELS_PATH}", timeout=PROBE_TIMEOUT_SECONDS, **_request_kwargs(target)
+            f"{target.rstrip('/')}{MODELS_PATH}",
+            timeout=PROBE_TIMEOUT_SECONDS,
+            **_request_kwargs(target),
         )
-    except requests.RequestException:
+    except (requests.RequestException, EndpointProbeError):
         return False
     return response.status_code == 200
 
@@ -86,7 +96,9 @@ def served_model_ids(target: str) -> tuple[str, ...]:
     """
     try:
         response = requests.get(
-            f"{target}{MODELS_PATH}", timeout=PROBE_TIMEOUT_SECONDS, **_request_kwargs(target)
+            f"{target.rstrip('/')}{MODELS_PATH}",
+            timeout=PROBE_TIMEOUT_SECONDS,
+            **_request_kwargs(target),
         )
     except requests.RequestException as exc:
         raise EndpointProbeError(f"liste des modèles indisponible: {exc}") from exc
@@ -141,7 +153,7 @@ def probe_standard_body_support(target: str, model: str) -> dict[str, Any]:
         body.update(amendment)
     try:
         response = requests.post(
-            f"{target}{CHAT_COMPLETIONS_REQUEST_TYPE}",
+            f"{target.rstrip('/')}{CHAT_COMPLETIONS_REQUEST_TYPE}",
             json=body,
             timeout=CANARY_TIMEOUT_SECONDS,
             **_request_kwargs(target),

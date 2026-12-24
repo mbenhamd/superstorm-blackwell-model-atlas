@@ -124,7 +124,13 @@ export function readRoute(): void {
   const run = params.get("run");
   const knownDeployments = [...catalogDeployments(snapshot), ...snapshot.deployments];
   if (run && knownDeployments.some((deployment) => deployment.id === run)) appState.run = configurationIdOf(run, snapshot);
-  if (params.has("runs")) appState.compare = [...new Set(list(params.get("runs")).filter((id) => knownDeployments.some((deployment) => deployment.id === id)).map((id) => configurationIdOf(id, snapshot)))].slice(0, MAX_COMPARE);
+  if (params.has("runs")) {
+    const ids = list(params.get("runs")).flatMap((id) => {
+      if (snapshot.runs?.some((run) => run.configurationId && `run:${run.id}` === id)) return [id];
+      return knownDeployments.some((deployment) => deployment.id === id) ? [configurationIdOf(id, snapshot)] : [];
+    });
+    appState.compare = [...new Set(ids)].slice(0, MAX_COMPARE);
+  }
   appState.navOpen = false;
   // Canonicalize old aliases so shared links show the current route name.
   if (route !== path) history.replaceState(null, "", routeUrl(route, Object.fromEntries([...params].filter(([key]) => key !== "workload"))));

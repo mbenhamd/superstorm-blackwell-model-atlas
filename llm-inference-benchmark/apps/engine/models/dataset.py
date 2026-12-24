@@ -9,7 +9,7 @@ fournisseur de stockage ; le registre (étape 017) les charge depuis
 
 from __future__ import annotations
 
-from typing import Any, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -25,8 +25,7 @@ __all__ = [
 class GuidellmOverrides(BaseModel):
     """Surcharges de charge appliquées à la spécification GuideLLM.
 
-    Les sept champs correspondent exactement aux overrides acceptés par le
-    chargeur : les valeurs absentes (``None``) gardent le réglage global du
+    Les valeurs absentes (``None``) gardent le réglage global du
     fichier GuideLLM ; ``warmup=0.0`` et ``cooldown=0.0`` désactivent
     explicitement ces phases.
     """
@@ -37,9 +36,22 @@ class GuidellmOverrides(BaseModel):
     warmup: float | None = Field(default=None, ge=0)
     cooldown: float | None = Field(default=None, ge=0)
     requests_per_concurrency: dict[int, int] = Field(default_factory=dict)
+    concurrencies: list[Annotated[int, Field(strict=True, gt=0)]] | None = Field(
+        default=None, min_length=1, exclude_if=lambda value: value is None
+    )
     sample_requests: int | None = Field(default=None, gt=0)
     extras: dict[str, Any] = Field(default_factory=dict)
     max_tokens: int | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def validate_concurrency_grid(self) -> Self:
+        if self.concurrencies is not None:
+            levels = set(self.concurrencies)
+            if len(levels) != len(self.concurrencies):
+                raise ValueError("concurrencies contient des doublons")
+            if self.requests_per_concurrency and levels != set(self.requests_per_concurrency):
+                raise ValueError("concurrencies et requests_per_concurrency doivent coïncider")
+        return self
 
     @field_validator("requests_per_concurrency")
     @classmethod

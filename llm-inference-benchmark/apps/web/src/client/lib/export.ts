@@ -1,5 +1,6 @@
+import { resolveCompareEntries } from "../../domain/compare.js";
 import { atlasMeta, intelligence } from "./atlas.js";
-import { safeCsv, TTFT_UX_ABSOLUTE_UPPER_BOUND_MS } from "../../domain/metrics.js";
+import { capacity, safeCsv, TTFT_UX_ABSOLUTE_UPPER_BOUND_MS } from "../../domain/metrics.js";
 import type { RankedDeployment } from "../../domain/types.js";
 import { appState } from "../state.js";
 import { toast } from "./toast.js";
@@ -34,9 +35,13 @@ export function exportRows(rows: RankedDeployment[], name = "configurations"): v
   toast("CSV downloaded", test ? "TEST DATA: the measured columns are invented fixture values." : "Rows carry their evidence class and the active SLO policy. Unmeasured rows have empty result columns.");
 }
 export function exportCompared(): void {
-  // Exactly the rows on screen: active dataset and SLO, publisher-only AA quality, matched on the base configuration id
-  // (a measured row's id is `<cfg>@<dataset>`).
-  exportRows(rankedRows().filter((row) => appState.compare.includes(row.deployment.configurationId)), "comparison");
+  const { snapshot, compare, workload, slo } = appState;
+  const configurations = new Map(rankedRows().map((row) => [row.deployment.configurationId, row]));
+  const rows = resolveCompareEntries(snapshot, compare, workload, slo).flatMap(({ deployment }) => {
+    const base = configurations.get(deployment.configurationId);
+    return base ? [{ ...base, deployment, capacity: capacity(deployment, slo) }] : [];
+  });
+  exportRows(rows, "comparison");
 }
 export function exportRun(id: string): void {
   const deployment = appState.snapshot.deployments.find((item) => item.id === id);

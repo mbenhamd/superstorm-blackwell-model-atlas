@@ -103,7 +103,7 @@ export function shellArg(arg: string): string {
 export function foldGpuType(value: string): string {
   return value
     .trim()
-    .replace(/^(nvidia|amd|intel)\s+/i, "")
+    .replace(/^(nvidia|amd(?:\s+instinct)?|intel)\s+/i, "")
     .replace(/\s+/g, " ")
     .toUpperCase();
 }
@@ -271,10 +271,10 @@ export function createCatalogSnapshot(
  * Une version locale de paquet peut porter un suffixe tel que +rocm101.
  * Le préfixe `v` n'appartient pas au numéro de version retourné.
  */
-export const RUNTIME_VERSION = /^(vllm|sglang)(?:-([a-z]+))?-v(\d+\.\d+\.\d+(?:rc\d+)?)(?:[-+]([a-z0-9._-]+))?$/i;
+export const RUNTIME_VERSION = /^(vllm|sglang|atom|qvac-grid)(?:-([a-z][a-z0-9]*(?:-[a-z0-9]+)*))?-v(\d+\.\d+(?:\.\d+)?(?:rc\d+)?)(?:[-+]([a-z0-9._-]+))?$/i;
 
 export function splitRuntime(runtimeVersion: string): {
-  engine: "vLLM" | "SGLang" | null;
+  engine: "vLLM" | "SGLang" | "ATOM" | "QVAC Grid" | null;
   distribution: string | null;
   version: string | null;
   flavor: string | null;
@@ -282,7 +282,7 @@ export function splitRuntime(runtimeVersion: string): {
   const match = RUNTIME_VERSION.exec(runtimeVersion);
   if (!match) return { engine: null, distribution: null, version: null, flavor: null };
   return {
-    engine: match[1]!.toLowerCase() === "vllm" ? "vLLM" : "SGLang",
+    engine: match[1]!.toLowerCase() === "vllm" ? "vLLM" : match[1]!.toLowerCase() === "sglang" ? "SGLang" : match[1]!.toLowerCase() === "atom" ? "ATOM" : "QVAC Grid",
     distribution: match[2]?.toLowerCase() ?? null,
     version: match[3]!,
     flavor: match[4] ?? null,
@@ -310,6 +310,43 @@ const stats = (value: unknown, field: string): LatencyStats => {
 /** Plus grand écart accepté entre totalTps et inputTps + outputTps : 1 % du total, ou 1 tok/s. */
 export const TOTAL_TPS_TOLERANCE = 0.01;
 
+/** Convert an engine LevelGoodput object into the compact console representation. */
+export function parseGoodputSummary(
+  value: unknown,
+  counts: { successful: number; errored: number; incomplete: number },
+  field = "goodput",
+): Pick<MetricRow, "jointGoodput" | "goodputEvaluatedRequests"> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ValidationError(`${field} must be a LevelGoodput object`);
+  }
+  const summary = value as Record<string, unknown>;
+  const numberField = (input: unknown, name: string, min = 0): number => {
+    if (typeof input !== "number" || !Number.isFinite(input) || input < min) throw new ValidationError(`${field}.${name} must be a finite number ≥ ${min}`);
+    return input;
+  };
+  const integerField = (input: unknown, name: string, min = 0): number => {
+    const result = numberField(input, name, min);
+    if (!Number.isSafeInteger(result)) throw new ValidationError(`${field}.${name} counts must be an integer`);
+    return result;
+  };
+  const total = integerField(summary.total_requests, "total_requests", 1);
+  const evaluated = integerField(summary.evaluated_successful_requests, "evaluated_successful_requests");
+  const count = counts.successful + counts.errored + counts.incomplete;
+  if (total !== count || evaluated > counts.successful) throw new ValidationError(`${field} counts are inconsistent with the metric row`);
+  const presets = summary.presets;
+  if (!presets || typeof presets !== "object" || Array.isArray(presets) || !Object.keys(presets).length) throw new ValidationError(`${field}.presets must contain at least one preset`);
+  const result: NonNullable<MetricRow["jointGoodput"]> = {};
+  for (const [name, raw] of Object.entries(presets)) {
+    if (!["classic", "low_latency", "frontier"].includes(name) || !raw || typeof raw !== "object" || Array.isArray(raw)) throw new ValidationError(`${field}.presets.${name} is invalid`);
+    const preset = raw as Record<string, unknown>;
+    const passingRequests = integerField(preset.passing_requests, `${name}.passing_requests`);
+    const attainmentRate = numberField(preset.attainment_rate, `${name}.attainment_rate`);
+    if (attainmentRate > 1 || passingRequests > evaluated || Math.abs(attainmentRate - passingRequests / total) > 1e-12) throw new ValidationError(`${field}.presets.${name} is inconsistent`);
+    result[name] = { passingRequests, attainmentRate, goodputRps: numberField(preset.goodput_rps, `${name}.goodput_rps`) };
+  }
+  return { jointGoodput: result, goodputEvaluatedRequests: evaluated };
+}
+
 export function parseMetricRow(input: unknown, index = 0): MetricRow {
   const r = (input ?? {}) as Record<string, unknown>;
   if (!Number.isInteger(r.concurrency) || (r.concurrency as number) < 1) {
@@ -320,7 +357,9 @@ export function parseMetricRow(input: unknown, index = 0): MetricRow {
   if (Math.abs(row.totalTps - sum) > Math.max(1, TOTAL_TPS_TOLERANCE * row.totalTps)) {
     throw new ValidationError(`metrics[${index}].totalTps (${row.totalTps}) must equal inputTps + outputTps (${sum}) within 1 %`);
   }
-  return row;
+  return r.goodput !== null && typeof r.goodput === "object"
+    ? { ...row, ...parseGoodputSummary(r.goodput, row, `metrics[${index}].goodput`) }
+    : row;
 }
 
 // Direct JSON imports still require both rates. The v7 database reader also accepts sparse rows.
@@ -330,7 +369,7 @@ function parseMetricFields(r: Record<string, unknown>, index: number): MetricRow
     ttftMs: stats(r.ttftMs, `metrics[${index}].ttftMs`),
     itlMs: stats(r.itlMs, `metrics[${index}].itlMs`),
     requestLatencyMs: stats(r.requestLatencyMs, `metrics[${index}].requestLatencyMs`),
-    goodput: optional(r.goodput, `metrics[${index}].goodput`),
+    goodput: r.goodput !== null && typeof r.goodput === "object" ? null : optional(r.goodput, `metrics[${index}].goodput`),
     requestsPerSecond: finite(r.requestsPerSecond, `metrics[${index}].requestsPerSecond`),
     inputTps: finite(r.inputTps, `metrics[${index}].inputTps`),
     outputTps: finite(r.outputTps, `metrics[${index}].outputTps`),
@@ -442,6 +481,7 @@ export function measuredDeployment(base: Deployment, run: BenchmarkRun): Deploym
     gpuType: identity.gpuType,
     replicas: identity.maxSystemReplicas,
     runConfig: identity.runtimeConfig,
+    systemConfig: run.systemConfig,
     measuredDeploymentGpus: run.measuredDeploymentGpus,
     runGpus: identity.numGpus,
     topologyMismatch: identity.numGpus !== base.gpus,

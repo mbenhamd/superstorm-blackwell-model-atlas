@@ -4,7 +4,7 @@ import { createCatalogSnapshot, splitRuntime } from "../src/domain/catalog.js";
 import type { BenchmarkRun, MetricRow } from "../src/domain/types.js";
 import {
   canonicalIdentity, describeMatch, identityKey, METRIC_COLUMNS, metricFromDb, metricParams, parseDatasetMap, parseRunImport, parseRunsFile,
-  runIdFor, runsFromFile, toBenchmarkRun, upsertRun,
+  runIdFor, runsFromFile, safeSystemConfig, toBenchmarkRun, upsertRun,
 } from "../src/server/runs.js";
 
 // All values below are TEST data. Configuration ids are real entries of src/data/atlas.json.
@@ -38,6 +38,29 @@ describe("parse", () => {
     const runtimeVersion = "vllm-openai-v0.35.0+rocm101";
     expect(parseRunImport(entry({ identity: identity({ runtimeVersion }) })).identity.runtimeVersion).toBe(runtimeVersion);
     expect(splitRuntime(runtimeVersion)).toEqual({ engine: "vLLM", distribution: "openai", version: "0.35.0", flavor: "rocm101" });
+  });
+  test("accepts QVAC Grid and ATOM distributions without folding them into the flavor", () => {
+    for (const [runtimeVersion, distribution] of [["vllm-qvac-grid-v0.35.0+rocm101", "qvac-grid"], ["vllm-atom-v0.35.0+rocm101", "atom"]] as const) {
+      const parsed = parseRunImport(entry({ identity: identity({ runtimeVersion }) }));
+      expect(splitRuntime(parsed.identity.runtimeVersion)).toMatchObject({ engine: "vLLM", distribution, version: "0.35.0", flavor: "rocm101" });
+    }
+    expect(splitRuntime("atom-v0.1.13-dev77-g4aa604701")).toEqual({ engine: "ATOM", distribution: null, version: "0.1.13", flavor: "dev77-g4aa604701" });
+    expect(splitRuntime("qvac-grid-v0.1.0")).toEqual({ engine: "QVAC Grid", distribution: null, version: "0.1.0", flavor: null });
+    expect(splitRuntime("sglang-v1.0")).toEqual({ engine: "SGLang", distribution: null, version: "1.0", flavor: null });
+    expect(splitRuntime("sglang-rocm-aiter-v1.0.0+rocm")).toMatchObject({ engine: "SGLang", distribution: "rocm-aiter", version: "1.0.0", flavor: "rocm" });
+  });
+  test("imports a LevelGoodput object as joint fields while keeping scalar goodput null", () => {
+    const summary = { total_requests: 180, evaluated_successful_requests: 180, presets: { classic: { passing_requests: 90, attainment_rate: 0.5, goodput_rps: 0.75 } } };
+    const parsed = parseRunImport(entry({ metrics: [metric(1, { goodput: summary })] })).metrics[0]!.row;
+    expect(parsed.goodput).toBeNull();
+    expect(parsed.goodputEvaluatedRequests).toBe(180);
+    expect(parsed.jointGoodput?.classic).toEqual({ passingRequests: 90, attainmentRate: 0.5, goodputRps: 0.75 });
+  });
+  test("keeps only safe system provenance in the linked benchmark run", () => {
+    expect(safeSystemConfig({ campaign_revision: "abc", gpu_type: "MI355X", secret: "drop", model: "/private/path" })).toEqual({ campaign_revision: "abc", gpu_type: "MI355X" });
+  });
+  test("preserves an optional capability on the imported run", () => {
+    expect(parseRunImport(entry({ capability: "generation" })).capability).toBe("generation");
   });
   test("normalizes runDate to UTC and sorts metrics by concurrency", () => {
     const run = parseRunImport(entry({ runDate: "2026-11-01T10:00:00+01:00", metrics: [metric(8), metric(1)] }));
@@ -106,6 +129,17 @@ describe("match", () => {
     expect(() => parseRunImport(entry({ identity: identity({ numGpus: 4 }), systemConfig: { measuredDeploymentGpus: 8 } }))).toThrow(/measuredDeploymentGpus/);
     expect(toBenchmarkRun(parseRunImport(entry()), "legacy", catalog).measuredDeploymentGpus).toBeUndefined();
     expect(toBenchmarkRun(parseRunImport(entry({ ...scoped, systemConfig: { measuredDeploymentGpus: null } })), "unknown", catalog).measuredDeploymentGpus).toBeUndefined();
+  });
+  test("import and preview reject conflicting observed weight revisions", () => {
+    const revision = "deadbeef".repeat(5);
+    for (const original of [{ revision }, { runtime_config: { revision } }, { extra_args: { revision } }]) {
+      const systemConfig = safeSystemConfig(original);
+      const run = parseRunImport(entry({ systemConfig, configurationId: "qwen3.8-27b.fp8.vllm.baseline" }));
+      expect(describeMatch(run.identity, run.configurationId, catalog, systemConfig).status).toBe("unmatched");
+      const measured = toBenchmarkRun(run, "different-revision", catalog);
+      expect(measured.configurationId).toBeNull();
+      expect(measured.sourceRevision).toBe(revision);
+    }
   });
   test("an explicit configurationId wins", () => {
     expect(describeMatch(parseRunImport(entry()).identity, "qwen3.8-27b.fp8.vllm.baseline", catalog)).toEqual({ status: "matched", configurationId: "qwen3.8-27b.fp8.vllm.baseline" });

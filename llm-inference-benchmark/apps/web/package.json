@@ -15,7 +15,7 @@
     "start": "bun src/server/index.ts",
     "preview": "bun scripts/preview.ts",
     "quality": "bun scripts/quality.ts",
-    "test:unit": "bun test tests/architecture.test.ts tests/authoritative.test.ts tests/bench-board.test.ts tests/bench-placement.test.ts tests/chart-image.test.ts tests/compare.test.ts tests/display.test.ts tests/domain.test.ts tests/dot-plot.test.ts tests/engine.test.ts tests/external.test.ts tests/pg-connect.test.ts tests/published-view.test.ts tests/ranon-utc.test.ts tests/registry-paths.test.ts tests/repository.test.ts tests/runs.test.ts tests/scale.test.ts tests/search.test.ts tests/serve-command.test.ts tests/slo-parity.test.ts tests/snapshot-probe.test.ts tests/tldr.test.ts tests/variants.test.ts tests/weights-quant.test.ts",
+    "test:unit": "bun test tests/architecture.test.ts tests/authoritative.test.ts tests/bench-board.test.ts tests/bench-placement.test.ts tests/chart-image.test.ts tests/compare.test.ts tests/display.test.ts tests/domain.test.ts tests/dot-plot.test.ts tests/engine.test.ts tests/external.test.ts tests/mi355x-visibility.test.ts tests/pg-connect.test.ts tests/proxy.test.ts tests/published-view.test.ts tests/ranon-utc.test.ts tests/registry-paths.test.ts tests/repository.test.ts tests/runs.test.ts tests/scale.test.ts tests/search.test.ts tests/serve-command.test.ts tests/slo-parity.test.ts tests/snapshot-probe.test.ts tests/tldr.test.ts tests/variants.test.ts tests/weights-quant.test.ts",
     "test:browser": "BENCH_BROWSER=1 bun test tests/browser.test.ts --timeout 30000",
     "test:postgres": "bun test tests/postgres.test.ts --timeout 30000",
     "test:authoritative": "bun test tests/authoritative-postgres.test.ts --timeout 30000",

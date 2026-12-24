@@ -26,7 +26,6 @@ from guidellm.schemas.scheduler.constraints import (
     MaxDurationConstraintArgs,
     MaxRequestsConstraintArgs,
 )
-from loguru import logger
 from pydantic import ValidationError
 
 from apps.engine.constants import GOODPUT_SIDECAR_FILENAME
@@ -79,7 +78,7 @@ class TelemetryEndpoint:
 
 def _matches_measured_level(report: Any, level: int) -> bool:
     # A missing or ambiguous strategy cannot be attributed to this concurrency.
-    if len(report.benchmarks) != 1:
+    if len(getattr(report, "benchmarks", None) or ()) != 1:
         return False
     try:
         return _level_concurrency_of(report.benchmarks[0]) == level
@@ -94,13 +93,22 @@ def concurrency_levels_of(
     """Renvoie les niveaux de concurrence d'un workload, dans l'ordre croissant.
 
     Les clés de ``requests_per_concurrency`` priment sur la grille partagée.
-    Sans budget déclaré, la grille passée est utilisée ; si elle est absente,
+    Sans budget, la grille du dataset puis la grille passée sont prioritaires.
+    À défaut,
     la grille du fichier GuideLLM du dépôt sert de repli.
     """
     budgets = _declared_budgets(dataset)
     if budgets:
         return sorted(budgets)
 
+    overrides = getattr(dataset, "guidellm_overrides", None)
+    levels = (
+        overrides.get("concurrencies")
+        if isinstance(overrides, Mapping)
+        else getattr(overrides, "concurrencies", None)
+    )
+    if levels:
+        return sorted(set(levels))
     if default_rates is None:
         default_rates = load_guidellm_rate_grid(default_guidellm_settings_path())
     return sorted({int(rate) for rate in default_rates})
@@ -167,33 +175,10 @@ def run_benchmark_ladder(
             default_rates = profile.streams
         levels = sorted({int(level) for level in concurrency_levels_of(dataset, default_rates)})
     budgets = _declared_budgets(dataset)
-    overrides = getattr(dataset, "guidellm_overrides", None)
-    declared_max_seconds = (
-        overrides.get("max_seconds")
-        if isinstance(overrides, Mapping)
-        else getattr(overrides, "max_seconds", None)
-    )
-    if (
-        budgets
-        and declared_max_seconds is not None
-        and any(int(level) in budgets for level in levels)
-    ):
-        logger.warning(
-            "{}: requests_per_concurrency prime sur max_seconds={} ; "
-            "max_duration est retiré sur les paliers budgétés",
-            dataset_name or "workload",
-            declared_max_seconds,
-        )
-
     previous_directory = guidellm_output_directory()
     base_directory = Path(output_directory) if output_directory is not None else previous_directory
     base_directory.mkdir(parents=True, exist_ok=True)
-    # Un sidecar d'une exécution précédente ne doit pas être attribué à ce
-    # nouveau rapport, surtout si celle-ci n'active pas la porte d'arrêt.
-    (base_directory / SWEEP_STOP_SIDECAR_FILENAME).unlink(missing_ok=True)
-
     server_path = base_directory / telemetry.SERVER_TELEMETRY_SIDECAR_FILENAME
-    server_path.unlink(missing_ok=True)
     measurements: dict[str, telemetry.LevelServerTelemetry] = {}
     if telemetry_endpoint is not None and (
         (dataset is not None and dataset.graded)
@@ -202,7 +187,6 @@ def run_benchmark_ladder(
         telemetry_endpoint = None
 
     goodput_path = base_directory / GOODPUT_SIDECAR_FILENAME
-    goodput_path.unlink(missing_ok=True)
     goodput: dict[str, LevelGoodput] = {}
     reports: list[Any] = []
     shipped_levels: list[int] = []
@@ -215,10 +199,8 @@ def run_benchmark_ladder(
             level_configuration = configuration.model_copy(deep=True)
             level_profile = cast(ConcurrentProfileArgs, level_configuration.spec.profile)
             level_profile.streams = [int(level)]
-            cast(Any, level_configuration.spec).constraints = _level_constraints(
-                level_configuration.spec.constraints,
-                budgets.get(int(level)),
-            )
+            budget = budgets.get(int(level))
+            _prepare_level(level_configuration, level_profile, dataset, budget)
 
             level_directory = _level_directory(base_directory, level)
             level_directory.mkdir(parents=True, exist_ok=True)
@@ -231,18 +213,22 @@ def run_benchmark_ladder(
                 before = telemetry_endpoint.scrape() if telemetry_endpoint else None
                 with collect_per_request_goodput() as collector:
                     report = _report_of(run_guidellm_benchmark(level_configuration, env_variables))
-                if report is not None:
-                    reports.append(report)
-                    if getattr(report, "benchmarks", None):
-                        if telemetry_endpoint and _matches_measured_level(report, level):
-                            measurement = telemetry.compute_telemetry_delta(
-                                before, telemetry_endpoint.scrape()
-                            )
-                            if measurement.model_dump(exclude_none=True):
-                                measurements[str(level)] = measurement
-                        summary = collector.summarize(report.benchmarks[0])
-                        if summary is not None:
-                            goodput[str(int(level))] = summary
+                if not _matches_measured_level(report, level):
+                    raise ValueError(
+                        f"Missing, ambiguous or mismatched GuideLLM report for C{level}"
+                    )
+                benchmark = report.benchmarks[0]
+                _check_completion(benchmark, level, budget, dataset)
+                reports.append(report)
+                if telemetry_endpoint:
+                    measurement = telemetry.compute_telemetry_delta(
+                        before, telemetry_endpoint.scrape()
+                    )
+                    if measurement.model_dump(exclude_none=True):
+                        measurements[str(level)] = measurement
+                summary = collector.summarize(benchmark)
+                if summary is not None:
+                    goodput[str(int(level))] = summary
                 shipped_levels.append(int(level))
 
                 if early_stop_gate is not None:
@@ -273,6 +259,9 @@ def run_benchmark_ladder(
 
         merged = _merge_reports(configuration, reports)
         merged.save_file(base_directory)
+        # Keep previous evidence intact until a replacement report exists.
+        for stale in (base_directory / SWEEP_STOP_SIDECAR_FILENAME, server_path, goodput_path):
+            stale.unlink(missing_ok=True)
         if measurements:
             sidecar = telemetry.ServerTelemetrySidecar(root=measurements)
             server_path.write_text(
@@ -355,23 +344,70 @@ def _constraint_kind(constraint: Any) -> str:
     return str(kind) if kind is not None else ""
 
 
+def _prepare_level(
+    configuration: BenchmarkScenario,
+    profile: ConcurrentProfileArgs,
+    dataset: Dataset | None,
+    budget: int | None,
+) -> None:
+    spec = configuration.spec
+    cast(Any, spec).constraints = _level_constraints(spec.constraints, budget)
+    if dataset is not None and dataset.graded:
+        cast(Any, spec.metrics).sample_size = None
+    if dataset is not None and dataset.file_dataset and not dataset.graded:
+        # A forced rate may have no budget even on a budgeted workload.
+        spec.data_loader.samples = dataset.file_dataset.conversations if budget else 0
+    if budget is not None:
+        # GuideLLM otherwise reinterprets a count as seconds when both limits
+        # are present. Respect explicitly configured modes.
+        for phase in (profile.warmup, profile.cooldown):
+            if phase.mode == "prefer_duration" and "mode" not in phase.model_fields_set:
+                phase.mode = "requests"
+
+
+def _check_completion(
+    benchmark: Any, level: int, budget: int | None, dataset: Dataset | None
+) -> None:
+    """Distinguish a measured failure from a cancelled or exhausted run."""
+    state = getattr(benchmark, "scheduler_state", None)
+    reasons = getattr(state, "end_processing_constraints", None) or {}
+    if budget is not None:
+        # HTTP errors are measured failures and must remain visible to the SLO.
+        # Cancelled in-flight requests do not satisfy the budget.
+        ok = getattr(state, "successful_requests", None)
+        errors = getattr(state, "errored_requests", None)
+        if (
+            type(ok) is not int
+            or type(errors) is not int
+            or min(ok, errors) < 0
+            or ok + errors < budget
+            or "max_requests" not in reasons
+        ):
+            raise ValueError(f"Incomplete request budget at C{level}: {budget} required")
+    if dataset is None or dataset.file_dataset is None:
+        # A finite synthetic source can finish its declared data. A cancelled
+        # invocation or an error guard alone is never evidence of completion.
+        if budget is None and not ({"max_duration", "requests_exhausted"} & set(reasons)):
+            raise ValueError(f"Missing completed stop condition at C{level}")
+        return
+    if dataset.graded:
+        if "max_duration" in reasons:
+            raise ValueError(f"Graded file reached time limit at C{level}")
+    elif budget is None and "max_duration" not in reasons:
+        raise ValueError(f"Timed file did not reach its duration limit at C{level}")
+
+
 def _level_constraints(constraints: Iterable[Any], budget: int | None) -> list[Any]:
     """Réécrit les contraintes pour un niveau de l'échelle.
 
-    Un niveau budgété n'est jamais tronqué par une durée : toutes les
-    contraintes ``max_requests`` et ``max_duration`` existantes sont retirées,
-    puis le budget du niveau est ajouté. Sans budget, un ``max_requests``
-    résiduel est retiré et la durée existante est conservée ; une durée de
-    360 s est ajoutée seulement si aucune n'est présente.
+    Le premier seuil atteint arrête le niveau. Conserver la borne temporelle
+    du scénario, même avec un budget, ou utiliser la durée de repli.
     """
     kept = [
         constraint for constraint in constraints if _constraint_kind(constraint) != "max_requests"
     ]
     if budget is not None:
-        kept = [constraint for constraint in kept if _constraint_kind(constraint) != "max_duration"]
         kept.append(MaxRequestsConstraintArgs(count=int(budget)))
-        return kept
-
     if not any(_constraint_kind(constraint) == "max_duration" for constraint in kept):
         kept.append(MaxDurationConstraintArgs(seconds=DURATION_BOUND_SECONDS))
     return kept

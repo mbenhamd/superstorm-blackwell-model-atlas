@@ -113,12 +113,13 @@ def load_guidellm_rate_grid(
     if not isinstance(profile, dict) or "streams" not in profile:
         raise ValueError(f"configuration GuideLLM sans spec.profile.streams : {settings_path}")
 
-    streams = profile["streams"]
-    if isinstance(streams, int):
-        return list(range(1, streams + 1))
-    if not isinstance(streams, list):
-        raise ValueError(f"spec.profile.streams doit être une liste : {settings_path}")
-    return [int(value) for value in streams]
+    value = profile["streams"]
+    streams = value if isinstance(value, list) else [value]
+    if not streams or any(type(n) is not int or n <= 0 for n in streams):
+        raise ValueError(
+            f"spec.profile.streams exige des entiers strictement positifs : {settings_path}"
+        )
+    return streams
 
 
 def _spec_tree_of(raw: object, settings_path: Path) -> dict[str, Any]:
@@ -206,14 +207,14 @@ def _apply_guidellm_overrides(
 
     La fonction accepte soit l'arbre brut (dict ``spec``), soit un
     :class:`BenchmarkScenario` déjà validé, et renvoie le même type. Les
-    overrides restent strictement limités aux sept champs de 007.
+    surcharges sont validées lors du chargement du dataset.
     """
     if dataset is None or dataset.guidellm_overrides is None:
         return configuration
 
     overrides = dataset.guidellm_overrides
     if isinstance(configuration, dict):
-        _apply_overrides_to_spec(configuration, dataset, overrides, random_seed)
+        _apply_overrides_to_spec(configuration, overrides, random_seed)
         return configuration
 
     spec = configuration.spec
@@ -228,11 +229,12 @@ def _apply_guidellm_overrides(
             _normalize_transient_phase_value(overrides.cooldown)
         )
     if overrides.sample_requests is not None:
-        spec.data_loader.samples = _samples_for(dataset, overrides.sample_requests)
+        cast(Any, spec.metrics).sample_size = overrides.sample_requests
     if overrides.max_tokens is not None:
         cast(Any, spec.backend).max_tokens = overrides.max_tokens
     if overrides.extras:
-        cast(Any, spec.backend).extras = GenerationRequestArguments(body=dict(overrides.extras))
+        backend = cast(Any, spec.backend)
+        backend.extras = _merged_extras(backend.extras, overrides.extras)
     if random_seed is not None:
         spec.seed = _static_seed(random_seed)
     return configuration
@@ -240,7 +242,6 @@ def _apply_guidellm_overrides(
 
 def _apply_overrides_to_spec(
     spec: dict[str, Any],
-    dataset: Dataset,
     overrides: Any,
     random_seed: int | None,
 ) -> None:
@@ -256,15 +257,18 @@ def _apply_overrides_to_spec(
         if overrides.cooldown is not None:
             profile["cooldown"] = _normalize_transient_phase_value(overrides.cooldown)
     if overrides.sample_requests is not None:
-        loader = spec.setdefault("data_loader", {})
-        if isinstance(loader, dict):
-            loader["samples"] = _samples_for(dataset, overrides.sample_requests)
+        metrics = spec.setdefault("metrics", {"kind": "generative"})
+        if not isinstance(metrics, dict):
+            raise ValueError("spec.metrics doit être un mapping")
+        metrics["sample_size"] = overrides.sample_requests
     backend = spec.setdefault("backend", {})
     if isinstance(backend, dict):
         if overrides.max_tokens is not None:
             backend["max_tokens"] = overrides.max_tokens
         if overrides.extras:
-            backend["extras"] = {"body": dict(overrides.extras)}
+            backend["extras"] = _merged_extras(backend.get("extras"), overrides.extras).model_dump(
+                exclude_unset=True
+            )
     if random_seed is not None:
         spec["seed"] = {"kind": "static", "value": random_seed}
 
@@ -293,21 +297,25 @@ def _replace_max_duration_raw(constraints: Any, seconds: float) -> list[dict[str
     return kept
 
 
-def _samples_for(dataset: Dataset, sample_requests: int) -> int:
-    """Convertit un budget de requêtes en nombre de conversations GuideLLM."""
-    turns = _turns_of(dataset)
-    if turns > 1 and sample_requests % turns == 0:
-        return sample_requests // turns
-    return sample_requests
+def _merged_extras(
+    current: GenerationRequestArguments | Mapping[str, Any] | None,
+    body: Mapping[str, Any],
+) -> GenerationRequestArguments:
+    """Override body keys without losing request headers, parameters or other options."""
+    base = GenerationRequestArguments.model_validate({} if current is None else current)
+    return base.model_copy(update={"body": {**(base.body or {}), **body}})
 
 
-def _turns_of(dataset: Dataset) -> int:
-    """Nombre de tours d'une conversation, quelle que soit la forme du dataset."""
+def _loader_samples(dataset: Dataset) -> int:
+    """Only time-limited, ungraded files may cycle past the final conversation."""
     if dataset.dataset_config is not None:
-        return dataset.dataset_config.turns
-    if dataset.file_dataset is not None:
-        return dataset.file_dataset.turns
-    return 1
+        return dataset.dataset_config.conversations
+    if dataset.file_dataset is None:
+        raise ValueError("dataset sans source de données")
+    overrides = dataset.guidellm_overrides
+    if dataset.graded or (overrides and overrides.requests_per_concurrency):
+        return dataset.file_dataset.conversations
+    return 0
 
 
 def _static_seed(value: int) -> Any:
@@ -698,7 +706,7 @@ def _create_validated_guidellm_configuration(
 ) -> BenchmarkScenario:
     """Valide l'arbre spec et applique les overrides du dataset."""
     if dataset is not None and dataset.guidellm_overrides is not None:
-        _apply_overrides_to_spec(spec, dataset, dataset.guidellm_overrides, random_seed)
+        _apply_overrides_to_spec(spec, dataset.guidellm_overrides, random_seed)
     profile = spec.get("profile")
     if isinstance(profile, dict):
         if "warmup" in profile:
@@ -747,22 +755,14 @@ def load_guidellm_configuration_from_yml(
     _inject_dataset_data(spec, dataset, dataset_path)
 
     if dataset is not None:
-        turns = _turns_of(dataset)
-        overrides = dataset.guidellm_overrides
-        sample_requests = overrides.sample_requests if overrides is not None else None
-        conversations = (
-            dataset.dataset_config.conversations
-            if dataset.dataset_config is not None
-            else dataset.file_dataset.conversations
-            if dataset.file_dataset is not None
-            else turns
-        )
-        samples = (
-            _samples_for(dataset, sample_requests) if sample_requests is not None else conversations
-        )
-        data_loader = spec.setdefault("data_loader", {})
-        if isinstance(data_loader, dict):
-            data_loader["samples"] = samples
+        data_loader = spec.setdefault("data_loader", {"kind": "pytorch"})
+        if not isinstance(data_loader, dict):
+            raise ValueError("spec.data_loader doit être un mapping")
+        data_loader["samples"] = _loader_samples(dataset)
+        if dataset.file_dataset and not dataset.graded:
+            # GuideLLM defaults to 4,096 prefetched graphs per loader worker.
+            # Do not queue many epochs of long conversations on replay.
+            data_loader.setdefault("prefetch_factor", 64)
 
     if random_seed is not None:
         spec["seed"] = {"kind": "static", "value": int(random_seed)}

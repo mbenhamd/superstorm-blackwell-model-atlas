@@ -13,6 +13,7 @@ import { useSetupEntries } from "../components/app/tldr-parts.js";
 import { exportRows } from "../lib/export.js";
 import { rememberOpener } from "../lib/focus-return.js";
 import { IntelligenceView } from "./intelligence.js";
+import { UnmatchedMeasuredComparison } from "../components/app/unmatched-comparison.js";
 
 /**
  * TL;DR: pick a model and a GPU shape; one table lists every setup by sustainable tok/min/GPU, highest first, with its
@@ -46,6 +47,7 @@ function TldrPage() {
       <PageHeader title="TL;DR" description="Every setup of a model ranked by sustainable throughput. Select a setup for its details.">
         <div className="pt-2"><TldrControls modelId={modelId} /></div>
       </PageHeader>
+      <UnmatchedMeasuredComparison />
       {model ? (
         <SetupsTable
           entries={entries} rows={rows} modelName={model.name} modelId={model.id} scope={scope}

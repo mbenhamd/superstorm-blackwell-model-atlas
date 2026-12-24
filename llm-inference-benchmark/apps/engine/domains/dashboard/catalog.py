@@ -357,24 +357,31 @@ def _parse_metric_row(row: Any) -> tuple[str | None, MetricRow]:
         prompt_tokens = _optional_prompt_tokens(prompt_tokens_raw)
     prefill = _float(
         _first_present(
-            values.get("prefill_tok_s_p50"),
             values.get("input_tokens_per_sec"),
-            _distribution_median(raw.get("prompt_tokens_per_second")),
+            _mapping(raw.get("prompt_tokens_per_second")).get("mean"),
+            values.get("prefill_tok_s_p50"),
+            _mapping(raw.get("prompt_tokens_per_second")).get("p50"),
         ),
         default=0.0,
     )
+    # The unqualified rate columns are recorded means. Percentile columns are
+    # retained as fallback data when the mean is absent; explicit zeroes stay
+    # valid measurements through _first_present.
     output = _float(
         _first_present(
-            values.get("output_tok_s_p50"),
             values.get("output_tokens_per_sec"),
-            _distribution_median(raw.get("output_tokens_per_second")),
+            _mapping(raw.get("output_tokens_per_second")).get("mean"),
+            values.get("output_tok_s_p50"),
+            _mapping(raw.get("output_tokens_per_second")).get("p50"),
         ),
         default=0.0,
     )
     total = _float(
         _first_present(
-            values.get("total_tok_s_p50"),
             values.get("total_tokens_per_sec"),
+            _mapping(raw.get("tokens_per_second")).get("mean"),
+            values.get("total_tok_s_p50"),
+            _mapping(raw.get("tokens_per_second")).get("p50"),
             prefill + output,
         ),
         default=prefill + output,
@@ -457,14 +464,6 @@ def _latency_summary(primary: Any, fallback: Any) -> LatencySummary:
     # Aucun repli p99→p95 ni moyenne→p50 : une valeur absente reste inconnue.
     # Inventer un centile ferait passer un niveau SLO sans mesure.
     return LatencySummary(p50=optional("p50"), p95=optional("p95"), p99=optional("p99"))
-
-
-def _distribution_median(value: Any) -> float | None:
-    values = _mapping(value)
-    for key in ("p50", "mean"):
-        if values.get(key) is not None:
-            return _float(values.get(key), default=0.0)
-    return None
 
 
 def _success(values: Mapping[str, Any]) -> bool:

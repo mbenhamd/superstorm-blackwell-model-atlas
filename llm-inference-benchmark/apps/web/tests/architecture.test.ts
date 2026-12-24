@@ -142,6 +142,16 @@ describe("one mixer everywhere, sliding / global ratios", () => {
     expect(a.index).toMatchObject({ provenance: "report", own: 44, reused: 28 });
   });
 
+  test("mla_use_rope keeps the RoPE component even when a stale NoPE list is present", () => {
+    const base = model("mistral-large-4");
+    const a = deriveArchitecture({
+      ...base,
+      configProjection: { ...base.configProjection, mla_use_rope: true },
+    });
+    expect(a.noRope).toBeNull();
+    expect(a.kv.bytesPerToken).toBe(63 * (512 + 64) * 2);
+  });
+
   test("Mistral Medium 3.5: 88 full-attention GQA layers", () => {
     const a = arch("mistral-medium-3.5");
     expect(a.summary).toBe("88 full attention");

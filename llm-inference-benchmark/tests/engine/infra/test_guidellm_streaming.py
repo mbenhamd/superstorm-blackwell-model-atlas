@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from itertools import islice
 from pathlib import Path
 from typing import Any, cast
 
@@ -339,3 +340,23 @@ def test_huggingface_rows_are_sharded_only_once(
         assert list(stream) == expected
         assert list(stream) == expected
         assert torch.utils.data.get_worker_info() is info
+
+
+@pytest.mark.parametrize(("size", "workers"), [(3, 2), (2, 3), (4, 1)])
+def test_timed_jsonl_interleaves_uneven_epochs_in_source_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, size: int, workers: int
+) -> None:
+    from types import SimpleNamespace
+
+    path = tmp_path / "perf.jsonl"
+    path.write_text("".join(f'{{"index":{i}}}\n' for i in range(size)))
+    shards = []
+    for worker in range(workers):
+        info = SimpleNamespace(id=worker, num_workers=workers)
+        monkeypatch.setattr(torch.utils.data, "get_worker_info", lambda info=info: info)
+        stream = iterator(streaming_module._StreamingJsonlRows(path), samples=0)
+        shards.append(list(islice(stream, 7)))
+        assert stream._replay_cache is None
+    assert [row["index"] for batch in zip(*shards, strict=True) for row in batch] == [
+        i % size for i in range(7 * workers)
+    ]

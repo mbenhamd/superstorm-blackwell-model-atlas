@@ -1,6 +1,6 @@
-import { applyRuns, consoleDatasetName, createCatalogSnapshot, matchConfiguration, observedArtifact, parseIdentity } from "../domain/catalog.js";
+import { applyRuns, consoleDatasetName, createCatalogSnapshot, matchConfiguration, observedArtifact, parseGoodputSummary, parseIdentity } from "../domain/catalog.js";
 import type { BenchmarkRun, MetricRow, RunIdentity, Snapshot } from "../domain/types.js";
-import { metricFromDb, observedDeploymentGpus, type MetricDbRow } from "./runs.js";
+import { metricFromDb, observedDeploymentGpus, safeSystemConfig, type MetricDbRow } from "./runs.js";
 
 /**
  * Adapter for the benchmark corpus written by the engine (003/008). It is MEASURED-ONLY: it reads
@@ -27,7 +27,7 @@ export async function detectDialect(db: Queryable): Promise<Dialect> {
   );
   const metrics = new Set(result.rows.filter((row) => row.table_name === "metrics").map((row) => row.column_name));
   const capability = result.rows.some((row) => row.table_name === "experiments" && row.column_name === "capability");
-  if (metrics.has("generation_metrics") || capability) {
+  if (metrics.has("generation_metrics") || (capability && metrics.has("input_tokens_per_sec"))) {
     const required = ["raw_results", "generation_metrics", "experiment_id", "concurrency", "request_latency_ms", "requests_per_second",
       "input_tokens_per_sec", "successful_requests", "errored_requests", "incomplete_requests", "duration_s"];
     const legacy = ["successful", "input_tokens_per_second", "goodput", "ttft_ms", "itl_ms", "prompt_tokens_mean",
@@ -47,6 +47,7 @@ interface ExperimentRow extends Record<string, unknown> {
   id: string; model_name: string; gpu_type: string; num_gpus: number; max_system_replicas: number;
   runtime_version: string; dataset: string; runtime_config: Record<string, unknown>; benchmark_tool: string;
   run_date: Date | string; system_config: Record<string, unknown> | null; configuration_id?: string | null;
+  capability?: string | null;
 }
 
 interface AuthoritativeMetricRow extends Record<string, unknown> {
@@ -78,30 +79,6 @@ function latency(value: unknown): MetricDbRow["ttft_ms"] {
 }
 
 /** Joint per-preset goodput is distinct from the scalar legacy GuideLLM rate. */
-function jointGoodput(value: unknown, row: AuthoritativeMetricRow): Pick<MetricRow, "jointGoodput" | "goodputEvaluatedRequests"> {
-  const level = measurementObject(value);
-  const presets = measurementObject(level.presets);
-  const count = row.successful + row.errored + row.incomplete;
-  const evaluated = measuredNumber(level.evaluated_successful_requests);
-  if (!Object.keys(presets).length || count <= 0 || count !== level.total_requests ||
-      !Number.isSafeInteger(evaluated) || evaluated > row.successful) {
-    throw new UnsupportedMetricsSchema("Inconsistent goodput counts.");
-  }
-  const result: NonNullable<MetricRow["jointGoodput"]> = {};
-  for (const [key, raw] of Object.entries(presets)) {
-    if (!["classic", "low_latency", "frontier"].includes(key)) throw new UnsupportedMetricsSchema("Invalid goodput preset.");
-    const metrics = measurementObject(raw);
-    const passingRequests = measuredNumber(metrics.passing_requests);
-    const attainmentRate = measuredNumber(metrics.attainment_rate);
-    if (!Number.isInteger(passingRequests) || passingRequests > evaluated ||
-        Math.abs(attainmentRate - passingRequests / count) > 1e-12) {
-      throw new UnsupportedMetricsSchema("Inconsistent joint goodput.");
-    }
-    result[key] = { passingRequests, attainmentRate, goodputRps: measuredNumber(metrics.goodput_rps) };
-  }
-  return { jointGoodput: result, goodputEvaluatedRequests: evaluated };
-}
-
 function generationRow(row: AuthoritativeMetricRow): AuthoritativeMetricRow {
   const metrics = measurementObject(row.generation_metrics);
   const optionalRate = (n: unknown) => n === undefined ? null : measuredNumber(n);
@@ -167,7 +144,7 @@ export async function readAuthoritativeRuns(db: Queryable, catalog: Snapshot = c
   }
   const experiments = await db.query<ExperimentRow>(
     `SELECT id::text AS id, model_name, gpu_type, num_gpus, max_system_replicas, runtime_version,
-            dataset, runtime_config, benchmark_tool, run_date, system_config
+            dataset, runtime_config, benchmark_tool, run_date, system_config${dialect === "generation" ? ", capability" : ""}
        FROM experiments
       ${dialect === "generation" ? "WHERE capability = 'generation'" : ""}
       ORDER BY run_date DESC, id`,
@@ -220,7 +197,10 @@ export async function readAuthoritativeRuns(db: Queryable, catalog: Snapshot = c
         converted.prefixCacheHitRate = measuredNumber(payload.prefix_cache_hit_rate);
         if (converted.prefixCacheHitRate > 1) throw new UnsupportedMetricsSchema("Invalid prefix cache hit fraction.");
       }
-      if (goodput != null) Object.assign(converted, jointGoodput(goodput, row));
+      if (goodput != null) {
+        try { Object.assign(converted, parseGoodputSummary(goodput, row, "generation_metrics.goodput")); }
+        catch (error) { throw new UnsupportedMetricsSchema(`Invalid joint goodput: ${error instanceof Error ? error.message : "invalid summary"}`); }
+      }
     }
     list.push(converted);
     byExperiment.set(row.experiment_id, list);
@@ -255,6 +235,8 @@ export async function readAuthoritativeRuns(db: Queryable, catalog: Snapshot = c
       ...(sourceRevision ? { sourceRevision } : {}),
       ...(identityWarning ? { identityWarning } : {}),
       measuredDeploymentGpus: observedDeploymentGpus(row.system_config?.measuredDeploymentGpus, identity),
+      systemConfig: row.system_config ? safeSystemConfig(row.system_config) : {},
+      ...(row.capability ? { capability: row.capability } : {}),
       benchmarkTool: row.benchmark_tool, runDate: isoDate(row.run_date),
       metrics: byExperiment.get(row.id) ?? [],
     };

@@ -116,6 +116,14 @@ def test_constants_match_the_contract() -> None:
     assert SNAPSHOT_STDERR_TAIL_CHARACTERS == 400
 
 
+def test_probe_environment_passes_schema_as_data(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PGOPTIONS", "-c statement_timeout=60000")
+    schema = 'bench";DROP SCHEMA public;--'
+    environment = SnapshotService(_settings(postgres_schema=schema))._probe_environment()
+    assert environment["BENCH_SNAPSHOT_SCHEMA"] == schema
+    assert environment["PGOPTIONS"] == "-c statement_timeout=60000"
+
+
 def test_corpus_signature_absent_without_dsn() -> None:
     assert snapshot._corpus_signature(_settings()) is None
 
@@ -252,7 +260,7 @@ def test_service_serves_stale_document_while_probe_fails(
     summary = service.state_summary()
     assert summary.snapshot_ready is True
     assert summary.stale is True
-    assert summary.last_error == "sonde cassée"
+    assert summary.last_error == "snapshot probe failed"
 
 
 def test_service_without_probe_degrades(monkeypatch: pytest.MonkeyPatch) -> None:

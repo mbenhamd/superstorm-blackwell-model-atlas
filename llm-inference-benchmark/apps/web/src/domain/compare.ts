@@ -96,33 +96,38 @@ export function resolveCompareEntries(
   for (const raw of ids) {
     const id = raw.trim();
     if (!id) continue;
+    const selectedRun = (snapshot.runs ?? []).find((run) => `run:${run.id}` === id || run.id === id);
+    if (selectedRun && !selectedRun.configurationId) continue;
     const direct = [...measured, ...catalog].find(
       (deployment) => deployment.id === id || compareIdOf(deployment) === id || `${compareIdOf(deployment)}@${deployment.workloadId}` === id,
     );
-    const configurationId = direct ? compareIdOf(direct) : id.split("@")[0]!;
-    if (seen.has(configurationId)) continue;
+    const configurationId = selectedRun?.configurationId ?? (direct ? compareIdOf(direct) : id.split("@")[0]!);
+    const entryKey = selectedRun ? `run:${selectedRun.id}` : configurationId;
+    if (seen.has(entryKey)) continue;
     const base = catalog.find((deployment) => compareIdOf(deployment) === configurationId);
     if (!base) continue;
     // A `config@dataset` identity names the requested column even when no deployment row matches it.
-    const suffixDataset = id.includes("@") ? id.slice(id.indexOf("@") + 1) : "";
-    const wantedDataset = dataset || suffixDataset || direct?.workloadId || "";
+    const suffixDataset = !selectedRun && id.includes("@") ? id.slice(id.indexOf("@") + 1) : "";
+    const wantedDataset = dataset || suffixDataset || selectedRun?.identity.dataset || direct?.workloadId || "";
     const canonicalDataset = wantedDataset ? consoleDatasetName(wantedDataset) : "";
-    const run = newestRunFor(snapshot, configurationId, canonicalDataset || undefined);
+    if (selectedRun && dataset && consoleDatasetName(selectedRun.identity.dataset) !== canonicalDataset) continue;
+    const run = selectedRun ?? newestRunFor(snapshot, configurationId, canonicalDataset || undefined);
     const deployment = run
       ? measuredDeployment(base, run)
       : direct && direct.evidence === "measured" && direct.workloadId === canonicalDataset
         // Reuse a measured row only for the workload it actually measured; another column stays reference.
         ? direct
         : { ...base, workloadId: canonicalDataset || base.workloadId, evidence: "reference" as const, points: [] };
-    entries.push(entryOf(snapshot, deployment, deployment.workloadId, slo));
-    seen.add(configurationId);
+    const entry = entryOf(snapshot, deployment, deployment.workloadId, slo);
+    entries.push(selectedRun ? { ...entry, id: entryKey, deployment: { ...deployment, id: entryKey } } : entry);
+    seen.add(entryKey);
   }
   return entries;
 }
 
 /** Clé de ligne de comparaison : la configuration, partagée par tous ses datasets. */
 export function compareRowKeyOf(value: CompareEntry | Deployment): string {
-  return value.configurationId || value.id;
+  return "deployment" in value ? value.id : (value.configurationId || value.id);
 }
 
 /** Clés de lignes uniques, dans l'ordre d'apparition. */
@@ -168,7 +173,7 @@ export function reanchorCompareIds(
 }
 
 /** État d'une cellule de couverture : mesurée, mesurée sans niveau SLO, ou non exécutée. */
-export type CoverageState = "measured" | "no-slo-level" | "not-run";
+export type CoverageState = "measured" | "unavailable-rate" | "no-slo-level" | "not-run";
 
 export interface CoverageRow extends Array<CoverageState> {
   key: string;
@@ -181,7 +186,9 @@ export interface CoverageMatrix extends Array<CoverageRow> {
 
 const cellState = (deployment: Deployment | undefined, slo: SloPolicy): CoverageState => {
   if (!deployment || deployment.evidence !== "measured" || deployment.points.length === 0) return "not-run";
-  return capacity(deployment, slo).highestPassingConcurrency === null ? "no-slo-level" : "measured";
+  const result = capacity(deployment, slo);
+  if (result.highestPassingConcurrency === null) return "no-slo-level";
+  return result.sustainableTpmPerGpu === null ? "unavailable-rate" : "measured";
 };
 
 /**
@@ -199,6 +206,11 @@ export function coverageMatrix(
   const labels = new Map(entries.map((entry) => [compareRowKeyOf(entry), "label" in entry ? entry.label : compareLabelOf(entry)]));
   const rows = keys.map((key): CoverageRow => {
     const cells = datasets.map((dataset) => {
+      if (key.startsWith("run:")) {
+        const run = entries.find((entry) => compareRowKeyOf(entry) === key);
+        const exact = run && "deployment" in run ? run.deployment : run;
+        return cellState(exact?.workloadId === dataset ? exact : undefined, slo);
+      }
       const found = snapshot.deployments.find(
         (deployment) => compareRowKeyOf(deployment) === key && deployment.workloadId === dataset && deployment.evidence === "measured",
       );

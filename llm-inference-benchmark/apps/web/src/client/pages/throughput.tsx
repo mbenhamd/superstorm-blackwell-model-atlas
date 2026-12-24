@@ -22,6 +22,7 @@ import { ThroughputConcurrencyChart } from "../components/app/throughput-chart.j
 import { MeasuredResultsTable, SloEvaluationTable } from "../components/app/throughput-tables.js";
 import { SloBudgetCard } from "../components/app/glance.js";
 import { WorkloadProfileTiles } from "../components/app/throughput-profiles.js";
+import { UnmatchedMeasuredComparison } from "../components/app/unmatched-comparison.js";
 import { deploymentForRun, RuntimeVersionsPanel } from "../components/app/throughput-versions.js";
 import { IdentityLine, runsOf, ThroughputActions, ThroughputSelectors } from "../components/app/throughput-selectors.js";
 import { updateView, useAppState } from "../state.js";
@@ -97,6 +98,7 @@ export function ThroughputPage() {
         <ThroughputSelectors rows={rows} base={base} shown={d} runs={runs} onPickRun={pick} onPickConfig={pickConfig} />
         <div className="border-t pt-2"><IdentityLine row={row} latestRunDate={latestOnDataset} /></div>
       </section>
+      <UnmatchedMeasuredComparison />
       <PerformanceStrip row={row} workload={workload} slo={state.slo} />
       {/* Profile tiles sit directly under the KPI strip: both describe the selected configuration across datasets. */}
       <WorkloadProfileTiles configurationId={base.deployment.configurationId} slo={state.slo} />

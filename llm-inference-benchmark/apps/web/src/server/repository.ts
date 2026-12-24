@@ -1,11 +1,11 @@
 import { Context, Effect, Layer } from "effect";
 import { Pool, type PoolClient } from "pg";
-import { applyRuns, ATLAS, createCatalogSnapshot, matchConfiguration } from "../domain/catalog.js";
+import { applyRuns, ATLAS, createCatalogSnapshot, matchConfiguration, observedArtifact } from "../domain/catalog.js";
 import { detectDialect, readAuthoritativeSnapshot, type Dialect, type Queryable } from "./authoritative.js";
 import { createPool } from "./pg-connect.js";
 import type { BenchmarkRun, Experiment, ExperimentInput, ExperimentStatus, RunIdentity, Snapshot } from "../domain/types.js";
 import { ConflictError, gpuFootprint, migrateExperiment, parseExperiment, transitionExperiment, ValidationError } from "../domain/validation.js";
-import { metricFromDb, observedDeploymentGpus, parseDatasetMap, runsFromFile, type DatasetMap, type MetricDbRow } from "./runs.js";
+import { metricFromDb, observedDeploymentGpus, parseDatasetMap, runsFromFile, safeSystemConfig, type DatasetMap, type MetricDbRow } from "./runs.js";
 
 export class RepositoryError extends Error {
   readonly _tag = "RepositoryError";
@@ -25,6 +25,7 @@ export interface AtlasStatus {
 }
 export interface BenchmarkStore {
   readonly snapshot: () => Effect.Effect<Snapshot, StoreError>;
+  readonly writesEnabled: () => Promise<boolean>;
   readonly create: (input: ExperimentInput) => Effect.Effect<Experiment, StoreError>;
   readonly move: (id: string, status: ExperimentStatus, version: number) => Effect.Effect<Experiment, StoreError>;
   readonly atlas: () => Effect.Effect<AtlasStatus, StoreError>;
@@ -70,6 +71,7 @@ export function memoryStore(runs: readonly BenchmarkRun[] = [], initial: Snapsho
   const view = (): Snapshot => structuredClone(applyRuns(state, measured));
   return {
     snapshot: () => Effect.sync(view),
+    writesEnabled: async () => true,
     create: (input) => Effect.try({ try: () => {
       const item = record(parseExperiment(input, view()));
       state.experiments.unshift(item);
@@ -125,13 +127,15 @@ interface ExperimentDbRow {
   id: string; model_name: string; gpu_type: string; num_gpus: number; max_system_replicas: number; runtime_version: string;
   measured_deployment_gpus: unknown;
   dataset: string; runtime_config: Record<string, unknown>; configuration_id: string | null; benchmark_tool: string; run_date: Date;
+  system_config: Record<string, unknown>;
+  capability: string | null;
 }
 /** Measured runs: experiments + metrics (raw_results columns are never read here). */
 async function readRuns(client: PoolClient, catalog: Snapshot): Promise<BenchmarkRun[]> {
   const experiments = await client.query<ExperimentDbRow>(
-    "SELECT id::text AS id, model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset, runtime_config, configuration_id, benchmark_tool, run_date, system_config->'measuredDeploymentGpus' AS measured_deployment_gpus FROM experiments ORDER BY run_date DESC, id");
+    "SELECT id::text AS id, model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset, runtime_config, configuration_id, benchmark_tool, capability, run_date, system_config, system_config->'measuredDeploymentGpus' AS measured_deployment_gpus FROM experiments ORDER BY run_date DESC, id");
   const metrics = await client.query<MetricDbRow & { experiment_id: string }>(
-    "SELECT experiment_id::text AS experiment_id, concurrency, ttft_ms, itl_ms, request_latency_ms, goodput, requests_per_second, input_tokens_per_second, output_tokens_per_second, total_tokens_per_second, output_tokens_per_second_per_user_p50, successful, errored, incomplete, duration_seconds FROM metrics ORDER BY experiment_id, concurrency");
+    "SELECT experiment_id::text AS experiment_id, concurrency, ttft_ms, itl_ms, request_latency_ms, goodput, joint_goodput, requests_per_second, input_tokens_per_second, output_tokens_per_second, total_tokens_per_second, output_tokens_per_second_per_user_p50, successful, errored, incomplete, duration_seconds FROM metrics ORDER BY experiment_id, concurrency");
   const byExperiment = new Map<string, MetricDbRow[]>();
   for (const row of metrics.rows) {
     const list = byExperiment.get(row.experiment_id) ?? [];
@@ -143,9 +147,13 @@ async function readRuns(client: PoolClient, catalog: Snapshot): Promise<Benchmar
       modelName: row.model_name, gpuType: row.gpu_type, numGpus: row.num_gpus, maxSystemReplicas: row.max_system_replicas,
       runtimeVersion: row.runtime_version, dataset: row.dataset, runtimeConfig: row.runtime_config,
     };
+    const pins = observedArtifact(identity.runtimeConfig, row.system_config);
     return {
-      id: row.id, identity, configurationId: matchConfiguration(identity, catalog, row.configuration_id),
+      id: row.id, identity, configurationId: matchConfiguration(identity, catalog, row.configuration_id, pins),
+      ...(pins.revision ? { sourceRevision: pins.revision } : {}),
       measuredDeploymentGpus: observedDeploymentGpus(row.measured_deployment_gpus, identity),
+      systemConfig: safeSystemConfig(row.system_config ?? {}),
+      capability: row.capability,
       benchmarkTool: row.benchmark_tool, runDate: row.run_date.toISOString(), metrics: (byExperiment.get(row.id) ?? []).map(metricFromDb),
     };
   });
@@ -171,9 +179,12 @@ export function postgresStore(pool: Pool, dialect?: Dialect): BenchmarkStore {
   };
   return {
     snapshot: () => tryStore(async () => {
-      if (await currentDialect() !== "poc") return readAuthoritativeSnapshot(pool as unknown as Queryable, createCatalogSnapshot());
+      if (await currentDialect() !== "poc") {
+        return transaction(pool, (client) => readAuthoritativeSnapshot(client as unknown as Queryable, createCatalogSnapshot()), true);
+      }
       return transaction(pool, readSnapshot, true);
     }),
+    writesEnabled: async () => (await currentDialect()) === "poc",
     create: (input) => tryStore(async () => {
       await requireWritable();
       return transaction(pool, async (client) => {
@@ -223,11 +234,12 @@ export function postgresStore(pool: Pool, dialect?: Dialect): BenchmarkStore {
 /** Where measurements come from: none (catalog only), a validated RUNS_FILE, or PostgreSQL. */
 export type DataKind = "catalog-only" | "runs-file" | "postgres" | "authoritative";
 export interface RepositoryHandle {
-  layer: Layer.Layer<Repository>; mode: "memory" | "postgres"; kind: DataKind; close: () => Promise<void>;
+  layer: Layer.Layer<Repository>; mode: "memory" | "postgres"; kind: DataKind; writesEnabled: () => Promise<boolean>; close: () => Promise<void>;
 }
 export function makeRepository(databaseUrl: string | undefined, runs?: readonly BenchmarkRun[]): RepositoryHandle {
-  if (!databaseUrl) return { layer: Layer.succeed(Repository, memoryStore(runs ?? [])), mode: "memory", kind: runs ? "runs-file" : "catalog-only", close: async () => undefined };
+  if (!databaseUrl) return { layer: Layer.succeed(Repository, memoryStore(runs ?? [])), mode: "memory", kind: runs ? "runs-file" : "catalog-only", writesEnabled: async () => true, close: async () => undefined };
   if (runs) throw new Error("RUNS_FILE is for memory mode; with DATABASE_URL import runs with bun run import:runs");
   const pool = createPool(databaseUrl);
-  return { layer: Layer.succeed(Repository, postgresStore(pool)), mode: "postgres", kind: "postgres", close: () => pool.end() };
+  const store = postgresStore(pool);
+  return { layer: Layer.succeed(Repository, store), mode: "postgres", kind: "postgres", writesEnabled: store.writesEnabled, close: () => pool.end() };
 }

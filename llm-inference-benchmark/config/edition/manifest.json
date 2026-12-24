@@ -155,6 +155,7 @@
     "apps/engine/domains/scheduling/tick.py",
     "apps/engine/infra/__init__.py",
     "apps/engine/infra/console_logging.py",
+    "apps/engine/infra/effective_config_probe.py",
     "apps/engine/infra/endpoint_probe.py",
     "apps/engine/infra/endpoint_telemetry.py",
     "apps/engine/infra/file_loader.py",
@@ -164,6 +165,7 @@
     "apps/engine/infra/guidellm_multiturn_memory.py",
     "apps/engine/infra/guidellm_streaming.py",
     "apps/engine/infra/postgres.py",
+    "apps/engine/infra/quality_gate.py",
     "apps/engine/infra/request_handlers.py",
     "apps/engine/infra/s3_fetcher.py",
     "apps/engine/main.py",
@@ -200,6 +202,9 @@
     "apps/web/db/002_bench_schema.sql",
     "apps/web/db/003_scheduler_columns.sql",
     "apps/web/db/004_runtime_version_distribution.sql",
+    "apps/web/db/005_nullable_baseline_tp.sql",
+    "apps/web/db/006_runtime_version_qvac_grid.sql",
+    "apps/web/db/007_joint_goodput.sql",
     "apps/web/docs/SOURCES.md",
     "apps/web/docs/ui-plan-2026-11-20.md",
     "apps/web/package.json",
@@ -276,6 +281,7 @@
     "apps/web/src/client/components/app/tldr-published.tsx",
     "apps/web/src/client/components/app/tldr-setup-sheet.tsx",
     "apps/web/src/client/components/app/tldr-setups.tsx",
+    "apps/web/src/client/components/app/unmatched-comparison.tsx",
     "apps/web/src/client/components/app/workloads.tsx",
     "apps/web/src/client/components/blocks/activity-rings-card.tsx",
     "apps/web/src/client/components/blocks/allocation-card.tsx",
@@ -395,8 +401,10 @@
     "apps/web/tests/external.test.ts",
     "apps/web/tests/fixtures/sample-runs.json",
     "apps/web/tests/fixtures/slo-parity-golden.json",
+    "apps/web/tests/mi355x-visibility.test.ts",
     "apps/web/tests/pg-connect.test.ts",
     "apps/web/tests/postgres.test.ts",
+    "apps/web/tests/proxy.test.ts",
     "apps/web/tests/published-view.test.ts",
     "apps/web/tests/ranon-utc.test.ts",
     "apps/web/tests/registry-paths.test.ts",
@@ -568,6 +576,7 @@
     "tests/engine/domains/scheduling/test_tick.py",
     "tests/engine/infra/__init__.py",
     "tests/engine/infra/test_console_logging.py",
+    "tests/engine/infra/test_effective_config_probe.py",
     "tests/engine/infra/test_endpoint_probe.py",
     "tests/engine/infra/test_endpoint_telemetry.py",
     "tests/engine/infra/test_file_loader.py",
@@ -575,6 +584,7 @@
     "tests/engine/infra/test_guidellm_multiturn_memory.py",
     "tests/engine/infra/test_guidellm_streaming.py",
     "tests/engine/infra/test_postgres.py",
+    "tests/engine/infra/test_quality_gate.py",
     "tests/engine/infra/test_request_handlers.py",
     "tests/engine/infra/test_s3_fetcher.py",
     "tests/engine/models/__init__.py",
@@ -890,9 +900,9 @@
     },
     "README.md": {
       "at_revision": null,
-      "git_blob": "9df8a4c674acb9d7c0245013e0df18d15235bf55",
+      "git_blob": "c7d4f47c53743ea968b96949064b17e656ba88bd",
       "git_mode": "100644",
-      "sha256": "d4d81a94bdeac537e8b542054f8215cd25eaffcbdffa7eceebd67c55f1bd6426"
+      "sha256": "bafe1a1d81fd4e7fc15c92355abdba65616adffebab950275215410711e0fd7a"
     },
     "SECURITY.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -984,11 +994,29 @@
       "git_mode": "100644",
       "sha256": "5919bf070649ea000698a4c4b85f481d3144e26db0b0dc56c9168998e8854d65"
     },
-    "apps/web/package.json": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "2d19ed876f6445ce671394c6fab5499501e7bf20",
+    "apps/web/db/005_nullable_baseline_tp.sql": {
+      "at_revision": null,
+      "git_blob": "495a7395f94a9e9b6cb9337613de58f22aa44ee9",
       "git_mode": "100644",
-      "sha256": "66c2ebb87fc4ee02566d9c1c78e81e0e9906a6b1942147faeeab39cfa11b5737"
+      "sha256": "cb3ee3777dea48e7fa02499323ccfffcdabe665079e8c68fb41bddebbf9d2bea"
+    },
+    "apps/web/db/006_runtime_version_qvac_grid.sql": {
+      "at_revision": null,
+      "git_blob": "94cfe514ea31f95b59e253ecbca8b5f913296e72",
+      "git_mode": "100644",
+      "sha256": "2ea9c986781085dcea1130f3914fd9f9fa157f6ec00332332e1c7e1c067ab6ee"
+    },
+    "apps/web/db/007_joint_goodput.sql": {
+      "at_revision": null,
+      "git_blob": "ac98c26361532f2fd829228379bcfc89a6b5c8ef",
+      "git_mode": "100644",
+      "sha256": "7ca2218740ad4e66b25a12ee20d0eb02eb8f3ce1262c4035cb7130f7ec365d8a"
+    },
+    "apps/web/package.json": {
+      "at_revision": null,
+      "git_blob": "6189b2cab4d2e7beba082a8035340780d1581d8a",
+      "git_mode": "100644",
+      "sha256": "7aee5440b51acd9fd8a4bc6b083b5f0ec26d8c1a855699a23bfb5333a9494c4b"
     },
     "apps/web/public/_headers": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1430,9 +1458,9 @@
     },
     "docs/benchmark-parity-playbook.md": {
       "at_revision": null,
-      "git_blob": "7cf358840d80e746e8b154fbe168d1b7962fd9d4",
+      "git_blob": "9491cedfc9376dfff72af697ed8907f244f01cd4",
       "git_mode": "100644",
-      "sha256": "13d6ff92c496e38d478a6c4e4261fe7049e60f69cee3dd5f7423a98454a17e18"
+      "sha256": "cf61d7a3bec88725d3e689fb1800ee5560a9085b161076f57900809b2decef07"
     },
     "docs/edition-reproduction.md": {
       "at_revision": null,
@@ -1442,9 +1470,9 @@
     },
     "docs/guidellm-benchmarking-stack.md": {
       "at_revision": null,
-      "git_blob": "8f481b116779d8988a317c0523cd210f2fe9c565",
+      "git_blob": "1fe8d6d468a5dfbfe084347aa2d68c7e5f351e1b",
       "git_mode": "100644",
-      "sha256": "d753a88f9e81b4d1fc705954b7f0aa6575dd62d9935333e4da37a90439b03440"
+      "sha256": "0b1d2d1bd566f968c0fbd206d63499dd6cf7ec54cb37425c3756c5553b4b186e"
     },
     "docs/mi355x-campaign.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",

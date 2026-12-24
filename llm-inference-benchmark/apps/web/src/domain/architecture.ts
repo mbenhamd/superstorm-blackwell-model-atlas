@@ -453,7 +453,9 @@ function deriveDraft(model: ArchitectureInput, layerCount: number, facts: Report
   const unique = Array.isArray(p.layer_types_unique) ? (p.layer_types_unique as unknown[]) : null;
   const indexed = unique?.length === 1 && unique[0] === "indexed_attention";
   const dsa = typeof p.model_type === "string" && /dsa/.test(p.model_type);
-  const noRopeList = ints(p, "no_rope_layer_indices_zero_based");
+  // An explicit mla_use_rope=true wins over a stale/auxiliary no-RoPE list;
+  // qk_rope_head_dim remains part of every MLA KV entry in that configuration.
+  const noRopeList = p.mla_use_rope === true ? null : ints(p, "no_rope_layer_indices_zero_based");
   const kvShared = p.kv_shared_layers_zero_based && typeof p.kv_shared_layers_zero_based === "object" ? (p.kv_shared_layers_zero_based as Record<string, unknown>) : null;
   if (indexed || dsa) {
     const topk = n(p, "index_topk");

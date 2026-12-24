@@ -158,6 +158,7 @@ class IntelligencePoint:
     output_tokens_per_second: float | None = None
     total_tokens_per_second: float | None = None
     sustainable_concurrency: int | None = None
+    sustainable_tokens_per_minute: float | None = None
     sustainable_tokens_per_minute_per_gpu: float | None = None
     gpu_type: str = ""
     num_gpus: int = 0
@@ -374,7 +375,6 @@ def build_intelligence_view(
     deployments = get_distinct_deployments(catalog)
     experiments = list(getattr(catalog, "experiments", []) or [])
     metrics = _metrics(catalog)
-    by_key = {experiment.deployment_key: experiment for experiment in experiments}
     catalog_keys: set[str] = set()
     points: list[IntelligencePoint] = []
     unscored: list[IntelligencePoint] = []
@@ -382,11 +382,21 @@ def build_intelligence_view(
         model = getattr(deployment, "model", "") or ""
         key = benchmark_key_of(model)
         catalog_keys.add(key)
-        experiment = by_key.get(getattr(deployment, "deployment_key", ""))
+        candidates = [
+            item
+            for item in experiments
+            if item.deployment_key == getattr(deployment, "deployment_key", "")
+        ]
+        experiment = _pick_experiment(candidates, dataset)
         point = _point_of(
             deployment,
             experiment,
-            metrics.get(getattr(deployment, "deployment_key", ""), []),
+            _metrics_for_experiment(
+                catalog,
+                experiment,
+                getattr(deployment, "deployment_key", ""),
+                metrics,
+            ),
             scores,
             aliases,
             expectation,
@@ -430,20 +440,23 @@ def _point_of(
     key = benchmark_key_of(model)
     aa_key = references.get(key, key)
     score = scores.get(aa_key) or scores.get(key)
-    selected = [
-        point
-        for point in metrics
-        if dataset is None or getattr(experiment, "dataset", "") == dataset
-    ]
+    selected = list(metrics) if experiment is not None else []
+    if dataset is not None and getattr(experiment, "dataset", "") != dataset:
+        selected = []
     selected.sort(key=lambda point: point.concurrency)
     concurrency = find_max_sustainable_concurrency(assess_concurrency_points(selected, expectation))
-    best = _best_metric(selected)
-    gpus = int(getattr(deployment, "num_gpus", 0) or 0) * max(
-        int(getattr(deployment, "max_system_replicas", 1) or 1), 1
-    )
-    throughput = None
-    if best is not None and concurrency is not None and gpus:
-        throughput = (best.output_tokens_per_second * concurrency * 60.0) / gpus
+    best = _best_metric(selected, concurrency)
+    # The catalog records GPUs per measured deployment. A replica cap is a
+    # scheduling limit, not an observed replica count, so it must not inflate
+    # the denominator of a measured throughput point.
+    measured_gpus = _measured_deployment_gpus(deployment, experiment)
+    aggregate_throughput = None
+    per_gpu_throughput = None
+    if best is not None and concurrency is not None:
+        aggregate_throughput = best.output_tokens_per_second * 60.0
+        if measured_gpus:
+            per_gpu_throughput = aggregate_throughput / measured_gpus
+    throughput = per_gpu_throughput
     unscored = score is None or score.intelligence_index is None
     return IntelligencePoint(
         deployment_key=getattr(deployment, "deployment_key", ""),
@@ -455,6 +468,7 @@ def _point_of(
         output_tokens_per_second=best.output_tokens_per_second if best else None,
         total_tokens_per_second=best.total_tokens_per_second if best else None,
         sustainable_concurrency=concurrency,
+        sustainable_tokens_per_minute=aggregate_throughput,
         sustainable_tokens_per_minute_per_gpu=throughput,
         gpu_type=getattr(deployment, "gpu_type", "") or "",
         num_gpus=int(getattr(deployment, "num_gpus", 0) or 0),
@@ -504,19 +518,65 @@ def _reference_aliases(
     return aliases
 
 
-def _best_metric(metrics: Sequence[MetricRow]) -> MetricRow | None:
-    passing = [metric for metric in metrics if metric.success]
-    candidates = passing or list(metrics)
+def _best_metric(
+    metrics: Sequence[MetricRow], sustainable_concurrency: int | None = None
+) -> MetricRow | None:
+    """Return the measured row at Cmax, never a non-SLO peak row."""
+    if sustainable_concurrency is None:
+        return None
+    return next(
+        (metric for metric in metrics if metric.concurrency == sustainable_concurrency),
+        None,
+    )
+
+
+def _pick_experiment(
+    candidates: Sequence[ExperimentSummary], dataset: str | None
+) -> ExperimentSummary | None:
     if not candidates:
         return None
+    if dataset is not None:
+        candidates = [item for item in candidates if item.dataset == dataset]
+        if not candidates:
+            return None
     return max(
         candidates,
-        key=lambda metric: (
-            metric.total_tokens_per_second,
-            metric.output_tokens_per_second,
-            metric.concurrency,
-        ),
+        key=lambda item: getattr(item, "run_date", None) or date.min,
     )
+
+
+def _metrics_for_experiment(
+    catalog: BenchmarkCatalog,
+    experiment: ExperimentSummary | None,
+    deployment_key: str,
+    by_deployment: Mapping[str, Sequence[MetricRow]],
+) -> list[MetricRow]:
+    """Read metrics by experiment id before falling back to legacy catalogs."""
+    by_id = getattr(catalog, "_by_id", None)
+    experiment_id = getattr(experiment, "id", None)
+    if isinstance(by_id, Mapping) and by_id and experiment_id:
+        return list(by_id.get(str(experiment_id), ()))
+    return list(by_deployment.get(deployment_key, ()))
+
+
+def _measured_deployment_gpus(
+    deployment: Any, experiment: ExperimentSummary | None = None
+) -> int | None:
+    """Return an explicit observed GPU denominator, never a replica inference."""
+    system_config = getattr(experiment, "system_config", None)
+    if isinstance(system_config, Mapping):
+        counts = [
+            system_config[key]
+            for key in ("measuredDeploymentGpus", "measured_deployment_gpus")
+            if key in system_config
+        ]
+        if counts:
+            if any(type(n) is not int or n <= 0 or n != counts[0] for n in counts):
+                return None
+            return counts[0]
+    replicas = getattr(deployment, "max_system_replicas", 1)
+    gpus = getattr(deployment, "num_gpus", None)
+    return gpus if replicas == 1 and type(gpus) is int and gpus > 0 else None
 
 
 def _label(experiment: ExperimentSummary | None, deployment: Any) -> str:

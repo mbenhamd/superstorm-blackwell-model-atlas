@@ -42,6 +42,9 @@ async function readJson(request: Request): Promise<unknown> {
 /** Kanban endpoints live on the bench API in the pod; forward them same-origin from the dev server. */
 const benchApiOrigin = process.env.BENCH_API_ORIGIN || "http://127.0.0.1:8888";
 const BENCH_ROUTES = ["/api/bench-cards", "/api/bench-manifest-inspect", "/api/new-benchmark-page", "/api/campaign-profiles"];
+// Match the server's 135 s idle budget so cold benchmark endpoints are not aborted by
+// the console before Bun would allow the response to complete.
+const PROXY_TIMEOUT_MS = 135000;
 function isBenchRoute(pathname: string): boolean {
   return BENCH_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
@@ -49,24 +52,46 @@ async function proxyBench(request: Request, url: URL): Promise<Response> {
   let origin: URL;
   try { origin = new URL(benchApiOrigin); } catch { return json({ error: "BENCH_API_ORIGIN is not a valid URL" }, 503); }
   if (origin.protocol !== "http:" && origin.protocol !== "https:") return json({ error: "BENCH_API_ORIGIN must use http or https" }, 503);
+  // These API paths consist of literal route names and individual ids.
+  // Never send encoded separators or traversal segments for a second decoding.
+  if (/%(?:25|2e|2f|5c|00)/i.test(url.pathname)) return json({ error: "Invalid API path" }, 400);
   const target = new URL(url.pathname + url.search, origin);
-  const headers = new Headers(request.headers);
-  headers.delete("host"); headers.delete("content-length");
+  // Forward only headers needed by the bench API. In particular, browser cookies are
+  // not credentials for the upstream and must never cross the console proxy boundary.
+  const headers = new Headers();
+  for (const name of ["accept", "content-type", "authorization", "x-request-id", "x-correlation-id"]) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
   const init: RequestInit = { method: request.method, headers, redirect: "manual" };
   if (request.method !== "GET" && request.method !== "HEAD") init.body = await request.arrayBuffer();
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  const timeout = setTimeout(abort, PROXY_TIMEOUT_MS);
+  if (request.signal.aborted) abort();
+  else request.signal.addEventListener("abort", abort, { once: true });
+  init.signal = controller.signal;
   try {
     const upstream = await fetch(target, init);
-    const responseHeaders = new Headers(upstream.headers);
-    responseHeaders.delete("content-encoding"); responseHeaders.delete("content-length");
+    const responseHeaders = new Headers();
+    for (const name of ["content-type", "cache-control", "etag", "last-modified", "retry-after", "x-request-id"]) {
+      const value = upstream.headers.get(name);
+      if (value) responseHeaders.set(name, value);
+    }
     for (const [key, value] of Object.entries(securityHeaders)) responseHeaders.set(key, value);
-    return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
+    // These are finite JSON endpoints. Retain the abort handler until the body finishes.
+    const body = upstream.body === null ? null : await upstream.arrayBuffer();
+    return new Response(body, { status: upstream.status, headers: responseHeaders });
   } catch {
     // The bench API is optional in workstation mode; do not leak its address into the response.
     return json({ error: "The bench API is unavailable." }, 503);
+  } finally {
+    clearTimeout(timeout);
+    request.signal.removeEventListener("abort", abort);
   }
 }
 const server = Bun.serve({
-  hostname, port, maxRequestBodySize: 65536,
+  hostname, port, idleTimeout: 135, maxRequestBodySize: 65536,
   async fetch(request): Promise<Response> {
     const url = new URL(request.url);
     if (["POST", "PATCH", "DELETE"].includes(request.method)) {
@@ -79,7 +104,7 @@ const server = Bun.serve({
         ok: true, mode: repository.mode, kind: repository.kind, atlasCommit: ATLAS.atlas.commit,
         // File name only: the full path is a local detail.
         ...(runsFile ? { runsFile: basename(runsFile), runs: runs?.length ?? 0 } : {}),
-        databaseConnectivityChecked: false,
+        databaseConnectivityChecked: false, writesEnabled: await repository.writesEnabled(),
       });
       if (url.pathname === "/api/snapshot" && request.method === "GET") return runHttp(Effect.gen(function* () {
         const store = yield* Repository;
@@ -92,6 +117,9 @@ const server = Bun.serve({
       }));
       if (url.pathname === "/api/experiments" && request.method === "POST") {
         const raw = await readJson(request);
+        // Resolve the dialect before reading the authoritative corpus. This avoids an expensive
+        // snapshot scan only to reject a write against the read-only engine database.
+        if (!(await repository.writesEnabled())) return json({ error: "The authoritative benchmark database is read-only from this console." }, 410);
         return runHttp(Effect.gen(function* () {
           const store = yield* Repository;
           const snapshot = yield* store.snapshot();

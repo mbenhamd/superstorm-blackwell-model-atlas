@@ -16,7 +16,7 @@ from apps.engine.domains.dashboard.intelligence_vs_throughput import (
     read_reference_models,
     scores_updated_at,
 )
-from apps.engine.models.benchmark_catalog import BenchmarkCatalog, LatencySummary, MetricRow
+from apps.engine.models.benchmark_catalog import LatencySummary, MetricRow
 
 
 def _experiment(**overrides: object) -> CatalogExperiment:
@@ -52,7 +52,7 @@ def _metric(concurrency: int, *, passed: bool = True) -> MetricRow:
 
 def _catalog(
     experiments: list[CatalogExperiment], metrics: dict[str, list[MetricRow]] | None = None
-) -> BenchmarkCatalog:
+) -> DashboardCatalog:
     return DashboardCatalog(experiments=experiments, metrics=metrics or {})
 
 
@@ -141,6 +141,89 @@ def test_view_lists_scored_unscored_and_reference_models(tmp_path: Path) -> None
     assert point.unscored is False
     assert [row.key for row in page.reference_models] == ["other-model"]
     assert page.as_of == "2026-11-06"
+
+
+def test_intelligence_uses_slo_cmax_row_and_recorded_aggregate_units() -> None:
+    experiment = _experiment(id="experiment-1", max_system_replicas=1)
+    metrics = {
+        experiment.deployment_key: [
+            _metric(1),
+            _metric(2),
+            _metric(4, passed=False),
+            _metric(8, passed=False),
+        ]
+    }
+    page = build_intelligence_view(
+        _catalog([experiment], metrics),
+        aa_scores={"qwen3-8-27b": AaModelScores(key="qwen3-8-27b", intelligence_index=20.1)},
+        production_keys=set(),
+        reference_models={},
+    )
+
+    point = page.points[0]
+    assert point.sustainable_concurrency == 2
+    assert point.output_tokens_per_second == 500.0
+    # 500 aggregate tok/s × 60 / 2 measured GPUs; no C or replica-cap multiplier.
+    assert point.sustainable_tokens_per_minute_per_gpu == pytest.approx(15_000.0)
+
+
+def test_intelligence_does_not_mix_datasets_or_experiment_metrics() -> None:
+    first = _experiment(id="experiment-1", dataset="single-turn-8k")
+    second = _experiment(id="experiment-2", dataset="chatbot-multiturn")
+    catalog = _catalog(
+        [first, second],
+        {
+            first.deployment_key: [_metric(1)],
+        },
+    )
+    catalog._by_id = {
+        "experiment-1": [_metric(1)],
+        "experiment-2": [_metric(8)],
+    }
+    scores = {"qwen3-8-27b": AaModelScores(key="qwen3-8-27b", intelligence_index=20.1)}
+
+    page = build_intelligence_view(
+        catalog,
+        aa_scores=scores,
+        production_keys=set(),
+        reference_models={},
+        dataset="chatbot-multiturn",
+    )
+
+    point = page.points[0]
+    assert point.dataset == "chatbot-multiturn"
+    assert point.sustainable_concurrency == 8
+
+
+def test_intelligence_omits_per_gpu_when_replica_count_is_unobserved() -> None:
+    experiment = _experiment(id="experiment-1", max_system_replicas=2)
+    page = build_intelligence_view(
+        _catalog([experiment], {experiment.deployment_key: [_metric(1)]}),
+        aa_scores={"qwen3-8-27b": AaModelScores(key="qwen3-8-27b", intelligence_index=20.1)},
+        production_keys=set(),
+        reference_models={},
+    )
+
+    point = page.points[0]
+    assert point.sustainable_tokens_per_minute == pytest.approx(30_000.0)
+    assert point.sustainable_tokens_per_minute_per_gpu is None
+
+
+def test_intelligence_uses_explicit_measured_deployment_gpu_count() -> None:
+    experiment = _experiment(
+        id="experiment-1",
+        max_system_replicas=2,
+        system_config={"measuredDeploymentGpus": 8},
+    )
+    catalog = _catalog([experiment], {experiment.deployment_key: [_metric(1)]})
+    page = build_intelligence_view(
+        catalog,
+        aa_scores={"qwen3-8-27b": AaModelScores(key="qwen3-8-27b", intelligence_index=20.1)},
+        production_keys=set(),
+        reference_models={},
+    )
+
+    assert page.points[0].sustainable_tokens_per_minute_per_gpu == pytest.approx(3_750.0)
 
 
 def test_unscored_deployment_is_kept_and_listed() -> None:

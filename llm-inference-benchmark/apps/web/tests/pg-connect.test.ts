@@ -55,6 +55,11 @@ describe("PostgreSQL connection policy", () => {
     expect(sslConfig("postgresql://localhost/app?ssl=true&sslmode=disable", {})).toBe(false);
   });
 
+  test("an ssl=false query cannot override an operator verify mode", () => {
+    expect(sslConfig("postgresql://db.example/app?ssl=false", { PGSSLMODE: "verify-full" }))
+      .toEqual({ rejectUnauthorized: true });
+  });
+
   test("pool config strips SSL query parameters so the explicit ssl object wins", () => {
     const config = poolConfig("postgresql://db.example/app?sslmode=require&sslrootcert=/tmp/ca.pem&application_name=console", {
       PGSSLROOTCERT_CONTENT: "operator-ca",
@@ -70,6 +75,14 @@ describe("PostgreSQL connection policy", () => {
     const config = poolConfig("postgresql://db.example/app?sslmode=require&sslnegotiation=direct", {});
     const parsed = new URL(config.connectionString!);
     expect(parsed.searchParams.get("sslnegotiation")).toBe("direct");
+  });
+
+  test("a keyword DSN cannot silently bypass URL TLS filtering", () => {
+    expect(() => poolConfig("host=db.example dbname=app sslmode=require", {})).toThrow("Use a PostgreSQL connection URL");
+  });
+  test("pool config removes URL fragments", () => {
+    const config = poolConfig("postgresql://db.example/app#console-fragment", {});
+    expect(new URL(config.connectionString!).hash).toBe("");
   });
 
   test("pool config keeps a local connection without TLS", () => {

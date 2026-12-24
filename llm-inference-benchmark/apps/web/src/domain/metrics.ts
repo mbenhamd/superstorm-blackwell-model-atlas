@@ -105,12 +105,10 @@ export function measurePoint(row: MetricRow, slo: SloPolicy, participatingGpus: 
 export function capacity(deployment: Deployment, slo: SloPolicy = DEFAULT_SLO): Capacity {
   return sweepCapacity(deployment.points, participatingGpuCount(deployment.runGpus ?? deployment.gpus, deployment.replicas, deployment.measuredDeploymentGpus), slo);
 }
-/** Prefer measured allocation. Otherwise normalize by configured capacity across replicas. */
+/** A replica ceiling does not establish how many GPUs served the measured traffic. */
 export function participatingGpuCount(gpus: number, replicas: number | null, measuredDeploymentGpus?: number): number | null {
   if (measuredDeploymentGpus !== undefined) return Number.isSafeInteger(measuredDeploymentGpus) && measuredDeploymentGpus > 0 ? measuredDeploymentGpus : null;
-  const count = replicas ?? 1;
-  if (!Number.isSafeInteger(gpus) || gpus <= 0 || !Number.isSafeInteger(count) || count <= 0) return null;
-  return Number.isSafeInteger(gpus * count) ? gpus * count : null;
+  return replicas === 1 && Number.isSafeInteger(gpus) && gpus > 0 ? gpus : null;
 }
 /** Raw observations and concurrency gates stay available even when the service-wide rate scope is missing. */
 export function sweepCapacity(rows: readonly MetricRow[], gpus: number | null, slo: SloPolicy = DEFAULT_SLO): Capacity {
@@ -130,9 +128,9 @@ export function sweepCapacity(rows: readonly MetricRow[], gpus: number | null, s
     observedTotalTpsPerGpu: p?.totalTpsPerGpu ?? null,
     sustainableTpmPerGpu: p && p.totalTps !== null && gpus !== null ? perMinute(p.totalTps) / gpus : null,
     sustainableOutputTpmPerGpu: p && p.outputTps !== null && gpus !== null ? perMinute(p.outputTps) / gpus : null,
-    deploymentWideTpm: p && p.totalTps !== null && gpus !== null ? perMinute(p.totalTps) : null,
-    deploymentInputTpm: p && gpus !== null ? perMinute(p.inputTps) : null,
-    deploymentOutputTpm: p && p.outputTps !== null && gpus !== null ? perMinute(p.outputTps) : null,
+    deploymentWideTpm: p && p.totalTps !== null ? perMinute(p.totalTps) : null,
+    deploymentInputTpm: p ? perMinute(p.inputTps) : null,
+    deploymentOutputTpm: p && p.outputTps !== null ? perMinute(p.outputTps) : null,
     rawPeakTpsPerGpu: measuredOutputs.length && gpus !== null ? Math.max(...measuredOutputs) / gpus : null,
     incomplete: sum("incomplete"), errored: sum("errored"),
     selectedPoint: p, points, passingLevels: passing.length, totalLevels: points.length,

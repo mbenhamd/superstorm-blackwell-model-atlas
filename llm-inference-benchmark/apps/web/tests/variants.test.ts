@@ -1,3 +1,4 @@
+import { participatingGpuCount } from "../src/domain/metrics.ts";
 /**
  * Measured variants (src/domain/variants.ts) against the TEST fixture (invented values, not measurements):
  * grouping by configuration × shape × canonical runtime_config × dataset, best run across engine versions,
@@ -102,15 +103,21 @@ describe("variant rows: measured variants plus planning rows", () => {
       const row = rank(applied, "unique-prompts").find((item) => item.deployment.configurationId === FP8_VLLM)!;
       expect(row.capacity).toEqual(variant.capacity);
       expect(row.capacity.highestPassingConcurrency).not.toBeNull();
-      expect(row.capacity.participatingGpus).toBe(measuredDeploymentGpus ?? 2);
+      expect(row.capacity.participatingGpus).toBe(measuredDeploymentGpus ?? null);
       const point = variant.capacity.selectedPoint!;
       if (point.totalTps === null) throw new Error("Fixture must include total throughput");
-      expect(point.totalTpsPerGpu).toBe(point.totalTps / (measuredDeploymentGpus ?? 2));
+      expect(point.totalTpsPerGpu).toBe(measuredDeploymentGpus ? point.totalTps / measuredDeploymentGpus : null);
+      expect(row.capacity.deploymentWideTpm).toBe(point.totalTps * DEFAULT_SLO.margin * 60);
       const [entry] = setupStandings([variant]);
-      expect(entry!.standing.kind).toBe("best");
+      expect(entry!.standing.kind).toBe(measuredDeploymentGpus ? "best" : "unknown-allocation");
     }
   });
   const rows = variantRows(snapshot, DATASET, DEFAULT_SLO, { modelId: MODEL });
+  test("two measured zero rates tie without dividing by the leader's rate", () => {
+    const measured = rows.filter((row) => row.capacity.sustainableTpmPerGpu !== null).slice(0, 2);
+    const zero = measured.map((row) => ({ ...row, capacity: { ...row.capacity, sustainableTpmPerGpu: 0 } }));
+    expect(setupStandings(zero).map((entry) => entry.standing.kind)).toEqual(["best", "tie"]);
+  });
   test("8 measured variants, then the 6 catalog configurations without a run as planning rows", () => {
     expect(rows).toHaveLength(14);
     expect(new Set(rows.map((row) => row.key)).size).toBe(rows.length);
@@ -157,4 +164,9 @@ describe("variant rows: measured variants plus planning rows", () => {
     expect(plain).toHaveLength(13);
     expect(plain.every((row) => row.variant === null)).toBe(true);
   });
+});
+
+test("an unknown replica count does not establish a service-wide GPU denominator", () => {
+  expect(participatingGpuCount(8, null)).toBeNull();
+  expect(participatingGpuCount(8, null, 16)).toBe(16);
 });

@@ -153,6 +153,62 @@ def test_catalog_is_read_once_and_indexes_metrics(monkeypatch: pytest.MonkeyPatc
     assert first.metrics[summary.deployment_key][0].ttft.p50 == 10.0
 
 
+def test_recorded_mean_aggregate_rates_win_over_percentile_backfills(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        catalog_module, "fetch_experiments_rows", lambda settings: [_experiment_row()]
+    )
+    monkeypatch.setattr(
+        catalog_module,
+        "fetch_metrics_rows",
+        lambda settings: [
+            _metric_row(
+                output_tokens_per_sec=61.0,
+                output_tok_s_p50=99.0,
+                total_tokens_per_sec=161.0,
+                total_tok_s_p50=199.0,
+            )
+        ],
+    )
+
+    row = get_benchmark_catalog(_Settings()).metrics[
+        get_benchmark_catalog(_Settings()).experiments[0].deployment_key
+    ][0]
+
+    assert row.output_tokens_per_second == 61.0
+    assert row.total_tokens_per_second == 161.0
+
+
+def test_recorded_mean_zero_is_not_replaced_by_percentile_backfill(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        catalog_module, "fetch_experiments_rows", lambda settings: [_experiment_row()]
+    )
+    monkeypatch.setattr(
+        catalog_module,
+        "fetch_metrics_rows",
+        lambda settings: [
+            _metric_row(
+                input_tokens_per_sec=0.0,
+                prefill_tok_s_p50=123.0,
+                output_tokens_per_sec=0.0,
+                output_tok_s_p50=99.0,
+                total_tokens_per_sec=0.0,
+                total_tok_s_p50=199.0,
+            )
+        ],
+    )
+
+    catalog = get_benchmark_catalog(_Settings())
+    row = catalog.metrics[catalog.experiments[0].deployment_key][0]
+
+    assert row.prefill_tokens_per_second == 0.0
+    assert row.output_tokens_per_second == 0.0
+    assert row.total_tokens_per_second == 0.0
+
+
 def test_bad_experiment_row_is_skipped_and_logged_once(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
@@ -450,7 +506,7 @@ def test_explicit_zero_rate_percentile_is_preserved(
     catalog = get_benchmark_catalog(_Settings())
 
     row = catalog.metrics[catalog.experiments[0].deployment_key][0]
-    assert row.prefill_tokens_per_second == 0.0
+    assert row.prefill_tokens_per_second == 1234.0
 
 
 def test_stale_catalog_is_served_on_transient_refresh_failure(
@@ -544,7 +600,7 @@ def test_compare_separates_pinned_recipes_with_identical_model_runtime_and_tp() 
                 system_config={**runtime, "extra_args": {"campaign_profile": profile}},
             )
         )
-        metrics.append(_metric_row(experiment_id=profile, output_tok_s_p50=speed))
+        metrics.append(_metric_row(experiment_id=profile, output_tokens_per_sec=speed))
     catalog = catalog_module._build_catalog(experiments, metrics)
     cards = get_distinct_deployments(catalog)
     assert len(cards) == len(catalog.metrics) == 2
@@ -580,3 +636,23 @@ def test_stored_levels_apply_the_same_success_floor_and_ttft_cap(
     assert [row.success_rate for row in rows] == [0.99, 0.98, 1, None]
     verdicts = assess_concurrency_points(rows, CLASSIC_EXPECTATION)
     assert [point.passed for point in verdicts] == [True, False, False, False]
+
+
+def test_raw_mean_is_preferred_over_median_when_rate_column_missing() -> None:
+    _, row = catalog_module._parse_metric_row(
+        _metric_row(
+            input_tokens_per_sec=None,
+            output_tokens_per_sec=None,
+            total_tokens_per_sec=None,
+            prefill_tok_s_p50=20,
+            output_tok_s_p50=40,
+            total_tok_s_p50=60,
+            raw_results={
+                "prompt_tokens_per_second": {"mean": 2, "p50": 25},
+                "output_tokens_per_second": {"mean": 0, "p50": 45},
+                "tokens_per_second": {"mean": 2, "p50": 65},
+            },
+        )
+    )
+    assert row.prefill_tokens_per_second == row.total_tokens_per_second == 2
+    assert row.output_tokens_per_second == 0

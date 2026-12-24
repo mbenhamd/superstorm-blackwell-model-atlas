@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { matchConfiguration, parseIdentity, parseMetricRow, splitRuntime } from "../domain/catalog.js";
+import { matchConfiguration, observedArtifact, parseIdentity, parseMetricRow, splitRuntime } from "../domain/catalog.js";
 import type { BenchmarkRun, LatencyStats, MetricRow, RunIdentity, Snapshot } from "../domain/types.js";
 import { ValidationError } from "../domain/validation.js";
 
@@ -20,6 +20,7 @@ export interface RunImport {
   /** Explicit atlas configuration id from the file; resolved against the catalog at read time. */
   configurationId: string | null;
   benchmarkTool: string;
+  capability: string | null;
   /** Normalized ISO-8601 UTC timestamp. */
   runDate: string;
   systemConfig: JsonObject; datasetConfig: JsonObject;
@@ -116,6 +117,11 @@ export function parseRunImport(input: unknown): RunImport {
   }
   const benchmarkTool = typeof input.benchmarkTool === "string" ? input.benchmarkTool.trim() : "";
   if (benchmarkTool.length < 1 || benchmarkTool.length > 120) throw new ValidationError("benchmarkTool must contain 1–120 characters");
+  let capability: string | null = null;
+  if (input.capability !== undefined && input.capability !== null) {
+    if (typeof input.capability !== "string" || !/^[a-z][a-z0-9_-]{0,39}$/.test(input.capability)) throw new ValidationError("capability must be a lowercase identifier");
+    capability = input.capability;
+  }
   if (!Array.isArray(input.metrics) || input.metrics.length === 0) throw new ValidationError("metrics must be a non-empty array of concurrency levels");
   const metrics = input.metrics.map(parseMetric).sort((a, b) => a.row.concurrency - b.row.concurrency);
   const repeated = metrics.find((metric, index) => index > 0 && metrics[index - 1]!.row.concurrency === metric.row.concurrency);
@@ -125,7 +131,7 @@ export function parseRunImport(input: unknown): RunImport {
     throw new ValidationError("systemConfig.measuredDeploymentGpus must be a positive integer and match numGpus for a single replica");
   }
   return {
-    identity, configurationId, benchmarkTool, runDate: parseRunDate(input.runDate),
+    identity, configurationId, benchmarkTool, capability, runDate: parseRunDate(input.runDate),
     systemConfig, datasetConfig: optionalObject(input.datasetConfig, "datasetConfig"),
     metrics, rawResults: optionalRaw(input.rawResults, "rawResults"), test: input._test !== undefined,
   };
@@ -182,8 +188,8 @@ export function parseRunsFile(input: unknown, datasetMap: DatasetMap = {}): RunI
 export type MatchResult = { status: "matched"; configurationId: string } | { status: "unmatched"; reason: string };
 
 /** Catalog resolution for one run, with a reason when it stays unmatched (applyRuns keeps it in runs but creates no measured deployment). */
-export function describeMatch(identity: RunIdentity, configurationId: string | null, catalog: Snapshot): MatchResult {
-  const matched = matchConfiguration(identity, catalog, configurationId);
+export function describeMatch(identity: RunIdentity, configurationId: string | null, catalog: Snapshot, systemConfig?: JsonObject): MatchResult {
+  const matched = matchConfiguration(identity, catalog, configurationId, observedArtifact(identity.runtimeConfig, systemConfig));
   if (matched) return { status: "matched", configurationId: matched };
   if (configurationId) {
     const known = catalog.deployments.some((d) => d.id === configurationId);
@@ -198,11 +204,46 @@ export function summarizeIdentity(identity: RunIdentity): string {
   return `${identity.modelName} · ${identity.runtimeVersion} · ${identity.numGpus}×${identity.gpuType} · ${identity.maxSystemReplicas} replica(s) · ${identity.dataset}`;
 }
 
+const SAFE_SYSTEM_KEYS = new Set([
+  "attention_backend", "campaign_engine", "campaign_profile", "campaign_recipe_sha256", "campaign_revision",
+  "campaign_yaml_sha256", "cuda_version", "data_parallel_size", "dtype", "enable_async_output",
+  "enable_chunked_prefill", "enable_expert_parallel", "enable_prefix_caching", "engine", "engine_version",
+  "gpu_arch", "gpu_count", "gpu_model", "gpu_type", "kv_cache_dtype", "max_model_len", "max_num_batched_tokens",
+  "max_num_seqs", "measuredDeploymentGpus", "pipeline_parallel_size", "quantization", "revision", "model_revision",
+  "rocm_version", "runtime_version", "speculative_attention", "speculative_depth", "speculative_method",
+  "tensor_parallel_size", "tp_size", "trust_remote_code",
+]);
+const SAFE_NESTED_KEYS = new Set(["campaign_revision", "hf_id", "model", "model_revision", "revision"]);
+
+/** Keep useful provenance and launch knobs while excluding paths, credentials and arbitrary metadata. */
+export function safeSystemConfig(value: JsonObject): JsonObject {
+  const result: JsonObject = {};
+  for (const [key, item] of Object.entries(value)) {
+    if ((key === "model" || key === "hf_id") && typeof item === "string" && /^[A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(item)) {
+      result[key] = item;
+    } else if ((key === "extra_args" || key === "runtime_config") && isObject(item)) {
+      const extra: JsonObject = {};
+      for (const [nestedKey, nestedValue] of Object.entries(item)) {
+        if (!SAFE_NESTED_KEYS.has(nestedKey)) continue;
+        if ((nestedKey === "model" || nestedKey === "hf_id") && (typeof nestedValue !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(nestedValue))) continue;
+        if (nestedValue === null || typeof nestedValue === "string" || typeof nestedValue === "number" || typeof nestedValue === "boolean") extra[nestedKey] = nestedValue;
+      }
+      if (Object.keys(extra).length) result[key] = extra;
+    } else if (SAFE_SYSTEM_KEYS.has(key) && (item === null || typeof item === "string" || typeof item === "number" || typeof item === "boolean")) {
+      result[key] = item;
+    }
+  }
+  return result;
+}
+
 export function toBenchmarkRun(run: RunImport, id: string, catalog: Snapshot): BenchmarkRun {
+  const pins = observedArtifact(run.identity.runtimeConfig, run.systemConfig);
   return {
-    id, identity: run.identity, configurationId: matchConfiguration(run.identity, catalog, run.configurationId),
+    id, identity: run.identity, configurationId: matchConfiguration(run.identity, catalog, run.configurationId, pins),
+    ...(pins.revision ? { sourceRevision: pins.revision } : {}),
     measuredDeploymentGpus: observedDeploymentGpus(run.systemConfig.measuredDeploymentGpus, run.identity),
-    benchmarkTool: run.benchmarkTool, runDate: run.runDate, metrics: run.metrics.map((metric) => metric.row),
+    systemConfig: safeSystemConfig(run.systemConfig),
+    benchmarkTool: run.benchmarkTool, capability: run.capability, runDate: run.runDate, metrics: run.metrics.map((metric) => metric.row),
     ...(run.test ? { test: true } : {}),
   };
 }
@@ -233,7 +274,7 @@ export function runsFromFile(input: unknown, catalog: Snapshot, datasetMap: Data
 
 /** Column order of the metrics INSERT in scripts/import-runs.ts. */
 export const METRIC_COLUMNS = [
-  "concurrency", "ttft_ms", "itl_ms", "request_latency_ms", "goodput", "requests_per_second",
+  "concurrency", "ttft_ms", "itl_ms", "request_latency_ms", "goodput", "joint_goodput", "requests_per_second",
   "input_tokens_per_second", "output_tokens_per_second", "total_tokens_per_second", "output_tokens_per_second_per_user_p50",
   "successful", "errored", "incomplete", "duration_seconds", "raw_results",
 ] as const;
@@ -242,7 +283,8 @@ export const METRIC_COLUMNS = [
 export function metricParams(metric: ImportedMetric): unknown[] {
   const r = metric.row;
   return [
-    r.concurrency, JSON.stringify(r.ttftMs), JSON.stringify(r.itlMs), JSON.stringify(r.requestLatencyMs), metric.goodput, r.requestsPerSecond,
+    r.concurrency, JSON.stringify(r.ttftMs), JSON.stringify(r.itlMs), JSON.stringify(r.requestLatencyMs), metric.goodput,
+    r.jointGoodput ? JSON.stringify({ evaluated_successful_requests: r.goodputEvaluatedRequests, presets: r.jointGoodput }) : null, r.requestsPerSecond,
     r.inputTps, r.outputTps, r.totalTps, r.outputTpsPerUserP50, r.successful, r.errored, r.incomplete, r.durationSeconds,
     metric.rawResults === null ? null : JSON.stringify(metric.rawResults),
   ];
@@ -250,6 +292,7 @@ export function metricParams(metric: ImportedMetric): unknown[] {
 
 export interface MetricDbRow {
   goodput: number | null;
+  joint_goodput?: { evaluated_successful_requests: number; presets: NonNullable<MetricRow["jointGoodput"]> } | null;
   concurrency: number; ttft_ms: LatencyStats; itl_ms: LatencyStats; request_latency_ms: LatencyStats;
   requests_per_second: number; input_tokens_per_second: number; output_tokens_per_second: number | null; total_tokens_per_second: number | null;
   output_tokens_per_second_per_user_p50: number | null; successful: number; errored: number; incomplete: number; duration_seconds: number;
@@ -257,10 +300,12 @@ export interface MetricDbRow {
 const latency = (stats: LatencyStats): LatencyStats => ({ mean: stats.mean ?? null, p50: stats.p50 ?? null, p95: stats.p95 ?? null, p99: stats.p99 ?? null });
 /** Database row → domain MetricRow. Missing values stay null; nothing is defaulted to zero. */
 export function metricFromDb(row: MetricDbRow): MetricRow {
+  const joint = row.joint_goodput ?? null;
   return {
     goodput: row.goodput, concurrency: row.concurrency, ttftMs: latency(row.ttft_ms), itlMs: latency(row.itl_ms), requestLatencyMs: latency(row.request_latency_ms),
     requestsPerSecond: row.requests_per_second, inputTps: row.input_tokens_per_second, outputTps: row.output_tokens_per_second, totalTps: row.total_tokens_per_second,
     outputTpsPerUserP50: row.output_tokens_per_second_per_user_p50, successful: row.successful, errored: row.errored, incomplete: row.incomplete,
     durationSeconds: row.duration_seconds,
+    ...(joint ? { goodputEvaluatedRequests: joint.evaluated_successful_requests, jointGoodput: joint.presets } : {}),
   };
 }

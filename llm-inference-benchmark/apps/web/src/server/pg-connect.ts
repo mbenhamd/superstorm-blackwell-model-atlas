@@ -57,14 +57,18 @@ function connectionParts(connectionString: string, env: PgEnvironment): Connecti
     hostname = url.hostname ? decodeHost(url.hostname) : "";
     params = url.searchParams;
   } catch {
-    // Unix-socket or keyword/value DSN: the driver reads the first token as the host.
-    if (connectionString.startsWith("/")) hostname = connectionString.split(/\s+/, 1)[0] ?? "";
+    // A libpq keyword DSN is not a pg URL. Never let a parsing failure
+    // classify a remote host as local or bypass TLS option filtering.
+    if (!connectionString.startsWith("/") || /\bssl\w*\s*=/i.test(connectionString)) {
+      throw new Error("Use a PostgreSQL connection URL");
+    }
+    hostname = connectionString.split(/\s+/, 1)[0] ?? "";
   }
   const queryHost = params?.get("host");
   // Un `?host=` vide ne doit pas effacer l'hôte de l'URL : `pg-connection-string`
   // le traite comme absent et retombe sur l'hôte de l'URL puis `PGHOST`.
   if (queryHost !== null && queryHost !== undefined && queryHost.trim() !== "") {
-    hostname = queryHost;
+    hostname = decodeHost(queryHost);
   }
   if (!hostname) hostname = env.PGHOST ?? "";
   return {
@@ -79,7 +83,8 @@ function connectionParts(connectionString: string, env: PgEnvironment): Connecti
 
 function readOperatorCa(path: string | null | undefined): string | undefined {
   if (!path) return undefined;
-  try { return readFileSync(path, "utf8"); } catch { return undefined; }
+  try { return readFileSync(path, "utf8"); }
+  catch { throw new Error("Unable to read PostgreSQL TLS certificate"); }
 }
 
 /**
@@ -95,7 +100,7 @@ export function sslConfig(connectionString: string, env: PgEnvironment = process
   const explicitNoTls = ["false", "0"].includes(sslParam);
   if (isLoopbackHost(hostname) && !mode && !explicitTls) return false;
   if (mode === "disable") return false;
-  if (explicitNoTls) return false;
+  if (!mode && explicitNoTls) return false;
   if (mode === "no-verify") {
     // Le certificat client reste utile même quand la vérification serveur est
     // désactivée : le serveur peut l'exiger pour l'authentification mutuelle.
@@ -129,6 +134,7 @@ function withoutSslParams(connectionString: string): string {
   try {
     const url = new URL(connectionString);
     for (const key of SSL_QUERY_PARAMS) url.searchParams.delete(key);
+    url.hash = "";
     return url.toString();
   } catch {
     return connectionString;

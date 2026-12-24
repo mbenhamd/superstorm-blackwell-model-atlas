@@ -51,7 +51,7 @@ The frozen profile is `concurrent` with streams:
 ```
 
 The default warmup and cooldown are each 20% of the run. The default duration
-constraint is 360 seconds. Explicit request budgets replace the time limit. The profile is deliberately coarse enough to finish a sweep and
+constraint is 360 seconds. Explicit request budgets retain the time limit as a safety bound. The profile is deliberately coarse enough to finish a sweep and
 fine enough to locate the SLO knee; it is not a per-request latency benchmark.
 
 ## Workloads

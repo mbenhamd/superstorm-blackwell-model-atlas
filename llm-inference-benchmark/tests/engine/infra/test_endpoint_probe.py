@@ -39,8 +39,13 @@ def test_endpoint_ready_rejects_a_target_outside_the_pinned_auth_origin(
     monkeypatch.setenv("BENCH_ENDPOINT_API_KEY", "secret-value")
     monkeypatch.setenv("BENCH_ENDPOINT_AUTH_ORIGIN", "https://trusted.example")
 
+    get = Mock()
+    monkeypatch.setattr(endpoint_probe.requests, "get", get)
+    assert not endpoint_probe.endpoint_ready("https://other.example")
+    assert not endpoint_probe.endpoint_ready("https://trusted.example:bad")
+    get.assert_not_called()
     with pytest.raises(endpoint_probe.EndpointProbeError, match="does not match"):
-        endpoint_probe.endpoint_ready("https://other.example")
+        endpoint_probe.served_model_ids("https://other.example")
 
 
 def test_endpoint_token_rejects_credentials_over_plain_http_to_external_host(
@@ -182,3 +187,18 @@ def test_endpoint_auth_requires_an_explicit_origin(origin, monkeypatch):
     with pytest.raises(endpoint_probe.EndpointProbeError):
         endpoint_probe.served_model_ids("http://sut:8000")
     get.assert_not_called()
+
+
+def test_probes_normalize_trailing_slashes_and_keep_base_path(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    get = Mock(return_value=_models_response({"data": []}))
+    post = Mock(return_value=Mock(status_code=200))
+    monkeypatch.setattr(endpoint_probe.requests, "get", get)
+    monkeypatch.setattr(endpoint_probe.requests, "post", post)
+    base = "https://example.test/service///"
+    assert endpoint_probe.endpoint_ready(base)
+    assert endpoint_probe.served_model_ids(base) == ()
+    endpoint_probe.probe_standard_body_support(base, "model")
+    assert [c.args[0] for c in get.call_args_list] == ["https://example.test/service/v1/models"] * 2
+    assert post.call_args.args[0] == "https://example.test/service/v1/chat/completions"

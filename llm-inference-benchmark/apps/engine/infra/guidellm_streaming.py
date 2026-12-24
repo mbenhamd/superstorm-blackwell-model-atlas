@@ -17,6 +17,7 @@ import os
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from importlib.metadata import PackageNotFoundError, version
+from itertools import islice
 from pathlib import Path
 from typing import Any, TypeVar
 from unittest.mock import patch
@@ -227,6 +228,19 @@ class StreamingDatasetsIterator(DatasetsIterator[DataT]):
                 "available from the provided datasets."
             )
 
+    def _file_rows(self) -> Iterator[DataT]:
+        if self.data_samples > 0:
+            yield from self.generator(max_items=self.data_samples, epoch=self.epoch)
+            return
+        while True:
+            rows = self.generator(epoch=self.epoch)
+            try:
+                first = next(rows)
+            except StopIteration:
+                raise ValueError("Cannot replay an empty JSONL dataset") from None
+            yield first
+            yield from rows
+
     def __iter__(self) -> Iterator[DataT]:
         """Itère sans préchargement, en respectant la répartition PyTorch.
 
@@ -239,17 +253,10 @@ class StreamingDatasetsIterator(DatasetsIterator[DataT]):
         worker_modulus = worker_info.num_workers if worker_info is not None else 1
         worker_index = worker_info.id if worker_info is not None else 0
         if self._stream_file:
-            # Reopen the deterministic corpus each epoch. Never cache formatted
-            # requests. Only an unbounded run may loop across the file boundary.
-            while True:
-                yield from self.generator(
-                    max_items=self.data_samples if self.data_samples > 0 else None,
-                    modulus=worker_modulus,
-                    offset=worker_index,
-                    epoch=self.epoch,
-                )
-                if self.data_samples > 0:
-                    return
+            # Shard the continuous sequence, not each epoch independently. For
+            # three rows and two workers, worker 1 owns row zero on pass two.
+            yield from islice(self._file_rows(), worker_index, None, worker_modulus)
+            return
         if self.data_samples > 0:
             if self._lazy_synthetic and self._replay_cache is None:
                 # Ne publier le cache qu'après la dernière ligne. Une époque

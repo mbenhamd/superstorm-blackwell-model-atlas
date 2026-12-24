@@ -89,8 +89,9 @@ suite("PostgreSQL store", () => {
     const testId = crypto.randomUUID();
     const entry = {
       identity: { modelName: fixtureModel, gpuType: "B300", numGpus: 1, maxSystemReplicas: 2, runtimeVersion: "vllm-v0.34.0", dataset: "unique-prompts", runtimeConfig: { integration_test: testId } },
-      configurationId: CONFIG, benchmarkTool: "test-fixture-postgres", runDate: "2026-11-19T12:00:00Z", systemConfig: { measuredDeploymentGpus: 2 },
-      metrics: [1, 2].map((concurrency) => ({ concurrency, successful: 1, incomplete: 0, errored: 0, totalTps: 2, inputTps: 1, outputTps: 1, requestsPerSecond: 1, durationSeconds: 1 })),
+      configurationId: CONFIG, benchmarkTool: "test-fixture-postgres", runDate: "2026-11-19T12:00:00Z", systemConfig: { measuredDeploymentGpus: 2, campaign_profile: "roundtrip", secret: "drop" },
+      metrics: [1, 2].map((concurrency) => ({ concurrency, successful: 1, incomplete: 0, errored: 0, totalTps: 2, inputTps: 1, outputTps: 1, requestsPerSecond: 1, durationSeconds: 1,
+        goodput: { total_requests: 1, evaluated_successful_requests: 1, presets: { classic: { passing_requests: 1, attainment_rate: 1, goodput_rps: 1 } } } })),
     };
     const other = { ...entry, identity: { ...entry.identity, runtimeVersion: "sglang-v0.5.23" } };
     const read = () => Effect.runPromise(postgresStore(pool).snapshot());
@@ -106,6 +107,8 @@ suite("PostgreSQL store", () => {
       expect(imported?.filter((run) => run.configurationId === null)).toHaveLength(1);
       expect(valid).toHaveLength(1);
       expect(valid?.[0]).toMatchObject({ configurationId: CONFIG, measuredDeploymentGpus: 2 });
+      expect(valid?.[0]?.systemConfig).toEqual({ measuredDeploymentGpus: 2, campaign_profile: "roundtrip" });
+      expect(valid?.[0]?.metrics[0]?.jointGoodput?.classic).toEqual({ passingRequests: 1, attainmentRate: 1, goodputRps: 1 });
       expect(valid?.[0]?.metrics.map((m) => m.concurrency)).toEqual([1, 2]);
       const records = await pool.query<{ engine: string; engine_version: string }>(
         "SELECT engine, engine_version FROM experiments WHERE runtime_config->>'integration_test' = $1 ORDER BY engine", [testId]);
@@ -135,5 +138,54 @@ suite("PostgreSQL store", () => {
               bench_latency_stats_valid('{"mean":1,"p50":1,"p95":2}') AS missing,
               bench_latency_stats_valid('{"mean":-1,"p50":1,"p95":2,"p99":3}') AS negative`);
     expect(stats.rows[0]).toEqual({ ok: true, missing: false, negative: false });
+  });
+
+  test("005/006 preserve unknown baselines and split supported runtime distributions", async () => {
+    const marker = `migration-${crypto.randomUUID()}`;
+    const model = await pool.query<{ key: string; baseline_tp: number | null }>("SELECT key, baseline_tp FROM models ORDER BY key LIMIT 1");
+    expect(model.rows).toHaveLength(1);
+    const originalBaseline = model.rows[0]!.baseline_tp;
+    try {
+      await pool.query("UPDATE models SET baseline_tp = NULL WHERE key = $1", [model.rows[0]!.key]);
+      const missing = await pool.query<{ baseline_tp: number | null }>("SELECT baseline_tp FROM models WHERE key = $1", [model.rows[0]!.key]);
+      expect(missing.rows[0]?.baseline_tp).toBeNull();
+
+      for (const [runtimeVersion, distribution] of [["vllm-qvac-grid-v0.35.0+rocm101", "qvac-grid"], ["vllm-atom-v0.35.0+rocm101", "atom"]] as const) {
+        await pool.query(
+          `INSERT INTO experiments (model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset, runtime_config, benchmark_tool, run_date)
+           VALUES ('migration-fixture', 'B300', 1, 1, $1, 'unique-prompts', $2, 'migration-test', NOW())`,
+          [runtimeVersion, JSON.stringify({ marker, runtimeVersion })],
+        );
+        const row = await pool.query<{ engine: string; engine_distribution: string | null; engine_version: string; engine_flavor: string | null }>(
+          "SELECT engine, engine_distribution, engine_version, engine_flavor FROM experiments WHERE runtime_config->>'marker' = $1 AND runtime_version = $2",
+          [marker, runtimeVersion],
+        );
+        expect(row.rows).toEqual([{ engine: "vllm", engine_distribution: distribution, engine_version: "0.35.0", engine_flavor: "rocm101" }]);
+      }
+      await pool.query(
+        `INSERT INTO experiments (model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset, runtime_config, benchmark_tool, run_date)
+         VALUES ('migration-fixture', 'MI355X', 1, 1, 'atom-v0.1.13-dev77-g4aa604701', $1, $2, 'migration-test', NOW())`,
+        ["unique-prompts", JSON.stringify({ marker, runtimeVersion: "atom-v0.1.13-dev77-g4aa604701" })],
+      );
+      const atom = await pool.query<{ engine: string; engine_distribution: string | null; engine_version: string; engine_flavor: string | null }>(
+        "SELECT engine, engine_distribution, engine_version, engine_flavor FROM experiments WHERE runtime_config->>'marker' = $1 AND runtime_version = 'atom-v0.1.13-dev77-g4aa604701'",
+        [marker],
+      );
+      expect(atom.rows).toEqual([{ engine: "atom", engine_distribution: null, engine_version: "0.1.13", engine_flavor: "dev77-g4aa604701" }]);
+      await pool.query(
+        `INSERT INTO experiments (model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset, runtime_config, benchmark_tool, run_date)
+         VALUES ('migration-fixture', 'MI355X', 1, 1, 'qvac-grid-v0.1.0', $1, $2, 'migration-test', NOW())`,
+        ["unique-prompts", JSON.stringify({ marker, runtimeVersion: "qvac-grid-v0.1.0" })],
+      );
+      const qvac = await pool.query<{ engine: string; engine_distribution: string | null; engine_version: string; engine_flavor: string | null }>(
+        "SELECT engine, engine_distribution, engine_version, engine_flavor FROM experiments WHERE runtime_config->>'marker' = $1 AND runtime_version = 'qvac-grid-v0.1.0'",
+        [marker],
+      );
+      expect(qvac.rows).toEqual([{ engine: "qvac-grid", engine_distribution: null, engine_version: "0.1.0", engine_flavor: null }]);
+    } finally {
+      await pool.query("DELETE FROM experiments WHERE runtime_config->>'marker' = $1", [marker]);
+      if (originalBaseline === null) await pool.query("UPDATE models SET baseline_tp = NULL WHERE key = $1", [model.rows[0]!.key]);
+      else await pool.query("UPDATE models SET baseline_tp = $1 WHERE key = $2", [originalBaseline, model.rows[0]!.key]);
+    }
   });
 });

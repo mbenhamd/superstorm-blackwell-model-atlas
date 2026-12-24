@@ -9,7 +9,7 @@ import {
   capacity, composite, DEFAULT_SLO, findMaxSustainableConcurrency, nominalTtftCeilingMs,
   percentile, rank, safeCsv, SLO_PRESETS, sweepCapacity, tieBand, ttftCeilingMs,
 } from "../src/domain/metrics.js";
-import { ConflictError, parseDatasets, transitionExperiment, ValidationError } from "../src/domain/validation.js";
+import { ConflictError, gpuFootprint, parseDatasets, transitionExperiment, ValidationError } from "../src/domain/validation.js";
 import type { BenchmarkRun, Deployment, Experiment, MetricRow } from "../src/domain/types.js";
 
 const snapshot = createCatalogSnapshot();
@@ -41,6 +41,12 @@ const runFor = (configuration: Deployment, metrics: MetricRow[], dataset = "uniq
 };
 
 describe("catalog snapshot", () => {
+  test("GPU footprints accept real multi-GPU and non-power-of-two allocations", () => {
+    expect(gpuFootprint(16)).toBe(16);
+    expect(gpuFootprint(6)).toBe(6);
+    expect(gpuFootprint(32)).toBe(32);
+    expect(() => gpuFootprint(2_147_483_648)).toThrow(ValidationError);
+  });
   test("pins 12 models, 9 workloads and 54 reference configurations, with no measured row", () => {
     expect(snapshot.models).toHaveLength(12);
     expect(snapshot.workloads).toHaveLength(9);

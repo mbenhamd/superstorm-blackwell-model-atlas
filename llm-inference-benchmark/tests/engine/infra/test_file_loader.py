@@ -81,14 +81,14 @@ def test_rate_grid_accepts_a_directory_and_finds_the_settings_file() -> None:
     )
 
 
-def test_rate_grid_expands_an_integer_stream_count(tmp_path: Path) -> None:
+def test_rate_grid_treats_an_integer_as_one_level(tmp_path: Path) -> None:
     path = tmp_path / "guidellm.yml"
     path.write_text(
         yaml.safe_dump({"spec": {"profile": {"kind": "concurrent", "streams": 3}}}),
         encoding="utf-8",
     )
 
-    assert load_guidellm_rate_grid(path) == [1, 2, 3]
+    assert load_guidellm_rate_grid(path) == [3]
 
 
 def test_rate_grid_rejects_a_file_without_profile_streams(tmp_path: Path) -> None:
@@ -153,6 +153,7 @@ def test_configuration_injects_target_model_and_synthetic_shape() -> None:
     assert data.output_tokens == 16
     assert data.turns == 3
     assert spec.data_loader.samples == 12
+    assert cast(Any, spec.metrics).sample_size == 36
     assert spec.profile.warmup.percent == 0.1
     assert spec.profile.cooldown.percent == 0.2
     assert cast(Any, spec.constraints[0]).kind == "max_duration"
@@ -199,7 +200,8 @@ def test_configuration_injects_a_file_dataset_path(tmp_path: Path) -> None:
 
     assert cast(Any, configuration.spec.data[0]).kind == "json_file"
     assert cast(Any, configuration.spec.data[0]).path == path
-    assert configuration.spec.data_loader.samples == 2
+    assert configuration.spec.data_loader.samples == 0
+    assert cast(Any, configuration.spec.metrics).sample_size == 2
 
 
 def test_configuration_requires_a_path_for_a_file_dataset() -> None:
@@ -528,8 +530,10 @@ def test_pinned_conversation_defaults_preserve_scenario_and_stored_shape(
     old_spec = load_guidellm_configuration_from_yml(
         GUIDELLM_SETTINGS, legacy, metadata(), path
     ).spec
-    assert spec.model_dump() == old_spec.model_dump()
-    assert spec.data_loader.samples == conversations
+    assert cast(Any, old_spec.metrics).sample_size == requests
+    assert cast(Any, spec.metrics).sample_size == 1
+    assert spec.model_dump(exclude={"metrics"}) == old_spec.model_dump(exclude={"metrics"})
+    assert spec.data_loader.samples == (conversations if long_code else 0)
     assert (
         spec.profile.warmup.percent == spec.profile.cooldown.percent == (None if long_code else 0.2)
     )
@@ -559,3 +563,57 @@ def test_pinned_probes_use_explicit_request_budgets(tmp_path: Path) -> None:
         profile = cast(Any, config.spec.profile)
         assert profile.warmup.value == profile.cooldown.value == (5 if smoke else 10)
         assert config.spec.data_loader.samples == (200 if smoke else 320)
+
+
+def test_sample_reservoir_does_not_limit_input_or_clobber_extras(tmp_path: Path) -> None:
+    base = yaml.safe_load(GUIDELLM_SETTINGS.read_bytes())
+    base["spec"]["backend"]["extras"] = {
+        "headers": {"X-Mode": "test"},
+        "params": {"a": 1},
+        "body": {"keep": 3, "replace": "old"},
+    }
+    base["spec"]["profile"]["streams"] = 8
+    path = tmp_path / "settings.yml"
+    path.write_text(yaml.safe_dump(base))
+    dataset = synthetic_dataset(
+        guidellm_overrides={"sample_requests": 2, "extras": {"replace": "new"}}
+    )
+    configuration = load_guidellm_configuration_from_yml(path, dataset, metadata())
+    spec = configuration.spec
+    assert list(cast(Any, spec.profile).streams) == load_guidellm_rate_grid(path) == [8]
+    assert spec.data_loader.samples == 12
+    assert cast(Any, spec.metrics).sample_size == 2
+    original = cast(Any, spec.backend).extras
+    assert original.headers == {"X-Mode": "test"} and original.params == {"a": 1}
+    assert original.body == {"keep": 3, "replace": "new"}
+    file_loader._apply_guidellm_overrides(
+        configuration,
+        synthetic_dataset(guidellm_overrides={"sample_requests": 4, "extras": {"extra": 1}}),
+    )
+    assert cast(Any, spec.metrics).sample_size == 4
+    assert spec.data_loader.samples == 12
+    assert cast(Any, spec.backend).extras.headers == original.headers
+    assert cast(Any, spec.backend).extras.body == {**original.body, "extra": 1}
+    assert "extra" not in original.body
+
+
+@pytest.mark.parametrize("streams", [True, -1, 0, [], [1, 1.5], [1, False]])
+def test_rate_grid_rejects_malformed_levels(tmp_path: Path, streams: Any) -> None:
+    with pytest.raises(ValueError, match="streams"):
+        load_guidellm_rate_grid(
+            tmp_path,
+            settings_payload=yaml.safe_dump({"spec": {"profile": {"streams": streams}}}).encode(),
+        )
+
+
+def test_graded_files_stay_finite_and_retention_is_separate(tmp_path: Path) -> None:
+    from apps.engine.domains.benchmarks.dataset import load_datasets_from_yml
+
+    datasets = load_datasets_from_yml(BENCHMARK_CONFIG_PATH / "datasets.yml")
+    for name in ("agentic-code-long-v3-eval-sm", "agentic-code-long-v3"):
+        ds = datasets[name]
+        spec = load_guidellm_configuration_from_yml(
+            GUIDELLM_SETTINGS, ds, metadata(), tmp_path / "test.jsonl"
+        ).spec
+        assert spec.data_loader.samples == (300 if ds.graded else 0)
+        assert cast(Any, spec.metrics).sample_size == (900 if ds.graded else 5700)

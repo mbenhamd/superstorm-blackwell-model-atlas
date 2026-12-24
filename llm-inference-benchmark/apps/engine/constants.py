@@ -256,6 +256,8 @@ VLLM_OPTION_UNSPECIFIED_VALUE = "default"
 # Motifs recherchés en majuscules dans le nom de produit GPU ; l'ordre est
 # significatif et BLACKWELL reste en dernier recours.
 GPU_PRODUCT_TYPE_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("MI325X", "MI325X"),
+    ("MI300X", "MI300X"),
     ("MI355X", "MI355X"),
     ("H100", "H100"),
     ("H200", "H200"),

@@ -105,12 +105,13 @@ def model_card_payload(**overrides: Any) -> dict[str, Any]:
     return payload
 
 
-def test_guidellm_overrides_has_the_seven_guidellm_fields() -> None:
+def test_guidellm_overrides_has_the_guidellm_fields() -> None:
     assert list(GuidellmOverrides.model_fields) == [
         "max_seconds",
         "warmup",
         "cooldown",
         "requests_per_concurrency",
+        "concurrencies",
         "sample_requests",
         "extras",
         "max_tokens",
@@ -157,6 +158,11 @@ def test_guidellm_overrides_accepts_positive_budgets() -> None:
     "payload",
     [
         {"max_seconds": 0},
+        {"concurrencies": []},
+        {"concurrencies": [1, True]},
+        {"concurrencies": [2, 2]},
+        {"concurrencies": [0]},
+        {"concurrencies": [1], "requests_per_concurrency": {2: 4}},
         {"sample_requests": 0},
         {"max_tokens": 0},
         {"requests_per_concurrency": {0: 1}},

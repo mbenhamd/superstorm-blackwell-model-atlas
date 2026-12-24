@@ -428,11 +428,11 @@ export function parseExternalDataset(input: unknown, refs: ExternalCatalogRefs):
 /* ───────────────────────────────── selectors ───────────────────────────────── */
 
 /** Hardware classes in display order; "other" collects the rest (including "not stated"). */
-export const HARDWARE_CLASSES = ["B300", "GB300", "B200", "GB200", "H200", "H100", "VR200", "other"] as const;
+export const HARDWARE_CLASSES = ["B300", "MI355X", "GB300", "B200", "GB200", "H200", "H100", "VR200", "other"] as const;
 export type HardwareClass = (typeof HARDWARE_CLASSES)[number];
 /** Leading GPU name of a published gpuType ("H200 NVL" → H200); the record keeps its full gpuType for display. */
 export function hardwareClass(gpuType: string | null): HardwareClass {
-  const match = /^(GB300|GB200|B300|B200|H200|H100|VR200)\b/i.exec(gpuType?.trim() ?? "");
+  const match = /^(MI355X|GB300|GB200|B300|B200|H200|H100|VR200)\b/i.exec(gpuType?.trim() ?? "");
   return match ? (match[1]!.toUpperCase() as HardwareClass) : "other";
 }
 /** True when the source names a GPU type ("not stated", "unknown" and blanks are no GPU type). */

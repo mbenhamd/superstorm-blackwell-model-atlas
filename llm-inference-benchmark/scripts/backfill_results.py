@@ -378,6 +378,7 @@ ALLOWED_DATASET_KEYS: frozenset[str] = frozenset(
         "expected_sha256",
         "bucket_weight",
         "requests_per_concurrency",
+        "concurrencies",
         "revision",
         "sample_requests",
         "seed",

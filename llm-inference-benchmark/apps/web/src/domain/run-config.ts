@@ -32,7 +32,15 @@ const kv = (value: unknown): string | null => {
   const raw = text(value)?.toLowerCase() ?? null;
   return raw === "fp8_e4m3" ? "fp8" : raw;
 };
-const bool = (value: unknown): boolean | null => value === true || value === "true" || value === "on" ? true : value === false || value === "false" || value === "off" ? false : null;
+/** Parse booleans emitted by either JSON or Python reprs; unknown values remain unknown. */
+const bool = (value: unknown): boolean | null => {
+  if (value === true) return true;
+  if (value === false) return false;
+  if (typeof value !== "string") return null;
+  const normalised = value.trim().toLowerCase();
+  return normalised === "true" || normalised === "on" ? true : normalised === "false" || normalised === "off" ? false : null;
+};
+const sentinel = (value: unknown): boolean => typeof value === "string" && ["", "none", "default", "(default)", "auto"].includes(value.trim().toLowerCase());
 const prefix = (value: unknown, source: string): string | null => {
   if (source === "--no-enable-prefix-caching" || source === "--disable-radix-cache") return "off";
   if (source === "--enable-prefix-caching") return bool(value) === false ? "off" : "on";
@@ -90,25 +98,32 @@ export function configuredControl(d: Pick<Deployment, "engineArgs">, spec: Contr
 }
 
 /** The control as the run recorded it; null when the run recorded no runtime_config or not this control. */
-export function recordedControl(d: Pick<Deployment, "runConfig">, spec: ControlSpec): ControlValue | null {
-  if (!d.runConfig) return null;
+type RuntimeConfigInput = Pick<Deployment, "runConfig" | "engineArgs"> & Partial<Pick<Deployment, "systemConfig">>;
+
+export function recordedControl(d: Pick<Deployment, "runConfig"> & Partial<Pick<Deployment, "systemConfig">>, spec: ControlSpec): ControlValue | null {
+  const config = { ...d.systemConfig, ...d.runConfig };
+  const campaignMetadata = Object.keys(config).some((key) => key.startsWith("campaign_"));
   for (const field of spec.recorded) {
-    if (!(field in d.runConfig)) continue;
-    const raw = d.runConfig[field];
+    if (!(field in config)) continue;
+    const raw = config[field];
+    // r3 campaign recipes often serialize the engine default as enable_prefix_caching=false; without an explicit
+    // provenance-free setting this is not evidence that prefix caching was disabled.
+    if (spec.key === "prefix_caching" && field === "enable_prefix_caching" && campaignMetadata && bool(raw) === false) continue;
+    if (sentinel(raw)) continue;
     return { key: spec.key, label: spec.label, value: spec.normalise(raw, field), source: "recorded", field, raw: verbatim(raw) };
   }
   return null;
 }
 
 /** Every control of a configuration: recorded when the run records it, else configured, else default. */
-export function effectiveControls(d: Pick<Deployment, "runConfig" | "engineArgs">): ControlValue[] {
+export function effectiveControls(d: RuntimeConfigInput): ControlValue[] {
   return CONTROLS.map((spec) => recordedControl(d, spec) ?? configuredControl(d, spec));
 }
 
 export interface ControlDifference { key: ControlKey; label: string; a: ControlValue; b: ControlValue }
 
 /** Controls whose normalised values differ between two configurations (unset on one side counts as a difference). */
-export function controlDifferences(a: Pick<Deployment, "runConfig" | "engineArgs">, b: Pick<Deployment, "runConfig" | "engineArgs">): ControlDifference[] {
+export function controlDifferences(a: RuntimeConfigInput, b: RuntimeConfigInput): ControlDifference[] {
   const left = effectiveControls(a), right = effectiveControls(b);
   return left.flatMap((x, index) => {
     const y = right[index]!;
@@ -124,7 +139,7 @@ export const controlText = (value: ControlValue): string => value.value === null
  * the run recorded kv_cache_dtype fp8 while the catalog command passes --kv-cache-dtype auto. Controls the command
  * does not set are not listed (the command does not state a value to contradict).
  */
-export function recordedOverrides(d: Pick<Deployment, "runConfig" | "engineArgs">): { recorded: ControlValue; configured: ControlValue }[] {
+export function recordedOverrides(d: RuntimeConfigInput): { recorded: ControlValue; configured: ControlValue }[] {
   return CONTROLS.flatMap((spec) => {
     const recorded = recordedControl(d, spec);
     const configured = configuredControl(d, spec);

@@ -114,6 +114,10 @@ export interface BenchmarkRun {
   /** Weights revision observed in the run's system configuration, when the engine recorded one. */
   sourceRevision?: string;
   benchmarkTool: string; runDate: string; metrics: MetricRow[];
+  /** Safe, allowlisted as-run system settings; secrets, paths and arbitrary metadata are excluded. */
+  systemConfig?: Record<string, unknown>;
+  /** Authoritative capability discriminator when the source schema exposes one. */
+  capability?: string | null;
   /** Raw identity failed the catalog's strict validation; the run stays visible with null configuration. */
   identityWarning?: string;
   measuredDeploymentGpus?: number;

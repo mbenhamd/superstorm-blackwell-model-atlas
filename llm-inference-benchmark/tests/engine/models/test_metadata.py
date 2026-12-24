@@ -194,6 +194,64 @@ def test_parse_deployment_resources_scrapes_manifest() -> None:
     assert launch_standard_reasons(metadata) == []
 
 
+def test_required_affinity_gpu_product_is_consistent_and_annotations_are_read() -> None:
+    mixed: dict[str, Any] = deepcopy(MANIFEST)
+    mixed["spec"]["predictor"]["affinity"] = {
+        "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": [
+                    {
+                        "matchExpressions": [
+                            {
+                                "key": "amd.com/gpu.product",
+                                "operator": "In",
+                                "values": ["MI355X", "MI325X"],
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+    mixed["metadata"]["labels"] = {}
+    assert SystemMetadata.parse_deployment_resources(mixed).gpu_type is None
+
+    annotated: dict[str, Any] = deepcopy(MANIFEST)
+    annotated["metadata"]["annotations"] = {"benchmark.io/gpu-product": "MI355X"}
+    annotated["metadata"]["labels"] = {}
+    assert SystemMetadata.parse_deployment_resources(annotated).gpu_type == "MI355X"
+
+    unconstrained: dict[str, Any] = deepcopy(MANIFEST)
+    unconstrained["metadata"]["labels"] = {}
+    unconstrained["spec"]["predictor"]["affinity"] = {
+        "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": [
+                    {
+                        "matchExpressions": [
+                            {
+                                "key": "amd.com/gpu.product",
+                                "operator": "In",
+                                "values": ["MI355X"],
+                            }
+                        ]
+                    },
+                    {
+                        "matchExpressions": [
+                            {
+                                "key": "kubernetes.io/arch",
+                                "operator": "In",
+                                "values": ["amd64"],
+                            }
+                        ]
+                    },
+                ]
+            }
+        }
+    }
+    assert SystemMetadata.parse_deployment_resources(unconstrained).gpu_type is None
+
+
 def test_from_k8_deployment_resources_applies_overrides() -> None:
     metadata = SystemMetadata.from_k8_deployment_resources(
         MANIFEST,

@@ -47,8 +47,8 @@ Each concurrency level is a metric row attached to that experiment.
 
 The engine records request counts, token rates, TTFT, inter-token latency,
 end-to-end latency, durations and percentiles. It derives the sustainable
-concurrency (`C_max`) from the stated SLO and stops a sweep after two
-consecutive failures. A missing value stays missing; a reference configuration
+concurrency (`C_max`) from the stated SLO. With early stopping enabled, two
+consecutive failures end the sweep. A missing value stays missing; a reference configuration
 is never presented as a measurement.
 
 For compatible v7 performance runs the CLI reads `/metrics` before and after
@@ -70,6 +70,31 @@ Three evidence classes are kept distinct:
 | measured | this stack, this identity | yes |
 | reference | pinned catalog or launch configuration | no |
 | external | published third-party result | no |
+
+### Checking a candidate before measurement
+
+Run these optional checks on an isolated endpoint before a timed run. The
+quality check sends synthetic generation requests and can warm a cache.
+Set `ENDPOINT` to the server origin and `MODEL` to its served model ID. Use
+the tensor-parallel size and context limit from the intended manifest.
+
+```sh
+uv run python -m apps.engine.infra.effective_config_probe "$ENDPOINT" \
+  --model "$MODEL" --tensor-parallel-size 4 --max-model-len 131072
+uv run python -m apps.engine.infra.quality_gate --endpoint "$ENDPOINT" --model "$MODEL"
+```
+
+The configuration check returns success only when every requested field
+matches. Missing, ambiguous and conflicting evidence stays unknown. The
+quality check tests fixed answers, including two requests with a common
+prefix. It cannot certify cache hits, full-context accuracy or numerical
+equivalence between runtimes. Keep the results separate from measured SLOs.
+
+A timed performance file repeats across passes. Budgeted levels retain the
+duration ceiling. See [file replay and metric sampling](docs/benchmark-parity-playbook.md#r7-conversation-samples-versus-turn-requests).
+The console groups unmatched measurements separately by recorded source,
+hardware, configuration and runtime. A replica ceiling alone cannot supply
+the observed GPU count for a multi-replica rate.
 
 ## Repository map
 

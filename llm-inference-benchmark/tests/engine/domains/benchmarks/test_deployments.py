@@ -317,7 +317,7 @@ def test_extract_target_url_reads_status_components() -> None:
         ("NVIDIA-B200", "B200"),
         ("B300", "B300"),
         ("BLACKWELL", "B300"),
-        ("MI300X", None),
+        ("MI300X", "MI300X"),
     ],
 )
 def test_extract_gpu_type_maps_known_products(product: str, expected: str | None) -> None:
@@ -348,7 +348,7 @@ def test_extract_gpu_type_canonicalizes_explicit_product() -> None:
         resources={"limits": {"amd.com/gpu": 4}},
     )
 
-    assert extract_gpu_type(service) == "AMD Instinct MI300X"
+    assert extract_gpu_type(service) == "MI300X"
 
 
 def test_extract_gpu_type_preserves_nvidia_case() -> None:
@@ -364,7 +364,7 @@ def test_extract_gpu_type_preserves_nvidia_case() -> None:
 def test_extract_gpu_type_absent_is_none() -> None:
     assert extract_gpu_type(inference_service()) is None
     assert _match_gpu_product_to_type(None) is None
-    assert _match_gpu_product_to_type("MI300X") is None
+    assert _match_gpu_product_to_type("MI300X") == "MI300X"
 
 
 def test_extract_gpu_type_reads_flattened_metadata() -> None:
@@ -444,6 +444,20 @@ def test_extract_node_pool_label_sources() -> None:
     assert extract_node_pool_label(inference_service()) is None
 
 
+def test_gpu_affinity_requires_required_in_expression() -> None:
+    preferred = {
+        "preferredDuringSchedulingIgnoredDuringExecution": {
+            "preference": {
+                "matchExpressions": [{"key": "amd.com/gpu.product", "values": ["MI355X"]}]
+            }
+        }
+    }
+    assert extract_gpu_type(inference_service(node_affinity=preferred)) is None
+
+    mixed = {"nvidia.com/gpu.product": "H100", "amd.com/gpu.product": "MI355X"}
+    assert extract_gpu_type(inference_service(node_selector=mixed)) is None
+
+
 # --- Priorités arguments / environnement ------------------------------------
 
 
@@ -453,6 +467,17 @@ def test_tensor_parallel_size_args_win_over_env() -> None:
     assert extract_tensor_parallel_size(service) == 2
     assert extract_tensor_parallel_size(inference_service(env={"TENSOR_PARALLEL_SIZE": "8"})) == 8
     assert extract_tensor_parallel_size(inference_service()) is None
+
+
+def test_short_tp_and_boolean_values_are_not_swallowed() -> None:
+    service = inference_service(args=["--enforce-eager", "false", "-tp", "2"])
+    options = extract_vllm_options(service)
+    assert options["enforce_eager"] is False
+    assert options["tensor_parallel_size"] == 2
+
+
+def test_negative_numeric_argument_is_not_a_new_flag() -> None:
+    assert extract_vllm_options(inference_service(args=["--seed", "-1"]))["seed"] == -1
 
 
 def test_served_model_name_args_win_over_env() -> None:

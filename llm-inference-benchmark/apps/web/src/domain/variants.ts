@@ -1,4 +1,4 @@
-import { ATLAS, consoleDatasetName, measuredDeployment, splitRuntime } from "./catalog.js";
+import { ATLAS, consoleDatasetName, foldGpuType, measuredDeployment, splitRuntime } from "./catalog.js";
 import { configChips } from "./config-chips.js";
 import { DEFAULT_SLO, participatingGpuCount, referenceDeployment, sweepCapacity } from "./metrics.js";
 import type { BenchmarkRun, Capacity, Deployment, RankedDeployment, SloPolicy, Snapshot } from "./types.js";
@@ -31,7 +31,7 @@ export interface Variant {
   modelId: string | null;
   /** identity.modelName: the weights export slug ("qwen3.8-27b-fp8"). */
   artifactSlug: string;
-  engine: "vLLM" | "SGLang" | null;
+  engine: "vLLM" | "SGLang" | "ATOM" | "QVAC Grid" | null;
   dataset: string;
   gpuType: string; numGpus: number; maxSystemReplicas: number;
   /** Recorded runtime_config with keys sorted recursively (identical across the variant's runs). */
@@ -67,7 +67,10 @@ const time = (run: BenchmarkRun): number => Date.parse(run.runDate);
 export function variantKey(run: BenchmarkRun): string {
   const { identity } = run;
   const owner = run.configurationId ?? `${identity.modelName}|${splitRuntime(identity.runtimeVersion).engine ?? "unknown"}`;
-  const shape = [owner, identity.dataset, identity.gpuType, identity.numGpus, identity.maxSystemReplicas, configKeyOf(identity.runtimeConfig)];
+  // GPU spelling is not an identity axis: producers may emit "AMD MI355X", "mi355x" or "MI355X".
+  // Keep the verbatim spelling on Variant.gpuType for evidence display, but avoid duplicate variants.
+  const shape = [owner, identity.dataset, foldGpuType(identity.gpuType), identity.numGpus, identity.maxSystemReplicas, configKeyOf(identity.runtimeConfig)];
+  if (!run.configurationId) shape.push(identity.runtimeVersion, run.sourceDataset ?? identity.dataset, String(run.sourceRevision ?? run.systemConfig?.revision ?? run.systemConfig?.model_revision ?? "not recorded"));
   if (identity.maxSystemReplicas > 1 && run.measuredDeploymentGpus !== undefined) shape.push(run.measuredDeploymentGpus);
   return JSON.stringify(shape);
 }
@@ -92,6 +95,7 @@ export function groupVariants(snapshot: Snapshot, slo: SloPolicy = DEFAULT_SLO, 
   const variants = [...groups].map(([key, members]): Variant => {
     const scored = members.map((run) => ({ run, capacity: sweepCapacity(run.metrics, participatingGpuCount(run.identity.numGpus, run.identity.maxSystemReplicas, run.measuredDeploymentGpus), slo) }))
       .sort((a, b) => time(b.run) - time(a.run) || a.run.id.localeCompare(b.run.id));
+    const best = bestRun(scored);
     const first = scored[0]!.run;
     const { identity } = first;
     const catalog = snapshot.configurations?.length ? snapshot.configurations : snapshot.deployments;
@@ -102,8 +106,8 @@ export function groupVariants(snapshot: Snapshot, slo: SloPolicy = DEFAULT_SLO, 
     return {
       key, configurationId, modelId, artifactSlug: identity.modelName, engine: splitRuntime(identity.runtimeVersion).engine, dataset: identity.dataset,
       gpuType: identity.gpuType, numGpus: identity.numGpus, maxSystemReplicas: identity.maxSystemReplicas,
-      runtimeConfig, configKey: JSON.stringify(runtimeConfig), chips: configChips({ runConfig: runtimeConfig, engineArgs: [] }),
-      runs: scored, best: bestRun(scored), runtimeVersions, runCount: scored.length, runtimeCount: runtimeVersions.length, latestRunDate: first.runDate,
+      runtimeConfig, configKey: JSON.stringify(runtimeConfig), chips: configChips({ runConfig: runtimeConfig, engineArgs: [], systemConfig: best.run.systemConfig }),
+      runs: scored, best, runtimeVersions, runCount: scored.length, runtimeCount: runtimeVersions.length, latestRunDate: first.runDate,
     };
   });
   const value = (variant: Variant) => variant.best.capacity.sustainableTpmPerGpu ?? -Infinity;
@@ -115,6 +119,15 @@ export const variantsOfConfiguration = (variants: readonly Variant[], configurat
   variants.filter((variant) => variant.configurationId === configurationId && (dataset === undefined || consoleDatasetName(variant.dataset) === consoleDatasetName(dataset)));
 /** Alias de `variantsOfConfiguration` (nom public du contrat 043). */
 export const variantsOf = variantsOfConfiguration;
+
+/**
+ * Measured variants whose seven-axis identity did not resolve to a catalog configuration.
+ * These remain evidence-only: callers may display their recorded identity and raw metrics, but must not turn them
+ * into a synthetic Deployment, planning row or catalog ranking input.
+ */
+export function unmatchedVariants(snapshot: Snapshot, slo: SloPolicy = DEFAULT_SLO, dataset?: string, runs: readonly BenchmarkRun[] = snapshot.runs ?? []): Variant[] {
+  return groupVariants(snapshot, slo, runs).filter((variant) => variant.configurationId === null && (dataset === undefined || consoleDatasetName(variant.dataset) === consoleDatasetName(dataset)));
+}
 
 /**
  * One ladder row: a measured variant (deployment = its catalog configuration measured by the variant's best run) or a

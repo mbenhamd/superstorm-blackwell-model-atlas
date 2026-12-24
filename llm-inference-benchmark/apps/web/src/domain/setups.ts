@@ -41,6 +41,7 @@ const desc = (a: number | null, b: number | null): number => (b ?? -Infinity) - 
 
 /** Δ of `value` against `best`: signed fraction, absolute difference and the tie reading; null unless both exist. */
 export function deltaVsBest(value: number | null, best: number | null, band = SETUP_TIE_BAND): { fraction: number; absolute: number; tie: boolean } | null {
+  if (value === 0 && best === 0) return { fraction: 0, absolute: 0, tie: true };
   const fraction = relativeDelta(value, best);
   const verdict = tieBand(value, best, band);
   if (fraction === null || verdict === null || value === null || best === null) return null;

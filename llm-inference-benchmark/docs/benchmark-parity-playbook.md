@@ -101,7 +101,7 @@ writing it straight back into the registry defeats this check.
 | Total | 8,268 | 61,440 | 8,268 | 69,708 |
 
 These are file contents. A run can stop before consuming the file or
-replay it to meet a budget. A shared prefix is checked every time it
+replay it during a timed measurement. A shared prefix is checked every time it
 occurs. Counts of distinct strings will therefore be lower.
 
 ##### Optional generation probes
@@ -115,8 +115,8 @@ Use the same builder and seed as the four files above.
 | prefill-intensive-{16,32,64,128}k-for-slo-threshold | 320 × 1 each | 16,000 to 128,000 / 100 | 8 → 160 | 10 / 10 | 3,600 s |
 | decode-intensive | 2,000 × 1 | 500 / 2,500 | Shared grid | 20% / 20% | 360 s |
 
-Request budgets select the levels and replace the duration constraint.
-GuideLLM interprets absolute phase values using the active constraint.
+Request budgets select the levels and retain the duration as a safety bound.
+Absolute warmup and cooldown counts default to requests on budgeted levels unless a mode is explicit.
 The reference registry sets no workload-specific override for decode.
 The shared grid and 360-second limit shown above come from Atlas. The
 bounded synthetic test fixture is separate.
@@ -153,9 +153,9 @@ model quality. A graded workload requires its own pinned input and grader.
 #### D3. Long-code sizing and budgets
 
 The earlier 96-conversation input changes to 256 conversations. The long
-variant has zero warmup and cooldown and a 1,800-second fallback. Where a
-request budget exists it replaces the duration limit. Never report 1,800
-seconds as the observed duration.
+variant has zero warmup and cooldown and a 1,800-second ceiling. Each level
+retains both limits. A timeout before the request count is reached invalidates
+the budget. Report the observed duration separately.
 
 | Clients | 1 | 2 | 4 | 8 | 16 | 32 | 48 | 64 | 96 | 128 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -288,11 +288,20 @@ deployment-specific check.
 
 #### R7. Conversation samples versus turn requests
 
-File workloads take their sample count from `file_dataset.conversations`.
-Chat has 3,500 conversation samples and 28,000 turn requests. Long code has
-256 samples and 4,864 turn requests. Neither count sets a per-level request
-limit or the metric reservoir size. Custom workloads can still declare
-`sample_requests`.
+An ungraded file at a timed level uses an unlimited stream (`samples: 0`).
+A new pass starts when the last conversation ends. Each worker takes its
+share of the continuous sequence across pass boundaries. An empty stream
+fails. For ungraded files Atlas defaults the prefetch factor to 64 per
+worker to bound client memory. An explicit setting takes precedence.
+
+Graded files and levels with request budgets keep the finite conversation
+count. Chat contains 3,500 conversations and 28,000 turn requests per pass.
+Long code contains 256 conversations and 4,864 turn requests. The metric
+reservoir uses `sample_requests` independently. Grading retains all outputs.
+Errors remain visible to the SLO. Cancellations do not fill a request budget.
+The ladder validates the returned concurrency before publishing a merged
+report. Per-level outputs left by an interrupted invocation are diagnostic
+only.
 
 Unique prompts, chat, code and decode inherit warmup and cooldown from the
 shared profile. Long code keeps its own phases and level budgets. Atlas
