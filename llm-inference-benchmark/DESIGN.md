@@ -111,9 +111,12 @@ output tokens are both known, their sum must match the reported total.
 
 ## 6. SLO and capacity
 
-The SLO policy states the percentile, the latency thresholds, the success floor
-and the quality floor. `C_max` is the highest concurrency that passes the SLO
-before two consecutive failures; a single noisy level does not stop the ladder.
+The pinned generation SLO requires a successful observation, a positive
+prompt mean and both p95 latency thresholds. Report success rate separately.
+Joint per-request goodput retains its own evaluated count and divides passes
+by all requests. See [the measurement rules](docs/benchmark-parity-playbook.md#p3-joint-goodput).
+`C_max` is the highest passing concurrency before two consecutive failures.
+A single noisy level does not stop the ladder.
 The web and Python implementations are checked against a shared parity golden
 file so the console cannot silently disagree with the engine.
 

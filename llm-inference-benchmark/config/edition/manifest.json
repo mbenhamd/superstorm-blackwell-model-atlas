@@ -846,10 +846,10 @@
       "sha256": "9a932a9e486da0184ec6a6b150cf9066e1a2aeb1922de93f38ec8a8100770904"
     },
     "DESIGN.md": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "8ba03eff036d9bdb6a1eb956e0e19ae787cdff6a",
+      "at_revision": null,
+      "git_blob": "ec0d31dfd5c74b6987bff41a25fed0c0044648b3",
       "git_mode": "100644",
-      "sha256": "a8ea5861c9cd70e98c1ca9013dfc68e00820421ab0e7d5b3cce256c3c9401cdc"
+      "sha256": "b701d26fba506dbed56291dd55c565fca2a5460abac2a7bebaf38d68a3ff1f16"
     },
     "Dockerfile": {
       "at_revision": null,
@@ -883,9 +883,9 @@
     },
     "README.md": {
       "at_revision": null,
-      "git_blob": "c8b7835d620a1132922c61bab64f7020d9ae1856",
+      "git_blob": "4de56f2c35a86fd1378c6c461dae57be4e6999f0",
       "git_mode": "100644",
-      "sha256": "5c97660e968dddfb7b4a634c589093fc2d2e8e6f1c564734d603419ad0c08b21"
+      "sha256": "100f0dd323d6547d5f4b3672981f740182bfe50eb58281698279f1a83c7cdcc7"
     },
     "SECURITY.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1399,9 +1399,9 @@
     },
     "docs/adr/0013-generation-parity.md": {
       "at_revision": null,
-      "git_blob": "4f1bff89882fef4690dec4a944b94f6ff02074c2",
+      "git_blob": "1bf263ff6b052244ec32ee11c1997374c9919a02",
       "git_mode": "100644",
-      "sha256": "fbb40bd89ff1f997b2afb244746c6a1fc80a5b21c7a4507e97d077c0b73d7c1d"
+      "sha256": "e417708c11a1b16faba462b42905dbfc65c752956aa71925412a6d8d693e5519"
     },
     "docs/amd-benchmark-backlog.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1423,9 +1423,9 @@
     },
     "docs/benchmark-parity-playbook.md": {
       "at_revision": null,
-      "git_blob": "4022cfa9cea4b8ff78a2d0e663d29460de2fd125",
+      "git_blob": "bb01e7e6b90a02fd78f57e30d22f4900c2f94cce",
       "git_mode": "100644",
-      "sha256": "10b33c2289b823a39efc60834934fbacf9a1fd8d3d16791f63e152ba587c1b6b"
+      "sha256": "f241a807c6854d61bb5804136f15a108d05286dc52fbeaacca19b0c376aefa59"
     },
     "docs/edition-reproduction.md": {
       "at_revision": null,

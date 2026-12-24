@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from apps.engine.constants import DATASETS_SETTINGS_PATH
 from apps.engine.domains.benchmarks.bench import run_guidellm_benchmark
 from apps.engine.domains.benchmarks.database import (
@@ -129,6 +131,8 @@ def test_all_declared_datasets_fold_to_one_shape_section() -> None:
 
 
 def test_v7_extraction_accepts_only_matching_joint_observations(tmp_path: Path) -> None:
+    from apps.engine.domains.benchmarks.database import build_generation_records
+    from apps.engine.models.goodput import LevelGoodput
     from scripts.extract_run_metrics import extract_records
 
     report = json.loads(json.dumps(_report_081()))
@@ -149,6 +153,35 @@ def test_v7_extraction_accepts_only_matching_joint_observations(tmp_path: Path) 
     assert row["generation_metrics"]["goodput"] == goodput
     assert row["requests_per_second"] == 0.4
     assert "raw_results" not in row
-    for invalid in [dict(goodput, evaluated_successful_requests=1), dict(goodput, unknown="value")]:
+    partial = dict(goodput, evaluated_successful_requests=1)
+    # An explicit mapping replaces the entire sidecar, including when empty.
+    direct = build_generation_records(
+        path, goodput_by_level={8: LevelGoodput.model_validate(partial)}
+    )
+    assert direct[0].generation_metrics.goodput == partial
+    assert build_generation_records(path, goodput_by_level={})[0].generation_metrics.goodput is None
+    sidecar.write_text(json.dumps({"levels": {"8": partial}}))
+    assert extract_records(path)[0]["generation_metrics"]["goodput"] == partial
+    for invalid in [dict(goodput, evaluated_successful_requests=3), dict(goodput, unknown="value")]:
         sidecar.write_text(json.dumps({"levels": {"8": invalid}}))
         assert "goodput" not in extract_records(path)[0]["generation_metrics"]
+
+
+def test_extractor_accepts_only_the_supported_capability(tmp_path: Path, capsys) -> None:
+    from scripts.extract_run_metrics import ExtractionError, extract_records, main
+
+    report = json.loads(json.dumps(_report_081()))
+    report["benchmarks"][0]["scheduler_metrics"] = {
+        "request_start_time": 10,
+        "request_end_time": 15,
+    }
+    path = tmp_path / "benchmarks.json"
+    path.write_text(json.dumps(report))
+    assert main([str(path), "--capability", "generation"]) == 0
+    assert json.loads(capsys.readouterr().out) == extract_records(path)[0]
+    for unsupported in ("embedding", "rerank", "decision"):
+        with pytest.raises(ExtractionError, match="generation"):
+            extract_records(path, capability=unsupported)
+        with pytest.raises(SystemExit) as exc:
+            main([str(path), "--capability", unsupported])
+        assert exc.value.code == 2

@@ -15,6 +15,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Literal
 
+from apps.engine.constants import GENERATION_CAPABILITY
 from apps.engine.domains.benchmarks.database import (
     build_generation_records,
     build_metric_records,
@@ -78,9 +79,15 @@ def extract_benchmarks_file(benchmarks_path: Path) -> list[dict[str, Any]]:
 
 
 def extract_records(
-    report: str | Path, *, include_raw: bool = False, layout: Literal["v7", "typed"] = "v7"
+    report: str | Path,
+    *,
+    include_raw: bool = False,
+    capability: str = GENERATION_CAPABILITY,
+    layout: Literal["v7", "typed"] = "v7",
 ) -> list[dict[str, Any]]:
     """Lit un rapport et renvoie une ligne JSON par concurrence."""
+    if capability != GENERATION_CAPABILITY:
+        raise ExtractionError("Only generation reports are supported")
     try:
         records = (
             build_generation_records(report) if layout == "v7" else build_metric_records(report)
@@ -113,6 +120,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("report", type=Path, help="benchmarks.json ou dossier de run")
     parser.add_argument("--output", type=Path, help="fichier de sortie (défaut : stdout)")
     parser.add_argument("--include-raw", action="store_true", help="conserve raw_results")
+    parser.add_argument(
+        "--capability",
+        choices=(GENERATION_CAPABILITY,),
+        default=GENERATION_CAPABILITY,
+        help="seuls les rapports de génération sont pris en charge",
+    )
     parser.add_argument("--layout", choices=("v7", "typed", "comparison"), default="v7")
     args = parser.parse_args(argv)
     if args.layout == "comparison":
@@ -129,7 +142,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(payload)
         return 0
-    rows = extract_records(args.report, include_raw=args.include_raw, layout=args.layout)
+    rows = extract_records(
+        args.report, include_raw=args.include_raw, capability=args.capability, layout=args.layout
+    )
     if args.output:
         write_jsonl(rows, args.output)
         print(f"{len(rows)} paliers écrits")

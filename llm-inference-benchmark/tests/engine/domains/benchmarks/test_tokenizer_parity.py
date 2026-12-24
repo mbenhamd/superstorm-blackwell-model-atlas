@@ -55,3 +55,25 @@ def test_full_corpus_gate_detects_mismatched_ids_and_row_counts(tmp_path, monkey
     path.write_text(row.replace(" the", " the the"))
     with pytest.raises(ValueError, match="prompt_0"):
         check.verify_rows(path, "tiny", tokenizer)
+
+
+def test_serialized_identity_gate_is_separate_from_corpus_parity(tmp_path, monkeypatch, capsys):
+    import hashlib
+
+    import pytest
+
+    from scripts.quality import verify_performance_inputs as check
+
+    path = tmp_path / "tokenizer.json"
+    reference = b'{"a":1}'
+    monkeypatch.setattr(check, "REFERENCE_TOKENIZER_SHA256", hashlib.sha256(reference).hexdigest())
+    monkeypatch.setattr(check, "REFERENCE_TOKENIZER_BYTES", len(reference))
+    path.write_bytes(reference)
+    assert check.check_tokenizer_file(path, require_reference=True)
+    assert "reference MATCH" in capsys.readouterr().out
+    for other in (reference + b"\n", b'{"a":2}'):
+        path.write_bytes(other)
+        assert not check.check_tokenizer_file(path, require_reference=False)
+        assert "reference MISMATCH" in capsys.readouterr().out
+        with pytest.raises(SystemExit, match="SHA-256"):
+            check.check_tokenizer_file(path, require_reference=True)

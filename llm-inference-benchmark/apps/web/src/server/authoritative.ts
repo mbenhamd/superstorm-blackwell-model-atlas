@@ -78,12 +78,13 @@ function latency(value: unknown): MetricDbRow["ttft_ms"] {
 }
 
 /** Joint per-preset goodput is distinct from the scalar legacy GuideLLM rate. */
-function jointGoodput(value: unknown, row: AuthoritativeMetricRow): MetricRow["jointGoodput"] {
+function jointGoodput(value: unknown, row: AuthoritativeMetricRow): Pick<MetricRow, "jointGoodput" | "goodputEvaluatedRequests"> {
   const level = measurementObject(value);
   const presets = measurementObject(level.presets);
   const count = row.successful + row.errored + row.incomplete;
+  const evaluated = measuredNumber(level.evaluated_successful_requests);
   if (!Object.keys(presets).length || count <= 0 || count !== level.total_requests ||
-      row.successful !== level.evaluated_successful_requests) {
+      !Number.isSafeInteger(evaluated) || evaluated > row.successful) {
     throw new UnsupportedMetricsSchema("Inconsistent goodput counts.");
   }
   const result: NonNullable<MetricRow["jointGoodput"]> = {};
@@ -92,13 +93,13 @@ function jointGoodput(value: unknown, row: AuthoritativeMetricRow): MetricRow["j
     const metrics = measurementObject(raw);
     const passingRequests = measuredNumber(metrics.passing_requests);
     const attainmentRate = measuredNumber(metrics.attainment_rate);
-    if (!Number.isInteger(passingRequests) || passingRequests > row.successful ||
+    if (!Number.isInteger(passingRequests) || passingRequests > evaluated ||
         Math.abs(attainmentRate - passingRequests / count) > 1e-12) {
       throw new UnsupportedMetricsSchema("Inconsistent joint goodput.");
     }
     result[key] = { passingRequests, attainmentRate, goodputRps: measuredNumber(metrics.goodput_rps) };
   }
-  return result;
+  return { jointGoodput: result, goodputEvaluatedRequests: evaluated };
 }
 
 function generationRow(row: AuthoritativeMetricRow): AuthoritativeMetricRow {
@@ -211,7 +212,7 @@ export async function readAuthoritativeRuns(db: Queryable, catalog: Snapshot = c
     if (dialect === "generation") {
       converted.promptTokensMean = row.prompt_mean ?? null;
       const goodput = measurementObject(source.generation_metrics).goodput;
-      if (goodput != null) converted.jointGoodput = jointGoodput(goodput, row);
+      if (goodput != null) Object.assign(converted, jointGoodput(goodput, row));
     }
     list.push(converted);
     byExperiment.set(row.experiment_id, list);

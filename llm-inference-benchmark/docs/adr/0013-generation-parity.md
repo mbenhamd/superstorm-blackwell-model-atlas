@@ -10,7 +10,17 @@ TTFT cap are outside this comparison policy. An isolated passing result with a
 low success rate is insufficient for a production reliability decision.
 
 The generation writer and portable format can retain optional joint goodput,
-TPOT and mean output tokens per iteration. Absence preserves older bundles.
+TPOT, positive mean output tokens per iteration, mean speculative acceptance
+length and prefix cache hit fraction. Supply server measurements explicitly
+by concurrency. Absence preserves older bundles.
+
+Use the observed per-request rules in [P3](../benchmark-parity-playbook.md#p3-joint-goodput)
+with the pinned presets. A completion with one output token can qualify
+without ITL. Preserve the count actually evaluated after window filtering.
+Partial coverage keeps the full request denominator. Discard inconsistent
+sidecar totals and overcounts. This change affects new observations.
+Historical aggregate rows cannot supply missing per-request measurements.
+
 The typed schema has no equivalent for per-preset goodput. Prefer a v7
 destination for a new generation export. Old importers may reject the new
 fields, so update the receiving checkout before restoring a bundle.

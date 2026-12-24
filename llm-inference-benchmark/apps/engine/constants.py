@@ -27,7 +27,13 @@ GENERATION_METRIC_COLUMNS: tuple[str, ...] = (
     "output_tok_s_per_user_p95",
 )
 # JSONB-only fields are omitted when not measured. They have no typed-column analogue.
-GENERATION_OPTIONAL_FIELDS = ("goodput", "tpot_ms", "output_tokens_per_iteration_mean")
+GENERATION_OPTIONAL_FIELDS = (
+    "goodput",
+    "tpot_ms",
+    "output_tokens_per_iteration_mean",
+    "spec_decode_mean_acceptance_length",
+    "prefix_cache_hit_rate",
+)
 GENERATION_DISTRIBUTION_COLUMNS = ("ttft_ms", "itl_ms")
 GENERATION_NUMERIC_METRIC_COLUMNS = tuple(
     column for column in GENERATION_METRIC_COLUMNS if column not in GENERATION_DISTRIBUTION_COLUMNS

@@ -138,11 +138,20 @@ text and the one-token filler ` the`. The code and contractions regression
 sample has 41 tokens. The full gate compares IDs in order, even when counts
 agree.
 
-The local fast tokenizer is a reconstruction. Its serialized JSON has a
-different digest from the reference file. Corpus parity cannot establish
-equality on arbitrary strings, special-token handling or model-native chat
-templates. Do not mix the accounting tokenizer with the serving model's
-context or grading tokenizer.
+Track file identity separately from corpus agreement. These are byte lengths
+and SHA-256 digests of the files, including their serialization.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Shared cl100k rank table | 1,681,126 | `223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7` |
+| Reference `tokenizer.json` | 3,031,259 | `ad173c7e7b92484c5de75a71340e1e858c0619554ee45a6ccdd7db23d9ffc3b9` |
+| Atlas reconstruction | 4,233,190 | `8bdf17887a64cc2e0dcaa51022660ea0038b9cc2a18a93b2cd374948b6793e75` |
+
+The reference digest is recorded in both D4 and the file identity gate.
+The original serialized file remains unavailable. Corpus agreement cannot
+establish equality on arbitrary strings, special-token IDs or model-native
+chat templates. Keep the accounting tokenizer separate from the serving
+model's context and grading tokenizer.
 
 #### D5. GuideLLM configuration
 
@@ -242,10 +251,22 @@ settings.
 The default writer stores common request counters, timing and rates in
 typed columns and generation values in `generation_metrics` JSONB. Keep
 TTFT and ITL distributions, prompt mean and available rate quantiles.
-Optional fields include TPOT, mean output tokens per iteration and joint
-goodput. Missing optional measurements stay absent. Preserve the report
-without injecting derived prompt means or throughput. Atlas retains its
-portable termination projection for historical sweep evidence.
+Optional values include TPOT, a positive mean number of output tokens per
+iteration and joint goodput. The generation builder also accepts a
+`server_telemetry` mapping keyed by reported concurrency. Supply
+`LevelServerTelemetry` only for levels with matching observations.
+
+| Server field | Atlas input contract |
+|---|---|
+| `spec_decode_mean_acceptance_length` | Finite nonnegative mean accepted length |
+| `prefix_cache_hit_rate` | Finite fraction from zero to one inclusive |
+
+Atlas retains measured zeroes and omits unavailable fields. The mapping is
+an input to the writer. There is no automatic server scrape or inference
+from token throughput. Confirm the provider's units and sampling interval
+before attaching these values. Preserve the report without injecting
+derived prompt means or throughput. Atlas retains its portable termination
+projection for historical sweep evidence.
 
 The reference describes capability-exclusive payloads for generation,
 embedding, rerank and decision. This edition implements the generation path.
@@ -254,7 +275,8 @@ Do not place another capability into a generation payload.
 #### P2. Offline extraction
 
 Run `uv run python -m scripts.extract_run_metrics --help` for the report
-interface. The default uses the generation parser. Use `--layout typed` for
+interface. The default is `--capability generation --layout v7`. Reject
+other capabilities until their payloads are supported. Use `--layout typed` for
 a historical flat layout. Inspect one level and its counts before processing
 a whole directory. Raw results are excluded by default. A JSONL extraction
 is an intermediate representation, not a portable database bundle.
@@ -287,21 +309,38 @@ The array and CLI flag are Atlas interface choices.
 
 #### P3. Joint goodput
 
-Capture per-request numerical observations before reservoir cleanup.
-A request qualifies only if the same completion passes both latency tests.
-Independent p95 values cannot establish the joint fraction. The sidecar
-`goodput.json` maps level strings to counts and preset summaries. Reconcile
-the totals with the report. Leave goodput unknown for absent observations,
-inconsistent counts or an unusable time window. A level with observations
-and no passing requests can have measured zero goodput.
+Capture numerical observations for completed requests before reservoir
+cleanup. Independent p95 values cannot establish the fraction that passed
+both thresholds on the same request. The sidecar `goodput.json` maps level
+strings to counts and preset summaries. Keep it separate from a historical
+scalar request-goodput rate. An explicit `goodput_by_level` argument to
+`build_generation_records` replaces the whole sidecar, even when empty.
 
-The Atlas calculation uses inclusive overlap with the measurement window,
-positive prompt tokens, more than one output token and both latency values.
-For each preset it stores passing requests, passing divided by all requests
-including errors and incompletes, and passing divided by measured seconds.
-The exact reference helper bodies for all edge cases remain unconfirmed.
-The portable reader checks the nested fields and counts. Keep this object
-separate from a historical scalar request-goodput rate.
+1. Add successful, errored and incomplete requests. Leave the summary
+   absent when this total is zero or no completions were observed.
+2. With no measurement bounds, retain every observation. With either bound,
+   require a request end time. Use it as the start if the start is missing.
+   Include requests ending at or after the lower bound and starting at or
+   before the upper bound. Apply only the bounds present.
+3. For each preset, require a positive prompt count and a TTFT within that
+   request's prompt-dependent ceiling. If ITL is present, accept it up to
+   and including the preset limit. If ITL is missing, accept only a single
+   output token, since that completion has no inter-token interval.
+4. Save the number of retained observations as
+   `evaluated_successful_requests`. This can be lower than the successful
+   count, even zero. Report coverage alongside the result. Unobserved
+   completions contribute no passes. Attainment is passes divided by the
+   full request total, including errors and incomplete requests.
+5. Divide passes by the measurement span in seconds when both bounds are
+   present and the span is positive. Otherwise use the benchmark duration
+   clamped at zero. Zero seconds yields zero requests/s and leaves the
+   attainment fraction intact. The overall request rate uses P5 instead.
+
+Atlas adds integrity checks. Negative latencies fail the request. Missing
+or nonfinite fallback duration leaves the summary absent. Discard a sidecar
+level if its total differs from the report or its evaluated count exceeds
+reported successes. Reject impossible counts on portable import. These
+checks go beyond the observed reference helper.
 
 For example, consider five requests over two measured seconds. Three
 completed, one errored and one was incomplete. Of the three completions,
@@ -480,6 +519,8 @@ of the client count. For measured GPU totals, use the measured divisor.
    saturation even when no joint observations are available.
 2. Exercise joint goodput with one completion passing TTFT alone, another
    passing ITL alone and a third passing both. Only the third qualifies.
+   Repeat with one output token and no ITL. Check inclusive boundaries,
+   a missing bound, zero duration and partial coverage through replay.
 3. Compare the original scheduler timestamps, the stored request span and
    the extracted rate. Check that the selected storage layout matches the
    target. Reject unknown nested fields or incompatible scalar goodput.
@@ -521,14 +562,25 @@ BENCH_BROWSER=1 bun --cwd=apps/web run test:browser
 uv run python -m scripts.quality.verify_edition verify
 ```
 
+The default input command prints the identity comparison and continues
+through the corpus tests. For strict G1 verification run the following
+command. It exits unsuccessfully with the current reconstruction. Report
+this separately even if all ordinary token IDs match.
+
+```sh
+uv run python -m scripts.quality.verify_performance_inputs --require-reference-tokenizer
+```
+
 | Gate | Expected evidence |
 |---|---|
-| Inputs | Four pinned digests, 69,708 prompt and prefix fields, zero ID discrepancies |
+| G1. Asset identity | The rank table matches the reference. The serialized tokenizer fails the reference check |
+| G2. Tokenizer | Boundary tests, four pinned dataset digests and 69,708 prompt and prefix fields with zero ID discrepancies |
+| G3. Shared SLO | The generated fixture matches byte for byte |
+| G4. Web | Unit tests consume the fixture. The built console passes the browser suite on narrow and wide layouts |
+| G5. Sustainability | Zero successful requests or a missing or nonpositive prompt mean fails the level. Check the two-failure stop rule |
+| G6. Edition | Every tracked path has the correct mode and required hash |
+| G7. Datasets and storage | Check default selection, long-code sizing, request span, generation payload, paired goodput, identity, isolated PostgreSQL import, re-export, collision and replay. Other capabilities remain open |
 | Rotation | Each of the three tasks resolves a duration and fits its admitted profiles |
-| SLO | The generated fixture matches byte for byte and the web tests consume it |
-| Storage | Isolated PostgreSQL import, re-export, collision and replay tests pass |
-| UI | Built console passes the browser suite on narrow and wide layouts |
-| Inventory | Every tracked path has the correct mode and required hash |
 
 The PostgreSQL checks need disposable databases. Follow the
 [setup instructions](../README.md#checks). Record skipped tests explicitly.
@@ -543,9 +595,9 @@ and stage new tracked files before refreshing the inventory.
   strings are excluded.
 - Other capabilities require their original input contracts, schema migration,
   readers and fixtures. An endpoint alias is insufficient evidence.
-- The local goodput window and token eligibility rules are explicit in P3.
-  Validate edge cases against paired request traces before claiming exact
-  equivalence with a different implementation.
+- P3 covers the observed goodput helpers. A paired trace from both runtime
+  versions is still needed for a direct end-to-end comparison. Confirm
+  server telemetry units with a measured sample before comparing engines.
 - A configured GPU divisor can differ from devices actively participating in
   a scaled deployment. Store the measured total where possible.
 - A local HTTP test cannot establish remote affinity, certificate trust,
@@ -570,9 +622,9 @@ and stage new tracked files before refreshing the inventory.
 | R6 | Workers | 3 | Retention, thread limits and stop handling. Production limits open |
 | R7 | Sampling | 2 | Turn requests converted to conversation samples |
 | R8 | Routes | 3 | Same profile as D5 |
-| P1 | Payload | 4 | Generation JSONB only |
+| P1 | Payload | 4 | Generation JSONB and optional per-level telemetry |
 | P2 | Extraction | 4 | Default v7 and explicit typed export |
-| P3 | Joint SLO | 4 | Numeric capture, sidecar and round trip. Edge equivalence open |
+| P3 | Joint SLO | 4 | Single-token completions, window boundaries and partial coverage through replay |
 | P4 | Presets | 4 | Shared JSON and golden fixture |
 | P5 | Identity | 4 | Sorted amendments and migration collision check |
 | P6 | Verdict | 5 | Successful observation and latency checks |

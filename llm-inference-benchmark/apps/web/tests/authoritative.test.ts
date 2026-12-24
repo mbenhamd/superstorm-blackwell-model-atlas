@@ -258,6 +258,15 @@ describe("generation measurements", () => {
     const row = { ...metric, generation_metrics: { ...payload, goodput } };
     const [run] = await readAuthoritativeRuns(fake([experiment], columns, [row], true), narrow);
     expect(run!.metrics[0]?.jointGoodput?.classic).toEqual({ passingRequests: 50, attainmentRate: 0.5, goodputRps: 2.5 });
+    const withEvaluated = (evaluated: number) => readAuthoritativeRuns(fake([experiment], columns, [
+      { ...metric, generation_metrics: { ...payload, goodput: { ...goodput, evaluated_successful_requests: evaluated } } },
+    ], true), narrow);
+    const [partial] = await withEvaluated(80);
+    expect(partial!.metrics[0]?.goodputEvaluatedRequests).toBe(80);
+    expect(partial!.metrics[0]?.jointGoodput?.classic?.attainmentRate).toBe(0.5);
+    await expect(withEvaluated(49)).rejects.toThrow("joint goodput");
+    await expect(withEvaluated(101)).rejects.toThrow("counts");
+    await expect(withEvaluated(80.5)).rejects.toThrow("counts");
     await expect(readAuthoritativeRuns(fake([experiment], columns, [{ ...row, errored: 1 }], true), narrow)).rejects.toThrow("counts");
   });
 

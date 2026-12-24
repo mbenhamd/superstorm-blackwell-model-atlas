@@ -81,10 +81,13 @@ __all__ = [
     "MetricRecord",
     "GenerationMetricsPayload",
     "GenerationMetricRecord",
+    "LevelServerTelemetry",
     "SelectedRun",
     "assert_database_readable",
     "build_experiment_record",
     "build_experiment_record_from_run_folder",
+    "build_generation_metric",
+    "build_generation_records",
     "build_metric_records",
     "dataset_shape_of",
     "get_table_row_counts",
@@ -480,6 +483,26 @@ class MetricRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class LevelServerTelemetry:
+    """Optional server measurements for a single level. Cache hits are a fraction."""
+
+    spec_decode_mean_acceptance_length: float | None = None
+    prefix_cache_hit_rate: float | None = None
+
+    def __post_init__(self) -> None:
+        for name, value in asdict(self).items():
+            if value is not None and (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value < 0
+            ):
+                raise ValueError(f"Invalid server measurement: {name}")
+        if self.prefix_cache_hit_rate is not None and self.prefix_cache_hit_rate > 1:
+            raise ValueError("prefix_cache_hit_rate must be a fraction")
+
+
+@dataclass(frozen=True, slots=True)
 class GenerationMetricsPayload:
     ttft_ms: dict[str, float]
     itl_ms: dict[str, float]
@@ -497,6 +520,8 @@ class GenerationMetricsPayload:
     goodput: dict[str, Any] | None = None
     tpot_ms: dict[str, float] | None = None
     output_tokens_per_iteration_mean: float | None = None
+    spec_decode_mean_acceptance_length: float | None = None
+    prefix_cache_hit_rate: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -1894,7 +1919,10 @@ def _optional_summary(distribution: object) -> dict[str, float] | None:
 
 
 def build_generation_metric(
-    benchmark: object, *, goodput: LevelGoodput | None = None
+    benchmark: object,
+    *,
+    goodput: LevelGoodput | None = None,
+    server_telemetry: LevelServerTelemetry | None = None,
 ) -> GenerationMetricRecord:
     """Keep the request span separate from the scored-window token measurements."""
 
@@ -1903,12 +1931,13 @@ def build_generation_metric(
     prompt = _field(metrics, "prompt_tokens_per_second")
     output = _field(metrics, "output_tokens_per_second")
     total = _field(metrics, "tokens_per_second")
+    iteration_mean = _mean_of(metrics, "output_tokens_per_iteration")
     if goodput is not None:
         successful = _request_count(totals, "successful")
         count = (
             successful + _request_count(totals, "errored") + _request_count(totals, "incomplete")
         )
-        if goodput.total_requests != count or goodput.evaluated_successful_requests != successful:
+        if goodput.total_requests != count or goodput.evaluated_successful_requests > successful:
             logger.warning("Ignoring goodput with mismatched request counts")
             goodput = None
     raw = _raw_results_of(benchmark)
@@ -1935,7 +1964,15 @@ def build_generation_metric(
             prompt_tokens_mean=_mean_of(metrics, "prompt_token_count"),
             goodput=goodput.model_dump() if goodput is not None else None,
             tpot_ms=_optional_summary(_field(metrics, "time_per_output_token_ms")),
-            output_tokens_per_iteration_mean=_mean_of(metrics, "output_tokens_per_iteration"),
+            output_tokens_per_iteration_mean=(
+                iteration_mean if iteration_mean is not None and iteration_mean > 0 else None
+            ),
+            spec_decode_mean_acceptance_length=(
+                server_telemetry.spec_decode_mean_acceptance_length if server_telemetry else None
+            ),
+            prefix_cache_hit_rate=(
+                server_telemetry.prefix_cache_hit_rate if server_telemetry else None
+            ),
             prefill_tok_s_p50=_rate_percentile(prompt, "p50"),
             prefill_tok_s_p95=_rate_percentile(prompt, "p95"),
             output_tok_s_p50=_rate_percentile(output, "p50"),
@@ -1965,18 +2002,28 @@ def _load_goodput_sidecar(folder: Path) -> dict[int, LevelGoodput]:
 
 
 def build_generation_records(
-    benchmarks: object, *, folder: Path | None = None
+    benchmarks: object,
+    *,
+    folder: Path | None = None,
+    server_telemetry: Mapping[int, LevelServerTelemetry] | None = None,
+    goodput_by_level: Mapping[int, LevelGoodput] | None = None,
 ) -> list[GenerationMetricRecord]:
-    """Read an optional per-level sidecar only from the associated run folder."""
+    """Use supplied measurements or the run's sidecar, never a mix of both."""
     if folder is None and isinstance(benchmarks, (str, Path)):
         path = Path(benchmarks)
         if path.is_dir() or path.name == BENCHMARKS_FILE_NAME:
             folder = path if path.is_dir() else path.parent
-    summaries = _load_goodput_sidecar(folder) if folder is not None else {}
+    summaries = goodput_by_level
+    if summaries is None:
+        summaries = _load_goodput_sidecar(folder) if folder is not None else {}
 
     def extract(benchmark: object) -> GenerationMetricRecord:
         concurrency = _concurrency_of(_field(benchmark, "config"))
-        return build_generation_metric(benchmark, goodput=summaries.get(concurrency))
+        return build_generation_metric(
+            benchmark,
+            goodput=summaries.get(concurrency),
+            server_telemetry=server_telemetry.get(concurrency) if server_telemetry else None,
+        )
 
     return _build_records(benchmarks, extract)
 
@@ -2089,6 +2136,7 @@ def build_experiment_record(
     dataset_name: str | None = None,
     report: object = None,
     goodput_folder: Path | None = None,
+    server_telemetry: Mapping[int, LevelServerTelemetry] | None = None,
     run_date: date | None = None,
     guidellm_tokenizer: str | None = None,
     sweep_stop: SweepStopRecord | Mapping[str, Any] | None = None,
@@ -2118,9 +2166,13 @@ def build_experiment_record(
     source = report if report is not None else benchmarks
     if source is None:
         raise ValueError("le rapport de benchmarks est obligatoire")
+    if server_telemetry and postgres_metrics_layout != "v7":
+        raise ValueError("Server telemetry requires the generation v7 layout")
     loaded_source = _read_benchmarks_source(source)
     metric_records: Sequence[MetricRecord | GenerationMetricRecord] = (
-        build_generation_records(loaded_source, folder=goodput_folder)
+        build_generation_records(
+            loaded_source, folder=goodput_folder, server_telemetry=server_telemetry
+        )
         if postgres_metrics_layout == "v7"
         else build_metric_records(loaded_source)
     )
@@ -2177,6 +2229,7 @@ def _load_dataset_for_run(folder: Path, selected: SelectedRun) -> Dataset:
 def build_experiment_record_from_run_folder(
     run_folder: str | Path,
     *,
+    server_telemetry: Mapping[int, LevelServerTelemetry] | None = None,
     postgres_metrics_layout: Literal["typed", "v7"] = "v7",
 ) -> ExperimentRecord:
     """Construit l'enregistrement complet d'un dossier de run préparé.
@@ -2210,6 +2263,7 @@ def build_experiment_record_from_run_folder(
         report,
         guidellm_tokenizer=guidellm_tokenizer,
         goodput_folder=folder,
+        server_telemetry=server_telemetry,
         sweep_stop=sweep_stop,
         postgres_metrics_layout=postgres_metrics_layout,
     )

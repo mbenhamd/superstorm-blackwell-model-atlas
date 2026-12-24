@@ -400,8 +400,9 @@ def test_native_to_double_generation_preserves_exact_common_rates(
     )
 
 
+@pytest.mark.parametrize("evaluated", [75, 100])
 def test_joint_goodput_export_and_replay(
-    target: tuple[ProjectSettings, str], tmp_path: Path
+    target: tuple[ProjectSettings, str], tmp_path: Path, evaluated: int
 ) -> None:
     settings, schema = target
     experiment = _experiment()
@@ -410,13 +411,15 @@ def test_joint_goodput_export_and_replay(
         {
             "goodput": {
                 "total_requests": 100,
-                "evaluated_successful_requests": 100,
+                "evaluated_successful_requests": evaluated,
                 "presets": {
                     "classic": {"passing_requests": 50, "attainment_rate": 0.5, "goodput_rps": 2.5}
                 },
             },
             "tpot_ms": {"p50": 5.5},
             "output_tokens_per_iteration_mean": 1.5,
+            "spec_decode_mean_acceptance_length": 2.25,
+            "prefix_cache_hit_rate": 0.0,
         }
     )
     bundle = _bundle(tmp_path, experiment, metric)
@@ -424,7 +427,13 @@ def test_joint_goodput_export_and_replay(
     assert import_bundle(bundle, _dsn(settings), apply=True, **kwargs)["verified"]
     export_bundle(_dsn(settings), tmp_path / "export", schema=schema)
     result = load_bundle(tmp_path / "export")
-    for field in ("goodput", "tpot_ms", "output_tokens_per_iteration_mean"):
+    for field in (
+        "goodput",
+        "tpot_ms",
+        "output_tokens_per_iteration_mean",
+        "spec_decode_mean_acceptance_length",
+        "prefix_cache_hit_rate",
+    ):
         assert result.metrics[0][field] == metric[field]
     replay = import_bundle(tmp_path / "export", _dsn(settings), apply=True, **kwargs)
     assert replay["summary"]["metric_identical"] == 1
@@ -448,3 +457,18 @@ def test_bad_joint_goodput_is_refused(tmp_path: Path, bad: object) -> None:
     metric = _v7_metric(normalize_experiment(experiment)["identity_hash"])
     with pytest.raises(BackfillError, match="goodput"):
         _bundle(tmp_path, experiment, metric | {"goodput": bad})
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("spec_decode_mean_acceptance_length", -1),
+        ("prefix_cache_hit_rate", 100),
+        ("prefix_cache_hit_rate", False),
+    ],
+)
+def test_invalid_telemetry_is_refused(tmp_path: Path, key: str, value: object) -> None:
+    experiment = _experiment()
+    metric = _v7_metric(normalize_experiment(experiment)["identity_hash"])
+    with pytest.raises(BackfillError, match=key):
+        _bundle(tmp_path, experiment, metric | {key: value})

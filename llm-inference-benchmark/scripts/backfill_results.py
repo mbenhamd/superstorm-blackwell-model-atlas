@@ -1347,7 +1347,7 @@ def normalize_metric(row: Mapping[str, Any], *, generation: bool = False) -> dic
                 level = LevelGoodput.model_validate(goodput)
             except ValueError:
                 raise BackfillError("Invalid v7 joint goodput") from None
-            if level.evaluated_successful_requests != result[
+            if level.evaluated_successful_requests > result[
                 "successful_requests"
             ] or level.total_requests != sum(
                 result[k]
@@ -1361,9 +1361,16 @@ def normalize_metric(row: Mapping[str, Any], *, generation: bool = False) -> dic
             if not tpot or set(tpot) - {"mean", "p50", "p95", "p99"}:
                 raise BackfillError("Invalid TPOT summary")
             result["tpot_ms"] = {k: _require_number(v, k) for k, v in tpot.items()}
-        if "output_tokens_per_iteration_mean" in row:
-            key = "output_tokens_per_iteration_mean"
-            result[key] = _require_number(row[key], key)
+        for key in (
+            "output_tokens_per_iteration_mean",
+            "spec_decode_mean_acceptance_length",
+            "prefix_cache_hit_rate",
+        ):
+            if key in row:
+                value = _require_number(row[key], key)
+                if value < 0 or (key == "prefix_cache_hit_rate" and value > 1):
+                    raise BackfillError(f"Invalid generation measurement: {key}")
+                result[key] = value
     else:
         result["goodput"] = _require_number(goodput, "goodput", nullable=True)
     return result

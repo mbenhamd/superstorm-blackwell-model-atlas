@@ -42,6 +42,7 @@ export interface LatencyStats { mean: number | null; p50: number | null; p95: nu
 export interface MetricRow {
   /** Tool-reported request goodput in requests/s. Older documents may omit it. */
   goodput?: number | null;
+  goodputEvaluatedRequests?: number;
   jointGoodput?: Record<string, { passingRequests: number; attainmentRate: number; goodputRps: number }>;
   /** V7 uses a measured prompt mean. Null is unknown. Only legacy rows omit this property. */
   promptTokensMean?: number | null;

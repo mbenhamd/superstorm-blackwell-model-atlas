@@ -1,5 +1,7 @@
 """Rebuild the four pinned performance corpora and compare every ordinary token ID."""
 
+import argparse
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -17,6 +19,25 @@ from apps.engine.domains.benchmarks.datasets_v3.tokenizer import load_cl100k_tok
 from apps.engine.infra.file_loader import DEFAULT_GUIDELLM_TOKENIZER_PATH
 
 DEFAULTS = ("unique-prompts", "chatbot-multiturn", "agentic-code")
+
+
+# The reference file has its own identity, separate from the cl100k rank table.
+REFERENCE_TOKENIZER_SHA256 = "ad173c7e7b92484c5de75a71340e1e858c0619554ee45a6ccdd7db23d9ffc3b9"
+REFERENCE_TOKENIZER_BYTES = 3_031_259
+
+
+def check_tokenizer_file(path: Path, *, require_reference: bool) -> bool:
+    """Report serialized identity independently of agreement on ordinary text."""
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    matches = len(data) == REFERENCE_TOKENIZER_BYTES and digest == REFERENCE_TOKENIZER_SHA256
+    status = "MATCH" if matches else "MISMATCH"
+    print(f"tokenizer.json {len(data)} bytes {digest} reference {status}", flush=True)
+    if not matches and require_reference:
+        raise SystemExit(
+            f"Expected {REFERENCE_TOKENIZER_BYTES} bytes and SHA-256 {REFERENCE_TOKENIZER_SHA256}"
+        )
+    return matches
 
 
 def verify_rows(path: Path, name: str, tokenizer: Any) -> int:
@@ -44,6 +65,17 @@ def verify_rows(path: Path, name: str, tokenizer: Any) -> int:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--require-reference-tokenizer",
+        action="store_true",
+        help="Fail before rebuilding if tokenizer.json differs from the reference bytes.",
+    )
+    args = parser.parse_args()
+    check_tokenizer_file(
+        Path(DEFAULT_GUIDELLM_TOKENIZER_PATH) / "tokenizer.json",
+        require_reference=args.require_reference_tokenizer,
+    )
     datasets = load_datasets_from_yml(DATASETS_SETTINGS_PATH)
     if {name for name, item in datasets.items() if item.is_run_by_default} != set(DEFAULTS):
         raise ValueError("Unexpected default workload selection")

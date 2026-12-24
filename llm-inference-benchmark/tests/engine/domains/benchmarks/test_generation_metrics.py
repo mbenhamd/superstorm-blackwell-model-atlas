@@ -64,3 +64,30 @@ def test_missing_required_measurement_and_unknown_sql_column() -> None:
         db.build_generation_metric(level)
     with pytest.raises(ValueError):
         generation_payload_expression(["goodput"])
+
+
+def test_level_telemetry_is_scoped_and_unmeasured_fields_are_absent() -> None:
+    first, second = generation_level(), generation_level()
+    second["config"]["strategy"]["max_concurrency"] = 16
+    first["metrics"]["output_tokens_per_iteration"] = {"successful": {"mean": 0}}
+    second["metrics"]["output_tokens_per_iteration"] = {"successful": {"mean": 1.5}}
+    records = db.build_generation_records(
+        [first, second], server_telemetry={8: db.LevelServerTelemetry(2.5, 0.0)}
+    )
+    a, b = [db._generation_metrics_document(r.generation_metrics) for r in records]
+    assert a["spec_decode_mean_acceptance_length"] == 2.5
+    assert a["prefix_cache_hit_rate"] == 0
+    assert "output_tokens_per_iteration_mean" not in a
+    assert b["output_tokens_per_iteration_mean"] == 1.5
+    assert "spec_decode_mean_acceptance_length" not in b
+    assert "prefix_cache_hit_rate" not in b
+
+
+@pytest.mark.parametrize("value", [-1.0, float("inf"), float("nan"), True])
+def test_server_telemetry_validates_numeric_values(value: float) -> None:
+    with pytest.raises(ValueError):
+        db.LevelServerTelemetry(spec_decode_mean_acceptance_length=value)
+    with pytest.raises(ValueError):
+        db.LevelServerTelemetry(prefix_cache_hit_rate=value)
+    with pytest.raises(ValueError, match="fraction"):
+        db.LevelServerTelemetry(prefix_cache_hit_rate=1.5)
