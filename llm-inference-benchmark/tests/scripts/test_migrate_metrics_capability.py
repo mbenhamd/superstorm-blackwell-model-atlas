@@ -13,6 +13,7 @@ from uuid import uuid4
 import psycopg
 import pytest
 from psycopg import sql
+from psycopg.conninfo import make_conninfo
 from psycopg.types.json import Jsonb
 from pydantic import SecretStr
 
@@ -137,6 +138,105 @@ def test_payload_check_and_prompt_fallback(settings: ProjectSettings, folder: Pa
         assert row is not None and row[-1] is None and row[7] is None
     with pytest.raises(pg.UnsupportedMetricsSchema):
         pg.fetch_metrics_rows(settings)
+
+
+def test_stale_check_blocks_preflight_and_writes_before_replacement(
+    settings: ProjectSettings, folder: Path
+) -> None:
+    _create(settings, folder)
+    with pg.get_postgres_connection(settings) as c:
+        c.execute("ALTER TABLE metrics DROP CONSTRAINT metrics_generation_metrics_present")
+        c.execute(
+            "ALTER TABLE metrics ADD CONSTRAINT metrics_generation_metrics_present "
+            "CHECK (generation_metrics IS NOT NULL)"
+        )
+        before = c.execute("SELECT id, generation_metrics FROM metrics").fetchall()
+    with pytest.raises(pg.UnsupportedMetricsSchema, match="Stale"):
+        db.assert_database_readable(settings)
+    with pytest.raises(pg.UnsupportedMetricsSchema, match="Stale"):
+        db.write_results_to_database(folder, settings)
+    assert _metric(settings)["concurrency"] == 8
+    with pg.get_postgres_connection(settings) as c:
+        assert c.execute("SELECT id, generation_metrics FROM metrics").fetchall() == before
+    migration.run_migration(settings, execute=True)
+    db.assert_database_readable(settings)
+
+
+def test_typed_preflight_checks_experiment_write_columns(
+    settings: ProjectSettings, folder: Path
+) -> None:
+    typed = _typed(settings)
+    _create(typed, folder)
+    db.assert_database_readable(typed)
+    with pg.get_postgres_connection(typed) as c:
+        c.execute("ALTER TABLE experiments RENAME COLUMN updated_at TO legacy_timestamp")
+    with pytest.raises(ValueError, match="experiments and metrics"):
+        db.assert_database_readable(typed)
+
+
+@pytest.mark.parametrize("layout", ["v7", "typed"])
+def test_preflight_requires_an_immediate_seven_axis_upsert_index(
+    settings: ProjectSettings, folder: Path, layout: str
+) -> None:
+    if layout == "typed":
+        settings = _typed(settings)
+    _create(settings, folder)
+    # Resolve experiments via the second schema and forbid writes during the probe.
+    dsn = make_conninfo(
+        settings.postgres_dsn.get_secret_value(),
+        options=f"-c search_path=pg_catalog,{settings.postgres_schema} "
+        "-c default_transaction_read_only=on",
+    )
+    readonly = settings.model_copy(update={"postgres_schema": "", "postgres_dsn": SecretStr(dsn)})
+    db.assert_database_readable(readonly)
+    with pg.get_postgres_connection(settings) as c:
+        if layout == "typed":
+            c.execute("DROP INDEX experiments_seven_axis_key")
+        else:
+            row = c.execute(
+                "SELECT conname FROM pg_constraint WHERE conrelid='experiments'::regclass "
+                "AND contype='u'"
+            ).fetchone()
+            assert row is not None
+            c.execute(
+                sql.SQL("ALTER TABLE experiments DROP CONSTRAINT {}").format(sql.Identifier(row[0]))
+            )
+    with pytest.raises(pg.UnsupportedMetricsSchema, match="seven identity columns"):
+        db.assert_database_readable(readonly)
+
+    with pg.get_postgres_connection(settings) as c:
+        c.execute("""CREATE INDEX nonunique_identity ON experiments (
+            model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset,
+            runtime_config)""")
+        c.execute("""CREATE UNIQUE INDEX partial_identity ON experiments (
+            model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset,
+            runtime_config) WHERE num_gpus > 0""")
+        c.execute("""CREATE UNIQUE INDEX expression_identity ON experiments (
+            lower(model_name), gpu_type, num_gpus, max_system_replicas, runtime_version, dataset,
+            runtime_config)""")
+        c.execute("""CREATE UNIQUE INDEX wrong_identity ON experiments (
+            model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset,
+            benchmark_tool) INCLUDE (runtime_config)""")
+    with pytest.raises(pg.UnsupportedMetricsSchema, match="seven identity columns"):
+        db.assert_database_readable(readonly)
+
+    with pg.get_postgres_connection(settings) as c:
+        c.execute("""ALTER TABLE experiments ADD CONSTRAINT delayed UNIQUE (
+            model_name, gpu_type, num_gpus, max_system_replicas, runtime_version, dataset,
+            runtime_config) DEFERRABLE INITIALLY DEFERRED""")
+    with pytest.raises(pg.UnsupportedMetricsSchema, match="deferrable"):
+        db.assert_database_readable(readonly)
+    with pg.get_postgres_connection(settings) as c:
+        c.execute("""CREATE UNIQUE INDEX reordered ON experiments (
+            runtime_config, dataset, runtime_version, max_system_replicas, num_gpus, gpu_type,
+            model_name) INCLUDE (benchmark_tool)""")
+    # ON CONFLICT infers both indexes and cannot use the deferrable one.
+    with pytest.raises(pg.UnsupportedMetricsSchema, match="deferrable"):
+        db.assert_database_readable(readonly)
+    with pg.get_postgres_connection(settings) as c:
+        c.execute("ALTER TABLE experiments DROP CONSTRAINT delayed")
+    db.assert_database_readable(readonly)
+    db.write_results_to_database(folder, settings)
 
 
 def test_typed_round_trip_preserves_values(settings: ProjectSettings, folder: Path) -> None:

@@ -490,6 +490,7 @@ def test_run_dataset_benchmark_graded_preflights_and_grades(
     assert calls["ladder"][0][6] == [1]
     assert calls["ladder"][0][5] is None
     assert calls["ladder"][1]["forced_rates"] == [1]
+    assert calls["ladder"][1]["telemetry_endpoint"] is None
     assert calls["grade"][0][0] == folder
     assert calls["grade"][0][1] == "chat"
     assert calls["persist"][0][1] == folder
@@ -502,12 +503,14 @@ def test_run_dataset_benchmark_graded_preflights_and_grades(
 
 
 @pytest.mark.parametrize("single_client", [True, False])
+@pytest.mark.parametrize(("layout", "collect"), [("typed", True), ("v7", True), ("v7", False)])
 def test_run_dataset_benchmark_perf_builds_gate_and_skips_grading(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, single_client: bool
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, single_client: bool, layout: Any, collect: bool
 ) -> None:
     dataset = _registry()["agentic-code"]
     invocation = cli._BenchmarkInvocation(
-        settings=ProjectSettings(_env_file=None),
+        settings=ProjectSettings(_env_file=None, postgres_metrics_layout=layout),
+        server_telemetry=collect,
         system_metadata=_metadata(),
         write_to_remote_storage=False,
         early_stop_expectation=EXPECTATIONS_BY_NAME["classic"],
@@ -552,6 +555,12 @@ def test_run_dataset_benchmark_perf_builds_gate_and_skips_grading(
     expected = [1] if single_client else None
     assert calls["ladder"][0][6] == expected
     assert calls["ladder"][1]["forced_rates"] == expected
+    endpoint = calls["ladder"][1]["telemetry_endpoint"]
+    if collect and layout == "v7":
+        assert endpoint.target == invocation.system_metadata.target
+        assert endpoint.runtime_version == invocation.system_metadata.runtime_version
+    else:
+        assert endpoint is None
     plan = cli._work_plan_for({"agentic-code": dataset}, single_client=single_client)
     assert ([item.rate for item in plan] == [1]) == single_client
     stages = [stage for stage, _ in progress.announces]
@@ -703,6 +712,9 @@ def test_main_wires_options_and_runs_each_selected_workload(
     captured: dict[str, Any] = {}
 
     monkeypatch.setattr(cli, "ProjectSettings", lambda: settings)
+    monkeypatch.setattr(
+        cli, "assert_database_readable", lambda x: captured.setdefault("database", x)
+    )
     monkeypatch.setattr(cli, "BenchRunProgress", lambda: progress)
     monkeypatch.setattr(cli, "_resolve_system_metadata", lambda *a, **k: metadata)
     monkeypatch.setattr(
@@ -732,7 +744,10 @@ def test_main_wires_options_and_runs_each_selected_workload(
 
     monkeypatch.setattr(cli, "_resolve_early_stop_expectation", fake_expectation)
 
-    def fake_work_plan(workloads: Any, *, single_client: bool) -> list[Any]:
+    def fake_work_plan(
+        workloads: Any, *, single_client: bool, default_rates: list[int]
+    ) -> list[Any]:
+        assert default_rates == cli.load_guidellm_rate_grid(cli.BENCHMARK_CONFIG_PATH)
         assert single_client is force_c1
         captured["plan"] = workloads
         return []
@@ -751,7 +766,7 @@ def test_main_wires_options_and_runs_each_selected_workload(
     result = CliRunner().invoke(
         cli.app,
         [
-            *(["--single-client"] if force_c1 else []),
+            *(["--single-client", "--no-server-telemetry"] if force_c1 else []),
             "--write-to-remote-storage",
             "--target-deployment-filepath",
             "manifest.yaml",
@@ -771,6 +786,7 @@ def test_main_wires_options_and_runs_each_selected_workload(
     )
 
     assert result.exit_code == 0, result.output
+    assert captured["database"] is settings
     assert captured["probe"] is metadata
     assert captured["selection"] == ["agentic-code"]
     assert captured["datasets_file"] == datasets_file
@@ -783,6 +799,7 @@ def test_main_wires_options_and_runs_each_selected_workload(
     assert invocation.single_client is force_c1
     assert invocation.settings is settings
     assert invocation.write_to_remote_storage is True
+    assert invocation.server_telemetry is not force_c1
     assert invocation.early_stop_expectation == EXPECTATIONS_BY_NAME["classic"]
     assert invocation.target_deployment_filepath == Path("manifest.yaml")
     assert invocation.datasets_file == datasets_file
@@ -893,3 +910,81 @@ def test_persist_results_forwards_allow_metric_shrink_opt_in(
     cli._persist_results(invocation, tmp_path)
 
     assert seen == [{"allow_metric_shrink": True}]
+
+
+def test_main_incompatible_storage_aborts_before_endpoint_probes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def incompatible(_settings: ProjectSettings) -> None:
+        raise RuntimeError("incompatible generation schema")
+
+    monkeypatch.setattr(cli, "_resolve_system_metadata", lambda *_a, **_k: _metadata())
+    monkeypatch.setattr(cli, "assert_database_readable", incompatible)
+    monkeypatch.setattr(cli, "_probe_and_record_request_body_amendments", lambda *_a: pytest.fail())
+    monkeypatch.setattr(cli, "_run_dataset_benchmark", lambda *_a, **_k: pytest.fail())
+    result = CliRunner().invoke(
+        cli.app, ["--write-to-remote-storage", "--datasets", "agentic-code"]
+    )
+    assert isinstance(result.exception, RuntimeError)
+    assert "incompatible generation schema" in str(result.exception)
+
+
+@pytest.mark.parametrize("effective", [{}, {"max_tokens": 64}])
+def test_manual_run_snapshots_effective_request_amendments(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, effective: dict[str, int]
+) -> None:
+    config = tmp_path / "config"
+    manual = config / cli.MANUAL_SYSTEM_METADATA_RELATIVE_PATH
+    manual.parent.mkdir(parents=True)
+    original = _metadata(request_body_amendments={"max_tokens": 1}).model_dump_json()
+    manual.write_text(original)
+    (config / "guidellm_settings.yml").write_text("spec: {}\n")
+    (config / "datasets.yml").write_text("datasets: {}\n")
+    monkeypatch.setattr(cli, "BENCHMARK_CONFIG_PATH", config)
+    metadata = cli._resolve_system_metadata()
+    metadata.request_body_amendments = effective
+    metadata.mark_standard_body_probe_accepted()
+    invocation = cli._BenchmarkInvocation(ProjectSettings(_env_file=None), metadata, False, None)
+    run = cli._prepare_run_folder(invocation, "agentic-code", run_root=tmp_path / "runs")
+    saved = cli.load_system_metadata_from_yml(run / manual.name)
+    assert saved.request_body_amendments == effective
+    assert manual.read_text() == original
+
+
+def test_settings_are_captured_once_for_plan_snapshot_and_execution(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dataset = _registry()["unique-prompts"]
+    settings_name = cli.GUIDELLM_SETTINGS_FILE_NAME
+    profile = (
+        (cli.BENCHMARK_CONFIG_PATH / settings_name)
+        .read_bytes()
+        .replace(
+            b"    kind: openai_http", b"    kind: openai_http\n    api_key: ephemeral-test-value"
+        )
+    )
+    settings = tmp_path / settings_name
+    settings.write_bytes(profile)
+    (tmp_path / "datasets.yml").write_text("datasets: {}\n")
+    monkeypatch.setattr(cli, "BENCHMARK_CONFIG_PATH", tmp_path)
+    invocation = cli._BenchmarkInvocation(
+        ProjectSettings(_env_file=None),
+        _metadata(),
+        False,
+        None,
+        target_deployment_filepath=Path("deployment.yml"),
+        settings_payload=profile,
+    )
+    settings.write_text("spec: {}\n")
+    rates = cli.load_guidellm_rate_grid(settings, settings_payload=profile)
+    folder = cli._prepare_run_folder(invocation, "unique-prompts", run_root=tmp_path / "runs")
+    settings.unlink()
+    scenario = cli._load_configuration(invocation, dataset, tmp_path / "perf.jsonl", folder)
+    assert scenario.spec.profile.streams == rates
+    assert scenario.spec.profile.warmup.percent == 0.2
+    assert scenario.spec.backend.api_key
+    assert "ephemeral-test-value" not in repr(invocation)
+    saved = folder / settings_name
+    assert "api_key" not in saved.read_text()
+    assert "ephemeral-test-value" not in saved.read_text()
+    assert cli.load_guidellm_rate_grid(saved) == rates

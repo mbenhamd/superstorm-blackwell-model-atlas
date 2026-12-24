@@ -207,10 +207,20 @@ def test_parse_run_folder_date_accepts_storage_leaf_and_sequence() -> None:
     assert parse_run_folder_date("2026_02_23_12_53") == date(2026, 2, 23)
     assert parse_run_folder_date("2026_02_23_12_53_45_123456") == date(2026, 2, 23)
     assert parse_run_folder_date("2026_02_23_12_53_45_123456_0001") == date(2026, 2, 23)
+    assert parse_run_folder_date("2026_02_23_12_53_cache-off") == date(2026, 2, 23)
+    assert parse_run_folder_date("2026_02_23_12_53_45_spec-3") == date(2026, 2, 23)
 
 
 def test_parse_run_folder_date_rejects_invalid_names() -> None:
-    for name in ("2026_02_23", "2026_13_23_12_53", "2026_02_23_25_00", "run"):
+    for name in (
+        "2026_02_23",
+        "2026_13_23_12_53",
+        "2026_02_23_25_00",
+        "2026_02_23_12_53_60_spec",
+        "2026_02_23_12_53_spec_3",
+        "2026_02_23_12_53_45_-spec",
+        "run",
+    ):
         with pytest.raises(ValueError, match="dossier de run invalide"):
             parse_run_folder_date(name)
 
@@ -785,6 +795,109 @@ def test_build_experiment_record_from_benchmarks_path(tmp_path: Path) -> None:
     assert record.dataset == "perf"
 
 
+@pytest.mark.parametrize(
+    "changed",
+    [
+        {"overwrite_served_model_name": "other-model"},
+        {"runtime_version": "other-runtime"},
+        {"num_gpus": 4},
+        {"max_system_replicas": 2},
+        {"gpu_type": "B200"},
+    ],
+)
+def test_folder_rejects_mismatched_run_metadata(tmp_path: Path, changed: dict[str, object]) -> None:
+    folder = _write_run_folder(tmp_path)
+    (folder / database.SYSTEM_METADATA_FILE_NAME).write_text(
+        yaml.safe_dump(_metadata(**changed).model_dump(mode="json"))
+    )
+    with pytest.raises(ValueError, match="disagrees with system metadata"):
+        build_experiment_record_from_run_folder(folder, postgres_metrics_layout="typed")
+
+
+def _generation_run(tmp_path: Path) -> Path:
+    folder = _write_run_folder(tmp_path)
+    levels = [_benchmark(4), _benchmark(8)]
+    for level in levels:
+        level["scheduler_metrics"] = {"request_start_time": 10, "request_end_time": 20}
+    report = {"metadata": {"guidellm_version": "0.8.1"}, "benchmarks": levels}
+    (folder / database.BENCHMARKS_FILE_NAME).write_text(json.dumps(report))
+    return folder
+
+
+def test_folder_checks_native_ancestry_before_legacy_gpu_rename(tmp_path: Path) -> None:
+    folder = _generation_run(tmp_path)
+    metadata = _metadata(gpu_type="BLACKWELL", max_system_replicas=3)
+    (folder / database.SYSTEM_METADATA_FILE_NAME).write_text(
+        yaml.safe_dump(metadata.model_dump(mode="json"))
+    )
+    hardware = folder.parents[2].rename(folder.parents[2].with_name("3x2BLACKWELL"))
+    run = hardware / metadata.runtime_version / "perf" / folder.name
+    run = run.rename(run.with_name("2026_02_23_12_53_45_spec-3"))
+    record = build_experiment_record_from_run_folder(run)
+    assert record.gpu_type == record.system_config["gpu_type"] == "B300"
+    assert (record.num_gpus, record.max_system_replicas) == (2, 3)
+    assert record.benchmark_tool == "guidellm-0.8.1"
+
+
+def test_folder_and_extractor_load_only_matching_telemetry(tmp_path: Path) -> None:
+    folder = _generation_run(tmp_path)
+    path = folder / database.BENCHMARKS_FILE_NAME
+    (folder / database.SERVER_TELEMETRY_SIDECAR_FILENAME).write_text(
+        '{"4":{"spec_decode_mean_acceptance_length":2.5,"prefix_cache_hit_rate":0}}'
+    )
+    record = build_experiment_record_from_run_folder(path)
+    levels = database.build_generation_records(path)
+    assert tuple(levels) == record.metrics
+    first, second = [database._generation_metrics_document(m.generation_metrics) for m in levels]
+    assert first["spec_decode_mean_acceptance_length"] == 2.5
+    assert first["prefix_cache_hit_rate"] == 0
+    assert "spec_decode_mean_acceptance_length" not in second
+    assert "prefix_cache_hit_rate" not in second
+    empty = database.build_generation_records(folder, server_telemetry={})
+    assert empty[0].generation_metrics.prefix_cache_hit_rate is None
+    supplied = {8: database.LevelServerTelemetry(prefix_cache_hit_rate=0.75)}
+    explicit = database.build_generation_records(folder, server_telemetry=supplied)
+    assert explicit[0].generation_metrics.prefix_cache_hit_rate is None
+    assert explicit[1].generation_metrics.prefix_cache_hit_rate == 0.75
+    with pytest.raises(ValueError, match="requires the generation v7"):
+        build_experiment_record_from_run_folder(folder, postgres_metrics_layout="typed")
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "{broken",
+        '{"4":{"unexpected":"SENTINEL"}}',
+        '{"4":{"prefix_cache_hit_rate":1.1}}',
+        '{"4":{"prefix_cache_hit_rate":true}}',
+        '{"0":{}}',
+        '{"04":{}}',
+        '{"4":{}, "4":{}}',
+        '{"4":{"prefix_cache_hit_rate":1, "prefix_cache_hit_rate":0}}',
+    ],
+)
+def test_invalid_telemetry_rejected_without_exposing_sidecar(tmp_path: Path, raw: str) -> None:
+    folder = _generation_run(tmp_path)
+    (folder / database.SERVER_TELEMETRY_SIDECAR_FILENAME).write_text(raw)
+    with pytest.raises(ValueError, match="Invalid server telemetry sidecar") as exc:
+        build_experiment_record_from_run_folder(folder)
+    assert "SENTINEL" not in str(exc.value)
+    assert exc.value.__suppress_context__
+
+
+def test_telemetry_rejects_stale_or_ambiguous_levels(tmp_path: Path) -> None:
+    folder = _generation_run(tmp_path)
+    (folder / database.SERVER_TELEMETRY_SIDECAR_FILENAME).write_text(
+        '{"4":{"prefix_cache_hit_rate":0.1},"16":{"prefix_cache_hit_rate":0.6}}'
+    )
+    with pytest.raises(ValueError, match="absent from the report"):
+        build_experiment_record_from_run_folder(folder)
+    with pytest.raises(ValueError, match="Invalid server telemetry"):
+        database.build_generation_records(
+            folder, server_telemetry={True: database.LevelServerTelemetry(1.0)}
+        )
+
+
 def test_build_experiment_record_from_run_folder_rejects_unknown_dataset(
     tmp_path: Path,
 ) -> None:
@@ -815,6 +928,7 @@ def test_assert_database_readable_preflights_schema(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     executed: list[str] = []
+    usable_index = True
 
     class _Cursor:
         def __enter__(self) -> _Cursor:
@@ -826,7 +940,9 @@ def test_assert_database_readable_preflights_schema(
         def execute(self, sql: str) -> None:
             executed.append(sql)
 
-        def fetchone(self) -> None:
+        def fetchone(self) -> tuple[int] | None:
+            if executed[-1] == database._EXPERIMENT_ARBITER_PROBE_SQL and usable_index:
+                return (1,)
             return None
 
     class _Connection:
@@ -843,9 +959,16 @@ def test_assert_database_readable_preflights_schema(
     assert_database_readable(_typed_settings())
     assert executed == [
         METRICS_LAYOUT_SQL,
-        "SELECT id FROM experiments LIMIT 0",
+        database._TYPED_EXPERIMENT_WRITE_PROBE_SQL,
         METRICS_SELECT_SQL + " LIMIT 0",
+        database._EXPERIMENT_ARBITER_PROBE_SQL,
     ]
+    assert "updated_at" in executed[1]
+    assert "runtime_config" in executed[1]
+    assert all(query.startswith("SELECT") for query in executed)
+    usable_index = False
+    with pytest.raises(UnsupportedMetricsSchema, match="seven identity columns"):
+        assert_database_readable(_typed_settings())
 
 
 def test_assert_database_readable_hides_connection_secrets(
@@ -1196,6 +1319,31 @@ def test_write_records_refuses_differing_dataset_shape(
         write_records(record, _typed_settings())
 
 
+def test_write_records_limits_residual_diagnostics_and_hides_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, record = _write_folder_with_record(tmp_path)
+    existing = record.system_config | {f"flag{i}": "SENTINEL" for i in range(7)}
+    connection = _FakeConnection([None, (existing,)])
+    monkeypatch.setattr(database, "get_postgres_connection", lambda _: connection)
+    with pytest.raises(CellConflictError) as error:
+        write_records(record, _typed_settings())
+    assert "flag0, flag1, flag2, flag3, flag4, +2" in str(error.value)
+    assert "SENTINEL" not in str(error.value)
+    assert connection.rollbacks == 1
+
+
+@pytest.mark.parametrize("capability", ["embedding", "rerank", "decision", None])
+def test_direct_import_refuses_non_generation_workloads(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capability: str | None
+) -> None:
+    record = build_experiment_record_from_run_folder(_generation_run(tmp_path))
+    changed = dataclasses.replace(record, dataset_config={"capability": capability})
+    monkeypatch.setattr(database, "get_postgres_connection", lambda _: pytest.fail("connected"))
+    with pytest.raises(ValueError, match="Only generation workloads"):
+        write_records(changed, ProjectSettings(postgres_metrics_layout="v7"))
+
+
 def test_write_records_refuses_engine_setting_conflicts_before_connecting(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -1212,6 +1360,51 @@ def test_write_records_refuses_engine_setting_conflicts_before_connecting(
     monkeypatch.setattr(database, "get_postgres_connection", _unexpected)
     with pytest.raises(EngineSettingConflictError, match="tensor_parallel_size"):
         write_records(conflicted, _typed_settings())
+
+
+@pytest.mark.parametrize(
+    "conflicts",
+    [{"max_num_seqs": {"source": "SENTINEL"}}, ["SENTINEL"]],
+)
+def test_direct_import_refuses_nested_conflicts_before_connecting(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, conflicts: object
+) -> None:
+    _, record = _write_folder_with_record(tmp_path)
+    conflicted = dataclasses.replace(record, system_config={"engine_setting_conflicts": conflicts})
+    monkeypatch.setattr(database, "get_postgres_connection", lambda _: pytest.fail("connected"))
+    with pytest.raises(EngineSettingConflictError) as error:
+        write_records([record, conflicted], _typed_settings())
+    assert "SENTINEL" not in str(error.value)
+
+
+@pytest.mark.parametrize("generation", [False, True])
+def test_batches_lock_cells_in_consistent_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, generation: bool
+) -> None:
+    if generation:
+        record = build_experiment_record_from_run_folder(_generation_run(tmp_path))
+        settings = ProjectSettings(postgres_metrics_layout="v7")
+        monkeypatch.setattr(database, "require_generation_metrics", lambda _: None)
+        statement = database.ACQUIRE_GENERATION_LOCK_SQL
+    else:
+        _, record = _write_folder_with_record(tmp_path)
+        settings = _typed_settings()
+        statement = database.ACQUIRE_CELL_LOCK_SQL
+    records = [dataclasses.replace(record, model_name=name) for name in ("b", "c", "a")]
+    keys = [_CellWriteKey.of(item) for item in records]
+    expected = (
+        sorted(key.generation_lock_key for key in keys)
+        if generation
+        else sorted(key.lock_key for key in keys)
+    )
+    for batch in (records, list(reversed(records))):
+        responses = [None, None, ("experiment-id",), None] + [None] * len(record.metrics)
+        connection = _FakeConnection(responses * len(records))
+        monkeypatch.setattr(database, "get_postgres_connection", lambda _, c=connection: c)
+        write_records(batch, settings)
+        locks = [params for sql, params in connection.cursor_instance.executed if sql == statement]
+        assert locks == [(key,) for key in expected]
+        assert connection.commits == 1
 
 
 def test_write_records_rolls_back_the_whole_batch(
@@ -1634,3 +1827,25 @@ def test_sweep_stop_record_rejects_booleans_and_accepts_legacy_minimal_sidecar(
     assert loaded.max_itl_ms is None
     assert loaded.stopped_after is None
     assert loaded.skipped_levels == []
+
+
+def test_write_rejects_conflicting_portable_tokenizers_before_replacement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, record = _write_folder_with_record(tmp_path)
+    old = record.system_config | {GUIDELLM_TOKENIZER_KEY: "org/first"}
+    changed = dataclasses.replace(
+        record, system_config=record.system_config | {GUIDELLM_TOKENIZER_KEY: "org/second"}
+    )
+    connection = _FakeConnection([None, (old,)])
+    monkeypatch.setattr(database, "get_postgres_connection", lambda settings: connection)
+    with pytest.raises(CellConflictError, match=GUIDELLM_TOKENIZER_KEY) as caught:
+        write_records(changed, _typed_settings())
+    assert "org/" not in str(caught.value)
+    assert connection.commits == 0 and connection.rollbacks == 1
+    assert all("DELETE" not in sql for sql, _ in connection.cursor_instance.executed)
+    for historical in ({}, {GUIDELLM_TOKENIZER_KEY: ""}, {GUIDELLM_TOKENIZER_KEY: " org/first "}):
+        assert (
+            database._differing_residual_fields({GUIDELLM_TOKENIZER_KEY: "org/first"}, historical)
+            == []
+        )

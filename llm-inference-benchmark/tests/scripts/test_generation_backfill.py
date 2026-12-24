@@ -120,6 +120,30 @@ def test_v7_plan_apply_and_replay(target: tuple[ProjectSettings, str], tmp_path:
     assert _counts(settings) == (1, 1)
 
 
+def test_v7_stale_check_blocks_plan_and_import_but_preserves_export(
+    target: tuple[ProjectSettings, str], tmp_path: Path
+) -> None:
+    settings, schema = target
+    experiment = _experiment()
+    key = normalize_experiment(experiment)["identity_hash"]
+    first = _bundle(tmp_path, experiment, _v7_metric(key))
+    import_bundle(first, _dsn(settings), apply=True, schema=schema, checkpoint_dir=tmp_path / "cp")
+    with psycopg.connect(_dsn(settings), options=f"-c search_path={schema}") as c:
+        c.execute("ALTER TABLE metrics DROP CONSTRAINT metrics_generation_metrics_present")
+        c.execute(
+            "ALTER TABLE metrics ADD CONSTRAINT metrics_generation_metrics_present CHECK (true)"
+        )
+    export_bundle(_dsn(settings), tmp_path / "export", schema=schema)
+    assert len(load_bundle(tmp_path / "export").metrics) == 1
+    more = _bundle(tmp_path, experiment, _v7_metric(key, concurrency=2), name="more")
+    for apply in (False, True):
+        with pytest.raises(BackfillError, match="Stale generation payload CHECK"):
+            import_bundle(
+                more, _dsn(settings), apply=apply, schema=schema, checkpoint_dir=tmp_path / "cp2"
+            )
+    assert _counts(settings) == (1, 1)
+
+
 def test_v7_exact_jsonb_conflict_refuses_whole_lot(
     target: tuple[ProjectSettings, str], tmp_path: Path
 ) -> None:
@@ -493,3 +517,24 @@ def test_generation_writer_refuses_mixed_payloads(
             for check in (require_v7_metrics, require_generation_metrics):
                 with pytest.raises(UnsupportedMetricsSchema):
                     check(cursor)
+
+
+def test_backfill_rejects_mixed_console_schema_before_export_or_import(
+    target: tuple[ProjectSettings, str], tmp_path: Path
+) -> None:
+    settings, schema = target
+    experiment = _experiment()
+    key = normalize_experiment(experiment)["identity_hash"]
+    bundle = _bundle(tmp_path, experiment, _v7_metric(key))
+    with psycopg.connect(_dsn(settings), options=f"-c search_path={schema}") as connection:
+        connection.execute(
+            "ALTER TABLE metrics ADD COLUMN input_tokens_per_second double precision"
+        )
+    with pytest.raises(BackfillError, match="input_tokens_per_second"):
+        export_bundle(_dsn(settings), tmp_path / "export", schema=schema)
+    for apply in (False, True):
+        with pytest.raises(BackfillError, match="input_tokens_per_second"):
+            import_bundle(
+                bundle, _dsn(settings), apply=apply, schema=schema, checkpoint_dir=tmp_path / "cp"
+            )
+    assert _counts(settings) == (0, 0)

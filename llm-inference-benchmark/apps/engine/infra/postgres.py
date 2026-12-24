@@ -34,6 +34,7 @@ __all__ = [
     "get_postgres_connection",
     "generation_payload_expression",
     "generation_payload_check_expression",
+    "require_generation_payload_check",
     "require_generation_metrics",
     "require_v7_metrics",
 ]
@@ -143,25 +144,25 @@ def generation_payload_expression(legacy_columns: Sequence[str]) -> sql.Composed
 
 
 def generation_payload_check_expression() -> sql.Composed:
-    """A non-null object whose measured keys have their declared JSON types."""
+    """Keep the text casts explicit to match pg_get_expr(..., true) on write preflight."""
     distribution_checks = [
         sql.SQL(
-            "(NOT generation_metrics ? {key} OR "
-            "jsonb_typeof(generation_metrics -> {key}) = 'object')"
+            "(NOT generation_metrics ? {key}::text OR "
+            "jsonb_typeof(generation_metrics -> {key}::text) = 'object'::text)"
         ).format(key=sql.Literal(column))
         for column in GENERATION_DISTRIBUTION_COLUMNS
     ]
     numeric_checks = [
         sql.SQL(
-            "(NOT generation_metrics ? {key} OR "
-            "jsonb_typeof(generation_metrics -> {key}) = 'number')"
+            "(NOT generation_metrics ? {key}::text OR "
+            "jsonb_typeof(generation_metrics -> {key}::text) = 'number'::text)"
         ).format(key=sql.Literal(column))
         for column in GENERATION_NUMERIC_METRIC_COLUMNS
     ]
     return sql.SQL(" AND ").join(
         [
             sql.SQL("generation_metrics IS NOT NULL"),
-            sql.SQL("jsonb_typeof(generation_metrics) = 'object'"),
+            sql.SQL("jsonb_typeof(generation_metrics) = 'object'::text"),
             *distribution_checks,
             *numeric_checks,
         ]
@@ -238,13 +239,21 @@ PAYLOAD_SCHEMA_MESSAGE = (
     "typed PostgreSQL schema or convert these results with a verified capability mapping."
 )
 
+_NON_V7_COLUMNS = (
+    *GENERATION_METRIC_COLUMNS,
+    *NON_GENERATION_PAYLOAD_COLUMNS,
+    "goodput",
+    "input_tokens_per_second",
+)
+
 # Resolve the same relations as the unqualified SELECT/INSERT (including search_path).
 METRICS_LAYOUT_SQL = """
 SELECT a.attname
 FROM pg_catalog.pg_attribute a
 WHERE NOT a.attisdropped AND (
     (a.attrelid = to_regclass('metrics')
-     AND a.attname IN ('generation_metrics', 'input_tokens_per_second'))
+     AND a.attname IN ('generation_metrics', 'embedding_metrics', 'rerank_metrics',
+                       'decision_metrics', 'input_tokens_per_second'))
     OR (a.attrelid = to_regclass('experiments') AND a.attname = 'capability')
 )
 ORDER BY (a.attname = 'input_tokens_per_second') DESC
@@ -288,14 +297,7 @@ def require_v7_metrics(cursor: Any) -> None:
             )
         )
         """,
-        (
-            [
-                *GENERATION_METRIC_COLUMNS,
-                *NON_GENERATION_PAYLOAD_COLUMNS,
-                "goodput",
-                "input_tokens_per_second",
-            ],
-        ),
+        (list(_NON_V7_COLUMNS),),
     )
     if cursor.fetchone() is not None:
         raise UnsupportedMetricsSchema(
@@ -303,11 +305,11 @@ def require_v7_metrics(cursor: Any) -> None:
         )
 
 
-def require_generation_metrics(cursor: Any) -> None:
+def require_generation_metrics(cursor: Any, *, for_write: bool = True) -> None:
     """Probe the exact write columns and reject unfinished v7 migrations."""
     cursor.execute(
         """
-        SELECT model_name, gpu_type, num_gpus, max_system_replicas, runtime_version,
+        SELECT id, model_name, gpu_type, num_gpus, max_system_replicas, runtime_version,
                dataset, capability, runtime_config, benchmark_tool, run_date,
                system_config, dataset_config
         FROM experiments LIMIT 0
@@ -326,21 +328,32 @@ def require_generation_metrics(cursor: Any) -> None:
         SELECT attname FROM pg_attribute
         WHERE attrelid = 'metrics'::regclass AND NOT attisdropped AND attname = ANY(%s)
         """,
-        ([*GENERATION_METRIC_COLUMNS, *NON_GENERATION_PAYLOAD_COLUMNS, "goodput"],),
+        (list(_NON_V7_COLUMNS),),
     )
     if cursor.fetchall():
         raise UnsupportedMetricsSchema(
             "Incompatible metric columns. Select a generation-only v7 database."
         )
+    require_generation_payload_check(cursor, for_write=for_write)
+
+
+def require_generation_payload_check(cursor: Any, *, for_write: bool) -> None:
+    """Keep historical data readable, but require the canonical v7 CHECK for new writes."""
     cursor.execute(
         """
-        SELECT 1 FROM pg_constraint
+        SELECT pg_catalog.pg_get_expr(conbin, conrelid, true) AS expression FROM pg_constraint
         WHERE conrelid='metrics'::regclass AND conname=%s AND contype='c' AND convalidated
         """,
         (GENERATION_METRICS_PRESENT_CONSTRAINT,),
     )
-    if cursor.fetchone() is None:
+    row = cursor.fetchone()
+    if row is None:
         raise UnsupportedMetricsSchema("Missing or unvalidated generation payload CHECK.")
+    expression = row["expression"] if isinstance(row, Mapping) else row[0]
+    if for_write and expression != generation_payload_check_expression().as_string(None):
+        raise UnsupportedMetricsSchema(
+            "Stale generation payload CHECK. Review the v7 capability migration before writing."
+        )
 
 
 def get_postgres_connection(settings: ProjectSettings) -> psycopg.Connection[Any]:
@@ -366,7 +379,7 @@ def _fetch_rows(select_sql: str, settings: ProjectSettings) -> DatabaseRows:
         if settings.postgres_metrics_layout == "v7":
             if select_sql in (EXPERIMENTS_SELECT_SQL, METRICS_SELECT_SQL):
                 with connection.cursor() as cursor:
-                    require_generation_metrics(cursor)
+                    require_generation_metrics(cursor, for_write=False)
             statements: dict[str, sql.Composed | sql.SQL] = {
                 EXPERIMENTS_SELECT_SQL: GENERATION_EXPERIMENTS_SELECT_SQL,
                 METRICS_SELECT_SQL: GENERATION_METRICS_SELECT_SQL,

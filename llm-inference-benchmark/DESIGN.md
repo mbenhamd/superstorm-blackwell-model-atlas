@@ -83,6 +83,11 @@ pinned launch. The exact YAML digest stays in system metadata. See
 [ADR 0007](docs/adr/0007-mi355x-provenance.md) for snapshot validation,
 legacy records and replay.
 
+The runtime comparison tool applies a separate reference projection to one
+unpacked system configuration. It shares no write path with migrations,
+experiment upserts or console links. Quantization inferred from a name is a
+grouping hint. Always compare the artifact revision and deployment metadata.
+
 ## 5. Metrics and evidence
 
 In v7, the common columns hold request counts, request latency in
@@ -90,6 +95,13 @@ In v7, the common columns hold request counts, request latency in
 second. The `generation_metrics` JSONB object holds TTFT, ITL, prompt mean,
 output and total rates and generation percentiles when available. Legacy
 typed databases keep generation fields in individual columns.
+
+The CLI probes the selected storage layout before a persistent run. Each
+completed performance level can add two server observations to v7 through
+`server_telemetry.json`. The ladder collects these outside GuideLLM timing.
+[ADR 0013](docs/adr/0013-generation-parity.md) defines attribution, replay
+and failure handling. A manual run snapshots the request settings actually
+accepted by the endpoint without modifying the source YAML.
 
 The authoritative adapter reads both formats. The POC store uses its own
 schema. [ADR 0012](docs/adr/0012-pinned-atlas-import.md) describes the

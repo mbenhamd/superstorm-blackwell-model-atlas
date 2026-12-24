@@ -915,3 +915,92 @@ def test_ladder_warns_only_when_budgeted_level_actually_runs(
         assert any("requests_per_concurrency" in msg for msg in messages)
     finally:
         logger.remove(sink_id)
+
+
+def test_server_telemetry_brackets_only_measured_levels(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, merged_report_class: type[Any]
+) -> None:
+    events: list[str] = []
+    samples = iter(
+        [
+            ladder.telemetry.EngineTelemetrySnapshot(
+                prefix_cache_hits_total=5, prefix_cache_queries_total=10
+            ),
+            ladder.telemetry.EngineTelemetrySnapshot(
+                prefix_cache_hits_total=5, prefix_cache_queries_total=20
+            ),
+            None,
+            ladder.telemetry.EngineTelemetrySnapshot(spec_accept_length_gauge=2.5),
+        ]
+    )
+    endpoint = ladder.TelemetryEndpoint("https://example.test/v1", "sglang", "trusted.pem")
+    assert endpoint.target not in repr(endpoint)
+
+    def scrape(url: str, *, ssl_verify: str) -> Any:
+        assert url == endpoint.target and ssl_verify == endpoint.ssl_verify
+        events.append("scrape")
+        return next(samples)
+
+    def run(config: BenchmarkScenario, _env: Any) -> Any:
+        level = _streams(config)[0]
+        events.append(str(level))
+        report = _level_report(level)
+        report.benchmarks = [{"config": {"strategy": {"max_concurrency": level}}}]
+        return report
+
+    monkeypatch.setattr(ladder.telemetry, "scrape_engine_telemetry", scrape)
+    monkeypatch.setattr(ladder.telemetry, "flush_prefix_cache", lambda *_a, **_k: pytest.fail())
+    monkeypatch.setattr(ladder, "run_guidellm_benchmark", run)
+    ladder.run_benchmark_ladder(
+        _scenario(),
+        early_stop_gate=cast(Any, _Gate(stop_after=2)),
+        output_directory=tmp_path,
+        telemetry_endpoint=endpoint,
+    )
+    assert events == ["scrape", "1", "scrape", "scrape", "2", "scrape"]
+    assert json.loads((tmp_path / "server_telemetry.json").read_text()) == {
+        "1": {"prefix_cache_hit_rate": 0.0},
+        "2": {"spec_decode_mean_acceptance_length": 2.5},
+    }
+
+
+@pytest.mark.parametrize(
+    "mode", ["disabled", "unknown", "empty", "wrong_rate", "unavailable", "failed"]
+)
+def test_server_telemetry_never_reuses_stale_or_unattributed_measurements(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, merged_report_class: type[Any], mode: str
+) -> None:
+    saved = tmp_path / "server_telemetry.json"
+    saved.write_text('{"1":{"prefix_cache_hit_rate":0.95}}')
+    report = _level_report(1)
+    report.benchmarks = (
+        []
+        if mode == "empty"
+        else [{"config": {"strategy": {"max_concurrency": 2 if mode == "wrong_rate" else 1}}}]
+    )
+
+    def scrape(*_a: Any, **_k: Any) -> Any:
+        assert mode not in {"disabled", "unknown"}
+        if mode != "unavailable":
+            return ladder.telemetry.EngineTelemetrySnapshot(spec_accept_length_gauge=2.5)
+
+    monkeypatch.setattr(ladder.telemetry, "scrape_engine_telemetry", scrape)
+    error = RuntimeError("interrupted") if mode == "failed" else None
+    monkeypatch.setattr(ladder, "run_guidellm_benchmark", _Runner([report], error=error))
+    endpoint = ladder.TelemetryEndpoint(
+        "https://example.test", "custom" if mode == "unknown" else "vllm"
+    )
+
+    def run() -> None:
+        ladder.run_benchmark_ladder(
+            _scenario((1,)),
+            output_directory=tmp_path,
+            telemetry_endpoint=None if mode == "disabled" else endpoint,
+        )
+
+    if error is not None:
+        with pytest.raises(RuntimeError, match="interrupted"):
+            run()
+    else:
+        run()
+    assert not saved.exists()

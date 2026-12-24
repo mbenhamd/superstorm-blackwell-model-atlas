@@ -117,12 +117,31 @@ Use the same builder and seed as the four files above.
 
 Request budgets select the levels and replace the duration constraint.
 GuideLLM interprets absolute phase values using the active constraint.
-The decode grid and time settings are Atlas defaults. Its reference
-budget is unknown. The complete 16K SHA-256 matches the reference. Only
-the leading eight hex digits of the smoke hash were available. The smoke,
-decode and remaining three prefill files use digests computed locally.
-Require independent full hashes before treating those files as equivalent
-across editions. The bounded synthetic test fixture is separate.
+The reference registry sets no workload-specific override for decode.
+The shared grid and 360-second limit shown above come from Atlas. The
+bounded synthetic test fixture is separate.
+
+All ten generation SHA-256 pins agree with the reference `workloads`
+registry, including the complete smoke, decode and four prefill digests.
+Two independent readings of the five previously uncertain strings matched
+the local pins before the offline rebuild check. This verifies the generated
+files against the displayed digests. The serialized tokenizer has a separate
+identity check in [D4](#d4-tokenization).
+
+##### Other capabilities
+
+The reference lists three additional opt-in workloads with a 120-second
+limit. Each uses powers of two from one client through the maximum shown.
+
+| Reference workload | Input contract | Maximum clients |
+|---|---|---:|
+| `embedding-512` | 4,000 texts of 512 tokens, one per request | 64 |
+| `rerank-q32-10x320` | 1,000 requests, 32-token query and ten 320-token documents | 128 |
+| `decision-text-8k` | 1,000 requests with 8,000 input tokens each | 128 |
+
+These shapes document gaps in Atlas. Enabling them requires matching corpus
+builders, request and result contracts, and capability-specific persistence.
+Keep the reference registry separate from the runnable `datasets` file.
 
 #### D2. Default selection
 
@@ -182,6 +201,9 @@ Use [the frozen profile](../config/guidellm_settings.yml) with GuideLLM
 one PyTorch loader worker, a generative metric sample size of one, backend
 validation and disabled redirects. Explicit level budgets and forced rates
 can restrict the grid. A configured stream is not evidence that it ran.
+The CLI reads the profile once for planning, execution and the sanitized
+run snapshot. Manual runs save the effective request amendments after a
+successful probe, leaving the operator's input file unchanged.
 
 ### 2B. Runtime and measurement
 
@@ -266,10 +288,18 @@ deployment-specific check.
 
 #### R7. Conversation samples versus turn requests
 
-The Atlas YAML stores a turn count in `sample_requests`. The loader computes
-conversation samples separately. For chat, 28,000 turn requests correspond
-to 3,500 loader samples. For long code, 4,864 correspond to 256. Keep these
-distinct from a per-level request limit and the metric reservoir size.
+File workloads take their sample count from `file_dataset.conversations`.
+Chat has 3,500 conversation samples and 28,000 turn requests. Long code has
+256 samples and 4,864 turn requests. Neither count sets a per-level request
+limit or the metric reservoir size. Custom workloads can still declare
+`sample_requests`.
+
+Unique prompts, chat, code and decode inherit warmup and cooldown from the
+shared profile. Long code keeps its own phases and level budgets. Atlas
+retains explicit durations, token caps and `extras.ignore_eos` on these five
+workloads because historical database comparisons include those settings.
+Regression tests compare the old and new resolved scenarios and stored
+shapes, including per-turn output limits in both chat handlers.
 
 #### R8. Routes and overrides
 
@@ -297,12 +327,39 @@ iteration and joint goodput. The generation builder also accepts a
 | `spec_decode_mean_acceptance_length` | Finite nonnegative mean accepted length |
 | `prefix_cache_hit_rate` | Finite fraction from zero to one inclusive |
 
-Atlas retains measured zeroes and omits unavailable fields. The mapping is
-an input to the writer. There is no automatic server scrape or inference
-from token throughput. Confirm the provider's units and sampling interval
-before attaching these values. Preserve the report without injecting
-derived prompt means or throughput. Atlas retains its portable termination
-projection for historical sweep evidence.
+The v7 CLI reads `GET /metrics` before and after each performance level
+for recognized vLLM, SGLang and QVAC Grid deployments. It strips a final
+`/v1` and preserves any deployment path. Scraping is outside the GuideLLM
+timing interval. The automatic path never resets the prefix cache. Disable
+it with `--no-server-telemetry`. Graded and typed runs skip collection.
+
+- For vLLM, mean acceptance length is one plus the change in accepted
+  tokens divided by the change in draft steps. The extra token comes from
+  the target model. Cache hit rate is the change in hits divided by the
+  change in queries. Prefer current counters over legacy GPU aliases.
+- SGLang exposes rolling gauges. Use the arithmetic mean across labels of
+  the final gauge when the corresponding counter ratio is unavailable.
+  The gauge may cover a different time window than the level.
+- A zero denominator, a counter reset or an unavailable endpoint cannot
+  establish a ratio. Keep measured zeroes and omit unavailable fields.
+  Shared traffic or a load balancer can invalidate attribution. Confirm
+  worker affinity, units and sampling windows before comparing engines.
+
+Atlas stores these observations in `server_telemetry.json` beside the
+merged report, keyed by concurrency. An explicit mapping takes precedence
+over the entire file. Invalid keys, duplicate entries and levels absent
+from the report block ingestion. Older runs can omit the file. The report
+stays intact and the portable termination projection remains available.
+
+Before a persistent run the CLI checks the selected PostgreSQL layout
+and an immediate, non-partial unique index for the seven identity columns.
+A validated v7 payload constraint must also match the expected expression
+for writes and destination backfill plans. An older named check can still
+be read for export. Use a disposable restore to review schema changes.
+Keep the run folder's model, hardware and runtime aligned with the saved
+metadata. The report's GuideLLM version supplies tool provenance when present.
+Two different recorded tokenizer IDs block replacement. A missing historical
+ID cannot establish equality.
 
 The reference describes capability-exclusive payloads for generation,
 embedding, rerank and decision. This edition implements the generation path.
@@ -439,6 +496,49 @@ model revision, GPU type and count, replica count, runtime build, dataset,
 request policy and normalized serving parameters. A short key alone cannot
 establish a match. A cross-edition migration still needs the target schema,
 canonical field rules and verified test vectors.
+
+##### Comparing the two runtime keys offline
+
+Give the comparison tool one local UTF-8 JSON object containing the unpacked
+`system_config`. Keep private metadata outside Git. Passing an experiment
+wrapper or a precomputed `runtime_config` can hide the original options.
+The tool rejects these wrappers. It never writes to the database.
+
+Use scalar values in `extra_args` and avoid names that collide after case
+and hyphen normalization. Pass `attention_config` and `engram_config` as
+JSON object strings with unique keys. The reference reads a list of strings
+for request amendments. The comparison accepts an empty Atlas object, but
+rejects a populated amendment mapping to avoid dropping its values. An
+empty input object is useful only as the known default test case.
+
+```sh
+uv run python -m scripts.quality.compare_runtime_identity system-config.json
+```
+
+Add `--expect-reference-key` followed by 16 lowercase hex digits to check a
+known reference value. Exit status 0 means the comparison ran and any
+expected key matched. Status 1 means a different reference key and 2 means
+invalid input. Only the two labeled keys go to standard output.
+
+| Reconstructed input | Atlas key | Reference key |
+|---|---|---|
+| Empty object | `364ba77e2b603ef4` | `7830765182d77f09` |
+| SGLang options in the [comparison tests](../tests/scripts/test_compare_runtime_identity.py) | `afef5de5d9642e56` | `d057cb5befbf7365` |
+
+The [reference codec](../apps/engine/models/reference_identity.py) encodes
+26 base strings, a sorted amendment list and up to six optional fields.
+It hashes sorted JSON with default spacing and omits null extensions.
+Queue capacity and engine sequence limits are separate fields. Check
+residual settings even when hashes agree. An alias can affect only the
+residual comparison. Weight-family grouping and artifact identity also
+serve different purposes.
+
+Both examples reproduce the earlier comparison outputs. The second input
+is a reconstruction from the reported options. Six other original input
+fixtures remain unavailable. Imported defaults, recipe environment names
+and the ordered quantization tokens are only partly evidenced. The codec
+uses the observed expert-parallel default and local definitions for gaps.
+Keep native identities and residual conflict checks on all write paths.
 
 #### P6. Console verdict
 
@@ -612,7 +712,7 @@ uv run python -m scripts.quality.verify_edition verify
 ```
 
 Add `--include-probes` to the input command to verify the six optional
-files as well. This adds 6,960 fields to the four-file total of 69,708.
+files as well. This adds 6,960 fields to the four-file total of 69,708, for 76,668 overall.
 
 The default input command prints the identity comparison and continues
 through the corpus tests. For strict G1 verification run the following
@@ -645,7 +745,7 @@ and stage new tracked files before refreshing the inventory.
   artifact or a reproducible conversion with the same digest. The corpus
   check covers ordinary text. Additional sample pairs without known source
   strings are excluded.
-- Other capabilities require their original input contracts, schema migration,
+- Other capabilities require their builders, wire contracts, schema migration,
   readers and fixtures. An endpoint alias is insufficient evidence.
 - P3 covers the observed goodput helpers. A paired trace from both runtime
   versions is still needed for a direct end-to-end comparison. Confirm
@@ -661,7 +761,7 @@ and stage new tracked files before refreshing the inventory.
 
 | ID | Checkpoint | Phase | Atlas disposition |
 |---|---|---|---|
-| D1 | Input contracts | 2 | Four core files and six probes pinned. Five probe reference hashes remain open |
+| D1 | Input contracts | 2 | Four core files and six probes match the displayed SHA-256 pins |
 | D2 | Defaults | 2 | Three selected |
 | D3 | Long code | 2 | 256 conversations and explicit level budgets |
 | D4 | Tokenizer | 2 | ID comparison implemented. Serialized identity open |

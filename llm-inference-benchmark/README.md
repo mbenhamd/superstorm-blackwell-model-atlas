@@ -3,8 +3,9 @@
 This framework ships in the [atlas](../README.md). From the atlas root, run `cd llm-inference-benchmark` before using the commands below. A normal clone includes the source, tests and pinned inputs. The [MI355X restore guide](../reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) covers the separate database download and checksum verification.
 
 Read the [benchmark parity playbook](docs/benchmark-parity-playbook.md) for the three default workloads, the optional long-code input, latency policy, migration checks and known limits. Run `uv run python -m scripts.quality.verify_performance_inputs` to rebuild the four core files and check every prompt and prefix offline.
-Add `--include-probes` for the six optional pinned files. Five probe hashes
-still need full external confirmation. The default SLO requires 99% success
+Add `--include-probes` for all ten generation files. The ten SHA-256 digests
+match the reference registry. The check compares token IDs across 76,668
+prompt and prefix fields. The default SLO requires 99% success
 and caps the prompt-based TTFT limit at 10 seconds. Re-score historical
 levels under the same policy before comparing capacity.
 The reconstructed fast tokenizer has a different file digest. Add
@@ -49,6 +50,18 @@ end-to-end latency, durations and percentiles. It derives the sustainable
 concurrency (`C_max`) from the stated SLO and stops a sweep after two
 consecutive failures. A missing value stays missing; a reference configuration
 is never presented as a measurement.
+
+For compatible v7 performance runs the CLI reads `/metrics` before and after
+each measured level. Use `--no-server-telemetry` for shared endpoints or
+when metrics access is unavailable. The CLI leaves prefix caches untouched.
+See [server measurements](docs/benchmark-parity-playbook.md#p1-generation-payload)
+for units, sampling limits and replay.
+
+To investigate a runtime-key difference offline, save one unwrapped
+`system_config` object as local JSON and run
+`uv run python -m scripts.quality.compare_runtime_identity system-config.json`.
+It prints only the two short keys. The [comparison procedure](docs/benchmark-parity-playbook.md#p5-timing-and-identity)
+explains when they can differ and how to check an expected key.
 
 Three evidence classes are kept distinct:
 

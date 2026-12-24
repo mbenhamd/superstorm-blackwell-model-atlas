@@ -44,6 +44,13 @@ def _dated_runs(root: Path) -> Iterable[SelectedRun]:
         )
 
 
+def _run_order(run: SelectedRun) -> tuple[tuple[int, ...], str]:
+    """Compare validated timestamps, then use the path to break ties."""
+    stamp = tuple(int(part) for part in run.folder.name.split("_") if part.isdigit())
+    # Missing seconds, microseconds and sequence numbers all start at zero.
+    return stamp + (0,) * (8 - len(stamp)), str(run.folder)
+
+
 def select_latest_runs(root: Path) -> list[SelectedRun]:
     """Return the latest dated in-scope run for each local path identity."""
     selected: dict[tuple[str, str, str, str], SelectedRun] = {}
@@ -58,12 +65,9 @@ def select_latest_runs(root: Path) -> list[SelectedRun]:
             continue
         key = (run.model, run.hardware, run.runtime, run.dataset)
         previous = selected.get(key)
-        if previous is None or (run.run_date, str(run.folder)) > (
-            previous.run_date,
-            str(previous.folder),
-        ):
+        if previous is None or _run_order(run) > _run_order(previous):
             selected[key] = run
-    return sorted(selected.values(), key=lambda run: (run.run_date, str(run.folder)))
+    return sorted(selected.values(), key=_run_order)
 
 
 def build_records(

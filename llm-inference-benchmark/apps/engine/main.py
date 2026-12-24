@@ -13,7 +13,7 @@ import json
 import multiprocessing
 import platform
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Annotated, Any, Final
 
@@ -46,6 +46,7 @@ from apps.engine.domains.benchmarks.eval_grader import (
 )
 from apps.engine.domains.benchmarks.eval_preflight import preflight_eval_tokenizer
 from apps.engine.domains.benchmarks.ladder import (
+    TelemetryEndpoint,
     build_work_plan,
     run_benchmark_ladder,
 )
@@ -71,6 +72,7 @@ from apps.engine.infra.file_loader import (
     format_json_file,
     generate_system_metadata_from_deployment_file,
     load_guidellm_configuration_from_yml,
+    load_guidellm_rate_grid,
     load_system_metadata_from_yml,
     portable_guidellm_tokenizer,
 )
@@ -123,6 +125,8 @@ class _BenchmarkInvocation:
     campaign_profile: str | None = None
     single_client: bool = False
     allow_metric_shrink: bool = False
+    server_telemetry: bool = True
+    settings_payload: bytes | None = field(default=None, repr=False)
 
 
 def _guidellm_report_source() -> str:
@@ -343,10 +347,13 @@ def _resolve_early_stop_expectation(
 
 
 def _work_plan_for(
-    workloads: Mapping[str, Dataset], *, single_client: bool = False
+    workloads: Mapping[str, Dataset],
+    *,
+    single_client: bool = False,
+    default_rates: Iterable[int] | None = None,
 ) -> list[BenchWorkItem]:
     """Plan de travail cohérent avec l'exécution : un seul niveau noté."""
-    plan = build_work_plan(workloads)
+    plan = build_work_plan(workloads, default_rates)
     filtered: list[BenchWorkItem] = []
     for item in plan:
         dataset = workloads[item.dataset]
@@ -407,7 +414,12 @@ def _prepare_run_folder(
         invocation.system_metadata,
         datasets_file=invocation.datasets_file,
         datasets_payload=invocation.datasets_payload,
-        write_effective_metadata=invocation.campaign_profile is not None,
+        settings_payload=invocation.settings_payload,
+        # A successful probe can also clear stale amendments from manual YAML.
+        write_effective_metadata=(
+            invocation.campaign_profile is not None
+            or invocation.system_metadata.standard_body_probe_accepted is True
+        ),
     )
 
 
@@ -458,6 +470,7 @@ def _load_configuration(
     """Charge la configuration GuideLLM 0.8.1 du workload (019)."""
     configuration = load_guidellm_configuration_from_yml(
         BENCHMARK_CONFIG_PATH / GUIDELLM_SETTINGS_FILE_NAME,
+        settings_payload=invocation.settings_payload,
         dataset=dataset,
         system_metadata=invocation.system_metadata,
         dataset_path=dataset_path,
@@ -529,6 +542,17 @@ def _run_dataset_benchmark(
         [1] if force_c1 else None,
         folder,
         forced_rates=[1] if force_c1 else None,
+        telemetry_endpoint=(
+            TelemetryEndpoint(
+                target=invocation.system_metadata.target,
+                runtime_version=invocation.system_metadata.runtime_version,
+                ssl_verify=invocation.settings.resolved_aws_ca_bundle() or True,
+            )
+            if invocation.server_telemetry
+            and invocation.settings.postgres_metrics_layout == "v7"
+            and not dataset.graded
+            else None
+        ),
     )
 
     benchmarks_path = folder / "benchmarks.json"
@@ -697,6 +721,13 @@ def main(
             ),
         ),
     ] = False,
+    server_telemetry: Annotated[
+        bool,
+        typer.Option(
+            "--server-telemetry/--no-server-telemetry",
+            help="Lit /metrics avant et après chaque palier de performance compatible.",
+        ),
+    ] = True,
     single_client: Annotated[
         bool,
         typer.Option(
@@ -738,8 +769,14 @@ def main(
         registry_payload=datasets_payload,
     )
     _assert_graded_workloads_fit_context(workloads, metadata)
+    settings_file = BENCHMARK_CONFIG_PATH / GUIDELLM_SETTINGS_FILE_NAME
+    settings_payload = settings_file.read_bytes()
+    default_rates = load_guidellm_rate_grid(settings_file, settings_payload=settings_payload)
     if validated_profile:
         check_campaign_workloads(validated_profile, workloads)
+    if write_to_remote_storage:
+        assert_database_readable(settings)
+    if validated_profile:
         _verify_campaign_served_model(metadata)
     _probe_and_record_request_body_amendments(metadata)
     expectation = _resolve_early_stop_expectation(
@@ -750,7 +787,9 @@ def main(
     )
 
     single_client = single_client or bool(validated_profile and validated_profile.single_client)
-    progress.remaining_work = _work_plan_for(workloads, single_client=single_client)
+    progress.remaining_work = _work_plan_for(
+        workloads, single_client=single_client, default_rates=default_rates
+    )
     progress.announce(BenchProgressStage.PREPARING, "planification des niveaux")
 
     invocation = _BenchmarkInvocation(
@@ -764,6 +803,8 @@ def main(
         campaign_profile=campaign_profile,
         single_client=single_client,
         allow_metric_shrink=allow_metric_shrink,
+        server_telemetry=server_telemetry,
+        settings_payload=settings_payload,
     )
     method = _configure_multiprocessing_start_method()
     for dataset_name, dataset in workloads.items():

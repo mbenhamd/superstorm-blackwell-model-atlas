@@ -1,7 +1,8 @@
 # Registre des treize workloads du banc v3.
 # Chaque entrée est soit synthétique (dataset_config), soit un fichier
-# épinglé par SHA-256 (file_dataset). Les surcharges GuideLLM restent
-# dans le fichier ; aucun secret, compte ou chemin opérateur n'y figure.
+# épinglé par SHA-256 (file_dataset). Le chargeur utilise le nombre de
+# conversations du fichier et les phases du profil sauf surcharge explicite.
+# max_seconds, max_tokens et extras font partie de la forme comparée en base.
 datasets:
   unique-prompts-smoke:
     graded: false
@@ -34,9 +35,6 @@ datasets:
       output_tokens: 500
     guidellm_overrides:
       max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 4000
       max_tokens: 500
       extras:
         ignore_eos: true
@@ -121,9 +119,6 @@ datasets:
       output_tokens: 2500
     guidellm_overrides:
       max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 2000
       max_tokens: 2500
       extras:
         ignore_eos: true
@@ -140,9 +135,6 @@ datasets:
       output_tokens: 256
     guidellm_overrides:
       max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 28000
       max_tokens: 256
       extras:
         ignore_eos: true
@@ -159,9 +151,6 @@ datasets:
       output_tokens: 512
     guidellm_overrides:
       max_seconds: 360
-      warmup: 0.2
-      cooldown: 0.2
-      sample_requests: 24576
       max_tokens: 512
       extras:
         ignore_eos: true
@@ -180,7 +169,6 @@ datasets:
       max_seconds: 1800
       warmup: 0
       cooldown: 0
-      sample_requests: 4864
       requests_per_concurrency:
         1: 152
         2: 152

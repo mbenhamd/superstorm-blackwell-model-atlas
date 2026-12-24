@@ -103,21 +103,12 @@ def load_system_metadata_from_yml(
     return SystemMetadata.model_validate(payload)
 
 
-def load_guidellm_rate_grid(path: str | Path) -> list[int]:
-    """Lit la grille de débit ``spec.profile.streams`` du fichier GuideLLM."""
+def load_guidellm_rate_grid(
+    path: str | Path, *, settings_payload: bytes | None = None
+) -> list[int]:
+    """Lit la grille depuis les mêmes octets que le scénario à exécuter."""
     settings_path = Path(path)
-    if settings_path.is_dir():
-        settings_path = settings_path / GUIDELLM_SETTINGS_FILE_NAME
-    try:
-        raw = yaml.safe_load(settings_path.read_text(encoding="utf-8"))
-    except yaml.YAMLError as exc:
-        raise ValueError(f"configuration GuideLLM illisible : {settings_path}") from exc
-    if not isinstance(raw, dict):
-        raise ValueError(f"configuration GuideLLM invalide : {settings_path}")
-
-    spec = raw.get("spec", raw)
-    if not isinstance(spec, dict):
-        raise ValueError(f"configuration GuideLLM sans arbre spec : {settings_path}")
+    spec = _load_guidellm_spec(settings_path, settings_payload)
     profile = spec.get("profile")
     if not isinstance(profile, dict) or "streams" not in profile:
         raise ValueError(f"configuration GuideLLM sans spec.profile.streams : {settings_path}")
@@ -140,15 +131,15 @@ def _spec_tree_of(raw: object, settings_path: Path) -> dict[str, Any]:
     return copy.deepcopy(spec)
 
 
-def _load_guidellm_spec(settings_path: str | Path) -> dict[str, Any]:
+def _load_guidellm_spec(settings_path: str | Path, payload: bytes | None = None) -> dict[str, Any]:
     """Lit le YAML GuideLLM et renvoie son arbre ``spec`` détaché."""
     path = Path(settings_path)
     if path.is_dir():
         path = path / GUIDELLM_SETTINGS_FILE_NAME
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except yaml.YAMLError as exc:
-        raise ValueError(f"configuration GuideLLM illisible : {path}") from exc
+        raw = yaml.safe_load(payload if payload is not None else path.read_bytes())
+    except (yaml.YAMLError, UnicodeError):
+        raise ValueError(f"configuration GuideLLM illisible : {path}") from None
     return _spec_tree_of(raw, path)
 
 
@@ -725,6 +716,7 @@ def load_guidellm_configuration_from_yml(
     *,
     output_directory: str | Path | None = None,
     random_seed: int | None = 42,
+    settings_payload: bytes | None = None,
     **aliases: Any,
 ) -> BenchmarkScenario:
     """Charge, enrichit et valide la configuration GuideLLM d'un dataset.
@@ -745,7 +737,7 @@ def load_guidellm_configuration_from_yml(
         unknown = ", ".join(sorted(aliases))
         raise TypeError(f"arguments inconnus pour le chargeur GuideLLM : {unknown}")
 
-    spec = _load_guidellm_spec(settings_path)
+    spec = _load_guidellm_spec(settings_path, settings_payload)
     _inject_backend_system_settings(
         spec,
         system_metadata,

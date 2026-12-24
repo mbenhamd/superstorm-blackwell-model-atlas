@@ -335,31 +335,20 @@ def _write_private(destination: Path, payload: bytes) -> None:
     os.chmod(destination, _PRIVATE_FILE_MODE)
 
 
-def _copy_guidellm_settings_private(source: Path, destination: Path) -> None:
-    """Copie la configuration gelée en retirant la clé d'API éventuelle.
-
-    La configuration vivante garde la clé ; seul l'instantané du dossier de run
-    ne doit pas la conserver. Sans clé, la copie reste octet pour octet.
-    """
+def _copy_guidellm_settings_private(contents: bytes, destination: Path) -> None:
+    """Snapshot the captured settings, excluding the live backend credential."""
     try:
-        payload = yaml.safe_load(source.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError):
-        _copy_private(source, destination)
-        return
+        payload = yaml.safe_load(contents)
+    except (yaml.YAMLError, UnicodeError):
+        raise ValueError("configuration GuideLLM illisible") from None
     if not isinstance(payload, dict):
-        _copy_private(source, destination)
-        return
-    spec = payload.get("spec")
+        raise ValueError("configuration GuideLLM invalide")
+    spec = payload.get("spec", payload)
     backend = spec.get("backend") if isinstance(spec, dict) else None
-    if not isinstance(backend, dict) or "api_key" not in backend:
-        _copy_private(source, destination)
-        return
-    backend.pop("api_key", None)
-    destination.write_text(
-        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
-    os.chmod(destination, _PRIVATE_FILE_MODE)
+    if isinstance(backend, dict) and "api_key" in backend:
+        backend.pop("api_key")
+        contents = yaml.safe_dump(payload, sort_keys=False, allow_unicode=True).encode()
+    _write_private(destination, contents)
 
 
 def _redact_url(value: str) -> str:
@@ -447,6 +436,7 @@ def prepare_experiment_results_folder(
     *,
     datasets_file: str | Path | None = None,
     datasets_payload: bytes | None = None,
+    settings_payload: bytes | None = None,
     write_effective_metadata: bool = False,
     workspace_root: Path | None = None,
 ) -> Path:
@@ -471,7 +461,7 @@ def prepare_experiment_results_folder(
     datasets_source = (
         Path(datasets_file) if datasets_file is not None else config_folder / DATASETS_FILE_NAME
     )
-    sources = [settings_source]
+    sources = [settings_source] if settings_payload is None else []
     if datasets_payload is None:
         sources.append(datasets_source)
     for source in sources:
@@ -495,7 +485,10 @@ def prepare_experiment_results_folder(
     _create_private_directories(destination)
     staging = _staging_directory(destination)
     try:
-        _copy_guidellm_settings_private(settings_source, staging / GUIDELLM_SETTINGS_FILE_NAME)
+        _copy_guidellm_settings_private(
+            settings_payload if settings_payload is not None else settings_source.read_bytes(),
+            staging / GUIDELLM_SETTINGS_FILE_NAME,
+        )
         if datasets_payload is None:
             _copy_private(datasets_source, staging / DATASETS_FILE_NAME)
         else:

@@ -23,7 +23,7 @@ from apps.engine.infra.file_loader import (
     set_guidellm_output_directory,
     write_system_metadata_to_file,
 )
-from apps.engine.models.dataset import Dataset
+from apps.engine.models.dataset import Dataset, GuidellmOverrides
 from apps.engine.models.metadata import SystemMetadata
 
 GUIDELLM_SETTINGS = BENCHMARK_CONFIG_PATH / "guidellm_settings.yml"
@@ -482,6 +482,57 @@ def test_zero_warmup_and_cooldown_disable_transient_phases_for_budgeted_runs(
     from_yaml = load_guidellm_configuration_from_yml(zero_yaml, synthetic_dataset(), metadata())
     assert from_yaml.spec.profile.warmup.compute_limits(4, None) == (None, None)
     assert from_yaml.spec.profile.cooldown.compute_limits(4, None) == (None, None)
+
+
+@pytest.mark.parametrize(
+    ("name", "conversations", "requests", "tokens"),
+    [
+        ("unique-prompts", 4000, 4000, 500),
+        ("decode-intensive", 2000, 2000, 2500),
+        ("chatbot-multiturn", 3500, 28000, 256),
+        ("agentic-code", 512, 24576, 512),
+        ("agentic-code-long", 256, 4864, 512),
+    ],
+)
+def test_pinned_conversation_defaults_preserve_scenario_and_stored_shape(
+    tmp_path: Path, name: str, conversations: int, requests: int, tokens: int
+) -> None:
+    from apps.engine.domains.benchmarks.database import dataset_shape_of
+    from apps.engine.domains.benchmarks.dataset import load_datasets_from_yml
+
+    dataset = load_datasets_from_yml(BENCHMARK_CONFIG_PATH / "datasets.yml")[name]
+    assert dataset.file_dataset and dataset.file_dataset.conversations == conversations
+    assert conversations * dataset.file_dataset.turns == requests
+    assert dataset.file_dataset.output_tokens == tokens
+    long_code = name == "agentic-code-long"
+    budgets = (
+        {rate: max(8, rate) * 19 for rate in (1, 2, 4, 8, 16, 32, 48, 64, 96, 128)}
+        if long_code
+        else {}
+    )
+    previous = GuidellmOverrides(
+        max_seconds=1800 if long_code else 360,
+        warmup=0 if long_code else 0.2,
+        cooldown=0 if long_code else 0.2,
+        sample_requests=requests,
+        requests_per_concurrency=budgets,
+        max_tokens=tokens,
+        extras={"ignore_eos": True},
+    )
+    legacy = dataset.model_copy(update={"guidellm_overrides": previous})
+    # Existing rows compare duration, output cap and extras even when the
+    # installed GuideLLM would infer the same values from a pinned file.
+    assert dataset_shape_of(dataset) == dataset_shape_of(legacy)
+    path = tmp_path / "input.jsonl"
+    spec = load_guidellm_configuration_from_yml(GUIDELLM_SETTINGS, dataset, metadata(), path).spec
+    old_spec = load_guidellm_configuration_from_yml(
+        GUIDELLM_SETTINGS, legacy, metadata(), path
+    ).spec
+    assert spec.model_dump() == old_spec.model_dump()
+    assert spec.data_loader.samples == conversations
+    assert (
+        spec.profile.warmup.percent == spec.profile.cooldown.percent == (None if long_code else 0.2)
+    )
 
 
 def test_pinned_probes_use_explicit_request_budgets(tmp_path: Path) -> None:

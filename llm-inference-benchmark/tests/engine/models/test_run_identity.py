@@ -1,12 +1,13 @@
 """Tests de l'identité d'exécution et de la configuration canonique.
 
-La clé golden de ce fichier est une RECONSTRUCTION locale : elle est calculée
-à partir de la configuration ci-dessous et du contrat 003. La clé de référence
-du corpus privé n'est ni recopiée ni assertée ici.
+Les exemples synthétiques figent séparément les clés Atlas et les clés du
+format de référence. La configuration historique du contrat 003 reste une
+reconstruction locale.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import FrozenInstanceError
 from types import SimpleNamespace
@@ -16,6 +17,18 @@ import pytest
 from pydantic import ValidationError
 
 from apps.engine.constants import SERVED_MODEL_NAME_PATTERN
+from apps.engine.models.reference_identity import (
+    REFERENCE_RESIDUAL_IDENTITY_FIELDS,
+    ReferenceRuntimeConfig,
+    differing_reference_residual_fields,
+    reference_engine_family_of,
+    reference_parse_runtime,
+    reference_residual_identity_fields,
+    reference_residual_identity_of,
+    reference_runtime_config_key,
+    reference_runtime_config_label,
+    reference_runtime_config_of,
+)
 from apps.engine.models.run_identity import (
     RUNTIME_CONFIG_FIELD_NAMES,
     RUNTIME_VERSION_PATTERN,
@@ -766,3 +779,314 @@ def test_amendment_flags_and_historical_pairs_share_a_key() -> None:
         assert runtime_config_key(config) == runtime_config_key(
             {"request_body_amendments": canonical}
         )
+
+
+class TestReferenceRuntimeConfig:
+    @pytest.mark.parametrize(
+        ("runtime", "expected"),
+        [
+            ("vllm-openai-v0.35.0+Build-A", ParsedRuntime("vllm-openai", "0.35.0", "Build-A")),
+            ("SGLangv1.2rc3", ParsedRuntime("SGLang", "1.2rc3")),
+            ("other-v1.2.3.4-rc1", ParsedRuntime("other", "1.2.3.4", "rc1")),
+            ("vllm-v2", None),
+            ("sglang-latest", None),
+        ],
+    )
+    def test_runtime_split(self, runtime: str, expected: ParsedRuntime | None) -> None:
+        assert reference_parse_runtime(runtime) == expected
+        assert reference_engine_family_of(runtime) == (expected.engine if expected else "")
+
+    def test_default_wire_format_and_native_identity_are_distinct(self) -> None:
+        config = reference_runtime_config_of({})
+        fields = config.model_dump(mode="json", exclude_none=True)
+        assert len(fields) == 27
+        assert fields.pop("request_body_amendments") == []
+        assert set(fields.values()) == {"default"}
+        assert reference_runtime_config_label(config) == "default"
+        assert reference_runtime_config_key(config) == "7830765182d77f09"
+        assert runtime_config_key({}) == "364ba77e2b603ef4"
+        with pytest.raises(ValidationError):
+            config.__setattr__("max_num_seqs", "12")
+        with pytest.raises(ValidationError):
+            ReferenceRuntimeConfig.model_validate(runtime_config_of({}).model_dump())
+        with pytest.raises(ValidationError):
+            ReferenceRuntimeConfig.model_validate({**config.model_dump(), "new_option": "x"})
+        native: Any = runtime_config_of({})
+        with pytest.raises(TypeError, match="ReferenceRuntimeConfig"):
+            reference_runtime_config_key(native)
+
+    def test_synthetic_sglang_projection_keeps_unconsumed_extras(self) -> None:
+        source = {
+            "extra_args": {
+                "speculative_algorithm": "NEXTN",
+                "speculative_num_steps": 3,
+                "chunked_prefill_size": 16384,
+                "max_running_requests": 128,
+                "mem_fraction_static": 0.88,
+                "context_length": 131072,
+                "kv-cache-dtype": "fp8_e4m3",
+                "attention-backend": "aiter",
+            }
+        }
+        config = reference_runtime_config_of(source)
+        assert reference_runtime_config_key(config) == "d057cb5befbf7365"
+        assert runtime_config_key(source) == "afef5de5d9642e56"
+        assert reference_runtime_config_label(config) == (
+            "mtp · specsteps 3 · chunk 16384 · seqs 128 · ctx 131072 · mem 0.88"
+        )
+        assert reference_residual_identity_fields(source) == {
+            **reference_residual_identity_fields({}),
+            "extra_args.kv_cache_dtype": "fp8_e4m3",
+            "extra_args.attention_backend": "aiter",
+        }
+
+    def test_all_options_in_label_order_and_extension_roundtrip(self) -> None:
+        source = {
+            "model": "demo-nvfp4",
+            "kv_cache_dtype": "FP8",
+            "speculative_method": "EAGLE",
+            "speculative_num_tokens": 2,
+            "enable_prefix_caching": False,
+            "attention_backend": "TRITON_ATTN",
+            "max_num_batched_tokens": 8192,
+            "max_num_seqs": 128,
+            "max_num_reqs": 64,
+            "long_prefill_token_threshold": 512,
+            "data_parallel_size": 2,
+            "max_model_len": 32768,
+            "gpu_memory_utilization": "0.90",
+            "limit_mm_per_prompt": '{"image": 2}',
+            "async_scheduling": True,
+            "request_body_amendments": ["z=1", "a=2", "z=1"],
+            "extra_args": {
+                "speculative-num-steps": 4,
+                "speculative_attention_mode": "decode",
+                "chunked_prefill_size": 1024,
+                "language_model_only": True,
+                "enforce_eager": "true",
+                "enable_hierarchical_cache": "TRUE",
+                "hicache_size": 8,
+                "schedule_policy": "fcfs",
+                "schedule_conservativeness": "0.8",
+                "swa_full_tokens_ratio": "0.7",
+                "scheduler_recv_interval": 2,
+                "mamba_ssm_dtype": "f32",
+                "mamba_radix_cache_strategy": "extra_buffer_lazy",
+                "speculative_num_speculative_tokens_per_batch_size": "1:2",
+                "speculative_enable_adaptive_verification": "TRUE",
+                "engram_config": '{"use_thp": true}',
+                "enable_flashinfer_autotune": "false",
+                "kv_offloading_size": 16,
+            },
+            "serving_env": {"SGLANG_RUST_SERVER": " YeS "},
+        }
+        config = reference_runtime_config_of(source)
+        fields = config.model_dump(mode="json", exclude_none=True)
+        assert len(fields) == 33
+        assert fields["weights_quantization"] == "nvfp4"
+        assert fields["request_body_amendments"] == ["a=2", "z=1", "z=1"]
+        assert fields["prefix_caching"] == "False"
+        assert fields["async_scheduling"] == "True"
+        assert fields["engram_use_thp"] == fields["rust_server"] == "true"
+        assert reference_runtime_config_label(config) == (
+            "kv FP8 · eagle ×2 · specsteps 4 · specattn decode · nopc · attn triton · "
+            "mnbt 8192 · chunk 1024 · seqs 128 · reqs 64 · lpt 512 · dp 2 · ctx 32768 · "
+            'mem 0.90 · mm {"image": 2} · lmonly · eager · async · hicache 8 · sched fcfs · '
+            "cons 0.8 · swa 0.7 · sri 2 · ssm f32 · radix lazy · dynspec 1:2 · averif · "
+            "thp · noautotune · kvoffload 16 · rust"
+        )
+        assert ReferenceRuntimeConfig.model_validate_json(json.dumps(fields)) == config
+        assert reference_residual_identity_fields(source) == {
+            **reference_residual_identity_fields({}),
+            "weights_artifact": "demo-nvfp4",
+            "serving_env.__recorded__": "present",
+        }
+
+    def test_hidden_and_optional_fields(self) -> None:
+        empty = reference_runtime_config_of({})
+        off = reference_runtime_config_of(
+            {
+                "extra_args": {
+                    "speculative_enable_adaptive_verification": "1",
+                    "engram_config": '{"use_thp": "true"}',
+                    "enable_flashinfer_autotune": "default",
+                    "kv_offloading_size": "default",
+                    "hicache_size": 16,
+                },
+                "request_body_amendments": {"flag": True},
+                "serving_env": {"SGLANG_RUST_SERVER": "false"},
+            }
+        )
+        assert off == empty
+        for source in (
+            {"model": "demo-fp8"},
+            {"request_body_amendments": ["flag"]},
+            {"data_parallel_size": 1},
+        ):
+            config = reference_runtime_config_of(source)
+            assert reference_runtime_config_label(config) == reference_runtime_config_label(empty)
+            assert reference_runtime_config_key(config) != reference_runtime_config_key(empty)
+        assert reference_runtime_config_of({"request_body_amendments": ["b", "a"]}) == (
+            reference_runtime_config_of({"request_body_amendments": ["a", "b"]})
+        )
+        assert reference_runtime_config_of({"extra_args": ["--max-running-requests=3"]}) == empty
+
+    def test_sglang_draft_count_and_display_flags(self) -> None:
+        config = reference_runtime_config_of(
+            {
+                "enable_prefix_caching": "true",
+                "async_scheduling": "false",
+                "attention_backend": "FLASHMLA_SPARSE",
+                "extra_args": {
+                    "speculative-algorithm": "NEXTN",
+                    "speculative-num-draft-tokens": 5,
+                    "enable-hierarchical-cache": True,
+                    "enable-flashinfer-autotune": "true",
+                },
+            }
+        )
+        assert reference_runtime_config_label(config) == (
+            "mtp ×5 · prefix · attn flashmla · noasync · hicache · autotune"
+        )
+
+
+class TestReferenceResidualIdentity:
+    def test_canonical_spelling_precedes_aliases_and_paths_keep_case(self) -> None:
+        source = {
+            "tensor_parallel_size": "default",
+            "tp_size": 8,
+            "expert_parallelism": True,
+            "reasoning_parser": "PARSER",
+            "chat_template": "CaseSensitive",
+            "speculative_draft_model_path": "Draft-A",
+            "vllm_options": {"tensor_parallel_size": 4, "pp_size": 2, "custom": True},
+            "extra_args": {"tp-size": 1},
+        }
+        fields = reference_residual_identity_fields(source)
+        assert tuple(fields)[:15] == REFERENCE_RESIDUAL_IDENTITY_FIELDS
+        assert fields["tensor_parallel_size"] == "4"
+        assert fields["pipeline_parallel_size"] == fields["vllm_options.pp_size"] == "2"
+        assert fields["extra_args.tp_size"] == "1"
+        assert fields["enable_expert_parallel"] == fields["vllm_options.custom"] == "true"
+        assert fields["chat_template"] == "CaseSensitive"
+        assert fields["speculative_draft_model"] == "Draft-A"
+        assert fields["reasoning_parser"] == "parser"
+        assert "system_config.tp_size" not in fields
+        assert "vllm_options.tensor_parallel_size" not in fields
+        assert reference_residual_identity_of(source) == json.dumps(fields, sort_keys=True)
+
+    def test_diagnostics_and_location_are_excluded_but_unknowns_survive(self) -> None:
+        baseline = reference_residual_identity_fields({})
+        assert baseline["enable_expert_parallel"] == "false"
+        fields = reference_residual_identity_fields(
+            {
+                "enable_expert_parallel": False,
+                "effective_config_status": "available",
+                "effective_config": {"setting": "x"},
+                "effective_config_diff": ["x"],
+                "weights_quant": "fp8",
+                "engine_setting_conflicts": {},
+                "recipes_version": None,
+                "system_max_cpu": 8,
+                "unknown": None,
+                "nested": {3: {"x": [2, 1]}, "2": False},
+                "ordered": [{"b": 1, "a": 2}],
+                "extra_args": {
+                    "api-key": "<redacted>",
+                    "host": "<endpoint>",
+                    "enable_metrics": True,
+                    "per-request-spec-decode-metrics": True,
+                    "served_model_name": "demo",
+                    "seed": 0,
+                },
+            }
+        )
+        assert fields == {
+            **baseline,
+            "system_config.unknown": "None",
+            "system_config.nested": '{"2":false,"3":{"x":[2,1]}}',
+            "system_config.ordered": '[{"b":1,"a":2}]',
+            "extra_args.seed": "0",
+        }
+
+    def test_top_level_wins_but_conflicts_and_unknown_quantization_remain(self) -> None:
+        source = {
+            "max_num_seqs": 64,
+            "gpu_memory_utilization": "0.80",
+            "max_model_len": "default",
+            "extra_args": {
+                "max_running_requests": 128,
+                "mem_fraction_static": "0.80",
+                "context_length": 4096,
+                "quantization": "unrecognized",
+            },
+        }
+        config = reference_runtime_config_of(source)
+        assert (config.max_num_seqs, config.max_model_len) == ("64", "4096")
+        baseline = reference_residual_identity_fields({})
+        assert reference_residual_identity_fields(source) == {
+            **baseline,
+            "extra_args.max_running_requests": "128",
+            "extra_args.quantization": "unrecognized",
+        }
+        matching = {"extra_args": {"quantization": "modelopt_fp4"}}
+        assert reference_residual_identity_fields(matching) == baseline
+        mismatch = reference_residual_identity_fields({**matching, "model": "demo-fp8"})
+        assert mismatch["extra_args.quantization"] == "modelopt_fp4"
+
+    def test_json_options_consume_only_the_modeled_keys(self) -> None:
+        source = {
+            "attention_backend": "FLASH_ATTN",
+            "extra_args": {
+                "attention_config": '{"flash_attn_version":4,"backend":"flash_attn","extra":3}',
+                "engram_config": '{"use_thp":false,"other":true}',
+            },
+        }
+        assert reference_runtime_config_of(source).attention_backend == "fa4"
+        assert reference_residual_identity_fields(source) == {
+            **reference_residual_identity_fields({}),
+            "extra_args.attention_config": '{"extra":3}',
+            "extra_args.engram_config": '{"other":true}',
+        }
+        for raw in ('{"backend":"FLASH_ATTN"}', '{"flash_attn_version":4}', "malformed"):
+            source = {"extra_args": {"attention_config": raw}}
+            assert reference_runtime_config_of(source).attention_backend == "default"
+            assert reference_residual_identity_fields(source)["extra_args.attention_config"] == raw
+
+    def test_counts_are_residual_only_without_a_method(self) -> None:
+        source = {
+            "speculative_num_tokens": 2,
+            "extra_args": {"speculative_num_draft_tokens": 3},
+        }
+        assert reference_runtime_config_of(source).speculative == "default"
+        assert reference_residual_identity_fields(source) == {
+            **reference_residual_identity_fields({}),
+            "system_config.speculative_num_tokens": "2",
+            "extra_args.speculative_num_draft_tokens": "3",
+        }
+        with_method = {**source, "speculative_method": "NEXTN"}
+        assert reference_runtime_config_of(with_method).speculative == "mtp ×2"
+        assert reference_residual_identity_fields(
+            with_method
+        ) == reference_residual_identity_fields({})
+
+    def test_environment_is_compared_only_when_recorded_on_both_sides(self) -> None:
+        old = reference_residual_identity_fields({})
+        empty = reference_residual_identity_fields({"serving_env": {}})
+        env = reference_residual_identity_fields(
+            {
+                "serving_env": {
+                    "RECIPE_EXTRA_ARGS": "{}",
+                    "SGLANG_RUST_SERVER": "off",
+                    "OPTION": 2,
+                }
+            }
+        )
+        assert old != empty
+        assert differing_reference_residual_fields(old, env) == []
+        assert differing_reference_residual_fields(env, old) == []
+        assert differing_reference_residual_fields(empty, env) == [
+            "serving_env.OPTION",
+            "serving_env.SGLANG_RUST_SERVER",
+        ]
+        assert differing_reference_residual_fields(old, {**env, "dtype": "fp8"}) == ["dtype"]

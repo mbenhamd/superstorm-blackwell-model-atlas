@@ -156,6 +156,7 @@
     "apps/engine/infra/__init__.py",
     "apps/engine/infra/console_logging.py",
     "apps/engine/infra/endpoint_probe.py",
+    "apps/engine/infra/endpoint_telemetry.py",
     "apps/engine/infra/file_loader.py",
     "apps/engine/infra/guidellm_dag_memory.py",
     "apps/engine/infra/guidellm_goodput.py",
@@ -178,6 +179,8 @@
     "apps/engine/models/manifest_inspection.py",
     "apps/engine/models/metadata.py",
     "apps/engine/models/model_catalog.py",
+    "apps/engine/models/reference_identity.py",
+    "apps/engine/models/reference_weights.py",
     "apps/engine/models/run_identity.py",
     "apps/engine/models/sustainable_throughput.py",
     "apps/engine/models/sweep_stop.py",
@@ -517,6 +520,7 @@
     "scripts/mi355x_dispatch.py",
     "scripts/mi355x_rotation.py",
     "scripts/parity_check.py",
+    "scripts/quality/compare_runtime_identity.py",
     "scripts/quality/verify_edition.py",
     "scripts/quality/verify_performance_inputs.py",
     "taskfile.yaml",
@@ -565,6 +569,7 @@
     "tests/engine/infra/__init__.py",
     "tests/engine/infra/test_console_logging.py",
     "tests/engine/infra/test_endpoint_probe.py",
+    "tests/engine/infra/test_endpoint_telemetry.py",
     "tests/engine/infra/test_file_loader.py",
     "tests/engine/infra/test_guidellm_goodput.py",
     "tests/engine/infra/test_guidellm_multiturn_memory.py",
@@ -579,6 +584,7 @@
     "tests/engine/models/test_dataset.py",
     "tests/engine/models/test_early_stop_settings.py",
     "tests/engine/models/test_metadata.py",
+    "tests/engine/models/test_reference_weights.py",
     "tests/engine/models/test_run_identity.py",
     "tests/engine/models/test_sustainable_throughput.py",
     "tests/engine/test_main.py",
@@ -588,6 +594,7 @@
     "tests/scripts/test_add_metrics_rate_percentiles.py",
     "tests/scripts/test_audit_name_knobs.py",
     "tests/scripts/test_backfill_results.py",
+    "tests/scripts/test_compare_runtime_identity.py",
     "tests/scripts/test_comparison_extract.py",
     "tests/scripts/test_copy_schema.py",
     "tests/scripts/test_create_experiments_table.py",
@@ -847,9 +854,9 @@
     },
     "DESIGN.md": {
       "at_revision": null,
-      "git_blob": "704654fbabbeb42de959f7be8d6b5697db30054a",
+      "git_blob": "2a1128874db7b99d50cc0f3f60b2be259089a536",
       "git_mode": "100644",
-      "sha256": "6f63999f3e232e0cbdffcbee20f5854fbbd84e3a6cdef5843dc2ed9ae28219d8"
+      "sha256": "b3946c09f21d8234d793239d7f5916e89bb98707209262d804a5e8c41db5e6b3"
     },
     "Dockerfile": {
       "at_revision": null,
@@ -883,9 +890,9 @@
     },
     "README.md": {
       "at_revision": null,
-      "git_blob": "e0502799178eca2cf405eff3e3831e0b36fa6722",
+      "git_blob": "9df8a4c674acb9d7c0245013e0df18d15235bf55",
       "git_mode": "100644",
-      "sha256": "f72b5c32a683faf2f2796caf45224b7dd2221bd1eb9cc4bcecef34b07f322709"
+      "sha256": "d4d81a94bdeac537e8b542054f8215cd25eaffcbdffa7eceebd67c55f1bd6426"
     },
     "SECURITY.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1069,9 +1076,9 @@
     },
     "config/datasets.yml": {
       "at_revision": null,
-      "git_blob": "3cf690d16c1fd2e844c9cd58b211eb6df0bad4a9",
+      "git_blob": "fcf434eddeb38d814426fd12bb14aa4c0b69b3d4",
       "git_mode": "100644",
-      "sha256": "eca04c54d6f5356007f81517c84963e110ad4f66197407227e930dfe7b88b495"
+      "sha256": "6b72d4028c8445787bcefffa748f6939758091f13bfaa71eed509d9ce2ad6ee5"
     },
     "config/guidellm_settings.yml": {
       "at_revision": null,
@@ -1399,9 +1406,9 @@
     },
     "docs/adr/0013-generation-parity.md": {
       "at_revision": null,
-      "git_blob": "06bd4d33f5cbc1155daca9a5707c43f03a805718",
+      "git_blob": "d79fe9c79f7aa9bffdeb50d32f3baf3ff354538e",
       "git_mode": "100644",
-      "sha256": "23d68e4830dcf84fe30823c71c786d398602772a7818fed84dbe3d775da0bbce"
+      "sha256": "0640e8114e2d4acc8de41f11013929d7899b94f6f94c38dfa3b41eb0f719ae31"
     },
     "docs/amd-benchmark-backlog.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1423,9 +1430,9 @@
     },
     "docs/benchmark-parity-playbook.md": {
       "at_revision": null,
-      "git_blob": "9ccc935ccde4696ed166e60fc6bfdbdece7dac6c",
+      "git_blob": "7cf358840d80e746e8b154fbe168d1b7962fd9d4",
       "git_mode": "100644",
-      "sha256": "4ffdfd26afebbec355c9341a563b53e7ddacd8c0fae1bb5842832aa303e8f720"
+      "sha256": "13d6ff92c496e38d478a6c4e4261fe7049e60f69cee3dd5f7423a98454a17e18"
     },
     "docs/edition-reproduction.md": {
       "at_revision": null,
@@ -1470,10 +1477,10 @@
       "sha256": "2dbc69ccd66ffec36845393fdae616076077e15816e5275ab21d2abdf00228ac"
     },
     "pyproject.toml": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "4c2dabb251b0be43a0af89c7c7d3b00e0150ee88",
+      "at_revision": null,
+      "git_blob": "7ac4bd3e2fbe4dbbcad1fc21a5c1191902091664",
       "git_mode": "100644",
-      "sha256": "2447a4fd3d2540c9f1abcdddd3fc527375869916d9cc145e0e36acdeab5c23b4"
+      "sha256": "055898441949623da08929257dba69dad4c5a7992a4894cb9d566ea061e2c54d"
     },
     "pytest.ini": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
@@ -1536,10 +1543,10 @@
       "sha256": "990f92fd19ec5106da2747cedc1967e6133f9c158ea3e8d7a797778a5556b261"
     },
     "uv.lock": {
-      "at_revision": "895c88641396f067ac11094222be0b860f5a5448",
-      "git_blob": "8896d651dff5f002170a125a956aaa3fed8fbdbf",
+      "at_revision": null,
+      "git_blob": "c420b411a0f04ed55280b5f966560a8e5e26f3bd",
       "git_mode": "100644",
-      "sha256": "b8b2891e7523d8f285d5712247c1292668bdbb4482590f09a204643b8f40c5b7"
+      "sha256": "72bcf635e44e5b6cb4c988b7c506aa87739568dfe51d65f2f4d431c806fab01a"
     }
   },
   "owners": {

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import multiprocessing
 import pickle
 import re
 import uuid
+from pathlib import Path
 from typing import Any, cast
 
 import pytest
@@ -14,7 +16,12 @@ import requests
 from guidellm.backends import Backend
 from guidellm.backends.openai import ChatCompletionsRequestHandler
 from guidellm.benchmark import BenchmarkScenario
-from guidellm.schemas import GenerationRequest, GenerationResponse, UsageMetrics
+from guidellm.schemas import (
+    GenerationRequest,
+    GenerationRequestArguments,
+    GenerationResponse,
+    UsageMetrics,
+)
 from guidellm.schemas.benchmark.entrypoints import BenchmarkArgs
 from guidellm.schemas.benchmark.profiles import ConcurrentProfileArgs
 from guidellm.schemas.data.deserializers import SyntheticTextDataArgs
@@ -286,6 +293,45 @@ def test_compat_handler_preserves_requested_fields_and_keeps_max_tokens() -> Non
     assert "stop" in body
     assert body["max_tokens"] == 7
     assert "max_completion_tokens" not in body
+
+
+@pytest.mark.parametrize(
+    ("standard", "limit_key"),
+    [(True, "max_completion_tokens"), (False, "max_tokens")],
+)
+def test_jsonl_output_counts_set_each_chat_turn_budget(
+    tmp_path: Path, standard: bool, limit_key: str
+) -> None:
+    from apps.engine.domains.benchmarks.datasets_v3.verification import _guidellm_graphs
+
+    row = {
+        "prompt_0": "first",
+        "output_tokens_count_0": 256,
+        "prompt_1": "second",
+        "output_tokens_count_1": 512,
+    }
+    path = tmp_path / "turns.jsonl"
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    (graph,) = _guidellm_graphs(path, limit=1)
+    handler = resolve_request_handlers(standard)[CHAT_COMPLETIONS_REQUEST_TYPE]()
+    history = []
+    for node, tokens in zip(graph.nodes.values(), (256, 512), strict=True):
+        req = node.request
+        assert req.output_metrics.text_tokens == tokens
+        body = handler.format(req, model="m", stream=True, history=history).body
+        explicit = handler.format(
+            req,
+            model="m",
+            stream=True,
+            history=history,
+            max_tokens=256,
+            extras=GenerationRequestArguments(body={"ignore_eos": True}),
+        ).body
+        assert body == explicit
+        assert body[limit_key] == tokens
+        assert body["ignore_eos"] is True
+        assert set(body) & {"max_completion_tokens", "max_tokens"} == {limit_key}
+        history.append((req, response(text="ok")))
 
 
 def test_compat_handler_keeps_stream_flag() -> None:

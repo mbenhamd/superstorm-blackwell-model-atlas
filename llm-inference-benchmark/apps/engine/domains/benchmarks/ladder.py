@@ -16,6 +16,7 @@ ne sont ni exécutés ni fusionnés.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final, cast
 
@@ -30,8 +31,9 @@ from pydantic import ValidationError
 
 from apps.engine.constants import GOODPUT_SIDECAR_FILENAME
 from apps.engine.domains.benchmarks import bench as _bench
-from apps.engine.domains.benchmarks.early_stop import EarlyStopGate
+from apps.engine.domains.benchmarks.early_stop import EarlyStopGate, _level_concurrency_of
 from apps.engine.domains.benchmarks.progress import BenchRunProgress
+from apps.engine.infra import endpoint_telemetry as telemetry
 from apps.engine.infra.file_loader import (
     default_guidellm_settings_path,
     format_json_file,
@@ -53,6 +55,7 @@ from apps.engine.models.sweep_stop import (
 
 __all__ = [
     "DURATION_BOUND_SECONDS",
+    "TelemetryEndpoint",
     "build_work_plan",
     "concurrency_levels_of",
     "run_benchmark_ladder",
@@ -60,6 +63,28 @@ __all__ = [
 
 #: Durée maximale d'un niveau sans budget de requêtes déclaré.
 DURATION_BOUND_SECONDS: Final[float] = 360.0
+
+
+@dataclass(frozen=True, slots=True)
+class TelemetryEndpoint:
+    """Read-only measurement of the same deployment served to GuideLLM."""
+
+    target: str = field(repr=False)
+    runtime_version: str
+    ssl_verify: str | bool = field(default=True, repr=False)
+
+    def scrape(self) -> telemetry.EngineTelemetrySnapshot | None:
+        return telemetry.scrape_engine_telemetry(self.target, ssl_verify=self.ssl_verify)
+
+
+def _matches_measured_level(report: Any, level: int) -> bool:
+    # A missing or ambiguous strategy cannot be attributed to this concurrency.
+    if len(report.benchmarks) != 1:
+        return False
+    try:
+        return _level_concurrency_of(report.benchmarks[0]) == level
+    except ValueError:
+        return False
 
 
 def concurrency_levels_of(
@@ -110,6 +135,7 @@ def run_benchmark_ladder(
     output_directory: str | Path | None = None,
     *,
     forced_rates: Iterable[int] | None = None,
+    telemetry_endpoint: TelemetryEndpoint | None = None,
 ) -> GenerativeBenchmarksReport:
     """Exécute une échelle de concurrence et renvoie le rapport fusionné.
 
@@ -166,6 +192,15 @@ def run_benchmark_ladder(
     # nouveau rapport, surtout si celle-ci n'active pas la porte d'arrêt.
     (base_directory / SWEEP_STOP_SIDECAR_FILENAME).unlink(missing_ok=True)
 
+    server_path = base_directory / telemetry.SERVER_TELEMETRY_SIDECAR_FILENAME
+    server_path.unlink(missing_ok=True)
+    measurements: dict[str, telemetry.LevelServerTelemetry] = {}
+    if telemetry_endpoint is not None and (
+        (dataset is not None and dataset.graded)
+        or telemetry.engine_family_of(telemetry_endpoint.runtime_version) == "unknown"
+    ):
+        telemetry_endpoint = None
+
     goodput_path = base_directory / GOODPUT_SIDECAR_FILENAME
     goodput_path.unlink(missing_ok=True)
     goodput: dict[str, LevelGoodput] = {}
@@ -193,11 +228,18 @@ def run_benchmark_ladder(
                 progress.start_level(dataset_name, int(level))
 
             try:
+                before = telemetry_endpoint.scrape() if telemetry_endpoint else None
                 with collect_per_request_goodput() as collector:
                     report = _report_of(run_guidellm_benchmark(level_configuration, env_variables))
                 if report is not None:
                     reports.append(report)
                     if getattr(report, "benchmarks", None):
+                        if telemetry_endpoint and _matches_measured_level(report, level):
+                            measurement = telemetry.compute_telemetry_delta(
+                                before, telemetry_endpoint.scrape()
+                            )
+                            if measurement.model_dump(exclude_none=True):
+                                measurements[str(level)] = measurement
                         summary = collector.summarize(report.benchmarks[0])
                         if summary is not None:
                             goodput[str(int(level))] = summary
@@ -231,6 +273,11 @@ def run_benchmark_ladder(
 
         merged = _merge_reports(configuration, reports)
         merged.save_file(base_directory)
+        if measurements:
+            sidecar = telemetry.ServerTelemetrySidecar(root=measurements)
+            server_path.write_text(
+                sidecar.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8"
+            )
         if goodput:
             goodput_path.write_text(
                 GoodputSidecar(levels=goodput).model_dump_json(indent=2) + "\n", encoding="utf-8"

@@ -37,6 +37,28 @@ def test_select_latest_runs_keeps_latest_run_per_cell(monkeypatch: pytest.Monkey
     ]
 
 
+@pytest.mark.parametrize(
+    ("earlier", "latest"),
+    [
+        ("00_00_run-a", "00_00_59"),
+        ("00_00_01_z", "00_00_01_900000"),
+        ("00_00_01_900000_9", "00_00_01_900000_10"),
+        ("00_00_59_999999_10", "00_01"),
+        ("00_01_00_a", "00_01_z"),
+    ],
+)
+def test_select_latest_runs_compares_timestamps_before_suffixes(
+    tmp_path: Path, earlier: str, latest: str
+) -> None:
+    cell = tmp_path / "model" / "1xB300" / "runtime" / "unique-prompts"
+    for suffix in (earlier, latest):
+        (cell / f"2026_10_03_{suffix}").mkdir(parents=True)
+
+    (selected,) = backfill.select_latest_runs(tmp_path)
+
+    assert selected.folder == cell / f"2026_10_03_{latest}"
+
+
 def test_select_latest_runs_applies_historical_dataset_runtime_and_date_scope(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

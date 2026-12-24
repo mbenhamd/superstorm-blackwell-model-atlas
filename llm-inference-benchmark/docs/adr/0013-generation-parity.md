@@ -16,8 +16,19 @@ results and run identities intact.
 
 The generation writer and portable format can retain optional joint goodput,
 TPOT, positive mean output tokens per iteration, mean speculative acceptance
-length and prefix cache hit fraction. Supply server measurements explicitly
-by concurrency. Absence preserves older bundles.
+length and prefix cache hit fraction. The v7 performance CLI reads server
+metrics around each measured level on recognized engines. Use read-only
+requests and honor the existing credential origin and certificate policy.
+Keep cache reset outside the runner because it changes shared state.
+Skip graded runs and typed storage. Use `--no-server-telemetry` when traffic
+cannot be isolated or the route is unavailable.
+
+Write only measured values to `server_telemetry.json`, keyed by reported
+concurrency. Discard a previous run's file before starting. Ignore missing
+observations. Refuse malformed files and measurements for unreported levels
+on replay. An explicit mapping replaces the entire file, including when the
+mapping is empty. See [P1](../benchmark-parity-playbook.md#p1-generation-payload)
+for counter and gauge semantics.
 
 Use the observed per-request rules in [P3](../benchmark-parity-playbook.md#p3-joint-goodput)
 with the pinned presets. A completion with one output token can qualify
@@ -45,3 +56,16 @@ a database on startup.
 
 The console prefers measured deployment GPU counts. Configured totals are
 fallback denominators. They cannot establish actual utilization.
+
+The reference runtime key is available only as an offline diagnostic. The
+reference uses string fields for many native scalar settings and different
+fallbacks for extra arguments. Two reconstructed cases agree with the
+reference report. This evidence does not justify changing stored identities
+or writing to a multi-capability schema.
+
+Preflight database writes before spending time on a sweep. Require the
+selected columns and the validated generation payload rule for v7. Keep
+historical reads available when the named check predates this rule.
+Acquire per-experiment locks in a stable order within each batch. Preserve
+the model, hardware and runtime directory names alongside the metadata.
+Conflicting ancestry or unresolved engine settings prevent persistence.

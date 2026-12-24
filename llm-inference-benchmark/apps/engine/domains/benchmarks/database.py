@@ -40,6 +40,11 @@ from apps.engine.domains.benchmarks.eval_grader import (
     EVAL_SCORES_FILE_NAME,
     load_eval_scores,
 )
+from apps.engine.infra.endpoint_telemetry import (
+    SERVER_TELEMETRY_SIDECAR_FILENAME,
+    LevelServerTelemetry,
+    ServerTelemetrySidecar,
+)
 from apps.engine.infra.file_loader import (
     GUIDELLM_SETTINGS_FILE_NAME,
     load_system_metadata_from_yml,
@@ -47,6 +52,7 @@ from apps.engine.infra.file_loader import (
 )
 from apps.engine.infra.postgres import (
     METRICS_SELECT_SQL,
+    UnsupportedMetricsSchema,
     get_postgres_connection,
     require_generation_metrics,
     require_typed_metrics,
@@ -240,6 +246,31 @@ INSERT INTO metrics (
 """.strip()
 
 ACQUIRE_CELL_LOCK_SQL = "SELECT pg_advisory_xact_lock(%s)"
+ACQUIRE_GENERATION_LOCK_SQL = "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))"
+_TYPED_EXPERIMENT_WRITE_PROBE_SQL = """
+SELECT id, model_name, gpu_type, num_gpus, max_system_replicas, runtime_version,
+       dataset, runtime_config, benchmark_tool, run_date, system_config, dataset_config, updated_at
+FROM experiments LIMIT 0
+""".strip()
+# ON CONFLICT infers all matching unique indexes, regardless of key order or
+# INCLUDE columns. Any matching deferrable arbiter makes the insert fail.
+_EXPERIMENT_ARBITER_PROBE_SQL = """
+SELECT 1
+FROM pg_catalog.pg_index AS i
+WHERE i.indrelid = 'experiments'::regclass
+  AND i.indisunique AND i.indisvalid AND i.indisready AND i.indislive
+  AND NOT i.indisexclusion AND i.indpred IS NULL AND i.indexprs IS NULL
+  AND i.indnkeyatts = 7
+  AND (
+      SELECT count(DISTINCT a.attnum)
+      FROM unnest(i.indkey) WITH ORDINALITY AS k(attnum, position)
+      JOIN pg_catalog.pg_attribute AS a ON a.attrelid = i.indrelid AND a.attnum = k.attnum
+      WHERE k.position <= i.indnkeyatts AND NOT a.attisdropped
+        AND a.attname IN ('model_name', 'gpu_type', 'num_gpus', 'max_system_replicas',
+                          'runtime_version', 'dataset', 'runtime_config')
+  ) = i.indnkeyatts
+HAVING bool_and(i.indimmediate)
+""".strip()
 DELETE_METRICS_SQL = "DELETE FROM metrics WHERE experiment_id = %s"
 
 INSERT_METRIC_SQL = """
@@ -483,26 +514,6 @@ class MetricRecord:
 
 
 @dataclass(frozen=True, slots=True)
-class LevelServerTelemetry:
-    """Optional server measurements for a single level. Cache hits are a fraction."""
-
-    spec_decode_mean_acceptance_length: float | None = None
-    prefix_cache_hit_rate: float | None = None
-
-    def __post_init__(self) -> None:
-        for name, value in asdict(self).items():
-            if value is not None and (
-                isinstance(value, bool)
-                or not isinstance(value, (int, float))
-                or not math.isfinite(value)
-                or value < 0
-            ):
-                raise ValueError(f"Invalid server measurement: {name}")
-        if self.prefix_cache_hit_rate is not None and self.prefix_cache_hit_rate > 1:
-            raise ValueError("prefix_cache_hit_rate must be a fraction")
-
-
-@dataclass(frozen=True, slots=True)
 class GenerationMetricsPayload:
     ttft_ms: dict[str, float]
     itl_ms: dict[str, float]
@@ -644,6 +655,16 @@ class _CellWriteKey:
         """Clé 64 bits signée pour ``pg_advisory_xact_lock``."""
         digest = hashlib.sha256(_canonical_json_text(self.as_params()).encode("utf-8")).digest()
         return int.from_bytes(digest[:8], "big", signed=True)
+
+    @property
+    def generation_lock_key(self) -> str:
+        """Preserve the exact text that v7 writers pass to hashtextextended."""
+        return "\x1f".join(
+            [
+                *(str(v) for v in self.as_params()[:6]),
+                json.dumps(self.runtime_config_mapping, sort_keys=True),
+            ]
+        )
 
     def as_params(self) -> tuple[Any, ...]:
         """Paramètres SQL dans l'ordre des sept colonnes d'identité."""
@@ -1426,9 +1447,13 @@ def _slim_graded_raw_results(raw_results: object) -> dict[str, Any]:
 
 
 def parse_run_folder_date(folder: str | Path) -> date:
-    """Extrait la date d'un dossier ``AAAA_MM_JJ_HH_MM[_SS[_ffffff]][_NNNN]``."""
+    """Accept native timestamp/sequence names and minute or second stamps with a slug."""
     name = Path(folder).name
     parts = name.split("_")
+    if not parts[-1].isdigit() and re.fullmatch(
+        r"[0-9]{4}(?:_[0-9]{2}){4,5}_[a-z0-9][a-z0-9-]*", name
+    ):
+        parts.pop()
     if not 5 <= len(parts) <= 8 or any(not part.isdigit() for part in parts):
         raise ValueError(f"nom de dossier de run invalide : {name!r}")
     try:
@@ -1461,7 +1486,9 @@ def _folder_parts(folder: Path, root: Path | None = None) -> list[str]:
     return list(folder.parts)
 
 
-def _selected_run_from_folder(folder: Path, root: Path | None = None) -> SelectedRun:
+def _selected_run_from_folder(
+    folder: Path, root: Path | None = None, *, metadata: SystemMetadata | None = None
+) -> SelectedRun:
     """Construit la sélection depuis le chemin, avec repli sur les métadonnées."""
     folder = folder.resolve()
     parts = _folder_parts(folder, root)
@@ -1471,8 +1498,9 @@ def _selected_run_from_folder(folder: Path, root: Path | None = None) -> Selecte
     runtime = parts[-3] if len(parts) >= 3 else ""
 
     metadata_path = folder / SYSTEM_METADATA_FILE_NAME
-    if metadata_path.is_file():
+    if metadata is None and metadata_path.is_file():
         metadata = load_system_metadata_from_yml(metadata_path)
+    if metadata is not None:
         model = metadata.model_identity or model
         hardware = metadata.gpu_type or hardware
         runtime = metadata.runtime_version or runtime
@@ -2001,6 +2029,39 @@ def _load_goodput_sidecar(folder: Path) -> dict[int, LevelGoodput]:
         return {}
 
 
+def _load_server_telemetry_sidecar(folder: Path) -> dict[int, LevelServerTelemetry]:
+    """Reject ambiguous level keys and never expose the sidecar in diagnostics."""
+
+    def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("Duplicate measurement")
+        return result
+
+    try:
+        raw = (folder / SERVER_TELEMETRY_SIDECAR_FILENAME).read_bytes()
+        sidecar = ServerTelemetrySidecar.model_validate(
+            json.loads(raw, object_pairs_hook=unique_keys)
+        )
+        if any(not re.fullmatch(r"[1-9][0-9]{0,8}", key) for key in sidecar.root):
+            raise ValueError("Invalid concurrency")
+        return {int(key): value for key, value in sidecar.root.items()}
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError):
+        raise ValueError("Invalid server telemetry sidecar") from None
+
+
+def _report_folder(source: object) -> Path | None:
+    if isinstance(source, (str, Path)):
+        path = Path(source)
+        if path.is_dir():
+            return path
+        if path.name == BENCHMARKS_FILE_NAME:
+            return path.parent
+    return None
+
+
 def build_generation_records(
     benchmarks: object,
     *,
@@ -2009,23 +2070,32 @@ def build_generation_records(
     goodput_by_level: Mapping[int, LevelGoodput] | None = None,
 ) -> list[GenerationMetricRecord]:
     """Use supplied measurements or the run's sidecar, never a mix of both."""
-    if folder is None and isinstance(benchmarks, (str, Path)):
-        path = Path(benchmarks)
-        if path.is_dir() or path.name == BENCHMARKS_FILE_NAME:
-            folder = path if path.is_dir() else path.parent
+    if folder is None:
+        folder = _report_folder(benchmarks)
     summaries = goodput_by_level
     if summaries is None:
         summaries = _load_goodput_sidecar(folder) if folder is not None else {}
+    telemetry = server_telemetry
+    if telemetry is None:
+        telemetry = _load_server_telemetry_sidecar(folder) if folder is not None else {}
+    if any(
+        type(level) is not int or level <= 0 or not isinstance(value, LevelServerTelemetry)
+        for level, value in telemetry.items()
+    ):
+        raise ValueError("Invalid server telemetry by concurrency")
 
     def extract(benchmark: object) -> GenerationMetricRecord:
         concurrency = _concurrency_of(_field(benchmark, "config"))
         return build_generation_metric(
             benchmark,
             goodput=summaries.get(concurrency),
-            server_telemetry=server_telemetry.get(concurrency) if server_telemetry else None,
+            server_telemetry=telemetry.get(concurrency),
         )
 
-    return _build_records(benchmarks, extract)
+    records = _build_records(benchmarks, extract)
+    if telemetry.keys() - {record.concurrency for record in records}:
+        raise ValueError("Server telemetry includes a concurrency absent from the report")
+    return records
 
 
 def build_metric_records(benchmarks: object) -> list[MetricRecord]:
@@ -2092,6 +2162,14 @@ def _read_benchmarks_source(source: object) -> object:
 def _guidellm_tokenizer_of(source: object) -> str | None:
     """Extrait l'identifiant portable du tokenizer depuis un rapport GuideLLM."""
     return portable_guidellm_tokenizer(source)
+
+
+def _benchmark_tool_of(source: object) -> str:
+    """Only attach a release number recorded in the source report."""
+    version = _field(_field(source, "metadata"), "guidellm_version")
+    if isinstance(version, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", version):
+        return f"{BENCHMARK_TOOL}-{version}"
+    return BENCHMARK_TOOL
 
 
 def _normalize_system_config_provenance(system_config: Mapping[str, Any]) -> dict[str, Any]:
@@ -2166,6 +2244,10 @@ def build_experiment_record(
     source = report if report is not None else benchmarks
     if source is None:
         raise ValueError("le rapport de benchmarks est obligatoire")
+    if goodput_folder is None:
+        goodput_folder = _report_folder(source)
+    if postgres_metrics_layout == "typed" and server_telemetry is None and goodput_folder:
+        server_telemetry = _load_server_telemetry_sidecar(goodput_folder)
     if server_telemetry and postgres_metrics_layout != "v7":
         raise ValueError("Server telemetry requires the generation v7 layout")
     loaded_source = _read_benchmarks_source(source)
@@ -2208,7 +2290,7 @@ def build_experiment_record(
         max_system_replicas=metadata.max_system_replicas,
         runtime_version=metadata.runtime_version or selected_run.runtime,
         dataset=dataset_name or selected_run.dataset,
-        benchmark_tool=BENCHMARK_TOOL,
+        benchmark_tool=_benchmark_tool_of(loaded_source),
         run_date=run_date or selected_run.run_date,
         system_config=system_config,
         dataset_config=dataset_payload,
@@ -2224,6 +2306,25 @@ def _load_dataset_for_run(folder: Path, selected: SelectedRun) -> Dataset:
     if dataset is None:
         raise ValueError(f"dataset {selected.dataset!r} absent du registre du run : {folder}")
     return dataset
+
+
+def _validate_run_folder_ancestry(folder: Path, metadata: SystemMetadata) -> None:
+    """Check the recorded axes before applying any historical GPU rename."""
+    gpu = metadata.gpu_type
+    count = metadata.num_gpus
+    if not gpu or not count:
+        raise ValueError("Run folder requires GPU type and count in system metadata")
+    hardware = {f"{metadata.max_system_replicas}x{count}{gpu}"}
+    if metadata.max_system_replicas == 1:
+        # Older snapshots encode only the GPU count and product, or the product alone.
+        hardware.update((f"{count}x{gpu}", gpu))
+    if (
+        len(folder.parents) < 4
+        or folder.parents[3].name != metadata.model_identity
+        or folder.parents[2].name not in hardware
+        or folder.parents[1].name != metadata.runtime_version
+    ):
+        raise ValueError("Run folder model, hardware or runtime disagrees with system metadata")
 
 
 def build_experiment_record_from_run_folder(
@@ -2248,20 +2349,19 @@ def build_experiment_record_from_run_folder(
     if not folder.is_dir():
         raise FileNotFoundError(f"dossier de run introuvable : {folder}")
 
-    selected = _selected_run_from_folder(folder)
+    folder = folder.resolve()
     metadata = load_system_metadata_from_yml(_required_run_file(folder, SYSTEM_METADATA_FILE_NAME))
+    _validate_run_folder_ancestry(folder, metadata)
+    selected = _selected_run_from_folder(folder, metadata=metadata)
     dataset = _load_dataset_for_run(folder, selected)
     raw_report = _read_benchmarks_source(_required_run_file(folder, BENCHMARKS_FILE_NAME))
-    guidellm_tokenizer = _guidellm_tokenizer_of(raw_report)
-    report = parse_benchmarks_report(raw_report)
     sweep_stop_path = folder / SWEEP_STOP_SIDECAR_FILENAME
     sweep_stop = load_sweep_stop_record(sweep_stop_path) if sweep_stop_path.is_file() else None
     return build_experiment_record(
         selected,
         metadata,
         dataset,
-        report,
-        guidellm_tokenizer=guidellm_tokenizer,
+        raw_report,
         goodput_folder=folder,
         server_telemetry=server_telemetry,
         sweep_stop=sweep_stop,
@@ -2270,16 +2370,22 @@ def build_experiment_record_from_run_folder(
 
 
 def assert_database_readable(settings: ProjectSettings) -> None:
-    """Vérifie qu'une connexion PostgreSQL répond, sans exposer le DSN."""
+    """Check the selected write columns and upsert index without changing the database."""
     try:
         with get_postgres_connection(settings) as connection:
             with connection.cursor() as cursor:
                 if settings.postgres_metrics_layout == "v7":
                     require_generation_metrics(cursor)
-                    return
-                require_typed_metrics(cursor)
-                cursor.execute("SELECT id FROM experiments LIMIT 0")
-                cursor.execute(METRICS_SELECT_SQL + " LIMIT 0")
+                else:
+                    require_typed_metrics(cursor)
+                    cursor.execute(_TYPED_EXPERIMENT_WRITE_PROBE_SQL)
+                    cursor.execute(METRICS_SELECT_SQL + " LIMIT 0")
+                cursor.execute(_EXPERIMENT_ARBITER_PROBE_SQL)
+                if cursor.fetchone() is None:
+                    raise UnsupportedMetricsSchema(
+                        "The experiments upsert requires an immediate, non-partial UNIQUE index "
+                        "on the seven identity columns and no matching deferrable constraint."
+                    )
     except (UndefinedColumn, UndefinedTable) as error:
         raise ValueError(
             "Initialize the engine experiments and metrics tables before benchmarking."
@@ -2324,10 +2430,24 @@ def _differing_residual_fields(
     incoming_system_config: object,
 ) -> list[str]:
     """Champs résiduels dont la valeur canonique diffère entre deux cellules."""
-    existing = residual_identity_of(_system_config_source(existing_system_config))
-    incoming = residual_identity_of(_system_config_source(incoming_system_config))
+    old_config = _system_config_source(existing_system_config)
+    new_config = _system_config_source(incoming_system_config)
+    existing = residual_identity_of(old_config)
+    incoming = residual_identity_of(new_config)
     missing = object()
     fields: list[str] = []
+    # Match portable backfill. Historical rows can lack a recorded tokenizer.
+    if isinstance(old_config, Mapping) and isinstance(new_config, Mapping):
+        first = old_config.get(GUIDELLM_TOKENIZER_KEY)
+        second = new_config.get(GUIDELLM_TOKENIZER_KEY)
+        if (
+            isinstance(first, str)
+            and isinstance(second, str)
+            and first.strip()
+            and second.strip()
+            and first.strip() != second.strip()
+        ):
+            fields.append(GUIDELLM_TOKENIZER_KEY)
     for name in sorted(set(existing) | set(incoming)):
         old = existing.get(name, missing)
         new = incoming.get(name, missing)
@@ -2339,34 +2459,16 @@ def _differing_residual_fields(
     return fields
 
 
-def _short_value(value: object) -> str:
-    """Rend une valeur lisible dans un message d'erreur, sans secret."""
-    if value is None:
-        return "absent"
-    try:
-        text = _canonical_json_text(value)
-    except (TypeError, ValueError):
-        text = repr(value)
-    return text if len(text) <= 160 else f"{text[:157]}..."
-
-
-def _conflict_detail_lines(
-    existing_system_config: object,
-    incoming_system_config: object,
-    fields: Sequence[str] | None = None,
-) -> list[str]:
-    """Lignes ``champ : ancien -> nouveau`` pour un conflit résiduel."""
-    selected = (
-        list(fields)
-        if fields is not None
-        else _differing_residual_fields(existing_system_config, incoming_system_config)
+def _conflict_field_names(fields: Iterable[object]) -> str:
+    """Bound diagnostics and keep manifest values out of logs."""
+    names = sorted(
+        name if isinstance(name, str) and _CONSTRAINT_NAME_RE.fullmatch(name) else "?"
+        for name in fields
     )
-    existing = residual_identity_of(_system_config_source(existing_system_config))
-    incoming = residual_identity_of(_system_config_source(incoming_system_config))
-    return [
-        f"{field}: {_short_value(existing.get(field))} -> {_short_value(incoming.get(field))}"
-        for field in selected
-    ]
+    visible = names[:5]
+    if len(names) > 5:
+        visible.append(f"+{len(names) - 5}")
+    return ", ".join(visible)
 
 
 def _raise_on_engine_setting_conflicts(record: ExperimentRecord) -> None:
@@ -2375,16 +2477,16 @@ def _raise_on_engine_setting_conflicts(record: ExperimentRecord) -> None:
     Le conflit est déjà précalculé par l'étape 006 ; l'écrivain ne l'interprète
     jamais et ne tente pas de le résoudre.
     """
-    conflicts = record.engine_setting_conflicts
+    conflicts = record.engine_setting_conflicts or record.system_config.get(
+        "engine_setting_conflicts"
+    )
     if not conflicts:
         return
-    if isinstance(conflicts, Mapping):
-        details = [f"{key}: {_short_value(value)}" for key, value in sorted(conflicts.items())]
-    else:
-        details = [_short_value(item) for item in cast(Sequence[object], conflicts)]
+    # Direct imports can carry a list of free-form diagnostics. Never echo values.
+    fields = _conflict_field_names(conflicts) if isinstance(conflicts, Mapping) else ""
     raise EngineSettingConflictError(
         "conflits de réglages moteur non résolus pour "
-        f"{record.model_name!r} / {record.dataset!r} : " + "; ".join(details)
+        f"{record.model_name!r} / {record.dataset!r}" + (" : " + fields if fields else "")
     )
 
 
@@ -2428,14 +2530,7 @@ def _raise_on_cell_conflict(
     """Refuse une cellule existante divergente ou dont la couverture rétrécirait."""
     cursor = _cursor_of(connection)
     if generation:
-        # Match the v7 writer's identity serialization for concurrent updates.
-        lock_key = "\x1f".join(
-            [
-                *(str(v) for v in key.as_params()[:6]),
-                json.dumps(key.runtime_config_mapping, sort_keys=True),
-            ]
-        )
-        cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (lock_key,))
+        cursor.execute(ACQUIRE_GENERATION_LOCK_SQL, (key.generation_lock_key,))
         cursor.execute(FIND_GENERATION_CELL_SQL, key.as_params())
     else:
         cursor.execute(ACQUIRE_CELL_LOCK_SQL, (key.lock_key,))
@@ -2456,10 +2551,9 @@ def _raise_on_cell_conflict(
     if existing_system_config is not None:
         differing = _differing_residual_fields(existing_system_config, record)
         if differing:
-            lines = _conflict_detail_lines(existing_system_config, record, differing)
             raise CellConflictError(
                 "cellule PostgreSQL en conflit pour "
-                f"{key.label()} ; champs résiduels divergents : " + " | ".join(lines)
+                f"{key.label()} ; champs résiduels divergents : {_conflict_field_names(differing)}"
             )
 
     if generation:
@@ -2660,6 +2754,8 @@ def write_records(
     for record in batch:
         if not isinstance(record, ExperimentRecord):
             raise TypeError("write_records attend des ExperimentRecord")
+        if record.dataset_config.get("capability", GENERATION_CAPABILITY) != GENERATION_CAPABILITY:
+            raise ValueError("Only generation workloads can be written with this metrics layout")
         if not record.metrics:
             raise ValueError("un enregistrement sans métrique ne peut pas remplacer une cellule")
         if any(
@@ -2684,6 +2780,14 @@ def write_records(
         for record in batch
     ]
 
+    # Prepare the whole batch before opening the transaction. Consistent lock order
+    # avoids a cycle when two callers submit overlapping batches in opposite order.
+    prepared = [(_cell_identity_and_lock_key(record), record) for record in batch]
+    if generation:
+        prepared.sort(key=lambda pair: pair[0].generation_lock_key)
+    else:
+        prepared.sort(key=lambda pair: pair[0].lock_key)
+
     connection = get_postgres_connection(settings)
     try:
         cursor = _cursor_of(connection)
@@ -2691,8 +2795,7 @@ def write_records(
             require_generation_metrics(cursor)
         else:
             require_typed_metrics(cursor)
-        for record in batch:
-            key = _cell_identity_and_lock_key(record)
+        for key, record in prepared:
             _raise_on_cell_conflict(
                 cursor,
                 key,

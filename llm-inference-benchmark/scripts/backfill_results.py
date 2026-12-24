@@ -40,11 +40,11 @@ from psycopg.rows import dict_row
 from apps.engine.constants import (
     GENERATION_CAPABILITY,
     GENERATION_METRIC_COLUMNS,
-    GENERATION_METRICS_PRESENT_CONSTRAINT,
     GENERATION_OPTIONAL_FIELDS,
     NON_GENERATION_PAYLOAD_COLUMNS,
 )
 from apps.engine.domains.benchmarks.database import dataset_shape_of
+from apps.engine.infra.postgres import UnsupportedMetricsSchema, require_generation_payload_check
 from apps.engine.models.goodput import LevelGoodput
 from apps.engine.models.run_identity import residual_identity_of
 from apps.engine.models.sweep_stop import SweepStopRecord
@@ -2006,6 +2006,8 @@ def assert_schema(connection: Any, *, destination: bool = True) -> StorageLayout
     details: list[str] = []
     experiments = _column_rows(connection, "experiments")
     metrics = _column_rows(connection, "metrics")
+    if "input_tokens_per_second" in metrics:
+        raise BackfillError("Unsupported console metric column input_tokens_per_second")
     if set(metrics).intersection(NON_GENERATION_PAYLOAD_COLUMNS):
         raise BackfillError("Multi-capability metrics require a verified mapping for backfill.")
     generation = "capability" in experiments
@@ -2016,14 +2018,11 @@ def assert_schema(connection: Any, *, destination: bool = True) -> StorageLayout
     if generation:
         if set(metrics) & {*GENERATION_METRIC_COLUMNS, "goodput"}:
             raise BackfillError("Mixed generation and typed metric columns")
-        cursor = connection.cursor(row_factory=dict_row)
-        cursor.execute(
-            "SELECT 1 FROM pg_constraint WHERE conrelid='metrics'::regclass "
-            "AND conname=%s AND contype='c' AND convalidated",
-            (GENERATION_METRICS_PRESENT_CONSTRAINT,),
-        )
-        if not cursor.fetchone():
-            raise BackfillError("Missing validated generation payload CHECK")
+        try:
+            with connection.cursor(row_factory=dict_row) as cursor:
+                require_generation_payload_check(cursor, for_write=destination)
+        except UnsupportedMetricsSchema as error:
+            raise BackfillError(str(error)) from error
     for table, rows, required in (
         (
             "experiments",
