@@ -27,6 +27,21 @@ The reproducibility checks below run without a serving endpoint. They establish
 input identity and computation rules. A claim about serving performance still
 requires a measured run on the specified hardware and software.
 
+### Six sources of disagreement
+
+| Symptom | First comparison | Follow-up |
+|---|---|---|
+| Similar workload names, different TTFT | D1–D3, R7. Compare file digest, prefix reuse and conversation count | Check which turns actually ran |
+| Same text, different token counts | D4. Compare the ordered IDs of the final rendered text | Separate the benchmark tokenizer from the server tokenizer |
+| Request rate falls on a short run | R1, P5. Inspect planned end, last completion and first request | Compare like windows and count errors separately |
+| Passing level with no useful traffic | R5, P3–P4. Inspect successful count, prompt length and paired completions | Recompute the level verdict and the per-request fraction separately |
+| Replayed run creates a second row | P1–P2, P5. Compare the seven identity fields and the entire JSONB value | Dry-run normalization on a copy and stop on collisions |
+| Console and engine disagree on capacity | P6–P8. Compare the success rule, sorted pass sequence and GPU count | Display the denominator source with the result |
+
+Start with the [drift ledger](#appendix-a-drift-ledger) to locate a finding.
+Use the [port sequence](#appendix-b-port-sequence-and-dependencies) when
+adapting this edition, then run the [verification gates](#5-verification-gates).
+
 ## 1. Repository pins and audit method
 
 1. Record the Git revision and edition inventory for both runs. Keep dirty
@@ -69,6 +84,24 @@ decode and recount loop. Each JSONL row carries one conversation. The prefix
 is separate from its turn prompts. A change to spaces, delimiters, key order,
 line endings, seed or vocabulary can change the file digest. The loader
 rejects a mismatched pin. The four expected digests live in the registry.
+
+The old synthetic configuration and a pinned file can describe the same
+nominal dimensions. That does not establish that either the text or the
+distribution of reusable prefixes agrees. Treat the expected digest as an
+input to verification. Computing a digest from an arbitrary new build and
+writing it straight back into the registry defeats this check.
+
+| Workload | Conversation rows | Prompt fields | Prefix fields, including empty strings | Fields to verify |
+|---|---:|---:|---:|---:|
+| Unique | 4,000 | 4,000 | 4,000 | 8,000 |
+| Chat | 3,500 | 28,000 | 3,500 | 31,500 |
+| Code | 512 | 24,576 | 512 | 25,088 |
+| Long code | 256 | 4,864 | 256 | 5,120 |
+| Total | 8,268 | 61,440 | 8,268 | 69,708 |
+
+These are file contents. A run can stop before consuming the file or
+replay it to meet a budget. A shared prefix is checked every time it
+occurs. Counts of distinct strings will therefore be lower.
 
 #### D2. Default selection
 
@@ -226,6 +259,32 @@ a historical flat layout. Inspect one level and its counts before processing
 a whole directory. Raw results are excluded by default. A JSONL extraction
 is an intermediate representation, not a portable database bundle.
 
+Use the separate comparison projection when auditing the original report.
+Here `$REPORT` is a local `benchmarks.json` or its containing directory.
+
+```sh
+uv run python -m scripts.extract_run_metrics "$REPORT" --layout comparison
+```
+
+This returns a JSON array in report order. Each item takes concurrency
+from the strategy and preserves successful, errored, incomplete and total
+request counts. It reads the successful distributions directly.
+
+| Output | Source | Unit |
+|---|---|---|
+| Total and output throughput | Mean of each reported rate | tokens/s |
+| Request concurrency | Mean of observed request concurrency | concurrent requests |
+| Request latency | Mean, median, p95 and p99 | seconds |
+| TTFT and ITL | Median and p95 of each latency | milliseconds |
+
+Use the reported median for p50 even if a separate p50 percentile exists.
+`zero_latency_suspect` is true only when both TTFT and ITL medians equal
+zero. An explicit null stays null. A missing required statistic causes
+extraction to fail. The flag draws attention to a report for inspection.
+It does not replace a measured latency, filter the row or change its SLO.
+This format excludes raw results and cannot be used as a database import.
+The array and CLI flag are Atlas interface choices.
+
 #### P3. Joint goodput
 
 Capture per-request numerical observations before reservoir cleanup.
@@ -243,6 +302,14 @@ including errors and incompletes, and passing divided by measured seconds.
 The exact reference helper bodies for all edge cases remain unconfirmed.
 The portable reader checks the nested fields and counts. Keep this object
 separate from a historical scalar request-goodput rate.
+
+For example, consider five requests over two measured seconds. Three
+completed, one errored and one was incomplete. Of the three completions,
+one passed only TTFT, one passed only ITL and one passed both. With all
+three observations captured, the counts are five total, three evaluated
+and one passing. Attainment is 1 ÷ 5 = 20% and goodput is 1 ÷ 2 = 0.5
+requests/s. Two separate counts of two latency passes would overstate
+joint attainment if treated as two joint successes.
 
 #### P4. Shared SLO presets
 
@@ -310,6 +377,25 @@ GPU count. Use output tokens/s for the output-only variant. Neither quantity
 is the per-user decode speed. For that speed, invert positive ITL quantiles
 in milliseconds using 1,000 divided by ITL. Speed p95 uses latency p05.
 
+#### Worked capacity example
+
+A hypothetical sweep passes at 1, fails at 2, passes at 4 and fails at
+8 and 16. The failure at 2 is isolated. The pair at 8 and 16 closes the
+search with `C_max = 4`. Even if a historical report contains a pass at
+32, that later point cannot raise the selected capacity. Given 2,000 total
+tokens/s and 500 output tokens/s at 4 clients, two replicas with two
+GPUs each yield the following configured-capacity estimates.
+
+| Quantity | Calculation | Result |
+|---|---|---:|
+| Sustainable total tokens/min/GPU | 2,000 × 60 × 0.8 ÷ 4 | 24,000 |
+| Sustainable output tokens/min/GPU | 500 × 60 × 0.8 ÷ 4 | 6,000 |
+| Per-user median decode speed at 20 ms median ITL | 1,000 ÷ 20 | 50 tokens/s |
+
+The client count and GPU divisor happen to be equal in this example.
+Changing the replica count changes the configured divisor independently
+of the client count. For measured GPU totals, use the measured divisor.
+
 ## 3. Invariants to preserve
 
 - Verify the offline rank table against its existing digest before counting
@@ -326,6 +412,18 @@ in milliseconds using 1,000 divided by ITL. Speed p95 uses latency p05.
   against the applicable grader before making a quality claim.
 - Never commit generated conversations, raw request traces or a database dump.
   Validate a portable export in an isolated schema before transferring it.
+
+### Seven porting risks
+
+| Risk | Failure mode | Required check |
+|---|---|---|
+| 1. Broad sustainability patch | Pulls unrelated runtime or telemetry changes into a diverged implementation | Test observation guards and traffic keys in isolation, then compare the persisted verdict |
+| 2. Token filler and boundaries | Counting pieces separately misses token merges when strings are joined | Recount the full decoded field and compare IDs, including header and whitespace |
+| 3. Deserializer replacement | A fallback calls the patched factory recursively or leaves a process-wide change installed | Test delegation, malformed input, restoration and a second run |
+| 4. Long-code budget | Updating conversation count alone leaves a smaller turn budget or a short duration | Check 256 × 19, the per-level request map, zero transient phases and opt-in status together |
+| 5. Runtime identity | Historical key-value pairs and equivalent strings persist as distinct configurations | Compare canonical JSONB, retain bare flags and refuse collisions |
+| 6. Edition inventory | New paths or changed locked bytes invalidate a clean checkout | Stage the intended paths, update the inventory, review it and verify again after commit |
+| 7. Rotation duration | Removing the base duration can leave the rotation planner without a budget | Resolve all primary rotation tasks independently of per-level overrides |
 
 ## 4. Phased remediation
 
@@ -496,6 +594,8 @@ applying unrelated gateway, telemetry or serving changes from a larger patch.
 
 ## Appendix C. Independent review checklist
 
+### C1. Evidence and method
+
 1. Establish what each source actually shows. Separate the pinned baseline,
    a later revision, the former Atlas behavior and the proposed change.
 2. Challenge the claim with a counterexample. Compare the report and stored
@@ -506,3 +606,57 @@ applying unrelated gateway, telemetry or serving changes from a larger patch.
 4. Recheck all numeric constants, units, workload products, denominators,
    rollback limits and Git inventory. Do not mark an unexecuted integration
    or an inaccessible reference file as verified.
+
+### C2. Policy boundary
+
+Compare the same fixture under each policy before switching versions. At a
+26,000-token prompt, 15,000 ms TTFT p95 and 20 ms ITL p95 pass Classic
+under the pinned policy. The later cap alone would reject this level. At
+a shorter prompt that passes latency, 98 successful requests out of 100
+pass the pinned observation check and fail a 99% minimum. Zero successes
+fail both. Never combine one policy in the runner with the other in the UI.
+
+### C3. Corrections to check during review
+
+- A file field is not evidence of a valid digest. Inspect the pin and rebuild.
+- An excerpt with a new helper is incomplete until its imports, call sites,
+  cleanup path and error handling work together.
+- A per-request joint success cannot be reconstructed from a scalar rate,
+  separate percentiles or a reservoir with one example.
+- A normalized display hash cannot repair duplicate database identities.
+- A UI fixture generated by the same code under test is insufficient.
+  Inspect independent boundary cases and compare the two implementations.
+
+### C4. Source and test locations
+
+| Concern | Executable check |
+|---|---|
+| Token IDs and joins | [Tokenizer tests](../tests/engine/domains/benchmarks/test_tokenizer_parity.py) and [full corpus verifier](../scripts/quality/verify_performance_inputs.py) |
+| Streaming and affinity | [Streaming tests](../tests/engine/infra/test_guidellm_streaming.py) and [request handlers](../tests/engine/infra/test_request_handlers.py) |
+| Observation pairing and persistence | [Collector tests](../tests/engine/infra/test_guidellm_goodput.py) and [generation backfill](../tests/scripts/test_generation_backfill.py) |
+| Extraction contracts | [GuideLLM report tests](../tests/engine/domains/benchmarks/test_guidellm_081_smoke.py) and [comparison tests](../tests/scripts/test_comparison_extract.py) |
+| Identity | [Runtime key tests](../tests/engine/models/test_run_identity.py) and [migration tests](../tests/scripts/test_migrate_runtime_config_key.py) |
+| Console policy | [Golden comparison](../apps/web/tests/slo-parity.test.ts) and [domain tests](../apps/web/tests/domain.test.ts) |
+
+### C5. Decisions and remaining checks
+
+The choices in this edition are the native registry syntax, generation v7
+storage, an explicit comparator format, the pinned latency policy and a
+labelled configured fallback for per-GPU rates. Reassess storage before
+enabling other capabilities. See [the evidence limits](#6-open-questions-and-evidence-limits)
+for the remaining tokenizer, measurement and deployment checks.
+
+### C6. Evidence to retain
+
+Record the revision, input hashes, test commands, pass and skip counts,
+duration, and differences that could change the verdict. Keep private
+request traces, environment details and raw reports outside Git. A reader
+should be able to repeat the offline gates using a normal checkout.
+
+### C7. Recheck the implementation
+
+Review a unified diff from the actual parent of the change. Verify that
+it applies to the clean parent and yields the intended tree. Reverse the
+diff against that tree and compare with the parent again. This catches
+missing hunks and unintended file changes. It establishes patch integrity
+for that parent only. Run the tests separately to check behavior.

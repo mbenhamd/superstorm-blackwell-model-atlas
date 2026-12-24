@@ -588,6 +588,7 @@
     "tests/scripts/test_add_metrics_rate_percentiles.py",
     "tests/scripts/test_audit_name_knobs.py",
     "tests/scripts/test_backfill_results.py",
+    "tests/scripts/test_comparison_extract.py",
     "tests/scripts/test_copy_schema.py",
     "tests/scripts/test_create_experiments_table.py",
     "tests/scripts/test_create_measurement_history.py",
@@ -1422,9 +1423,9 @@
     },
     "docs/benchmark-parity-playbook.md": {
       "at_revision": null,
-      "git_blob": "c73b47f492388dc7b218c2fe1cf78280801fb50a",
+      "git_blob": "4022cfa9cea4b8ff78a2d0e663d29460de2fd125",
       "git_mode": "100644",
-      "sha256": "64800d4e8d3528cba71d873c11fce6f3241820a66622402d934c6e0ecd472003"
+      "sha256": "10b33c2289b823a39efc60834934fbacf9a1fd8d3d16791f63e152ba587c1b6b"
     },
     "docs/edition-reproduction.md": {
       "at_revision": null,
