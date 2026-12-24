@@ -23,8 +23,10 @@ from loguru import logger
 from apps.engine.constants import (
     BENCHMARK_CONFIG_PATH,
     DATASETS_SETTINGS_PATH,
+    GUIDELLM_MAX_WORKER_PROCESSES,
     PROJECT_ROOT,
     RUNS_PATH,
+    WORKER_THREAD_CAP_ENV_VARIABLES,
 )
 from apps.engine.domains.benchmarks.database import (
     assert_database_readable,
@@ -375,6 +377,8 @@ def _guidellm_environment(multiprocessing_method: str) -> dict[str, str]:
         "GUIDELLM__LOGGING__CLEAR_LOGGERS": "false",
         "GUIDELLM__REPORT_GENERATION__SOURCE": _guidellm_report_source(),
         "GUIDELLM__MP_CONTEXT_TYPE": multiprocessing_method,
+        "GUIDELLM__MAX_WORKER_PROCESSES": str(GUIDELLM_MAX_WORKER_PROCESSES),
+        **WORKER_THREAD_CAP_ENV_VARIABLES,
         **WORKLOAD_OFFLINE_ENV_VARIABLES,
     }
 

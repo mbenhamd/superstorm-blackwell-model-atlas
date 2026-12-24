@@ -860,15 +860,15 @@
     },
     "Dockerfile": {
       "at_revision": null,
-      "git_blob": "770886ae9dbbc09f409667dc219da9e7462522f8",
+      "git_blob": "fc0d1b1ae5e1b9e1dcd15ee379bf4373ea48702b",
       "git_mode": "100644",
-      "sha256": "fab97d89cea930b796812952612af53e63efe85dea5837cb5e85c0ac9b90d5cd"
+      "sha256": "798703c1b3c2b82043da2fd6b127c9ec674aad6ef8059d32bab64615bad297bb"
     },
     "Dockerfile.local": {
       "at_revision": null,
-      "git_blob": "6058c526c5efc655a61fbacc32ad94cedb9d964a",
+      "git_blob": "9d191e88947958530668fc0cac8a698b63aba550",
       "git_mode": "100644",
-      "sha256": "f2d55d920512fcb918a32d27ceab2562f919378df4e221c853578aa6e58a91b4"
+      "sha256": "7ab98737388479959407d19a1cde9fc090ce2e9ba21a41f5ba225ee6f3f76ffb"
     },
     "Dockerfile.web": {
       "at_revision": null,
@@ -1442,9 +1442,9 @@
     },
     "docs/guidellm-benchmarking-stack.md": {
       "at_revision": null,
-      "git_blob": "6d8b51432690cdd4898fd365d37b3227d5ea08b6",
+      "git_blob": "8f481b116779d8988a317c0523cd210f2fe9c565",
       "git_mode": "100644",
-      "sha256": "f6da5383764daf9809647fa67f6a83ee9d79aa2988a2d1ede34f6ee7f42c6393"
+      "sha256": "d753a88f9e81b4d1fc705954b7f0aa6575dd62d9935333e4da37a90439b03440"
     },
     "docs/mi355x-campaign.md": {
       "at_revision": "895c88641396f067ac11094222be0b860f5a5448",

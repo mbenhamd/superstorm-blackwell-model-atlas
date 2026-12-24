@@ -37,6 +37,45 @@ class FakeReport:
     """Rapport sentinelle, l'identité suffit au wrapper."""
 
 
+def test_cli_bounds_load_generator_and_restores_parent_on_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from guidellm.settings import reload_settings, settings
+
+    from apps.engine.main import _guidellm_environment
+
+    set_guidellm_output_directory(tmp_path / "run")
+    caps = {
+        "GUIDELLM__MAX_WORKER_PROCESSES": "4",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+    }
+
+    async def fail_after_reload(*args: Any, **kwargs: Any) -> None:
+        assert settings.max_worker_processes == 4
+        assert {key: os.environ[key] for key in caps} == caps
+        raise RuntimeError("benchmark interrupted")
+
+    monkeypatch.setattr(bench, "benchmark_generative_text", fail_after_reload)
+    try:
+        with monkeypatch.context() as parent:
+            for key in caps:
+                parent.delenv(key, raising=False)
+            parent.setenv("GUIDELLM__MAX_WORKER_PROCESSES", "9")
+            parent.setenv("OMP_NUM_THREADS", "2")
+            reload_settings()
+            with pytest.raises(RuntimeError, match="benchmark interrupted"):
+                bench.run_guidellm_benchmark(scenario(), _guidellm_environment("spawn"))
+            assert settings.max_worker_processes == 9
+            assert os.environ["OMP_NUM_THREADS"] == "2"
+            assert "MKL_NUM_THREADS" not in os.environ
+    finally:
+        reload_settings()
+
+
 def test_run_returns_the_guidellm_report(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     set_guidellm_output_directory(tmp_path / "run")
     report = FakeReport()

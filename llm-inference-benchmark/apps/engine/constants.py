@@ -10,6 +10,16 @@ PROJECT_ROOT = Path(__file__).parents[2]
 GOODPUT_SIDECAR_FILENAME = "goodput.json"
 SESSION_AFFINITY_HEADER = "X-Session-Id"
 
+# Bornes du générateur de charge, indépendantes de la concurrence du serveur.
+GUIDELLM_MAX_WORKER_PROCESSES = 4
+WORKER_THREAD_CAP_ENV_VARIABLES = {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+}
+
 NON_GENERATION_PAYLOAD_COLUMNS = ("embedding_metrics", "rerank_metrics", "decision_metrics")
 
 # Flat generation fields that can be projected from historical typed columns.

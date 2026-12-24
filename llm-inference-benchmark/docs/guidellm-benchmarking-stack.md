@@ -32,6 +32,16 @@ it as a runtime tool; the Python package is not a serving dependency.
 
 The ladder is one experiment with many metric rows, not many experiments.
 
+## Client resource limits
+
+The CLI sets `GUIDELLM__MAX_WORKER_PROCESSES=4` for each GuideLLM invocation.
+The double underscore is required by GuideLLM 0.8.1. The scheduler can use
+fewer processes at low concurrency. These workers use one thread each for
+OpenMP, OpenBLAS, MKL and NumExpr, with tokenizer parallelism disabled.
+The wrapper restores the calling environment on exit. Both client images
+also set these limits before Python starts. The serving process has its own
+settings. The concurrency ladder still reaches 256 clients.
+
 ## Concurrency profile
 
 The frozen profile is `concurrent` with streams:
