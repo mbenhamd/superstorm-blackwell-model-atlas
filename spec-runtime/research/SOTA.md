@@ -2,6 +2,8 @@
 
 # Which improvements would justify a new engine?
 
+**December 28 · VelServe.** [Audit the scheduling rule and capacity claims](frontier/velserve.md). The [bundled-token comparison](frontier/serving-under-load/LLM-serving-explorer.html#bundles) shows how the same client pauses can pass or fail a 90% target.
+
 **December 28 · Mixed traffic.** [Compare the first token with the longest streaming pause](frontier/serving-under-load/README.md) in 12 historical runs. The [source review](frontier/serving-under-load/evidence.md) identifies current controls and the evidence needed before changing admission.
 
 Read the December release controls, [new paper comparisons](frontier/README.md), the [primary-source deep research audit](frontier/deep-research-2026.md) and the [vLLM/SGLang CI and agentic safeguards comparison](engines/ci-agentic-safeguards.md) alongside these original hypotheses.

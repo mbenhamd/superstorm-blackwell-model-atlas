@@ -33,6 +33,10 @@ def read_runs():
     (payload,) = re.findall(
         r'<script type="application/json" id="runs">(.*?)</script>', html, re.DOTALL
     )
+    (padding,) = re.findall(
+        r'<script type="application/json" id="bundles">(.*?)</script>', html, re.DOTALL
+    )
+    bundles = json.loads(padding)
     runs = {}
     for run in json.loads(payload):
         key = run["w"], run["c"], run["name"]
@@ -49,7 +53,15 @@ def read_runs():
         )
         close(run["tt99"], p99([r[0] for r in rows]) / 1000, key)
         close(run["mean"], mean(r[1] for r in rows), key)
+        values = bundles.pop("/".join(map(str, key)))
+        require(values.keys() <= {str(i) for i in range(len(rows))}, key)
+        run["bundled"] = values
+        for i, row in enumerate(rows):
+            padded = values.get(str(i), row[2])
+            require(0 <= padded <= row[2], key)
+            row.append(padded)
         runs[key] = run
+    require(not bundles, "Unexpected zero-gap data")
     expected = {
         (w, c, e)
         for e in ENGINES
@@ -57,6 +69,7 @@ def read_runs():
     }
     require(runs.keys() == expected, "Unexpected workload, concurrency or engine")
     require(sum(d["n"] for d in runs.values()) == 1_100_252, "Chunk interval count")
+    require(sum(len(d["bundled"]) for d in runs.values()) == 741, "Bundled streams")
     return runs
 
 
@@ -67,18 +80,19 @@ def score(run, ttft_ms, column, limit_ms):
 def check_scenarios(runs):
     # The PDF presets use only the nine short-prompt runs and a 95% joint gate.
     short = [r for (w, _, _), r in runs.items() if w == "std"]
-    for ttft, column, limit, winner in [
-        (2000, 1, 100, ("TensorRT-LLM", 8, 300, 119.4)),
-        (3000, 3, 500, ("SGLang", 8, 300, 118.0)),
-        (1000, 2, 50, None),
-        (20000, 1, 100, ("TensorRT-LLM", 32, 293, 288.2)),
+    for ttft, column, limit, minimum, winner in [
+        (2000, 1, 100, 285, ("TensorRT-LLM", 8, 300, 119.4)),
+        (3000, 3, 500, 285, ("SGLang", 8, 300, 118.0)),
+        (1000, 2, 50, 285, None),
+        (20000, 1, 100, 285, ("TensorRT-LLM", 32, 293, 288.2)),
+        (2000, 4, 150, 270, ("TensorRT-LLM", 8, 282, 112.2)),
     ]:
         candidates = []
         for run in short:
             passed = score(run, ttft, column, limit)
             if winner is None:
                 require(passed == 0, "Strict preset had a passing stream")
-            if passed >= 285:
+            if passed >= minimum:
                 candidates.append(
                     (run["tps"] * passed / 300, run["name"], run["c"], passed)
                 )
@@ -98,6 +112,18 @@ def check_scenarios(runs):
     pooled = runs["std", 64, "TensorRT-LLM"]
     require(pooled["gap"] < 1000 < pooled["aiperfGap"], "Pooled p99 reversal")
     trt = runs["std", 8, "TensorRT-LLM"]
+    require(
+        [score(trt, 2000, i, 150) for i in (1, 2, 4, 3)] == [300, 239, 282, 26],
+        "Bundled tokens preset",
+    )
+    require(
+        sum(r[0] <= 2000 and r[4] <= 150 and r[3] > 1000 for r in trt["rows"]) == 37,
+        "Long stalls under zero padding",
+    )
+    require(
+        sum(r[2] > 150 >= r[4] for d in runs.values() for r in d["rows"]) == 92,
+        "Changed streaming verdicts without TTFT",
+    )
     require(
         [score(trt, 2000, i, 100) for i in (1, 2, 3)] == [300, 224, 16], "Metric switch"
     )
@@ -142,7 +168,7 @@ def check_exports(runs, root, replay_digest=False):
         sketch = TDigest(compression=500) if replay_digest else None
         gaps, first, itls = [], [], []
         records = files[f"{name}/profile_export.jsonl"].splitlines()
-        for line, row in zip(records, run["rows"], strict=True):
+        for i, (line, row) in enumerate(zip(records, run["rows"], strict=True)):
             raw = json.loads(line)
             info = raw["metadata"]
             require(
@@ -159,9 +185,22 @@ def check_exports(runs, root, replay_digest=False):
             ttft = m["time_to_first_token"]
             itl = (m["request_latency"] - ttft) / (length - 1)
             intervals = m["inter_chunk_latency"]
+            # Sensitivity only. Conditional on whole tokens arriving in nonempty
+            # groups, the zero count is known even if group sizes are unavailable.
+            zeros = length - 1 - len(intervals)
+            require(zeros >= 0 and min(intervals) >= 0, name)
+            require((str(i) in run["bundled"]) == (zeros > 0), name)
             close(itl, m["inter_token_latency"], name)
             for x, y in zip(
-                row, (ttft, itl, p99(intervals), max(intervals)), strict=True
+                row,
+                (
+                    ttft,
+                    itl,
+                    p99(intervals),
+                    max(intervals),
+                    p99(intervals + [0] * zeros),
+                ),
+                strict=True,
             ):
                 close(x, y, name)
             if sketch is not None:
@@ -223,7 +262,7 @@ if __name__ == "__main__":
     runs = read_runs()
     check_scenarios(runs)
     print(
-        "PASS  12 embedded runs, 3,600 responses, four presets and streaming controls"
+        "PASS  12 embedded runs, 3,600 responses, five presets and streaming controls"
     )
     if args.exports:
         check_exports(runs, args.exports, args.tdigest)

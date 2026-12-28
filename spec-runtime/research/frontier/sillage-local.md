@@ -32,7 +32,7 @@ Cette décomposition est arithmétique. Elle ne donne aucune durée. La [trace d
 
 Ce sont les effets recherchés. Aucun gain de Sillage sur GPU n’a encore été mesuré.
 
-## VelServe s’applique directement au cas local
+## Comment tester VelServe sur une réplique
 
 Les auteurs séparent deux expériences.
 
@@ -43,10 +43,12 @@ Le premier montage suffit pour étudier le risque de pause. Le second ne fait pa
 
 L’expérience décisive est la [figure 9, Qwen3-8B, charge mixte](https://arxiv.org/html/2611.18392v1#S4.F9). Les auteurs ont changé l’ordre des prompts et le budget de calcul, d’abord séparément puis ensemble. L’ordre seul ou le budget seul plafonnent à 66 % de requêtes conformes. Ensemble, ils dépassent 90 % sur les charges étudiées. Leur contrat combine une échéance du premier token liée à la longueur du prompt et un 99ᵉ percentile des intervalles entre tokens limité à 150 ms pour chaque requête. Les auteurs ont répété cette comparaison avec deux graines aléatoires. Le seuil de 150 ms appartient à leur expérimentation. Dans la [spec AIPC](latency.md), les valeurs de 19 et 26 ms demandent des définitions distinctes. Un p95 global et le p99 de chaque réponse répondent à deux questions différentes.
 
+**Vérification du 28 décembre.** La [lecture détaillée de VelServe](velserve.md) distingue les quatre points de la figure 9 du premier passage sous 90 %. Le tableau H.1 donne 87,3 % à 1,6 requête/s, une charge absente de la figure 9. Sur 40 minutes à 1 requête/s, [le tableau I.2](https://arxiv.org/html/2611.18392v1#A9.T2) donne 96,6 % de réussite globale, mais seulement 66,4 % pour les prompts de 64 000 tokens ou plus. Mesurer séparément la file de ces prompts, les abandons et les expirations. Les tableaux D.1 et D.2 donnent des capacités incompatibles pour deux modèles avec une limite sur chaque pause.
+
 ### Comment isoler le gain face à vLLM et SGLang
 
 1. **Isoler le symptôme.** Lancer des réponses en streaming, puis faire arriver des prompts longs pendant la génération. Comparer à une série témoin où les réponses avancent seules. Horodater le début et la fin des itérations, la quantité de prompt admise, les émissions du serveur et les fragments reçus par le client. Si les pauses apparaissent seulement après la sortie du moteur, examiner Conduit, le transport et la mise en tampon.
-2. **Régler les moteurs existants.** Dans [vLLM 0.35.0](https://docs.vllm.ai/en/v0.35.0/configuration/optimization/), varier `max_num_batched_tokens` puis le [plafond par prompt long et sa variante adaptative](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/config/scheduler.py#L104-L116). Dans [SGLang 1.0.0](https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx), varier `--chunked-prefill-size` et tester `--enable-mixed-chunk` si compatible. Le réglage `--enable-dynamic-chunking` vise le parallélisme en pipeline. Les deux moteurs n’attribuent pas le même sens à un même nombre de tokens.
+2. **Régler les moteurs existants.** Les [contrôles revus le 28 décembre](velserve.md#which-existing-controls-should-sillage-beat) couvrent vLLM 0.36.0 et SGLang 1.0.1 sous KServe. Pour reproduire la comparaison initiale, dans [vLLM 0.35.0](https://docs.vllm.ai/en/v0.35.0/configuration/optimization/), varier `max_num_batched_tokens` puis le [plafond par prompt long et sa variante adaptative](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/config/scheduler.py#L104-L116). Dans [SGLang 1.0.0](https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx), varier `--chunked-prefill-size` et tester `--enable-mixed-chunk` si compatible. Le réglage `--enable-dynamic-chunking` vise le parallélisme en pipeline. Les deux moteurs n’attribuent pas le même sens à un même nombre de tokens.
 3. **Isoler les deux décisions.** Figer le meilleur réglage éligible sur une série de calibration. Sur une autre série, reproduire les quatre variantes ci-dessous, à politique de cache constante. Commencer sans décodage spéculatif.
 
 | Variante | Ordre des prompts | Taille des morceaux | Ce que révèle la comparaison |

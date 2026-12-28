@@ -25638,10 +25638,10 @@
       "claim": "Registry-reported nightly index and platform manifests.",
       "scope": "vLLM November 20 release and channel review. Source and metadata only.",
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:10:06Z",
-        "response_sha256": "0a736ed12f9a2c2e4cfd512718445a051a0600279307eb2ccf65968c51e17603",
-        "scope": "Moving nightly index only.",
-        "digest": "sha256:c99338b3803c0e18f6f7d46994a286a14585694f00c35e424049df3219ae1964"
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "1d6be3f793504685229f7be4f590873fd290ef3ed56ca8dd846832b7ee300147",
+        "digest": "sha256:c99338b3803c0e18f6f7d46994a286a14585694f00c35e424049df3219ae1964",
+        "scope": "Registry index only. No binary inspected."
       },
       "prior_rechecks": [
         {
@@ -25658,6 +25658,12 @@
           "retrieved_at": "2026-12-21T15:30:34.792794+00:00",
           "response_sha256": "a3b6120ac74a57a2fc022bf54682be138cd3db8ca4059d7856d144b964489b28",
           "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
+        },
+        {
+          "retrieved_at": "2026-12-28T13:10:06Z",
+          "response_sha256": "0a736ed12f9a2c2e4cfd512718445a051a0600279307eb2ccf65968c51e17603",
+          "scope": "Moving nightly index only.",
+          "digest": "sha256:c99338b3803c0e18f6f7d46994a286a14585694f00c35e424049df3219ae1964"
         }
       ]
     },
@@ -42936,9 +42942,9 @@
       "revision": "fa63c976dbd26d189f8bd0c94a77d83255439c8e",
       "claim": "Development branch head, separate from release tags and nightly builds.",
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:09:30Z",
-        "response_sha256": "7ee63839ee0d0b8e14aed309b3ab174724396994eabf9084a32a20c97d02dd63",
-        "revision": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "c448d69109bf829ced996fade7fa464f55c81711e7b9297255c554779af9dae3",
+        "revision": "2c053d11e23ea1041d709dd8a412f993226510c3",
         "scope": "Default branch head only."
       },
       "prior_rechecks": [
@@ -42947,6 +42953,12 @@
           "response_sha256": "c234efa01a65942208f35af72c064ab89bd1a129fa38bf8676734febc0549fee",
           "scope": "Default branch head 30dee1ca13c395573f3e6e813cf60943be1565f3.",
           "revision": "30dee1ca13c395573f3e6e813cf60943be1565f3"
+        },
+        {
+          "retrieved_at": "2026-12-28T13:09:30Z",
+          "response_sha256": "7ee63839ee0d0b8e14aed309b3ab174724396994eabf9084a32a20c97d02dd63",
+          "revision": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
+          "scope": "Default branch head only."
         }
       ]
     },
@@ -42976,9 +42988,9 @@
       "revision": "b9736a9efcceafeb3be75c9fc574c9015831c902",
       "claim": "Development branch head, separate from release tags and nightly builds.",
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:09:30Z",
-        "response_sha256": "e1ba617b18885f8a473bb461e5b19c66e18b1af735b774e9d148a969a020ad6f",
-        "revision": "e605cff872aeba4241884b5c10ac0b914c0dc298",
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "2b30388fe91c878bdc13b8102ca1d0dce4361bc1936f0fa0cbaaab8dfc890e7d",
+        "revision": "d0cb4ea1a75696636a6eee6dd82de1d9a8d4a4d6",
         "scope": "Default branch head only."
       },
       "prior_rechecks": [
@@ -42987,6 +42999,12 @@
           "response_sha256": "81e0b42f2b97e039285b915b5c13d955cd35582cf694b9ec6f5ea0cc18752338",
           "scope": "Default branch head f1377cc04840c494313025f803a6895faa865c0b.",
           "revision": "f1377cc04840c494313025f803a6895faa865c0b"
+        },
+        {
+          "retrieved_at": "2026-12-28T13:09:30Z",
+          "response_sha256": "e1ba617b18885f8a473bb461e5b19c66e18b1af735b774e9d148a969a020ad6f",
+          "revision": "e605cff872aeba4241884b5c10ac0b914c0dc298",
+          "scope": "Default branch head only."
         }
       ]
     },
@@ -43016,7 +43034,7 @@
       "revision": "3fe2d16592cd72a5f4db2905b5fbf1e95b821822",
       "claim": "Development branch head, separate from release tags and nightly builds.",
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:09:30Z",
+        "retrieved_at": "2026-12-28T13:26:22Z",
         "response_sha256": "09ec855297faad92a51cbc244014bd226707adc06fcddfa9dd8511351e065ee5",
         "revision": "cff110d055521ac10dffb8340c5bfb3cca08cedf",
         "scope": "Default branch head only."
@@ -43027,6 +43045,12 @@
           "response_sha256": "3dbca7e04b0a7c8af6d52cb4c77a3de7cd124f08ad7ca113c8fe31cc29855a8c",
           "scope": "Default branch head ff5659ac11e7b98d59fbb644069f072377e7b443.",
           "revision": "ff5659ac11e7b98d59fbb644069f072377e7b443"
+        },
+        {
+          "retrieved_at": "2026-12-28T13:09:30Z",
+          "response_sha256": "09ec855297faad92a51cbc244014bd226707adc06fcddfa9dd8511351e065ee5",
+          "revision": "cff110d055521ac10dffb8340c5bfb3cca08cedf",
+          "scope": "Default branch head only."
         }
       ]
     },
@@ -43081,16 +43105,22 @@
       "revision": "v0.22.0-rc1",
       "claim": "Marked as a prerelease, distinct from v0.21.0.",
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:10:07Z",
+        "retrieved_at": "2026-12-28T13:32:43Z",
         "response_sha256": "73c2566c8dd0f01303b75e35968766a8b898569650cf8500b04ea51ac64d4e4f",
-        "scope": "v0.22.0-rc1 remains a prerelease.",
-        "release": "v0.22.0-rc1"
+        "release": "v0.22.0-rc1",
+        "scope": "Release candidate only."
       },
       "prior_rechecks": [
         {
           "retrieved_at": "2026-12-23T14:49:56Z",
           "response_sha256": "31bbdc1ef1200cd90aba4a07b937ba19b87f6f5e8018226a5359574388f458d1",
           "scope": "Prerelease status."
+        },
+        {
+          "retrieved_at": "2026-12-28T13:10:07Z",
+          "response_sha256": "73c2566c8dd0f01303b75e35968766a8b898569650cf8500b04ea51ac64d4e4f",
+          "scope": "v0.22.0-rc1 remains a prerelease.",
+          "release": "v0.22.0-rc1"
         }
       ]
     },
@@ -43674,13 +43704,19 @@
           "response_sha256": "f59529b60bb4dbdbe8b9a850f9beb3a18c379e65033536ed1c118263ef1523dc",
           "scope": "Latest stable release v0.35.0.",
           "release": "v0.35.0"
+        },
+        {
+          "retrieved_at": "2026-12-28T13:09:29Z",
+          "response_sha256": "568b505fbf32cb3c7e76be36d1971d89d24e218104191ca31a63bc21c29f6412",
+          "scope": "Latest stable release v0.36.0.",
+          "release": "v0.36.0"
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:09:29Z",
-        "response_sha256": "568b505fbf32cb3c7e76be36d1971d89d24e218104191ca31a63bc21c29f6412",
-        "scope": "Latest stable release v0.36.0.",
-        "release": "v0.36.0"
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "71cc926370147c53fb84e3c4e575ae5a6a4982b8a37f4e1c19f4039657c0d4f0",
+        "release": "v0.36.0",
+        "scope": "Latest stable release v0.36.0."
       }
     },
     "MI355-D20-VL-TAG": {
@@ -43758,13 +43794,19 @@
           "response_sha256": "c5a4bf4e35cd911d938ef79ee8261f67f3edf13eae4c46b0a79f6d933f90b219",
           "scope": "Latest stable release v1.0.1.",
           "release": "v1.0.1"
+        },
+        {
+          "retrieved_at": "2026-12-28T13:09:30Z",
+          "response_sha256": "7c461693cc705531f0e6aa7fe993b6bee4553cf8958a43a52c729eea9a8c426d",
+          "scope": "Latest stable release v1.0.1.",
+          "release": "v1.0.1"
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:09:30Z",
+        "retrieved_at": "2026-12-28T13:26:22Z",
         "response_sha256": "7c461693cc705531f0e6aa7fe993b6bee4553cf8958a43a52c729eea9a8c426d",
-        "scope": "Latest stable release v1.0.1.",
-        "release": "v1.0.1"
+        "release": "v1.0.1",
+        "scope": "Latest stable release v1.0.1."
       }
     },
     "MI355-D20-SG-TAG": {
@@ -43830,13 +43872,19 @@
           "response_sha256": "71835fcb9d10d3bc8700f4bb3000d2cc5b460dec9294971b73d050ba65c47010",
           "scope": "Latest stable release v0.21.0.",
           "release": "v0.21.0"
+        },
+        {
+          "retrieved_at": "2026-12-28T13:09:30Z",
+          "response_sha256": "bd6eaa69f56c8e09a42d7e6fe0e0e649b67b69925cab2bf47d2c626c03b7d8db",
+          "scope": "Latest stable release v0.21.0.",
+          "release": "v0.21.0"
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-28T13:09:30Z",
-        "response_sha256": "bd6eaa69f56c8e09a42d7e6fe0e0e649b67b69925cab2bf47d2c626c03b7d8db",
-        "scope": "Latest stable release v0.21.0.",
-        "release": "v0.21.0"
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "84549080cad4af417f4f2c3b2dfb0f3fb73b9a3ed49cbb2f6d24a1fccceb11e1",
+        "release": "v0.21.0",
+        "scope": "Latest stable release v0.21.0."
       }
     },
     "MI355-D20-KS-TAG": {
@@ -49089,7 +49137,13 @@
       "retrieved_at": "2026-12-28T13:11:17Z",
       "response_sha256": "bf1160ecf711ed0b6a566f2326f2747ed3f765d97b4750defcb3cd5d9d9ba29b",
       "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
-      "claim": "Adjacent content response intervals exclude usage-only and terminal markers."
+      "claim": "Adjacent content response intervals exclude usage-only and terminal markers.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:27:37Z",
+        "response_sha256": "bf1160ecf711ed0b6a566f2326f2747ed3f765d97b4750defcb3cd5d9d9ba29b",
+        "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
+        "scope": "Content-response timestamp differences, lines 48–68. No assignment of tokens within a chunk."
+      }
     },
     "SR28-SKETCH": {
       "title": "AIPerf 0.11.0 · t-digest",
@@ -49199,7 +49253,13 @@
       "retrieved_at": "2026-12-28T13:10:43Z",
       "response_sha256": "fa0f7c2ef785b92d97542e9e071d94c0d9ac07a01c75233f22d58287fe744880",
       "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
-      "claim": "Scheduler initialization, lines 150–163, and schedule budgets, lines 828–836."
+      "claim": "Scheduler initialization, lines 150–163, and schedule budgets, lines 828–836.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "fa0f7c2ef785b92d97542e9e071d94c0d9ac07a01c75233f22d58287fe744880",
+        "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+        "scope": "Scheduler.schedule and _effective_long_prefill_threshold, lines 858–873 and 3487–3497. Hold selection, single-request bypass and fair-share floor."
+      }
     },
     "SR28-S-HIP": {
       "title": "SGLang v1.0.1 · HIP",
@@ -49229,7 +49289,13 @@
       "retrieved_at": "2026-12-28T13:10:43Z",
       "response_sha256": "2c52820e4a069145f730efb808356bed03ea16fb7197cebb556d4dd46815626b",
       "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
-      "claim": "Running caps and prefill admission, lines 5165–5184 and 5425–5456."
+      "claim": "Running caps and prefill admission, lines 5165–5184 and 5425–5456.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "2c52820e4a069145f730efb808356bed03ea16fb7197cebb556d4dd46815626b",
+        "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+        "scope": "SchedulePlanner and its prefill call sites, lines 1708–1724, 5396–5401 and 5468 onward."
+      }
     },
     "SR28-S-WHEEL": {
       "title": "SGLang nightly wheel",
@@ -49239,7 +49305,13 @@
       "retrieved_at": "2026-12-28T13:11:17Z",
       "response_sha256": "db150703a98d9f3c2eda1ec57395573967dd54a9b006dd01fd2e4239cd30a022",
       "revision": "a262836f1cf755dacc643eebda3bd3fa035dcd46",
-      "claim": "Published wheel name and digest only."
+      "claim": "Published wheel name and digest only.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:32:43Z",
+        "response_sha256": "db150703a98d9f3c2eda1ec57395573967dd54a9b006dd01fd2e4239cd30a022",
+        "revision": "a262836f1cf755dacc643eebda3bd3fa035dcd46",
+        "scope": "Published name and digest of the December 28 wheel. No wheel unpacked."
+      }
     },
     "SR28-S-WHEEL-REF": {
       "title": "SGLang nightly source",
@@ -49269,7 +49341,13 @@
       "retrieved_at": "2026-12-28T13:14:02Z",
       "response_sha256": "3cc455e3f4c99c5f51a93e55f6226f8830f011bff9271223dd8e0407bfb0114d",
       "claim": "Moving controller tag. Installed version and source identity unresolved.",
-      "digest": "sha256:ca643c6ce1e4a9eb1dbc53f0b0f4a974caae6f909f9da397a47217525283a61e"
+      "digest": "sha256:ca643c6ce1e4a9eb1dbc53f0b0f4a974caae6f909f9da397a47217525283a61e",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:26:22Z",
+        "response_sha256": "0dcde38a50a1f7ab94b23ef6e99703ba62edc927138bf32bd64162d20219044f",
+        "digest": "sha256:ca643c6ce1e4a9eb1dbc53f0b0f4a974caae6f909f9da397a47217525283a61e",
+        "scope": "Registry index only. No binary inspected."
+      }
     },
     "SR28-TRT-REL": {
       "title": "TensorRT-LLM stable release",
@@ -49408,7 +49486,13 @@
       "response_sha256": "d923164cbbf4d5a8cc323e0f4a274407c87be3ac07275730a3fc5779aa24fbc7",
       "revision": "2611.18392v1",
       "claim": "Appendices C–D, joint scoring, bundled tokens and interpolation.",
-      "version_date": "2026-11-13"
+      "version_date": "2026-11-13",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:26:21Z",
+        "response_sha256": "d923164cbbf4d5a8cc323e0f4a274407c87be3ac07275730a3fc5779aa24fbc7",
+        "revision": "2611.18392v1",
+        "scope": "Sections II–IV and Appendices A–D, F–L. Tail margin, calibration windows, order, cache and join ablations. The worst-gap entries for Qwen3-8B and DeepSeek-V2-Lite disagree between D.1 and D.2. No run-level reproduction."
+      }
     },
     "SR28-SLOW": {
       "title": "SLOWeave · arXiv:2609.07883v1",
@@ -49536,6 +49620,86 @@
       "response_sha256": "9f006d231370598abad8876f59b5d9f6f0fbce20feb8d696c9de6a594d5a3163",
       "revision": "1a3834c3bcadca24a3b996ef102ec8dd957514a0",
       "claim": "Repository README and experimental scope. No build or reproduction."
+    },
+    "SR28-VEL-ABS": {
+      "title": "VelServe · submission record",
+      "kind": "preprint metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/abs/2611.18392",
+      "retrieved_at": "2026-12-28T13:26:22Z",
+      "response_sha256": "2bac56a4323fcda4b419e3118c6f485c4733d08a41e1319268f1f945b8b06c37",
+      "revision": "2611.18392v1",
+      "claim": "Version 1 submitted November 13, 2026. No later version listed at retrieval."
+    },
+    "SR28-VEL-HTML": {
+      "title": "VelServe · section and table anchors",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/html/2611.18392v1",
+      "retrieved_at": "2026-12-28T13:26:22Z",
+      "response_sha256": "5d30f29c46e827fe5d296b2aafb68092395ecdbc706b5ded774972dc78e66add",
+      "revision": "2611.18392v1",
+      "claim": "Alternate rendering of the same preprint. Tables D.1, D.2, H.1, I.2, J.1 and K.1 cross-checked against the PDF."
+    },
+    "SR28-NPQ": {
+      "title": "NumPy 2.5 · quantile",
+      "kind": "reference documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://numpy.org/doc/2.5/reference/generated/numpy.quantile.html",
+      "retrieved_at": "2026-12-28T13:27:37Z",
+      "response_sha256": "17760a8178ca318cb564736bb29ca60b0468812695eb676ce1823784ad282923",
+      "revision": "2.5",
+      "claim": "Linear interpolation uses the fractional rank q × (n − 1). The paper’s scoring library is unknown."
+    },
+    "SR28-V-CONFIG": {
+      "title": "vLLM v0.36.0 · scheduler configuration",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/config/scheduler.py",
+      "retrieved_at": "2026-12-28T13:26:22Z",
+      "response_sha256": "f9dbf0b8c6daa832d5bb006e566ceb9b0144bb2be140a9e119d48b4d975deeb4",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Long-prefill cap, DP cadence and coordinated hold, cache-aware window. Lines 105–117, 244–295, 427–431."
+    },
+    "SR28-V-HOLD": {
+      "title": "vLLM v0.36.0 · coordinated prefill hold",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/core/sched/dp_prefill_hold.py",
+      "retrieved_at": "2026-12-28T13:26:51Z",
+      "response_sha256": "d93f839f5d2750c3e4aa163bc96c0c0767bc256b37845904da60825df1522d70",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Mixed-step cost and the wait-versus-release decision in PrefillHoldPolicy._decide, especially lines 405–454."
+    },
+    "SR28-S-PLAN": {
+      "title": "SGLang v1.0.1 · prefill ordering and chunk reservation",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/schedule_policies/planner.py",
+      "retrieved_at": "2026-12-28T13:26:51Z",
+      "response_sha256": "a74b49e088fbbba89ba7bfb55e3a565e06e9f2fbde6250092db54c4ff4dfb0f0",
+      "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+      "claim": "SchedulePlanner checks prefix-cache eligibility and reserves page-rounded work and replay in chunked_req_limit, lines 93–111 and 502–537."
+    },
+    "SR28-S-BASE": {
+      "title": "SGLang v1.0.1 · uncached work estimate",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/schedule_policies/rankers/base.py",
+      "retrieved_at": "2026-12-28T13:27:37Z",
+      "response_sha256": "c477544d6aff671c89bb8eb5f0a79a2e3b5b7336137f84521c52270aae95e95a",
+      "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+      "claim": "prefill_work credits matched or staged prefixes and floors the result at one, lines 42–49."
+    },
+    "SR28-S-RANK": {
+      "title": "SGLang v1.0.1 · shortest-prefill-first",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/schedule_policies/rankers/shortest_prefill.py",
+      "retrieved_at": "2026-12-28T13:26:59Z",
+      "response_sha256": "ca688e10b96abcc890756dbb9799f7fa7be48304c751e762b0eaad2cf07d70c3",
+      "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+      "claim": "ShortestPrefillFirstRanker.prefill_rank and sort. Priority tier, temporary deferral, work and token-based aging, lines 43–70."
     }
   }
 }

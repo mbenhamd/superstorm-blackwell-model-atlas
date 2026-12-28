@@ -12,12 +12,12 @@
       "image_digest": "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
       "release_prerelease": false,
       "release_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
-      "release_checked_at": "2026-12-28T13:09:29Z",
+      "release_checked_at": "2026-12-28T13:26:22Z",
       "latest_branch": "main",
-      "latest_branch_ref": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
-      "latest_branch_commit_date": "2026-12-28T13:06:19Z",
-      "latest_branch_checked_at": "2026-12-28T13:09:30Z",
-      "source_review_scope": "v0.36.0 scheduler initialization and iteration budgets only. Earlier registry and model reviews remain on their original revisions.",
+      "latest_branch_ref": "2c053d11e23ea1041d709dd8a412f993226510c3",
+      "latest_branch_commit_date": "2026-12-28T13:15:28Z",
+      "latest_branch_checked_at": "2026-12-28T13:26:22Z",
+      "source_review_scope": "v0.36.0 scheduler initialization, budgets, long-prefill limits, cache window and coordinated holds. Earlier registry and model reviews remain on their original revisions.",
       "prior_branch_observations": [
         {
           "latest_branch": "main",
@@ -108,6 +108,13 @@
           "latest_branch_ref": "30dee1ca13c395573f3e6e813cf60943be1565f3",
           "latest_branch_commit_date": "2026-12-23T14:43:31Z",
           "latest_branch_checked_at": "2026-12-23T14:43:58Z",
+          "latest_branch_source_id": "ACA12-VLLM-HEAD"
+        },
+        {
+          "latest_branch": "main",
+          "latest_branch_ref": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
+          "latest_branch_commit_date": "2026-12-28T13:06:19Z",
+          "latest_branch_checked_at": "2026-12-28T13:09:30Z",
           "latest_branch_source_id": "ACA12-VLLM-HEAD"
         }
       ],
@@ -608,12 +615,12 @@
       "image_digest": "sha256:a5e89fd879e37fe08dedf8f764c3a9af54a018350b5e316b73f4dea3942f1850",
       "release_prerelease": false,
       "release_commit": "48602b700b00aab999a28a1925c8012bec4c604a",
-      "release_checked_at": "2026-12-28T13:09:30Z",
+      "release_checked_at": "2026-12-28T13:26:22Z",
       "latest_branch": "main",
-      "latest_branch_ref": "e605cff872aeba4241884b5c10ac0b914c0dc298",
-      "latest_branch_commit_date": "2026-12-28T13:03:46Z",
-      "latest_branch_checked_at": "2026-12-28T13:09:30Z",
-      "source_review_scope": "Release metadata, source paths and GLM-5.3 selection. Model-specific ROCm evidence is separate in glm_december_23.",
+      "latest_branch_ref": "d0cb4ea1a75696636a6eee6dd82de1d9a8d4a4d6",
+      "latest_branch_commit_date": "2026-12-28T13:17:22Z",
+      "latest_branch_checked_at": "2026-12-28T13:26:22Z",
+      "source_review_scope": "Release metadata, source paths and GLM-5.3 selection. Model-specific ROCm evidence is separate in glm_december_23. The v1.0.1 comparison covers selected prefill admission, work ranking and chunk reservation paths.",
       "prior_branch_observations": [
         {
           "latest_branch": "main",
@@ -717,6 +724,13 @@
           "latest_branch_ref": "f1377cc04840c494313025f803a6895faa865c0b",
           "latest_branch_commit_date": "2026-12-23T14:28:06Z",
           "latest_branch_checked_at": "2026-12-23T14:43:58Z",
+          "latest_branch_source_id": "ACA12-SGLANG-HEAD"
+        },
+        {
+          "latest_branch": "main",
+          "latest_branch_ref": "e605cff872aeba4241884b5c10ac0b914c0dc298",
+          "latest_branch_commit_date": "2026-12-28T13:03:46Z",
+          "latest_branch_checked_at": "2026-12-28T13:09:30Z",
           "latest_branch_source_id": "ACA12-SGLANG-HEAD"
         }
       ],
@@ -1056,11 +1070,11 @@
       "image_digest": null,
       "release_prerelease": false,
       "release_commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
-      "release_checked_at": "2026-12-28T13:09:30Z",
+      "release_checked_at": "2026-12-28T13:26:22Z",
       "latest_branch": "master",
       "latest_branch_ref": "cff110d055521ac10dffb8340c5bfb3cca08cedf",
       "latest_branch_commit_date": "2026-12-23T16:25:11Z",
-      "latest_branch_checked_at": "2026-12-28T13:09:30Z",
+      "latest_branch_checked_at": "2026-12-28T13:26:22Z",
       "commit_date": "2026-09-24T20:10:37Z",
       "source_review_scope": "LLMInferenceService/Config version declarations and deployment-mode constants only; no full controller review",
       "documentation_version_observed": "0.20",
@@ -12996,7 +13010,7 @@
         "stable": "v0.36.0",
         "release_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
         "branch": "main",
-        "branch_head": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
+        "branch_head": "2c053d11e23ea1041d709dd8a412f993226510c3",
         "source_ids": [
           "MI355-D20-VL-REL",
           "ACA12-VLLM-HEAD",
@@ -13004,7 +13018,9 @@
           "SR28-V-REF",
           "SR28-V-IMAGE",
           "SR28-V-SCHED",
-          "V034-NIGHTLY-IMAGE"
+          "V034-NIGHTLY-IMAGE",
+          "SR28-V-CONFIG",
+          "SR28-V-HOLD"
         ],
         "nightly_index": "sha256:c99338b3803c0e18f6f7d46994a286a14585694f00c35e424049df3219ae1964"
       },
@@ -13012,7 +13028,7 @@
         "stable": "v1.0.1",
         "release_commit": "48602b700b00aab999a28a1925c8012bec4c604a",
         "branch": "main",
-        "branch_head": "e605cff872aeba4241884b5c10ac0b914c0dc298",
+        "branch_head": "d0cb4ea1a75696636a6eee6dd82de1d9a8d4a4d6",
         "source_ids": [
           "MI355-D20-SG-REL",
           "ACA12-SGLANG-HEAD",
@@ -13023,7 +13039,10 @@
           "SR28-S-PREFILL",
           "SR28-S-SCHED",
           "SR28-S-WHEEL",
-          "SR28-S-WHEEL-REF"
+          "SR28-S-WHEEL-REF",
+          "SR28-S-PLAN",
+          "SR28-S-BASE",
+          "SR28-S-RANK"
         ],
         "nightly_wheel": "sglang-1.0.2.dev20261228+ga262836f1c-cp312-cp312-manylinux_2_39_x86_64.whl",
         "nightly_wheel_digest": "sha256:c1640610df04aff3ccf8f9176c438d890809edaca33d0b082baa0e39f303d335",
@@ -13076,7 +13095,19 @@
       "SR28-CONTROL-CODE",
       "SR28-ECO-CODE",
       "SR28-FAST-CODE",
-      "SR28-DFLASH-CODE"
-    ]
+      "SR28-DFLASH-CODE",
+      "SR28-VEL-ABS",
+      "SR28-VEL-HTML",
+      "SR28-NPQ"
+    ],
+    "velserve_review": {
+      "report": "spec-runtime/research/frontier/velserve.md",
+      "revision": "2611.18392v1",
+      "paper_source_id": "SR28-VEL",
+      "paper_engine": "vLLM 0.30.0 V1",
+      "scheduler_commit": null,
+      "scoring_code": null,
+      "scope": "Paper arithmetic and conditional zero-gap sensitivity using the separate pinned L40S exports. No VelServe GPU run. Tables D.1 and D.2 disagree for two worst-gap rates."
+    }
   }
 }

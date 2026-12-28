@@ -6,7 +6,7 @@
 
 [Offline explorer](LLM-serving-explorer.html) · [Original 11-page report](LLM-serving-runtime-report.pdf) · [Corrections and evidence by page](evidence.md) · [Pinned AIPerf exports](https://github.com/michalwojdylak/llm-inference-benchmarks/tree/721f035ebe317b2c7bfc6d90944d2b5cfc4292a3/aiperf-workspace/results_matched)
 
-Download the HTML and open it locally. Try **Fast start**, select **TensorRT-LLM · 8 clients** under the table and switch between the three metrics. The CSV includes all four outcomes for each displayed run. Use the two-engine filter to compare the historical vLLM and SGLang results. The PDF preserves the original review. Read the [SLOWeave metric correction and release update](evidence.md) before using its recommendations.
+Download the HTML and open it locally. Try **Fast start**, select **TensorRT-LLM · 8 clients** under the table and compare the four streaming rules. The CSV includes all four outcomes for each displayed run. Use the two-engine filter to compare the historical vLLM and SGLang results. The PDF preserves the original review. Read the [SLOWeave metric correction and release update](evidence.md) before using its recommendations.
 
 ## Count the intersection
 
@@ -37,6 +37,8 @@ Hold first-token time and the numerical streaming limit fixed within each row. C
 **Ten of the 224 passing TensorRT-LLM streams still paused for over a second.** With 255 measured intervals, linear p99 interpolates between the 252nd and 253rd sorted values. Two arbitrarily long pauses can leave that statistic unchanged. Bundling also changes the sample size. Use the observed count per stream. Long inputs above use an illustrative 60 s window to expose this distinction. They have only one tested concurrency.
 
 [AIPerf 0.11.0 mean ITL](https://github.com/ai-dynamo/aiperf/blob/38687855e98044fcf12ee48c6794128f10b6780b/src/aiperf/metrics/types/inter_token_latency_metric.py) divides request latency minus time to first token (TTFT) by output tokens minus one. Its [chunk metric](https://github.com/ai-dynamo/aiperf/blob/38687855e98044fcf12ee48c6794128f10b6780b/src/aiperf/metrics/types/inter_chunk_latency_metric.py) measures the time between adjacent content arrivals, excluding usage-only and terminal markers. A chunk may carry multiple tokens. These logs cannot reconstruct individual token times inside a burst. Preserve a visible-text clock separately for reasoning workloads.
+
+**Does counting co-delivered tokens change the result?** Choose [Bundled tokens](LLM-serving-explorer.html#bundles) for a separate, conditional fourth metric. At 2 s and 150 ms, 239 of 300 TensorRT-LLM streams at eight clients pass by observed chunk p99. Adding a zero for each assumed additional token in a chunk raises that count to 282, clearing 90%. The longest-gap count stays at 26. The [VelServe analysis](../velserve.md#can-a-scoring-choice-change-the-decision) explains the assumption, the missing token evidence and the difference from the paper’s first-token deadline.
 
 **A pooled p99 can reverse the verdict.** For TensorRT-LLM at 64 clients, exact linear interpolation gives 858 ms, AIPerf estimates 1,052 ms and 282 of 300 streams pause longer than a second. [Why the three numbers agree with the same logs](evidence.md#why-a-one-second-threshold-flips).
 
@@ -77,7 +79,7 @@ uv run --no-project --python 3.12 --with crick==0.0.8 --with numpy==2.5.5 \
   tests/check_serving_explorer.py --tdigest --exports /path/to/llm-inference-benchmarks/aiperf-workspace/results_matched
 ```
 
-The export check reads the shared summary plus 12 pairs of JSONL profiles and AIPerf summaries. It verifies the 25-file fingerprint and recalculates the four millisecond values of every embedded row, pooled gap statistics and output rate. The 12 FP8 cells exclude AWQ and GPTQ. All 3,600 profiled requests have fixed output within each run, no reported errors and **1,152,000 output tokens** in total. The HTML embeds only derived numbers and public links.
+The export check reads the shared summary plus 12 pairs of JSONL profiles and AIPerf summaries. It verifies the 25-file fingerprint and recalculates the four original millisecond values of every embedded row, the conditional p99 with zeros, pooled gap statistics and output rate. Only the 741 streams with fewer gaps than output tokens minus one need a separate value in the HTML. The 12 FP8 cells exclude AWQ and GPTQ. All 3,600 profiled requests have fixed output within each run, no reported errors and **1,152,000 output tokens** in total. The HTML embeds only derived numbers and public links.
 
 For each stream, interpolate p99 at zero-based index `0.99 × (n − 1)` after sorting its gaps. Compare unrounded metrics with inclusive deadlines. For these fixed lengths only, passing output equals raw output times the joint pass fraction. For mixed lengths, sum actual generated tokens from passing requests and divide by the measured time. For a pair of responses with 10 and 990 tokens, passing only the shorter response yields 1% of the tokens even though half the requests pass.
 

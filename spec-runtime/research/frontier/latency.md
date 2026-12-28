@@ -2,13 +2,15 @@
 
 # How much prefill can the next decode afford?
 
-[Rescore public request traces](serving-under-load/README.md) · [Offline latency explorer](serving-under-load/LLM-serving-explorer.html) · [SLOWeave and VelServe metric definitions](serving-under-load/evidence.md)
+[VelServe analysis and counterexamples](velserve.md) · [Rescore public request traces](serving-under-load/README.md) · [Offline latency explorer](serving-under-load/LLM-serving-explorer.html) · [SLOWeave and VelServe metric definitions](serving-under-load/evidence.md)
 
 **P0 B · Decision proposal · 15 December 2026.** Keep a fixed-budget baseline. Test an adaptive schedule that prices complete legal batches, reserves delivery time and measures the number of streams exposed to a slow step. Treat 19 ms and 26 ms as separate service classes. The original service table explicitly associates p95 with 26 ms. Freeze the population, percentile convention, clock and 19 ms contract before comparing capacity.
 
 ## Start with one replica on one server
 
 The [local AIPC study](sillage-local.md) keeps prompt processing and generation on the same GPU group. [VelServe, Figure 9 and Table C.1](https://arxiv.org/html/2611.18392v1) isolates prompt order and per-iteration budget on a single H100 NVL. Its separate Appendix K experiment uses four prefill and four decode GPUs in one PCIe server. Neither InfiniBand nor a prefill/decode split is a prerequisite for the local policy. Check the actual gap between server emissions before interpreting delays seen through Conduit.
+
+**28 December update.** [Rechecking VelServe](velserve.md) recovers the 1.54 requests/s Qwen p99 crossing from adjacent loads. The paper gives conflicting Qwen and V2 worst-gap capacities in Tables D.1 and D.2. Keep those values unresolved. [Try the scoring convention](serving-under-load/LLM-serving-explorer.html#bundles) on independent client logs before choosing a service metric.
 
 ## Audit the proposed budget
 
