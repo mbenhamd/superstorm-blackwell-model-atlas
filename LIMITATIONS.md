@@ -1,5 +1,7 @@
 # What is known and what remains open
 
+**December 28, 2026.** The [L40S analysis](spec-runtime/research/frontier/serving-under-load/README.md) recomputes 12 public runs with historical engines, fixed outputs and different FP8 conversions. The original model commit, individual token times within chunks and independent repetitions remain unavailable. [Current release metadata and selected scheduler paths](spec-runtime/research/frontier/serving-under-load/evidence.md) establish no performance ranking, installed KServe version or B300/MI355X qualification.
+
 **December 23, 2026.** [GLM-5.4](companies/z-ai/glm-5.4/README.md) brings the directory to 26 records, five with MI355X references only. The header census checks tensor storage. Active counts conflict across engines and the catalog leaves a single value unset. The [22 GLM references](companies/z-ai/glm-5.4/serving.md) are untested. vLLM cites MI350X for GLM-5.4 and SGLang marks both MI355X profiles unverified. Neither loader inspection nor a scheduler cap establishes quality, deployability or sustainable clients.
 
 **December 21 parameter review.** [The counting rules](reports/parameter-accounting.md) keep family, checkpoint and per-phase values separate. A missing active value may mean a dense label, a phase-dependent count or insufficient evidence. No parameter count establishes serving speed, memory residency or accuracy.

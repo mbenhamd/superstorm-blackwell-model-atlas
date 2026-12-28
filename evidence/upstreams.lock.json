@@ -1,23 +1,23 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-28",
   "upstreams": [
     {
       "key": "vllm",
       "repo": "https://github.com/vllm-project/vllm.git",
-      "release": "v0.35.0",
-      "release_published_at": "2026-12-08T11:07:57Z",
-      "inspected_ref": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
-      "commit_date": "2026-12-07T07:29:15Z",
+      "release": "v0.36.0",
+      "release_published_at": "2026-12-25T10:21:27Z",
+      "inspected_ref": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "commit_date": "2026-12-24T22:26:14Z",
       "nightly_artifact_verified": false,
-      "image_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+      "image_digest": "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
       "release_prerelease": false,
-      "release_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
-      "release_checked_at": "2026-12-23T14:43:58Z",
+      "release_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "release_checked_at": "2026-12-28T13:09:29Z",
       "latest_branch": "main",
-      "latest_branch_ref": "30dee1ca13c395573f3e6e813cf60943be1565f3",
-      "latest_branch_commit_date": "2026-12-23T14:43:31Z",
-      "latest_branch_checked_at": "2026-12-23T14:43:58Z",
-      "source_review_scope": "v0.35.0 release notes, registry.py inspection (Inkling2LoopForConditionalGeneration + Inkling2DSparkModel present; Qwen4MoeForConditionalGeneration absent until main PR #71659), and Dec 9 main/image observations. See reports/dec-2026-engine-and-model-refresh.md.",
+      "latest_branch_ref": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
+      "latest_branch_commit_date": "2026-12-28T13:06:19Z",
+      "latest_branch_checked_at": "2026-12-28T13:09:30Z",
+      "source_review_scope": "v0.36.0 scheduler initialization and iteration budgets only. Earlier registry and model reviews remain on their original revisions.",
       "prior_branch_observations": [
         {
           "latest_branch": "main",
@@ -102,6 +102,13 @@
           "latest_branch_commit_date": "2026-11-20T19:20:48Z",
           "latest_branch_checked_at": "2026-11-20T19:33:06Z",
           "latest_branch_source_id": "V034-MAIN"
+        },
+        {
+          "latest_branch": "main",
+          "latest_branch_ref": "30dee1ca13c395573f3e6e813cf60943be1565f3",
+          "latest_branch_commit_date": "2026-12-23T14:43:31Z",
+          "latest_branch_checked_at": "2026-12-23T14:43:58Z",
+          "latest_branch_source_id": "ACA12-VLLM-HEAD"
         }
       ],
       "expanded_source_review": {
@@ -315,6 +322,39 @@
             ]
           },
           "latest_branch_source_id": "D09-VLLM-MAIN-1752"
+        },
+        {
+          "release": "v0.35.0",
+          "release_published_at": "2026-12-08T11:07:57Z",
+          "inspected_ref": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+          "commit_date": "2026-12-07T07:29:15Z",
+          "image_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+          "release_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+          "release_checked_at": "2026-12-23T14:43:58Z",
+          "source_review_scope": "v0.35.0 release notes, registry.py inspection (Inkling2LoopForConditionalGeneration + Inkling2DSparkModel present; Qwen4MoeForConditionalGeneration absent until main PR #71659), and Dec 9 main/image observations. See reports/dec-2026-engine-and-model-refresh.md.",
+          "release_source_id": "MI355-D20-VL-REL",
+          "image_digest_scope": "vllm/vllm-openai:v0.35.0 OCI manifest & config inspected 2026-12-09: index sha256:626d4b15..., ai.vllm.build.commit=e16080dbffc222034c85eb8cc0bcce00a2ef0463 (3 commits ahead of tag 4cc0dd4cb9 for Dec 9 CUDA 13.2 Docker rebuild). No image execution.",
+          "release_image_metadata": {
+            "tag": "vllm/vllm-openai:v0.35.0",
+            "index_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+            "last_updated": "2026-12-09T09:36:04Z",
+            "oci_build_commit": "e16080dbffc222034c85eb8cc0bcce00a2ef0463",
+            "source_ids": [
+              "D09-VLLM-V035-IMG",
+              "D09-VLLM-V035-OCI"
+            ]
+          },
+          "stable_image_metadata_recheck": {
+            "checked_at": "2026-12-09T17:51:59Z",
+            "tag": "vllm/vllm-openai:v0.35.0",
+            "index_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+            "oci_build_commit": "e16080dbffc222034c85eb8cc0bcce00a2ef0463",
+            "source_ids": [
+              "D09-VLLM-V035-IMG",
+              "D09-VLLM-V035-OCI"
+            ]
+          },
+          "release_tag_source_id": "GLM23-VSTABLETAG"
         }
       ],
       "v032_b300_review": {
@@ -442,21 +482,18 @@
           "binary_executed": false
         }
       },
-      "image_digest_scope": "vllm/vllm-openai:v0.35.0 OCI manifest & config inspected 2026-12-09: index sha256:626d4b15..., ai.vllm.build.commit=e16080dbffc222034c85eb8cc0bcce00a2ef0463 (3 commits ahead of tag 4cc0dd4cb9 for Dec 9 CUDA 13.2 Docker rebuild). No image execution.",
+      "image_digest_scope": "vllm/vllm-openai:v0.36.0 registry metadata only. No inference or image-to-commit match established by this check.",
       "release_image_metadata": {
-        "tag": "vllm/vllm-openai:v0.35.0",
-        "index_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
-        "last_updated": "2026-12-09T09:36:04Z",
-        "oci_build_commit": "e16080dbffc222034c85eb8cc0bcce00a2ef0463",
-        "source_ids": [
-          "D09-VLLM-V035-IMG",
-          "D09-VLLM-V035-OCI"
-        ]
+        "tag": "vllm/vllm-openai:v0.36.0",
+        "index_digest": "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
+        "checked_at": "2026-12-28T13:13:49Z",
+        "last_updated": "2026-12-25T09:34:28.624498Z",
+        "source_id": "SR28-V-IMAGE"
       },
       "latest_release_page_recheck": {
-        "checked_at": "2026-12-23T14:43:58Z",
-        "release": "v0.35.0",
-        "resolved_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "checked_at": "2026-12-28T13:09:29Z",
+        "release": "v0.36.0",
+        "resolved_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
         "source_id": "MI355-D20-VL-REL",
         "scope": "GitHub latest release metadata and corresponding release page."
       },
@@ -481,19 +518,17 @@
         }
       ],
       "latest_stable_recheck": {
-        "checked_at": "2026-12-23T14:43:58Z",
-        "release": "v0.35.0",
-        "release_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
+        "checked_at": "2026-12-28T13:09:29Z",
+        "release": "v0.36.0",
+        "release_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
         "source_id": "MI355-D20-VL-REL"
       },
       "stable_image_metadata_recheck": {
-        "checked_at": "2026-12-09T17:51:59Z",
-        "tag": "vllm/vllm-openai:v0.35.0",
-        "index_digest": "sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
-        "oci_build_commit": "e16080dbffc222034c85eb8cc0bcce00a2ef0463",
+        "checked_at": "2026-12-28T13:13:49Z",
+        "tag": "vllm/vllm-openai:v0.36.0",
+        "index_digest": "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2",
         "source_ids": [
-          "D09-VLLM-V035-IMG",
-          "D09-VLLM-V035-OCI"
+          "SR28-V-IMAGE"
         ]
       },
       "benchmark_insights_review": {
@@ -559,7 +594,8 @@
           "V034-MAIN-DS41-ENGRAM"
         ]
       },
-      "release_tag_source_id": "GLM23-VSTABLETAG"
+      "release_tag_source_id": "SR28-V-REF",
+      "image_digest_source_id": "SR28-V-IMAGE"
     },
     {
       "key": "sglang",
@@ -572,11 +608,11 @@
       "image_digest": "sha256:a5e89fd879e37fe08dedf8f764c3a9af54a018350b5e316b73f4dea3942f1850",
       "release_prerelease": false,
       "release_commit": "48602b700b00aab999a28a1925c8012bec4c604a",
-      "release_checked_at": "2026-12-23T14:43:58Z",
+      "release_checked_at": "2026-12-28T13:09:30Z",
       "latest_branch": "main",
-      "latest_branch_ref": "f1377cc04840c494313025f803a6895faa865c0b",
-      "latest_branch_commit_date": "2026-12-23T14:28:06Z",
-      "latest_branch_checked_at": "2026-12-23T14:43:58Z",
+      "latest_branch_ref": "e605cff872aeba4241884b5c10ac0b914c0dc298",
+      "latest_branch_commit_date": "2026-12-28T13:03:46Z",
+      "latest_branch_checked_at": "2026-12-28T13:09:30Z",
       "source_review_scope": "Release metadata, source paths and GLM-5.3 selection. Model-specific ROCm evidence is separate in glm_december_23.",
       "prior_branch_observations": [
         {
@@ -675,6 +711,13 @@
           "latest_branch_commit_date": "2026-11-20T18:53:25Z",
           "latest_branch_checked_at": "2026-11-20T19:01:08+00:00",
           "latest_branch_source_id": "N20-S-MAIN"
+        },
+        {
+          "latest_branch": "main",
+          "latest_branch_ref": "f1377cc04840c494313025f803a6895faa865c0b",
+          "latest_branch_commit_date": "2026-12-23T14:28:06Z",
+          "latest_branch_checked_at": "2026-12-23T14:43:58Z",
+          "latest_branch_source_id": "ACA12-SGLANG-HEAD"
         }
       ],
       "release_tag_object": "a9f9d96338be7c09a8ceedd11864dd7ccbd37246",
@@ -887,7 +930,7 @@
         }
       ],
       "latest_release_page_recheck": {
-        "checked_at": "2026-12-23T14:43:58Z",
+        "checked_at": "2026-12-28T13:09:30Z",
         "release": "v1.0.1",
         "resolved_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
         "source_id": "MI355-D20-SG-REL",
@@ -909,11 +952,12 @@
         ],
         "binary_executed": false
       },
-      "image_digest_scope": "lmsysorg/sglang:v1.0.1 registry metadata only. The dedicated GLM-5.4 ROCm image is separate.",
+      "image_digest_scope": "lmsysorg/sglang:v1.0.1 registry metadata only. No inference or image-to-commit match established by this check. The dedicated GLM-5.4 ROCm image is separate.",
       "release_image_metadata": {
         "tag": "lmsysorg/sglang:v1.0.1",
         "index_digest": "sha256:a5e89fd879e37fe08dedf8f764c3a9af54a018350b5e316b73f4dea3942f1850",
-        "checked_at": "2026-12-23T14:50:37Z",
+        "checked_at": "2026-12-28T13:13:49Z",
+        "last_updated": "2026-12-19T01:48:21.181009Z",
         "source_id": "GLM23-SSTABLEIMG"
       },
       "followup_metadata_observations": [
@@ -929,13 +973,13 @@
         }
       ],
       "latest_stable_recheck": {
-        "checked_at": "2026-12-23T14:43:58Z",
+        "checked_at": "2026-12-28T13:09:30Z",
         "release": "v1.0.1",
         "release_commit": "48602b700b00aab999a28a1925c8012bec4c604a",
         "source_id": "MI355-D20-SG-REL"
       },
       "stable_image_metadata_recheck": {
-        "checked_at": "2026-12-23T14:50:37Z",
+        "checked_at": "2026-12-28T13:13:49Z",
         "tag": "lmsysorg/sglang:v1.0.1",
         "index_digest": "sha256:a5e89fd879e37fe08dedf8f764c3a9af54a018350b5e316b73f4dea3942f1850",
         "source_ids": [
@@ -1012,11 +1056,11 @@
       "image_digest": null,
       "release_prerelease": false,
       "release_commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
-      "release_checked_at": "2026-12-23T14:43:58Z",
+      "release_checked_at": "2026-12-28T13:09:30Z",
       "latest_branch": "master",
-      "latest_branch_ref": "ff5659ac11e7b98d59fbb644069f072377e7b443",
-      "latest_branch_commit_date": "2026-12-22T18:52:40Z",
-      "latest_branch_checked_at": "2026-12-23T14:44:33Z",
+      "latest_branch_ref": "cff110d055521ac10dffb8340c5bfb3cca08cedf",
+      "latest_branch_commit_date": "2026-12-23T16:25:11Z",
+      "latest_branch_checked_at": "2026-12-28T13:09:30Z",
       "commit_date": "2026-09-24T20:10:37Z",
       "source_review_scope": "LLMInferenceService/Config version declarations and deployment-mode constants only; no full controller review",
       "documentation_version_observed": "0.20",
@@ -1076,6 +1120,13 @@
           "latest_branch_commit_date": "2026-11-04T20:11:36Z",
           "latest_branch_checked_at": "2026-11-06T10:02:11Z",
           "latest_branch_source_id": "KS-MASTER-20261106"
+        },
+        {
+          "latest_branch": "master",
+          "latest_branch_ref": "ff5659ac11e7b98d59fbb644069f072377e7b443",
+          "latest_branch_commit_date": "2026-12-22T18:52:40Z",
+          "latest_branch_checked_at": "2026-12-23T14:44:33Z",
+          "latest_branch_source_id": "ACA12-KSERVE-HEAD"
         }
       ],
       "expanded_source_review": {
@@ -1147,7 +1198,7 @@
         }
       ],
       "latest_release_page_recheck": {
-        "checked_at": "2026-12-23T14:43:58Z",
+        "checked_at": "2026-12-28T13:09:30Z",
         "release": "v0.21.0",
         "resolved_url": "https://github.com/kserve/kserve/releases/tag/v0.21.0",
         "source_id": "MI355-D20-KS-REL",
@@ -1180,7 +1231,7 @@
         }
       ],
       "latest_stable_recheck": {
-        "checked_at": "2026-12-23T14:43:58Z",
+        "checked_at": "2026-12-28T13:09:30Z",
         "release": "v0.21.0",
         "release_commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
         "source_id": "MI355-D20-KS-REL"
@@ -6792,7 +6843,7 @@
       ]
     }
   ],
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2. December 11, 2026 UTC expands the lockfile to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4 with their exporter and draft artifacts) and records the Red Hat Gemma 4 31B IT FP8-dynamic and Inkling 2 Mini artifacts plus identity rechecks of the Gemma FP8-block, Gemma NVFP4 and Red Hat Kimi K3.1 Pro DSpark pins. December 12 UTC adds the Academy channel and 18 native model metadata comparison. Older snapshots retain their dated scope. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21 UTC adds checkpoint tree comparisons and separate channel observations under mi355x_december_21. The previous observations retain their original dates. December 23 GLM review covers the pinned GLM-5.4 checkpoint, GLM-5.3 and Flash serving references, selected ROCm artifacts and upstream channels. Earlier observations retain their dates.",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6: vLLM v0.33.0 and SGLang v0.5.23 recorded as latest stable (prior releases retained); KServe v0.21.0 unchanged; new model artifacts for DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro, Mistral Large 4 and Muse Glimmer 30B; Mistral Medium 3.5 identity recheck and NVIDIA NVFP4 export. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 9, 2026 UTC expands the lockfile to 14 model families (adding Inkling 2 Mini and Qwen4 35B A3B + RadixArk NVFP4/DFlash2), updates upstream latest stable releases to vLLM v0.35.0 and SGLang v1.0.0 (preserving prior releases in prior_release_observations; KServe v0.21.0 / v0.22.0-rc0 and NVIDIA Dynamo v1.7.1 recorded), and records OCI build-commit inspections and Artificial Analysis Intelligence Index v5.0.2. December 11, 2026 UTC expands the lockfile to 18 model families (adding Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4 with their exporter and draft artifacts) and records the Red Hat Gemma 4 31B IT FP8-dynamic and Inkling 2 Mini artifacts plus identity rechecks of the Gemma FP8-block, Gemma NVFP4 and Red Hat Kimi K3.1 Pro DSpark pins. December 12 UTC adds the Academy channel and 18 native model metadata comparison. Older snapshots retain their dated scope. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21 UTC adds checkpoint tree comparisons and separate channel observations under mi355x_december_21. The previous observations retain their original dates. December 23 GLM review covers the pinned GLM-5.4 checkpoint, GLM-5.3 and Flash serving references, selected ROCm artifacts and upstream channels. Earlier observations retain their dates. December 28 adds the Sillage L40S reanalysis, selected papers, scheduler paths and upstream channels. Existing model and launch reviews retain their dated scope.",
   "development_controller_metadata_observations": [
     {
       "id": "KEXP-DEVIMAGE",
@@ -12901,6 +12952,131 @@
       "glm-5.3.quark-mxfp4.vllm.mi355x.tp8.quark-comparison.target",
       "glm-5.3-flash.quark-mxfp4.sglang.mi355x.quark.tp4.target",
       "glm-5.3-flash.quark-mxfp4.sglang.mi355x.quark.tp8-ep8.target"
+    ]
+  },
+  "serving_under_load_2026_12_28": {
+    "reviewed_on": "2026-12-28",
+    "report": "spec-runtime/research/frontier/serving-under-load/README.md",
+    "scope": "Public export arithmetic, selected implementation paths and publication metadata. No serving execution or deployment qualification.",
+    "inputs": {
+      "original_pdf_sha256": "b1367ad34bcb33e25708c64e76348cc313b7c5a9b1f23c84e9283c56cc4a39ce",
+      "original_html_sha256": "3c26654bcd32eec8adbcee7f7ae078a93708f05ea90f7382e027fb127a6a2bfe"
+    },
+    "benchmark": {
+      "commit": "721f035ebe317b2c7bfc6d90944d2b5cfc4292a3",
+      "subdirectory": "aiperf-workspace/results_matched",
+      "selection": "Qwen3-32B-FP8, 12 runs only",
+      "engines": {
+        "sglang": "0.5.9",
+        "vllm": "0.32.0",
+        "tensorrt_llm": "1.2.1"
+      },
+      "aiperf": "0.11.0",
+      "aiperf_commit": "38687855e98044fcf12ee48c6794128f10b6780b",
+      "loaded_checkpoint_revision": null,
+      "reference_hf_id": "Qwen/Qwen3-32B-FP8",
+      "reference_revision": "aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df",
+      "source_ids": [
+        "SR28-L40S",
+        "SR28-EXPORTS",
+        "SR28-SUMMARY",
+        "SR28-ITL",
+        "SR28-ICL",
+        "SR28-SKETCH",
+        "SR28-PROCESS",
+        "SR28-ENV",
+        "SR28-ACCURACY",
+        "SR28-QWEN",
+        "SR28-CARD",
+        "SR28-CONFIG"
+      ]
+    },
+    "channels": {
+      "vllm": {
+        "stable": "v0.36.0",
+        "release_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+        "branch": "main",
+        "branch_head": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
+        "source_ids": [
+          "MI355-D20-VL-REL",
+          "ACA12-VLLM-HEAD",
+          "SR28-V-TAG",
+          "SR28-V-REF",
+          "SR28-V-IMAGE",
+          "SR28-V-SCHED",
+          "V034-NIGHTLY-IMAGE"
+        ],
+        "nightly_index": "sha256:c99338b3803c0e18f6f7d46994a286a14585694f00c35e424049df3219ae1964"
+      },
+      "sglang": {
+        "stable": "v1.0.1",
+        "release_commit": "48602b700b00aab999a28a1925c8012bec4c604a",
+        "branch": "main",
+        "branch_head": "e605cff872aeba4241884b5c10ac0b914c0dc298",
+        "source_ids": [
+          "MI355-D20-SG-REL",
+          "ACA12-SGLANG-HEAD",
+          "MI355-D20-SG-TAG-v1.0.1",
+          "GLM23-SSTABLETAG",
+          "GLM23-SSTABLEIMG",
+          "SR28-S-HIP",
+          "SR28-S-PREFILL",
+          "SR28-S-SCHED",
+          "SR28-S-WHEEL",
+          "SR28-S-WHEEL-REF"
+        ],
+        "nightly_wheel": "sglang-1.0.2.dev20261228+ga262836f1c-cp312-cp312-manylinux_2_39_x86_64.whl",
+        "nightly_wheel_digest": "sha256:c1640610df04aff3ccf8f9176c438d890809edaca33d0b082baa0e39f303d335",
+        "nightly_revision": "a262836f1cf755dacc643eebda3bd3fa035dcd46"
+      },
+      "kserve": {
+        "stable": "v0.21.0",
+        "release_commit": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+        "branch": "master",
+        "branch_head": "cff110d055521ac10dffb8340c5bfb3cca08cedf",
+        "source_ids": [
+          "MI355-D20-KS-REL",
+          "ACA12-KSERVE-HEAD",
+          "MI355-D20-KS-TAG",
+          "KS20-TAG",
+          "ACA12-KSERVE-RC",
+          "SR28-K-PUBLISH",
+          "SR28-K-IMAGE"
+        ],
+        "prerelease": "v0.22.0-rc1",
+        "controller_latest_index": "sha256:ca643c6ce1e4a9eb1dbc53f0b0f4a974caae6f909f9da397a47217525283a61e"
+      }
+    },
+    "comparison_source_ids": [
+      "MI355-D20-ATOM-REL",
+      "ACA12-DYNAMO-STABLE",
+      "SR28-TRT-REL",
+      "SR28-TRT-RC",
+      "SR28-INFERA",
+      "SR28-GLM",
+      "SR28-K3",
+      "SR28-MORI",
+      "SR28-PD",
+      "SR28-K31",
+      "SR28-DFTEST",
+      "SR28-Q38",
+      "SR28-H200",
+      "SR28-LMETRIC",
+      "SR28-ECO",
+      "SR28-FAST",
+      "SR28-VEL",
+      "SR28-SLOW",
+      "SR28-FEEDBACK",
+      "SR28-CONTROL",
+      "SR28-CLIENT",
+      "SR28-FLOW",
+      "SR28-DFLASH",
+      "SR28-PACK",
+      "SR28-FLOW-CODE",
+      "SR28-CONTROL-CODE",
+      "SR28-ECO-CODE",
+      "SR28-FAST-CODE",
+      "SR28-DFLASH-CODE"
     ]
   }
 }

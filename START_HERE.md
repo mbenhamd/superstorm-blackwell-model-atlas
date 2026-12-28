@@ -1,5 +1,7 @@
 # Technical scope and repository navigation
 
+**Streaming latency.** Start with the [Sillage case study](spec-runtime/research/frontier/serving-under-load/README.md) for a request-level comparison, the [original PDF](spec-runtime/research/frontier/serving-under-load/LLM-serving-runtime-report.pdf) for the survey and [corrections and pinned links](spec-runtime/research/frontier/serving-under-load/evidence.md) for its evidence. Download the [offline HTML](spec-runtime/research/frontier/serving-under-load/LLM-serving-explorer.html) to vary both deadlines and export the results.
+
 **Running the framework.** A normal clone or pull includes [llm-inference-benchmark](llm-inference-benchmark/README.md). Older references to the “execution repository” refer to this directory. Run framework commands from there. The [edition check](llm-inference-benchmark/docs/edition-reproduction.md) uses the atlas Git history.
 
 **Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. For revision 4, confirm that the tag in the downloaded `snapshot.json` matches the release and that the v7 import plan reports the expected counts. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests. Match the release digest in `MI355-R4-DB` before joining its checkpoint records by `(hf_id, revision)`.

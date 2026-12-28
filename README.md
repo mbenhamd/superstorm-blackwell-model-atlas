@@ -1,5 +1,7 @@
 # Superstorm · Blackwell model atlas
 
+**[Serving under load](spec-runtime/research/frontier/serving-under-load/README.md) · December 28, 2026.** [Explore 3,600 L40S responses](spec-runtime/research/frontier/serving-under-load/LLM-serving-explorer.html) and compare first-token time, mean latency and individual streaming pauses. The [source review](spec-runtime/research/frontier/serving-under-load/evidence.md) separates historical measurements from vLLM v0.36.0 and SGLang v1.0.1 controls under KServe.
+
 **[LLM inference benchmark](llm-inference-benchmark/README.md)** · The engine, API, scheduler, web console and PostgreSQL import tools are included in this checkout. Run `cd llm-inference-benchmark` and follow the [quick start](llm-inference-benchmark/README.md#quick-start).
 
 **Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests.

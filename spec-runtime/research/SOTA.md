@@ -2,6 +2,8 @@
 
 # Which improvements would justify a new engine?
 
+**December 28 · Mixed traffic.** [Compare the first token with the longest streaming pause](frontier/serving-under-load/README.md) in 12 historical runs. The [source review](frontier/serving-under-load/evidence.md) identifies current controls and the evidence needed before changing admission.
+
 Read the December release controls, [new paper comparisons](frontier/README.md), the [primary-source deep research audit](frontier/deep-research-2026.md) and the [vLLM/SGLang CI and agentic safeguards comparison](engines/ci-agentic-safeguards.md) alongside these original hypotheses.
 
 The strongest research opportunity is to make the cost of resuming a session visible **before** committing resources to the next mixed batch. A prefix length hides replay, temporary memory, numerical lineage and the cost of displacing other sessions. The second opportunity is to specialize distributed execution using observed traffic skew while proving capacity independently of the prediction. Both proposals face serious competing explanations.

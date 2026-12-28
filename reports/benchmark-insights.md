@@ -1,5 +1,7 @@
 # GuideLLM and vLLM: benchmark insights and dashboard design
 
+**December 28 worked example.** [Rescore the same 3,600 streams](../spec-runtime/research/frontier/serving-under-load/README.md) using AIPerf 0.11.0 mean ITL, within-stream p99 or maximum chunk gap. The [interactive comparison](../spec-runtime/research/frontier/serving-under-load/LLM-serving-explorer.html) counts both limits on each response. These illustrative deadlines are separate from the archive screens below.
+
 **October 26, 2026 metrics review, with November 20 source and NVFP4 comparison updates.** This reference defines which measurements support a serving decision, how to interpret them and why each UI component is useful. It assumes the atlas's eight-B300 allocation and mandatory KServe route, with vLLM executing inference. The installed KServe version, resource kind, runtime and gateway remain unknown. Executable adapters, datasets, detailed campaigns, dashboards and results belong in the separate execution repository. No B300 performance or quality results are claimed here.
 
 The decision is: **which configuration sustains the declared workload within latency, reliability and quality requirements, and what limits further capacity?** Those requirements have not been supplied; the UI must not invent passing thresholds or identify an optimal configuration before they exist.

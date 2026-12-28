@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-23",
-  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO. December 11, 2026 UTC adds four model families (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4), the Red Hat Gemma 4 31B IT FP8-dynamic export and Inkling 2 Mini redistribution with the vLLM v0.35.0 Gemma recipe, tool-template and parser sources, identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 pins and the Red Hat Kimi K3.1 Pro DSpark pin, Artificial Analysis v5.0.2 methodology, leaderboard and changelog captures, release records for the four new releases and the Qwen4 35B A3B page (30 tracked releases, 85 variants), and December 11 rechecks of the vLLM v0.35.0 registry and SGLang v1.0.0 model listing. December 12 UTC adds Academy release, development and nightly metadata and the prefill argument check in the Dynamo 1.7.1 vLLM adapter. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 23 GLM review covers the pinned GLM-5.4 checkpoint, GLM-5.3 and Flash serving references, selected ROCm artifacts and upstream channels. Earlier observations retain their dates.",
+  "as_of": "2026-12-28",
+  "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO. December 11, 2026 UTC adds four model families (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4), the Red Hat Gemma 4 31B IT FP8-dynamic export and Inkling 2 Mini redistribution with the vLLM v0.35.0 Gemma recipe, tool-template and parser sources, identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 pins and the Red Hat Kimi K3.1 Pro DSpark pin, Artificial Analysis v5.0.2 methodology, leaderboard and changelog captures, release records for the four new releases and the Qwen4 35B A3B page (30 tracked releases, 85 variants), and December 11 rechecks of the vLLM v0.35.0 registry and SGLang v1.0.0 model listing. December 12 UTC adds Academy release, development and nightly metadata and the prefill argument check in the Dynamo 1.7.1 vLLM adapter. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 23 GLM review covers the pinned GLM-5.4 checkpoint, GLM-5.3 and Flash serving references, selected ROCm artifacts and upstream channels. Earlier observations retain their dates. December 28 adds the Sillage L40S reanalysis, selected papers, scheduler paths and upstream channels. Existing model and launch reviews retain their dated scope.",
   "sources": {
     "HW": {
       "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
@@ -25638,9 +25638,10 @@
       "claim": "Registry-reported nightly index and platform manifests.",
       "scope": "vLLM November 20 release and channel review. Source and metadata only.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T15:30:34.792794+00:00",
-        "response_sha256": "a3b6120ac74a57a2fc022bf54682be138cd3db8ca4059d7856d144b964489b28",
-        "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
+        "retrieved_at": "2026-12-28T13:10:06Z",
+        "response_sha256": "0a736ed12f9a2c2e4cfd512718445a051a0600279307eb2ccf65968c51e17603",
+        "scope": "Moving nightly index only.",
+        "digest": "sha256:c99338b3803c0e18f6f7d46994a286a14585694f00c35e424049df3219ae1964"
       },
       "prior_rechecks": [
         {
@@ -25652,6 +25653,11 @@
           "retrieved_at": "2026-12-21T12:40:25.710114+00:00",
           "response_sha256": "800fc4c5aa448c42d979df2c34f5673e30ddb5e32a59f38d409056059a1d6b75",
           "scope": "Release, development or registry identity observed separately from pinned configuration reviews. No deployment check."
+        },
+        {
+          "retrieved_at": "2026-12-21T15:30:34.792794+00:00",
+          "response_sha256": "a3b6120ac74a57a2fc022bf54682be138cd3db8ca4059d7856d144b964489b28",
+          "scope": "Observed release, development branch, pull request or image channel. No inference qualification."
         }
       ]
     },
@@ -42930,11 +42936,19 @@
       "revision": "fa63c976dbd26d189f8bd0c94a77d83255439c8e",
       "claim": "Development branch head, separate from release tags and nightly builds.",
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:43:58Z",
-        "response_sha256": "c234efa01a65942208f35af72c064ab89bd1a129fa38bf8676734febc0549fee",
-        "scope": "Default branch head 30dee1ca13c395573f3e6e813cf60943be1565f3.",
-        "revision": "30dee1ca13c395573f3e6e813cf60943be1565f3"
-      }
+        "retrieved_at": "2026-12-28T13:09:30Z",
+        "response_sha256": "7ee63839ee0d0b8e14aed309b3ab174724396994eabf9084a32a20c97d02dd63",
+        "revision": "d3c736f3309256fa387de62304eb6c7d7c7b7436",
+        "scope": "Default branch head only."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-23T14:43:58Z",
+          "response_sha256": "c234efa01a65942208f35af72c064ab89bd1a129fa38bf8676734febc0549fee",
+          "scope": "Default branch head 30dee1ca13c395573f3e6e813cf60943be1565f3.",
+          "revision": "30dee1ca13c395573f3e6e813cf60943be1565f3"
+        }
+      ]
     },
     "ACA12-VLLM-DEV": {
       "url": "https://wheels.vllm.ai/nightly/cu132/vllm/",
@@ -42962,11 +42976,19 @@
       "revision": "b9736a9efcceafeb3be75c9fc574c9015831c902",
       "claim": "Development branch head, separate from release tags and nightly builds.",
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:43:58Z",
-        "response_sha256": "81e0b42f2b97e039285b915b5c13d955cd35582cf694b9ec6f5ea0cc18752338",
-        "scope": "Default branch head f1377cc04840c494313025f803a6895faa865c0b.",
-        "revision": "f1377cc04840c494313025f803a6895faa865c0b"
-      }
+        "retrieved_at": "2026-12-28T13:09:30Z",
+        "response_sha256": "e1ba617b18885f8a473bb461e5b19c66e18b1af735b774e9d148a969a020ad6f",
+        "revision": "e605cff872aeba4241884b5c10ac0b914c0dc298",
+        "scope": "Default branch head only."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-23T14:43:58Z",
+          "response_sha256": "81e0b42f2b97e039285b915b5c13d955cd35582cf694b9ec6f5ea0cc18752338",
+          "scope": "Default branch head f1377cc04840c494313025f803a6895faa865c0b.",
+          "revision": "f1377cc04840c494313025f803a6895faa865c0b"
+        }
+      ]
     },
     "ACA12-SGLANG-DEV": {
       "url": "https://sgl-project.github.io/whl/cu130/sglang/",
@@ -42994,11 +43016,19 @@
       "revision": "3fe2d16592cd72a5f4db2905b5fbf1e95b821822",
       "claim": "Development branch head, separate from release tags and nightly builds.",
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:44:33Z",
-        "response_sha256": "3dbca7e04b0a7c8af6d52cb4c77a3de7cd124f08ad7ca113c8fe31cc29855a8c",
-        "scope": "Default branch head ff5659ac11e7b98d59fbb644069f072377e7b443.",
-        "revision": "ff5659ac11e7b98d59fbb644069f072377e7b443"
-      }
+        "retrieved_at": "2026-12-28T13:09:30Z",
+        "response_sha256": "09ec855297faad92a51cbc244014bd226707adc06fcddfa9dd8511351e065ee5",
+        "revision": "cff110d055521ac10dffb8340c5bfb3cca08cedf",
+        "scope": "Default branch head only."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-23T14:44:33Z",
+          "response_sha256": "3dbca7e04b0a7c8af6d52cb4c77a3de7cd124f08ad7ca113c8fe31cc29855a8c",
+          "scope": "Default branch head ff5659ac11e7b98d59fbb644069f072377e7b443.",
+          "revision": "ff5659ac11e7b98d59fbb644069f072377e7b443"
+        }
+      ]
     },
     "ACA12-KSERVE-DEV": {
       "url": "https://raw.githubusercontent.com/kserve/kserve/3fe2d16592cd72a5f4db2905b5fbf1e95b821822/.github/workflows/kserve-controller-docker-publish.yml",
@@ -43016,7 +43046,13 @@
       "title": "NVIDIA Dynamo · latest release on December 12",
       "kind": "official release metadata",
       "revision": "v1.7.1",
-      "claim": "v1.7.1 was marked latest. Release identity only."
+      "claim": "v1.7.1 was marked latest. Release identity only.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:09:30Z",
+        "response_sha256": "99d3a9c65e7abde49ee3c87fa99d8b586da1760e3474b9f469006384d1edf51e",
+        "scope": "GitHub latest stable release on the review date. External comparison only.",
+        "release": "v1.8.0"
+      }
     },
     "ACA12-DYNAMO-HEAD": {
       "url": "https://api.github.com/repos/ai-dynamo/dynamo/commits/main",
@@ -43045,10 +43081,18 @@
       "revision": "v0.22.0-rc1",
       "claim": "Marked as a prerelease, distinct from v0.21.0.",
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:49:56Z",
-        "response_sha256": "31bbdc1ef1200cd90aba4a07b937ba19b87f6f5e8018226a5359574388f458d1",
-        "scope": "Prerelease status."
-      }
+        "retrieved_at": "2026-12-28T13:10:07Z",
+        "response_sha256": "73c2566c8dd0f01303b75e35968766a8b898569650cf8500b04ea51ac64d4e4f",
+        "scope": "v0.22.0-rc1 remains a prerelease.",
+        "release": "v0.22.0-rc1"
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-23T14:49:56Z",
+          "response_sha256": "31bbdc1ef1200cd90aba4a07b937ba19b87f6f5e8018226a5359574388f458d1",
+          "scope": "Prerelease status."
+        }
+      ]
     },
     "ACA12-SGLANG-PR55182": {
       "url": "https://api.github.com/repos/sgl-project/sglang/pulls/55182",
@@ -43624,13 +43668,19 @@
           "retrieved_at": "2026-12-21T09:45:10.023464+00:00",
           "response_sha256": "ad1f4dbda7459c84010a5f4f1fd1386d59391e165d946e4d7573047075a5f50d",
           "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        },
+        {
+          "retrieved_at": "2026-12-23T14:43:58Z",
+          "response_sha256": "f59529b60bb4dbdbe8b9a850f9beb3a18c379e65033536ed1c118263ef1523dc",
+          "scope": "Latest stable release v0.35.0.",
+          "release": "v0.35.0"
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:43:58Z",
-        "response_sha256": "f59529b60bb4dbdbe8b9a850f9beb3a18c379e65033536ed1c118263ef1523dc",
-        "scope": "Latest stable release v0.35.0.",
-        "release": "v0.35.0"
+        "retrieved_at": "2026-12-28T13:09:29Z",
+        "response_sha256": "568b505fbf32cb3c7e76be36d1971d89d24e218104191ca31a63bc21c29f6412",
+        "scope": "Latest stable release v0.36.0.",
+        "release": "v0.36.0"
       }
     },
     "MI355-D20-VL-TAG": {
@@ -43702,11 +43752,17 @@
           "retrieved_at": "2026-12-21T09:45:10.426828+00:00",
           "response_sha256": "61ab40851ff8cb7cd618b27f8bcd9b412b4e69d88c924dbddc9f81a815359b57",
           "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        },
+        {
+          "retrieved_at": "2026-12-23T14:43:58Z",
+          "response_sha256": "c5a4bf4e35cd911d938ef79ee8261f67f3edf13eae4c46b0a79f6d933f90b219",
+          "scope": "Latest stable release v1.0.1.",
+          "release": "v1.0.1"
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:43:58Z",
-        "response_sha256": "c5a4bf4e35cd911d938ef79ee8261f67f3edf13eae4c46b0a79f6d933f90b219",
+        "retrieved_at": "2026-12-28T13:09:30Z",
+        "response_sha256": "7c461693cc705531f0e6aa7fe993b6bee4553cf8958a43a52c729eea9a8c426d",
         "scope": "Latest stable release v1.0.1.",
         "release": "v1.0.1"
       }
@@ -43768,11 +43824,17 @@
           "retrieved_at": "2026-12-21T09:45:10.446413+00:00",
           "response_sha256": "ada94b69eaaf15d53701cf3728c4dc21addc52f664548d623b8d07b6888dd0ed",
           "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        },
+        {
+          "retrieved_at": "2026-12-23T14:43:58Z",
+          "response_sha256": "71835fcb9d10d3bc8700f4bb3000d2cc5b460dec9294971b73d050ba65c47010",
+          "scope": "Latest stable release v0.21.0.",
+          "release": "v0.21.0"
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:43:58Z",
-        "response_sha256": "71835fcb9d10d3bc8700f4bb3000d2cc5b460dec9294971b73d050ba65c47010",
+        "retrieved_at": "2026-12-28T13:09:30Z",
+        "response_sha256": "bd6eaa69f56c8e09a42d7e6fe0e0e649b67b69925cab2bf47d2c626c03b7d8db",
         "scope": "Latest stable release v0.21.0.",
         "release": "v0.21.0"
       }
@@ -43790,12 +43852,18 @@
           "retrieved_at": "2026-12-21T09:45:10.780893+00:00",
           "response_sha256": "653065bc05eb2ff369be1a384e5deea4647859c349888ec3c86fbbdeba002d12",
           "scope": "Commit of the observed release tag."
+        },
+        {
+          "retrieved_at": "2026-12-23T14:44:34Z",
+          "response_sha256": "653065bc05eb2ff369be1a384e5deea4647859c349888ec3c86fbbdeba002d12",
+          "scope": "Release commit d1482554fc4f66dd41aee70e01f5174e24f265bd."
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:44:34Z",
-        "response_sha256": "653065bc05eb2ff369be1a384e5deea4647859c349888ec3c86fbbdeba002d12",
-        "scope": "Release commit d1482554fc4f66dd41aee70e01f5174e24f265bd."
+        "retrieved_at": "2026-12-28T13:10:06Z",
+        "response_sha256": "ac99e1e9f50e3eb9dfc0bd94a10ef32139386c5da6a003853f1e361ebb8f3131",
+        "revision": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+        "scope": "Release tag resolves to the inspected commit."
       }
     },
     "MI355-D20-KS-MAIN": {
@@ -43830,10 +43898,18 @@
       "response_sha256": "294449ea9d64dfee79f52c814088dc6a0467baf592cb635f21adf94a2a63448c",
       "claim": "Release selected by the GitHub latest endpoint.",
       "last_recheck": {
-        "retrieved_at": "2026-12-21T09:45:10.746987+00:00",
-        "response_sha256": "b89af5f9cb4f9ca8b4c8c42b569ffe72f7047965e7da739421549458427c58c7",
-        "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
-      }
+        "retrieved_at": "2026-12-28T13:09:30Z",
+        "response_sha256": "387ced7aa5d69ac22e473caca95b7b665a31b4f6628578efdf79b9db28bf0708",
+        "scope": "GitHub latest stable release on the review date. External comparison only.",
+        "release": "v0.1.13"
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-12-21T09:45:10.746987+00:00",
+          "response_sha256": "b89af5f9cb4f9ca8b4c8c42b569ffe72f7047965e7da739421549458427c58c7",
+          "scope": "Release selection, tagged commit or development branch snapshot, as indicated by the URL."
+        }
+      ]
     },
     "MI355-D20-ATOM-TAG": {
       "title": "ROCm/ATOM release commit",
@@ -44008,12 +44084,18 @@
           "retrieved_at": "2026-12-21T09:45:11.662935+00:00",
           "response_sha256": "f80ae4a7e97343478318ff47a2bb115e9aa7e7cdbd00f4fcbe1139eb5f747cc2",
           "scope": "Separate v1.0.1 source tag and ROCm image tag."
+        },
+        {
+          "retrieved_at": "2026-12-23T14:44:33Z",
+          "response_sha256": "f80ae4a7e97343478318ff47a2bb115e9aa7e7cdbd00f4fcbe1139eb5f747cc2",
+          "scope": "Release commit 48602b700b00aab999a28a1925c8012bec4c604a."
         }
       ],
       "last_recheck": {
-        "retrieved_at": "2026-12-23T14:44:33Z",
-        "response_sha256": "f80ae4a7e97343478318ff47a2bb115e9aa7e7cdbd00f4fcbe1139eb5f747cc2",
-        "scope": "Release commit 48602b700b00aab999a28a1925c8012bec4c604a."
+        "retrieved_at": "2026-12-28T13:10:06Z",
+        "response_sha256": "b852f95698a76368629e7e2e92f2034c7cde535290c04ab8286d6d61f6157b3f",
+        "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+        "scope": "Release tag resolves to the inspected commit."
       }
     },
     "MI355-D20-S-SNAP": {
@@ -48619,7 +48701,13 @@
       "url": "https://hub.docker.com/v2/repositories/lmsysorg/sglang/tags/v1.0.1",
       "retrieved_at": "2026-12-23T14:50:37Z",
       "response_sha256": "48adda42821f2244eaea17a0d256829fffd6ccc75c695a8bc3c3acc69ac7d031",
-      "claim": "Tag and index metadata only. Distinct from the ROCm model build."
+      "claim": "Tag and index metadata only. Distinct from the ROCm model build.",
+      "last_recheck": {
+        "retrieved_at": "2026-12-28T13:13:49Z",
+        "response_sha256": "1822cad247b9a4a155616165e1b563eb5aab1ab453cef4b2ab866e1228f47c2b",
+        "scope": "Docker Hub index digest only. No binary verification.",
+        "digest": "sha256:a5e89fd879e37fe08dedf8f764c3a9af54a018350b5e316b73f4dea3942f1850"
+      }
     },
     "GLM23-VDEVREG": {
       "title": "vLLM development registry",
@@ -48953,6 +49041,501 @@
       "retrieved_at": "2026-12-23T15:09:36Z",
       "response_sha256": "2560b7d1e789692828287407c42a35023e31a32c31a3be4a8f04ebdc65003901",
       "claim": "Linux amd64, base command. Does not include the separate source mount."
+    },
+    "SR28-L40S": {
+      "title": "Qwen3-32B on one L40S",
+      "kind": "third-party benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://michalwojdylak.com/blog/llm-inference-benchmarks-vllm-sglang-tensorrt-llm",
+      "retrieved_at": "2026-12-28T13:09:28Z",
+      "response_sha256": "ab61a29bceddcf015b1133ce044b4a927596034f9851eb452506a7314cd6e365",
+      "claim": "Experiments 1 and 2, engine versions, conversion, KV caps, batching and the separate 24-request diagnostic."
+    },
+    "SR28-EXPORTS": {
+      "title": "Public benchmark tree at 721f035",
+      "kind": "benchmark repository",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/michalwojdylak/llm-inference-benchmarks/git/trees/721f035ebe317b2c7bfc6d90944d2b5cfc4292a3?recursive=1",
+      "retrieved_at": "2026-12-28T13:09:28Z",
+      "response_sha256": "e2a5561c1193b0ff85601eaaf10d4c7dcf29db1571e3784852b1ec3c5b054fdb",
+      "revision": "721f035ebe317b2c7bfc6d90944d2b5cfc4292a3",
+      "claim": "Matched Git blob identities for 12 FP8 profiles, AIPerf summaries, commands and the shared summary. No raw logs bundled."
+    },
+    "SR28-SUMMARY": {
+      "title": "L40S matched results",
+      "kind": "benchmark summary",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/michalwojdylak/llm-inference-benchmarks/721f035ebe317b2c7bfc6d90944d2b5cfc4292a3/aiperf-workspace/results_matched/summary.json",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "5b466cc20ca9c50e68d543f9b91a1dfe48dab7b27e05abc6ee81196166018d20",
+      "revision": "721f035ebe317b2c7bfc6d90944d2b5cfc4292a3",
+      "claim": "Output rates, occupancy and errors for the FP8 subset. AWQ and GPTQ excluded."
+    },
+    "SR28-ITL": {
+      "title": "AIPerf 0.11.0 · InterTokenLatencyMetric",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/38687855e98044fcf12ee48c6794128f10b6780b/src/aiperf/metrics/types/inter_token_latency_metric.py",
+      "retrieved_at": "2026-12-28T13:11:17Z",
+      "response_sha256": "96f57c18389fffc11506af5bef39fc273e62a4e24c25f74afdea9c29267c9d00",
+      "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
+      "claim": "Duration after the first token divided by remaining output tokens."
+    },
+    "SR28-ICL": {
+      "title": "AIPerf 0.11.0 · InterChunkLatencyMetric",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/38687855e98044fcf12ee48c6794128f10b6780b/src/aiperf/metrics/types/inter_chunk_latency_metric.py",
+      "retrieved_at": "2026-12-28T13:11:17Z",
+      "response_sha256": "bf1160ecf711ed0b6a566f2326f2747ed3f765d97b4750defcb3cd5d9d9ba29b",
+      "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
+      "claim": "Adjacent content response intervals exclude usage-only and terminal markers."
+    },
+    "SR28-SKETCH": {
+      "title": "AIPerf 0.11.0 · t-digest",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/38687855e98044fcf12ee48c6794128f10b6780b/src/aiperf/metrics/list_metric_aggregation.py",
+      "retrieved_at": "2026-12-28T13:19:18Z",
+      "response_sha256": "a7f63c46fc457ab80adbabd36dd94b89d543defb9e6a70e6a63fa81024b2d165",
+      "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
+      "claim": "TDigestListMetricAggregator estimates list percentiles."
+    },
+    "SR28-PROCESS": {
+      "title": "AIPerf 0.11.0 · metric processing",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/38687855e98044fcf12ee48c6794128f10b6780b/src/aiperf/post_processors/metric_results_processor.py",
+      "retrieved_at": "2026-12-28T13:19:18Z",
+      "response_sha256": "569068915eb2eea04c27e42e4af4f593872eb4e3209c21be568e24121c42f2fe",
+      "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
+      "claim": "MetricResultsProcessor extends the sketch once per list-valued record."
+    },
+    "SR28-ENV": {
+      "title": "AIPerf 0.11.0 · compression setting",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/38687855e98044fcf12ee48c6794128f10b6780b/src/aiperf/common/environment.py",
+      "retrieved_at": "2026-12-28T13:19:25Z",
+      "response_sha256": "e30f69ccba8db7f770fac747beab1b3976926da96b87eba885f5ce9aac19cbf5",
+      "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
+      "claim": "Default TDIGEST_COMPRESSION is 500."
+    },
+    "SR28-ACCURACY": {
+      "title": "AIPerf 0.11.0 · accuracy experiment",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ai-dynamo/aiperf/38687855e98044fcf12ee48c6794128f10b6780b/docs/reference/list-metric-aggregation.md",
+      "retrieved_at": "2026-12-28T13:19:25Z",
+      "response_sha256": "eb1770b723f22009884a4970d00881747a8f87edbdaa00ad35714125cc6dfc5c",
+      "revision": "38687855e98044fcf12ee48c6794128f10b6780b",
+      "claim": "Empirical t-digest errors on clipped lognormal data are workload-specific."
+    },
+    "SR28-QWEN": {
+      "title": "Qwen3-32B-FP8 publisher metadata",
+      "kind": "publisher metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-32B-FP8",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "7bbdc91bd8404625061aee72ed3d19c311278948ab59e96e0099eba4c7968da8",
+      "revision": "aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df",
+      "claim": "Current Hub head only. The revision loaded in November is unknown."
+    },
+    "SR28-CARD": {
+      "title": "Qwen3-32B-FP8 publisher card",
+      "kind": "model card",
+      "accessed_on": "2026-12-28",
+      "url": "https://huggingface.co/Qwen/Qwen3-32B-FP8/raw/aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df/README.md",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "6a27d58f1ba3db96eaf925ba5453a1acff08efe291c17a0765129119810c7137",
+      "revision": "aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df",
+      "claim": "GQA head counts, layers and block-scaled FP8 export."
+    },
+    "SR28-CONFIG": {
+      "title": "Qwen3-32B-FP8 configuration",
+      "kind": "model configuration",
+      "accessed_on": "2026-12-28",
+      "url": "https://huggingface.co/Qwen/Qwen3-32B-FP8/raw/aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df/config.json",
+      "retrieved_at": "2026-12-28T13:10:56Z",
+      "response_sha256": "e546dacd2c772660270233f5579e9ab923cc2a7ec5ed3c58c27c2bc62cbf5169",
+      "revision": "aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df",
+      "claim": "64 layers, 8 KV heads and head dimension 128. Runtime KV precision is a separate choice."
+    },
+    "SR28-V-TAG": {
+      "title": "vLLM v0.36.0 commit",
+      "kind": "source revision",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/vllm-project/vllm/commits/v0.36.0",
+      "retrieved_at": "2026-12-28T13:10:06Z",
+      "response_sha256": "76d8de8a0c1a74b44c8843e2df76e1cc46c4f79eb23eaf4898d88ea07a19affc",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Release tag resolves to the inspected commit."
+    },
+    "SR28-V-REF": {
+      "title": "vLLM v0.36.0 tag",
+      "kind": "release metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/vllm-project/vllm/git/ref/tags/v0.36.0",
+      "retrieved_at": "2026-12-28T13:13:49Z",
+      "response_sha256": "1eadb76adbfdedba232afc3593ddfab1d874cf79c6f60ca0c0b96f9139a3829b",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Direct commit reference for the stable release."
+    },
+    "SR28-V-IMAGE": {
+      "title": "vllm/vllm-openai:v0.36.0",
+      "kind": "registry metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://hub.docker.com/v2/repositories/vllm/vllm-openai/tags/v0.36.0",
+      "retrieved_at": "2026-12-28T13:13:49Z",
+      "response_sha256": "cd12019b1f45cf1406aee4f94312cad3916ef894c66c1a0d555c4499f3ae8436",
+      "claim": "Docker Hub index digest only. No binary verification.",
+      "digest": "sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2"
+    },
+    "SR28-V-SCHED": {
+      "title": "vLLM v0.36.0 scheduler",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/core/sched/scheduler.py",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "fa0f7c2ef785b92d97542e9e071d94c0d9ac07a01c75233f22d58287fe744880",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Scheduler initialization, lines 150–163, and schedule budgets, lines 828–836."
+    },
+    "SR28-S-HIP": {
+      "title": "SGLang v1.0.1 · HIP",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/arg_groups/deepseek_v4_hook.py",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "a690c3aad4adb298959eeeb93867420fb73e597a5a2d6285cbaa617456bee6fc",
+      "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+      "claim": "DeepSeek-V4 hook, lines 136–147. Default HIP override when unset."
+    },
+    "SR28-S-PREFILL": {
+      "title": "SGLang v1.0.1 · PREFILL",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/scheduler_components/prefill_admission.py",
+      "retrieved_at": "2026-12-28T13:11:44Z",
+      "response_sha256": "fe52f8b92ba5c2abcf0e94e523c8ac2621dfb95c30ded91476697c7076371e0a",
+      "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+      "claim": "PrefillAdder, lines 274–299. Mixed decode consumes input and chunk budgets."
+    },
+    "SR28-S-SCHED": {
+      "title": "SGLang v1.0.1 · SCHED",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/scheduler.py",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "2c52820e4a069145f730efb808356bed03ea16fb7197cebb556d4dd46815626b",
+      "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
+      "claim": "Running caps and prefill admission, lines 5165–5184 and 5425–5456."
+    },
+    "SR28-S-WHEEL": {
+      "title": "SGLang nightly wheel",
+      "kind": "release metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/sgl-project/whl/releases/500262621",
+      "retrieved_at": "2026-12-28T13:11:17Z",
+      "response_sha256": "db150703a98d9f3c2eda1ec57395573967dd54a9b006dd01fd2e4239cd30a022",
+      "revision": "a262836f1cf755dacc643eebda3bd3fa035dcd46",
+      "claim": "Published wheel name and digest only."
+    },
+    "SR28-S-WHEEL-REF": {
+      "title": "SGLang nightly source",
+      "kind": "source revision",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/sgl-project/sglang/commits/a262836f1c",
+      "retrieved_at": "2026-12-28T13:11:17Z",
+      "response_sha256": "e7694e926098352884e5b04399e9cef98b24a336bec0698e44d62c6419d1a505",
+      "revision": "a262836f1cf755dacc643eebda3bd3fa035dcd46",
+      "claim": "Commit matching the wheel name suffix. No wheel unpacked."
+    },
+    "SR28-K-PUBLISH": {
+      "title": "KServe controller publication workflow",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/kserve/kserve/cff110d055521ac10dffb8340c5bfb3cca08cedf/.github/workflows/kserve-controller-docker-publish.yml",
+      "retrieved_at": "2026-12-28T13:14:03Z",
+      "response_sha256": "803d2b767c5deaae0587d3642628c45a7fad73a3d0381af9011dda8aca14dace",
+      "revision": "cff110d055521ac10dffb8340c5bfb3cca08cedf",
+      "claim": "Master publishes the latest tag, lines 109–136."
+    },
+    "SR28-K-IMAGE": {
+      "title": "KServe controller latest",
+      "kind": "registry metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://hub.docker.com/v2/repositories/kserve/kserve-controller/tags/latest",
+      "retrieved_at": "2026-12-28T13:14:02Z",
+      "response_sha256": "3cc455e3f4c99c5f51a93e55f6226f8830f011bff9271223dd8e0407bfb0114d",
+      "claim": "Moving controller tag. Installed version and source identity unresolved.",
+      "digest": "sha256:ca643c6ce1e4a9eb1dbc53f0b0f4a974caae6f909f9da397a47217525283a61e"
+    },
+    "SR28-TRT-REL": {
+      "title": "TensorRT-LLM stable release",
+      "kind": "release metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/NVIDIA/TensorRT-LLM/releases/latest",
+      "retrieved_at": "2026-12-28T13:09:30Z",
+      "response_sha256": "f0da6b2d72928aab15358af45a967ae14e977f78863a4705eec6d5a39ba6546d",
+      "claim": "GitHub latest stable release on the review date. External comparison only.",
+      "release": "v1.3.0"
+    },
+    "SR28-TRT-RC": {
+      "title": "TensorRT-LLM 1.4.0rc8",
+      "kind": "release notes",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/NVIDIA/TensorRT-LLM/releases/tags/v1.4.0rc8",
+      "retrieved_at": "2026-12-28T13:10:56Z",
+      "response_sha256": "ff7c86765b98394312ff9d9fac314ded6df9c91554780a7c5343f7225b371870",
+      "claim": "Prerelease warning for chunked prefill exceeding KV manager V2 capacity."
+    },
+    "SR28-INFERA": {
+      "title": "Infera Kimi agent example",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AMD-AGI/Infera/62b540553e1590f81da5bea01d5e9548c1be81a6/examples/kimi_agentic_bench/README.md",
+      "retrieved_at": "2026-12-28T13:11:17Z",
+      "response_sha256": "ad320eb0445b59dcdc522160514bcb85ea99836e58fcac4eeaacb2835245d325",
+      "revision": "62b540553e1590f81da5bea01d5e9548c1be81a6",
+      "claim": "Figure 2 compares two definitions of per-user speed."
+    },
+    "SR28-GLM": {
+      "title": "GLM-5.3-FP8 on MI300X",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/glm53-wideep-mi300x/README.html",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "f890d741353c12827bd6fcb662388bc1c968056ec4530ae20ec0a518db235583",
+      "claim": "Figure 3, preemptions and the doubled single-server projection."
+    },
+    "SR28-K3": {
+      "title": "Kimi-K3 on MI350X",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/kimi-k3-mad/README.html",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "955747f5c2fcc6227d104490d11bdc87321164d1ee1b009f5e09dae7c6f23324",
+      "claim": "Table 10, single-run total throughput and launch differences."
+    },
+    "SR28-MORI": {
+      "title": "MoRI-IO on MI300X",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://vllm.ai/blog/2026-04-07-moriio-kv-connector",
+      "retrieved_at": "2026-12-28T13:10:08Z",
+      "response_sha256": "6f3a3377b41c83634d569c2167af182ec1ad9f70a815ddbc1e7eafd9ab19488d",
+      "claim": "Pass counts at eight requests per second, fixed TTFT and ITL."
+    },
+    "SR28-PD": {
+      "title": "Prefill and decode on two L40S GPUs",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide",
+      "retrieved_at": "2026-12-28T13:10:08Z",
+      "response_sha256": "e8853c59b0c0920a1a9e4bea785c6dc40175a6458d92846757c713e565042e00",
+      "claim": "Figure 2 and handoff costs at two different arrival rates."
+    },
+    "SR28-K31": {
+      "title": "Kimi K3.1 Pro on MI355X",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+      "retrieved_at": "2026-12-28T13:10:08Z",
+      "response_sha256": "e15e35fe7dfd2bb17a99d7bc0247d41eb16fcdaf234ee4c6345eba27bdb196b3",
+      "claim": "Table 1, total versus generated rates and the routing comparison."
+    },
+    "SR28-DFTEST": {
+      "title": "DFlash and Spec V2",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://www.lmsys.org/blog/2026-06-15-next-generation-speculative-decoding-dflash-v2",
+      "retrieved_at": "2026-12-28T13:10:08Z",
+      "response_sha256": "ea8604440b2ec6282ea97c7c6fcc087ab0567a61883dd7c44d8d472d6a5b2676",
+      "claim": "Qwen3.5-397B-A17B BF16 HumanEval result, eight B200s."
+    },
+    "SR28-Q38": {
+      "title": "Qwen3.8-Flash-Next on MI355X",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://www.lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x/",
+      "retrieved_at": "2026-12-28T13:10:08Z",
+      "response_sha256": "966c39477b77ef8ab32df655926e892e373f143bb8f047614bdc223ce042a2b1",
+      "claim": "AgentX total tokens and simulated draft acceptance."
+    },
+    "SR28-H200": {
+      "title": "GLM-5.3-Flash-MXFP4 on H200",
+      "kind": "publisher benchmark",
+      "accessed_on": "2026-12-28",
+      "url": "https://www.lmsys.org/blog/2026-12-16-glm53-mxfp4-h200",
+      "retrieved_at": "2026-12-28T13:10:08Z",
+      "response_sha256": "2059976f595a8539b6a34a1957ff6c5c110afac1b0139ce131857477d4fd657b",
+      "claim": "Section 4, attention topology and concurrent budget changes."
+    },
+    "SR28-LMETRIC": {
+      "title": "LMetric · OSDI 2026",
+      "kind": "conference paper",
+      "accessed_on": "2026-12-28",
+      "url": "https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan",
+      "retrieved_at": "2026-12-28T13:10:09Z",
+      "response_sha256": "3628853f053693dc766e38977607c57dd45db092886a99fade483dcdf7e775b4",
+      "claim": "July 2026 proceedings abstract. Uncached work times batch width."
+    },
+    "SR28-ECO": {
+      "title": "EcoServe · OSDI 2026",
+      "kind": "conference paper",
+      "accessed_on": "2026-12-28",
+      "url": "https://www.usenix.org/system/files/osdi26-du.pdf",
+      "retrieved_at": "2026-12-28T13:10:09Z",
+      "response_sha256": "494be63bc7b5fc66a25acf504cf84633e05f9f84448f5fb0ed1bdbff62d0eb79",
+      "claim": "July 2026 proceedings. Abstract and sections 4.1–4.2 distinguish testbed and allocation."
+    },
+    "SR28-FAST": {
+      "title": "FastPP · OSDI 2026",
+      "kind": "conference paper",
+      "accessed_on": "2026-12-28",
+      "url": "https://www.usenix.org/system/files/osdi26-hwang.pdf",
+      "retrieved_at": "2026-12-28T13:10:09Z",
+      "response_sha256": "18eef832e134b5f4e4f3ca2e6bcfdfa25b743043ac45152dedc8e1cfddcc3c39",
+      "claim": "July 2026 proceedings. Pipeline imbalance, dynamic chunks and batch rebalancing."
+    },
+    "SR28-VEL": {
+      "title": "VelServe · arXiv:2611.18392v1",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2611.18392v1",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "d923164cbbf4d5a8cc323e0f4a274407c87be3ac07275730a3fc5779aa24fbc7",
+      "revision": "2611.18392v1",
+      "claim": "Appendices C–D, joint scoring, bundled tokens and interpolation.",
+      "version_date": "2026-11-13"
+    },
+    "SR28-SLOW": {
+      "title": "SLOWeave · arXiv:2609.07883v1",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2609.07883v1",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "0ce225253f3e9c4c8b650ad3563efb1543f37a5530fe3a303989f6dbb214b2b8",
+      "revision": "2609.07883v1",
+      "claim": "Section 4.3 within-request p99 TPOT and Table 2 GPU results.",
+      "version_date": "2026-09-07"
+    },
+    "SR28-FEEDBACK": {
+      "title": "Decode-latency feedback · arXiv:2609.38386v1",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2609.38386v1",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "6cdc04ee77bb52d3442e960ccc81154213588df1da160bd0d7fd465828a386b8",
+      "revision": "2609.38386v1",
+      "claim": "limits of transfer across models and GPU counts.",
+      "version_date": "2026-09-29"
+    },
+    "SR28-CONTROL": {
+      "title": "Controlled engine comparison · arXiv:2611.05991v1",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2611.05991v1",
+      "retrieved_at": "2026-12-28T13:10:09Z",
+      "response_sha256": "f5250fbbb2e8131ac7e5867a610f55c0293b75a380b670f8995d5265ef36b400",
+      "revision": "2611.05991v1",
+      "claim": "matching chunked prefill on L4.",
+      "version_date": "2026-11-04"
+    },
+    "SR28-CLIENT": {
+      "title": "What Tokens per Second Hides · arXiv:2612.28002v1",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2612.28002v1",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "2b06d850fab45cde21002681d1c9b1a3d9a42983bc4f821653eb1ca8a3738881",
+      "revision": "2612.28002v1",
+      "claim": "HTTP reuse confound.",
+      "version_date": "2026-12-17"
+    },
+    "SR28-FLOW": {
+      "title": "FlowPrefill · arXiv:2602.16603v1",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2602.16603v1",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "473becb1479e408d7cd34756bc37914a03f38bd6e909fd96d61b04fc65c62536",
+      "revision": "2602.16603v1",
+      "claim": "Section 6.2 TTFT attainment against two DistServe baselines.",
+      "version_date": "2026-02-18"
+    },
+    "SR28-DFLASH": {
+      "title": "DFlash · arXiv:2602.06036v2",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2602.06036v2",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "ffa514e6ce180eb1f7a39c49372f3b8170b99f8bc142d4a4daa0f087bf2ceb91",
+      "revision": "2602.06036v2",
+      "claim": "Block diffusion drafting mechanism.",
+      "version_date": "2026-05-28"
+    },
+    "SR28-PACK": {
+      "title": "PackServe · arXiv:2609.33224v1",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2609.33224v1",
+      "retrieved_at": "2026-12-28T13:10:07Z",
+      "response_sha256": "156658cb3e7b13c66e2f242590a4c32d6273ec704ccc381a144264c7958eb252",
+      "revision": "2609.33224v1",
+      "claim": "Active GPU-hours under TPOT targets.",
+      "version_date": "2026-09-27"
+    },
+    "SR28-FLOW-CODE": {
+      "title": "FlowPrefill artifact",
+      "kind": "artifact documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ChiachiHsieh/FlowPrefill/d8a1c417c04469287c39abb63e8d3a3791c70f1a/README.md",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "17d65450809d0368b267b1a2cf1706b7fafe124bebe2c6be109455a5a0ce93da",
+      "revision": "d8a1c417c04469287c39abb63e8d3a3791c70f1a",
+      "claim": "Repository README and experimental scope. No build or reproduction."
+    },
+    "SR28-CONTROL-CODE": {
+      "title": "Controlled evaluation artifact",
+      "kind": "artifact documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/FaizanAnwar01/llm-serving-config-eval/a9300f914cb2b2e14e1f1ed81a4471bd06fefd29/README.md",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "c6e8e3caa2fac79b5805bb9b3b4638ce76c593dadecb2ec87f8134c1099a3915",
+      "revision": "a9300f914cb2b2e14e1f1ed81a4471bd06fefd29",
+      "claim": "Repository README and experimental scope. No build or reproduction."
+    },
+    "SR28-ECO-CODE": {
+      "title": "EcoServe artifact",
+      "kind": "artifact documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/MLSysU/EcoServe/e7d7f7fe29e20c0218afac305f157dde4513de76/README.md",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "12cfaca148cd413c8583a7c3ea38ca08f3b8619d46891040c413e66597dcbdf1",
+      "revision": "e7d7f7fe29e20c0218afac305f157dde4513de76",
+      "claim": "Repository README and experimental scope. No build or reproduction."
+    },
+    "SR28-FAST-CODE": {
+      "title": "FastPP artifact",
+      "kind": "artifact documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/Sys-KU/FastPP/cb3ce5b39c085a671b2c79477ac6d673b55f8eac/README.md",
+      "retrieved_at": "2026-12-28T13:10:44Z",
+      "response_sha256": "dd857f38b312d65a512645880718702b3cbac83e445c53e0da8683e89bdb261c",
+      "revision": "cb3ce5b39c085a671b2c79477ac6d673b55f8eac",
+      "claim": "Repository README and experimental scope. No build or reproduction."
+    },
+    "SR28-DFLASH-CODE": {
+      "title": "DFlash artifact",
+      "kind": "artifact documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/z-lab/dflash/1a3834c3bcadca24a3b996ef102ec8dd957514a0/README.md",
+      "retrieved_at": "2026-12-28T13:10:43Z",
+      "response_sha256": "9f006d231370598abad8876f59b5d9f6f0fbce20feb8d696c9de6a594d5a3163",
+      "revision": "1a3834c3bcadca24a3b996ef102ec8dd957514a0",
+      "claim": "Repository README and experimental scope. No build or reproduction."
     }
   }
 }

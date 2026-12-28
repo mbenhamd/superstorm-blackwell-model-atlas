@@ -1,5 +1,7 @@
 # Stable, main and nightly: what the differences mean
 
+**December 28, 2026.** The [serving review](../spec-runtime/research/frontier/serving-under-load/evidence.md#what-to-pin-for-a-rerun) compares vLLM v0.36.0, SGLang v1.0.1 and KServe v0.21.0 with their development channels. See `serving_under_load_2026_12_28` in the [upstream lock](../evidence/upstreams.lock.json). Older launch references keep their original scope.
+
 ## December 9 release and channel observation (re-verified 17:51Z)
 
 | Project | Upstream stable release and source | Development branch / PR observed December 9, 17:51 UTC | Published container / prerelease observation |

@@ -2,6 +2,8 @@
 
 # How much prefill can the next decode afford?
 
+[Rescore public request traces](serving-under-load/README.md) · [Offline latency explorer](serving-under-load/LLM-serving-explorer.html) · [SLOWeave and VelServe metric definitions](serving-under-load/evidence.md)
+
 **P0 B · Decision proposal · 15 December 2026.** Keep a fixed-budget baseline. Test an adaptive schedule that prices complete legal batches, reserves delivery time and measures the number of streams exposed to a slow step. Treat 19 ms and 26 ms as separate service classes. The original service table explicitly associates p95 with 26 ms. Freeze the population, percentile convention, clock and 19 ms contract before comparing capacity.
 
 ## Start with one replica on one server
