@@ -13109,5 +13109,106 @@
       "scoring_code": null,
       "scope": "Paper arithmetic and conditional zero-gap sensitivity using the separate pinned L40S exports. No VelServe GPU run. Tables D.1 and D.2 disagree for two worst-gap rates."
     }
+  },
+  "kv_pooling_2026_12_28": {
+    "report": "spec-runtime/research/frontier/b300-kv.md",
+    "reviewed_on": "2026-12-28",
+    "scope": "Selected paper claims and pinned source paths. Host examples and recalculation from two published summary CSVs. No model build, device run, KServe integration or deployment qualification.",
+    "hardware_source_id": "HW",
+    "papers": {
+      "2612.38356v1": {
+        "report": "spec-runtime/research/frontier/atrium.md",
+        "source_ids": [
+          "SR28-ATR-ABS",
+          "SR28-ATR-PDF"
+        ]
+      },
+      "2612.15197v2": {
+        "report": "spec-runtime/research/frontier/unifiedsparse.md",
+        "source_ids": [
+          "SR28-USP-ABS",
+          "SR28-USP-PDF"
+        ]
+      },
+      "2612.25912v1": {
+        "report": "spec-runtime/research/frontier/retroinfer.md",
+        "source_ids": [
+          "SR28-RET-ABS",
+          "SR28-RET-PDF"
+        ]
+      },
+      "2612.29390v2": {
+        "report": "spec-runtime/research/frontier/prefix-thrashing.md",
+        "source_ids": [
+          "SR28-THR-ABS",
+          "SR28-THR-PDF"
+        ]
+      }
+    },
+    "repositories": {
+      "microsoft/RetrievalAttention": {
+        "branch": "main",
+        "inspected_ref": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+        "commit_date": "2026-12-18T00:56:40Z",
+        "scope": "RetroInferV2 research implementation. Python configuration exercised on CPU. No CUDA execution.",
+        "source_ids": [
+          "SR28-RET-HEAD",
+          "SR28-RET-README",
+          "SR28-RET-CONFIG",
+          "SR28-RET-SHAPE",
+          "SR28-RET-KMEANS",
+          "SR28-RET-CACHE",
+          "SR28-RET-ATTN",
+          "SR28-RET-CLOCK",
+          "SR28-RET-BUILD",
+          "SR28-RET-TEST",
+          "SR28-RET-MODEL",
+          "SR28-RET-EVAL",
+          "SR28-RET-VLLM"
+        ]
+      },
+      "AkshatValse/prefix-cache-thrashing": {
+        "branch": "main",
+        "inspected_ref": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+        "commit_date": "2026-12-20T11:58:02Z",
+        "scope": "Simulator, load generator, gate and fleet logic. Selected host tests and recalculation of published summaries. No original server runs.",
+        "source_ids": [
+          "SR28-THR-HEAD",
+          "SR28-THR-README",
+          "SR28-THR-FLUID",
+          "SR28-THR-SIM",
+          "SR28-THR-ENGINE",
+          "SR28-THR-EVICT",
+          "SR28-THR-GATE",
+          "SR28-THR-ROUTE",
+          "SR28-THR-CLIENT",
+          "SR28-THR-FLEET",
+          "SR28-THR-HOST",
+          "SR28-THR-DEPS",
+          "SR28-THR-LAUNCH",
+          "SR28-THR-RESCUE"
+        ]
+      },
+      "SemiAnalysisAI/InferenceX": {
+        "branch": "main",
+        "inspected_ref": "3aaeaa10d71ebf308435013ee8a91caf0d02ff65",
+        "commit_date": "2026-12-26T22:22:43Z",
+        "scope": "Related benchmark only. No paper-specific trace subset or engine build established.",
+        "source_ids": [
+          "SR28-INF-HEAD",
+          "SR28-INF-README"
+        ]
+      },
+      "ai-dynamo/nixl": {
+        "branch": "main",
+        "inspected_ref": "8e8ecbffa4b2238e07e8e3c4cd7aa714b7431691",
+        "commit_date": "2026-12-23T15:57:10Z",
+        "scope": "Related transport only. No Atrium adapter or build identity inferred.",
+        "source_ids": [
+          "SR28-NIXL-HEAD",
+          "SR28-NIXL-README"
+        ]
+      }
+    }
   }
 }

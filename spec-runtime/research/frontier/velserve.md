@@ -79,6 +79,8 @@ Across all 12 runs the same assumption adds 48,148 zeros to 741 streams and chan
 
 ## What changes when a prompt returns?
 
+Check whether the return can still use its prefix at admission. [Prefix-cache thrashing](prefix-thrashing.md) explains why an unbounded queue can erase reuse. [Atrium](atrium.md) distinguishes a directory match from a successful read. Both affect how much work the step planner must budget.
+
 [Table J.1](https://arxiv.org/html/2611.18392v1#A10.T1) uses a **maximum** gap of 150 ms. In its multi-turn test, all systems use prefix caching. The distinction is whether queue priority accounts for that cache.
 
 | Sessions/s at 90% | Full prompt for priority | Cache-aware sizing | Cache-aware, forced token counts |

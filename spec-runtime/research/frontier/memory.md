@@ -2,6 +2,8 @@
 
 # When can VMM beat explicit paging?
 
+For the [eight-GPU B300 comparison](b300-kv.md), separate [Atrium’s reclaimable history](atrium.md), [UnifiedSparse’s live cold pages](unifiedsparse.md) and [RetroInferV2’s host-backed attention](retroinfer.md). Only the first can lose an idle copy and defer recomputation until a later turn.
+
 **Separate the questions.** The attention kernel can address each token through an explicit block table or a contiguous virtual tensor. A physical allocator can independently keep its backing fixed, commit after warmup or change mappings at runtime. A third decision determines whether a scarce byte holds a checkpoint, workspace, weight or cached prefix. A win from a better placement policy does not by itself establish the value of a new mapping mechanism.
 
 ## The baseline already moved

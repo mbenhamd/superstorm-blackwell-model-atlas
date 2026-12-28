@@ -11,12 +11,19 @@
       "response_sha256": "f481dd10516d1a265e3aeb23a68b775624b03502aa0c4f23da567cdc92505dd2",
       "capture": "Rechecked by HTTPS during the audit; retrieval timestamp and response SHA-256 recorded.",
       "last_recheck": {
-        "retrieved_at": "2026-10-16T08:59:51.368167+00:00",
-        "response_sha256": "f481dd10516d1a265e3aeb23a68b775624b03502aa0c4f23da567cdc92505dd2",
-        "verification": "Feature table inspected; reference specification, not node inventory.",
-        "claim": "NVIDIA reference DGX B300 feature table lists8 B300 GPUs and8 × 288 GB GPU memory; this does not identify the supplied OEM SXM6-AC node.",
-        "scope": "Primary documentation/source/metadata inspection only. No GPU inference, binary qualification, Kubernetes admission, deployment, tests or benchmark run."
-      }
+        "retrieved_at": "2026-12-28T13:38:57Z",
+        "response_sha256": "ded16e6ea72f837b1c65a91c6ffdab5e314eaec68535524f57ff98eef87fdcae",
+        "scope": "Feature table lists 8 × 288 GB on the DGX B300 reference system. The deployed topology and allocatable HBM remain unknown."
+      },
+      "prior_rechecks": [
+        {
+          "retrieved_at": "2026-10-16T08:59:51.368167+00:00",
+          "response_sha256": "f481dd10516d1a265e3aeb23a68b775624b03502aa0c4f23da567cdc92505dd2",
+          "verification": "Feature table inspected; reference specification, not node inventory.",
+          "claim": "NVIDIA reference DGX B300 feature table lists8 B300 GPUs and8 × 288 GB GPU memory; this does not identify the supplied OEM SXM6-AC node.",
+          "scope": "Primary documentation/source/metadata inspection only. No GPU inference, binary qualification, Kubernetes admission, deployment, tests or benchmark run."
+        }
+      ]
     },
     "CC": {
       "url": "https://developer.nvidia.com/cuda/gpus",
@@ -49700,6 +49707,396 @@
       "response_sha256": "ca688e10b96abcc890756dbb9799f7fa7be48304c751e762b0eaad2cf07d70c3",
       "revision": "48602b700b00aab999a28a1925c8012bec4c604a",
       "claim": "ShortestPrefillFirstRanker.prefill_rank and sort. Priority tier, temporary deferral, work and token-based aging, lines 43–70."
+    },
+    "SR28-ATR-ABS": {
+      "title": "Atrium · submission record",
+      "kind": "preprint metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/abs/2612.38356",
+      "retrieved_at": "2026-12-28T13:36:45Z",
+      "response_sha256": "c103f3344916541e4810d84cdc9cab71dec4ebe97933acfeed7336f4079c32d1",
+      "revision": "2612.38356v1",
+      "claim": "Version 1 posted December 23, 2026. The title page is dated December 24."
+    },
+    "SR28-ATR-PDF": {
+      "title": "Atrium",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2612.38356v1",
+      "retrieved_at": "2026-12-28T13:36:45Z",
+      "response_sha256": "32c5970b9db185398c2fd29ca70dbf74b47efbb4c76e21b5fea4aa842d7b08f0",
+      "revision": "2612.38356v1",
+      "claim": "Sections 4–6 and Appendices B–E. Ownership, read overlap, Figure 5, Tables 5 and 11–13. NVL72 peak and matched-speed comparisons differ. No standalone implementation revision identified."
+    },
+    "SR28-USP-ABS": {
+      "title": "UnifiedSparse · submission record",
+      "kind": "preprint metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/abs/2612.15197",
+      "retrieved_at": "2026-12-28T13:37:27Z",
+      "response_sha256": "2a4741863945687da02edfe739565e7dd78041bcb4e7adb2c8b5c69fc53549dc",
+      "revision": "2612.15197v2",
+      "claim": "Version 2 posted December 14, 2026. First submitted December 9."
+    },
+    "SR28-USP-PDF": {
+      "title": "UnifiedSparse",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2612.15197v2",
+      "retrieved_at": "2026-12-28T13:37:27Z",
+      "response_sha256": "67673c553f74eb57c30ac5a87743614d4b94e2d9d635a6fe098f6f1aab2f7920",
+      "revision": "2612.15197v2",
+      "claim": "Sections 4–6, equations 1–3, Figures 7–15. Native sparse retrieval and capacity tradeoffs on H20-3e. No public fork revision identified."
+    },
+    "SR28-RET-ABS": {
+      "title": "RetroInferV2 · submission record",
+      "kind": "preprint metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/abs/2612.25912",
+      "retrieved_at": "2026-12-28T13:38:56Z",
+      "response_sha256": "e6d61069ae33a99140d8b5441ef8a7704cb647811d5842f8c792158773f5809f",
+      "revision": "2612.25912v1",
+      "claim": "Version 1 posted December 16, 2026."
+    },
+    "SR28-RET-PDF": {
+      "title": "RetroInferV2",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2612.25912v1",
+      "retrieved_at": "2026-12-28T13:38:56Z",
+      "response_sha256": "9cc7f1dc233f04e68bc8876af8734c7d0ce76a4259752caa62b6f4c1cf385468",
+      "revision": "2612.25912v1",
+      "claim": "Sections 3–4, equations 6–9, Tables 1–4 and Figure 6. Approximate attention, cache management and decode measurements. Quality and throughput use different tasks."
+    },
+    "SR28-THR-ABS": {
+      "title": "Prefix-Cache Thrashing · submission record",
+      "kind": "preprint metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/abs/2612.29390",
+      "retrieved_at": "2026-12-28T13:38:56Z",
+      "response_sha256": "835892bc48c6854527a2413142385505f560d528a6740934ce9dfad02636468e",
+      "revision": "2612.29390v2",
+      "claim": "Version 2 posted December 21, 2026. First submitted December 17."
+    },
+    "SR28-THR-PDF": {
+      "title": "Prefix-Cache Thrashing",
+      "kind": "preprint",
+      "accessed_on": "2026-12-28",
+      "url": "https://arxiv.org/pdf/2612.29390v2",
+      "retrieved_at": "2026-12-28T13:38:56Z",
+      "response_sha256": "d60ce9e0fd064810025210f6af9a646f3c736dd9302cbe5583ae0acfe5651434",
+      "revision": "2612.29390v2",
+      "claim": "Sections 2–5, Theorems 1–2, Appendices A.3 and B, Tables 3–6 and 21. Conditional stability, gate costs, recovery and matched fleet summaries."
+    },
+    "SR28-RET-HEAD": {
+      "title": "microsoft/RetrievalAttention · main snapshot",
+      "kind": "repository metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/microsoft/RetrievalAttention/commits/main",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "d302d7bc29cb15b9225a66dcc9ae5046f89bd0f9e7fe3b66a147ce103b24c4c1",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Default branch commit at retrieval. RetroInferV2 research implementation. Python configuration exercised on CPU. No CUDA execution."
+    },
+    "SR28-RET-README": {
+      "title": "microsoft/RetrievalAttention · README.md",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/README.md",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "a17243f4145158d2e3f9f80c4f5fbb749f4df76c732ce891813e2f38856ed1b3",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "V2 on main, earlier V1 branch and setup requirements."
+    },
+    "SR28-RET-CONFIG": {
+      "title": "microsoft/RetrievalAttention · config/config.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/config/config.py",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "fa69e00375246ff67a3f21f291c65971b9859b3dddb96fa073ac5362d12ca5a8",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "CLI defaults and cluster count alignment, lines 6–14 and 41–76."
+    },
+    "SR28-RET-SHAPE": {
+      "title": "microsoft/RetrievalAttention · config/Llama-3-8B-Instruct-Gradient-1048k.json",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/config/Llama-3-8B-Instruct-Gradient-1048k.json",
+      "retrieved_at": "2026-12-28T13:46:34Z",
+      "response_sha256": "e2d428c80c8238020b767ee5da34bc1bf418e04945b4ffc825cfff2b8914cc43",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Repository test configuration used only for the CLI rounding example. No model artifact loaded."
+    },
+    "SR28-RET-KMEANS": {
+      "title": "microsoft/RetrievalAttention · cache_hub/kmeans.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/cache_hub/kmeans.py",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "6608d9e067cdee7b0d3c296657ebadbfedb59f6ca28bdf8cb6c674f453cfeb86",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Segmented k-means and variance calculation, lines 213 onward and 370–420."
+    },
+    "SR28-RET-CACHE": {
+      "title": "microsoft/RetrievalAttention · cache_hub/retroinfer_cache.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/cache_hub/retroinfer_cache.py",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "30061cae5aaa3998fb2445fd5098753c775cb45a44b32122dced32187e79551f",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Cluster counts, graph eligibility, residency, allocation cap and index updates, lines 123–200, 468–572 and 896–1000."
+    },
+    "SR28-RET-ATTN": {
+      "title": "microsoft/RetrievalAttention · library/retroinfer/retroinfer_kernels/src/attention.cu",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/library/retroinfer/retroinfer_kernels/src/attention.cu",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "baa3e4da9ffc048a618d0492c13275ca67ce927ea70480f94acb746c24ff49b4",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Fixed width 128, mixed-precision fused attention, log correction and mass weighting, lines 15 and 300–374."
+    },
+    "SR28-RET-CLOCK": {
+      "title": "microsoft/RetrievalAttention · library/retroinfer/retroinfer_kernels/src/wave_buffer_gpu.cu",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/library/retroinfer/retroinfer_kernels/src/wave_buffer_gpu.cu",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "4bccb157324043e8d1d4ff30ca58a837ff6c7f3a3f0977a2f45da11edf20f2d3",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Mapped pinned memory and NUMA preference, lines 65–140. Reference bits and victim selection, lines 310–432."
+    },
+    "SR28-RET-BUILD": {
+      "title": "microsoft/RetrievalAttention · library/retroinfer/setup.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/library/retroinfer/setup.py",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "d8658e39f339cfc5cbaa5f018c11fe441a3410fcb61f7bfb1a9962fe16f36663",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "CUDA extension layout and CUTLASS include paths."
+    },
+    "SR28-RET-TEST": {
+      "title": "microsoft/RetrievalAttention · library/retroinfer/test/test_fused_attention.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/library/retroinfer/test/test_fused_attention.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "da0d5c47d940f6187d8ac788becdc69025b68ed597a802b926b96b43df553b8c",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "PyTorch reference for estimated mass, output and cache admission. Inspected only."
+    },
+    "SR28-RET-MODEL": {
+      "title": "microsoft/RetrievalAttention · model_hub/LLM.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/model_hub/LLM.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "00f9bd8e3e7733a2d3ad498e3f0ffae0bcb44d97290402e2fb74ffa9316b0033",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Inference timer separates prefill and decode around graph capture, lines 164–215."
+    },
+    "SR28-RET-EVAL": {
+      "title": "microsoft/RetrievalAttention · throughput_eval/test.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/throughput_eval/test.py",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "50337ddd4ea7434328444c8cc205210f029d97732a5f4a8768244dab5218147e",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Inference driver inputs and CLI settings, lines 52–83."
+    },
+    "SR28-RET-VLLM": {
+      "title": "microsoft/RetrievalAttention · throughput_eval/test_vllm.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/microsoft/RetrievalAttention/fc4e1d9d1fa73f81d1525a03312783971b4cd9f7/throughput_eval/test_vllm.py",
+      "retrieved_at": "2026-12-28T13:40:50Z",
+      "response_sha256": "53bb9f358b4b0adae909964507e381e6091926b4cddbee816447677b894400b5",
+      "revision": "fc4e1d9d1fa73f81d1525a03312783971b4cd9f7",
+      "claim": "Separate baseline driver repeats prompts and sets a 130,000-token limit, lines 63–89."
+    },
+    "SR28-THR-HEAD": {
+      "title": "AkshatValse/prefix-cache-thrashing · main snapshot",
+      "kind": "repository metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/AkshatValse/prefix-cache-thrashing/commits/main",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "4d3525fbf5dba809802c422e0558bb3adaea86a249b3c2afa94634ea9a5b6213",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Default branch commit at retrieval. Simulator, load generator, gate and fleet logic. Selected host tests and recalculation of published summaries. No original server runs."
+    },
+    "SR28-THR-README": {
+      "title": "AkshatValse/prefix-cache-thrashing · README.md",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/README.md",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "73efc41308e784d9fa0df372f2aede80df8668385233d87276880e67e35b1051",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Paper link, overview and reproduction instructions. The stated vLLM release and the denominator for the 23.4× comparison conflict with other evidence."
+    },
+    "SR28-THR-FLUID": {
+      "title": "AkshatValse/prefix-cache-thrashing · src/prefixmeta/fluid.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/src/prefixmeta/fluid.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "5549ea0bc94cd51a22d05d1163652283f1c813e95af07a0bececbf895a3aa1d7",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Numerical curve fitting, fixed points and integration, lines 120–209."
+    },
+    "SR28-THR-SIM": {
+      "title": "AkshatValse/prefix-cache-thrashing · src/prefixmeta/sim.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/src/prefixmeta/sim.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "14be194ad94aa08b530c8c030b14ad64f944102035c5db2d41bdc6de771a4a5b",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Simulation driver, lines 74–107."
+    },
+    "SR28-THR-ENGINE": {
+      "title": "AkshatValse/prefix-cache-thrashing · src/prefixmeta/engine.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/src/prefixmeta/engine.py",
+      "retrieved_at": "2026-12-28T13:41:53Z",
+      "response_sha256": "5e881b4eb5a1e63eab3a51c053d405661d77b67f4a04ee47433c99a5fc1e68b1",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Simplifications to waiting-prefix refresh, admission and whole-session eviction, lines 15–57."
+    },
+    "SR28-THR-EVICT": {
+      "title": "AkshatValse/prefix-cache-thrashing · src/prefixmeta/eviction.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/src/prefixmeta/eviction.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "1ac4c9dbed47873d19a5c684ce73f8629b2546d2de1bdb155cd0719c65a9cff5",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Idle victim selection and protections, lines 50–93."
+    },
+    "SR28-THR-GATE": {
+      "title": "AkshatValse/prefix-cache-thrashing · src/agentload/gate.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/src/agentload/gate.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "33a7303e7439051237d4a38842c5955d32ddea18fdc9a00687d40ea936b34501",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Slot acquisition, attrition, checkpoint cancellation and resume priority, lines 128–225."
+    },
+    "SR28-THR-ROUTE": {
+      "title": "AkshatValse/prefix-cache-thrashing · src/agentload/router.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/src/agentload/router.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "da410cc01e4815ec64702d47d4513919d1ed3cc5cc275a16631610fb249844e6",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Outstanding-token wait estimate and two escape conditions, lines 52–131."
+    },
+    "SR28-THR-CLIENT": {
+      "title": "AkshatValse/prefix-cache-thrashing · src/agentload/client.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/src/agentload/client.py",
+      "retrieved_at": "2026-12-28T13:40:51Z",
+      "response_sha256": "531eb195aa5509d40369acaa4e11be2d58d17e8d982dbc7eff9d4e13b89ed76c",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Eligibility and slot handover within the client, lines 715–738."
+    },
+    "SR28-THR-FLEET": {
+      "title": "AkshatValse/prefix-cache-thrashing · reproduce/analysis/fleet_cost/cohorts.csv",
+      "kind": "published aggregate data",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/reproduce/analysis/fleet_cost/cohorts.csv",
+      "retrieved_at": "2026-12-28T13:41:53Z",
+      "response_sha256": "3b56b7a159c97fb6be2fa6799772442c1bf927e8eb6f635929e503a939731dbb",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Processed cohorts for S4, E4 and EC4. Recalculated seed medians, quantile bounds, deadline shares and unfinished counts. No raw event replay."
+    },
+    "SR28-THR-HOST": {
+      "title": "AkshatValse/prefix-cache-thrashing · reproduce/analysis/hicache/hicache_per_run.csv",
+      "kind": "published aggregate data",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/reproduce/analysis/hicache/hicache_per_run.csv",
+      "retrieved_at": "2026-12-28T13:41:53Z",
+      "response_sha256": "d68ab55e4d34da8e641748b75ea1e31420c7834e9137286863d70cff6c471e7d",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "32 processed runs for Table 21. Recalculated median ratios separately for adding a gate and adding 32 GiB host storage."
+    },
+    "SR28-THR-DEPS": {
+      "title": "AkshatValse/prefix-cache-thrashing · requirements.txt",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/requirements.txt",
+      "retrieved_at": "2026-12-28T13:41:53Z",
+      "response_sha256": "c532330904ccabf8235055dd891c438152f49afcb0b7b70a37703ff56fa7ddf4",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Pinned requirements for the selected Python tests. The optional isotonic check also used scikit-learn 1.6.1."
+    },
+    "SR28-THR-LAUNCH": {
+      "title": "AkshatValse/prefix-cache-thrashing · slurm/engine_vllm.sh",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/slurm/engine_vllm.sh",
+      "retrieved_at": "2026-12-28T13:48:40Z",
+      "response_sha256": "5ce3bb330af19ed4794b43bbc74143dc41a0a00ec57196cb2b2b9ef85b02cfcb",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Line 46 defaults to vLLM 0.32.0, consistent with Appendix A.3. No image inspected."
+    },
+    "SR28-THR-RESCUE": {
+      "title": "AkshatValse/prefix-cache-thrashing · tests/test_agentload_gate_rescue.py",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/AkshatValse/prefix-cache-thrashing/8c5f5c7fbfcc2dc28caab9967c435c966eed1704/tests/test_agentload_gate_rescue.py",
+      "retrieved_at": "2026-12-28T13:48:40Z",
+      "response_sha256": "157943a1cf517d3ca216412321974b16655567fb283c69f339729c5873f8bfb5",
+      "revision": "8c5f5c7fbfcc2dc28caab9967c435c966eed1704",
+      "claim": "Historical comparison requires an unavailable earlier Git object, lines 30–44."
+    },
+    "SR28-INF-HEAD": {
+      "title": "SemiAnalysisAI/InferenceX · main snapshot",
+      "kind": "repository metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/commits/main",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "dcb41a6173108ed2020d83af18576271c146c5c06cd0a4a46a6c642d6f1ec8e3",
+      "revision": "3aaeaa10d71ebf308435013ee8a91caf0d02ff65",
+      "claim": "Default branch commit at retrieval. Related benchmark only. No paper-specific trace subset or engine build established."
+    },
+    "SR28-INF-README": {
+      "title": "SemiAnalysisAI/InferenceX · README.md",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/SemiAnalysisAI/InferenceX/3aaeaa10d71ebf308435013ee8a91caf0d02ff65/README.md",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "fb7ec7533a8b7ab5368e55559f5c403f0cb89ba68b6959da41fefd7906ab8d30",
+      "revision": "3aaeaa10d71ebf308435013ee8a91caf0d02ff65",
+      "claim": "Public benchmark scope, AgentX references and B300 examples."
+    },
+    "SR28-NIXL-HEAD": {
+      "title": "ai-dynamo/nixl · main snapshot",
+      "kind": "repository metadata",
+      "accessed_on": "2026-12-28",
+      "url": "https://api.github.com/repos/ai-dynamo/nixl/commits/main",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "f22b3a52005cac7cdd53801e25a5373236632475807396ac6548a2e37436be58",
+      "revision": "8e8ecbffa4b2238e07e8e3c4cd7aa714b7431691",
+      "claim": "Default branch commit at retrieval. Related transport only. No Atrium adapter or build identity inferred."
+    },
+    "SR28-NIXL-README": {
+      "title": "ai-dynamo/nixl · README.md",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-28",
+      "url": "https://raw.githubusercontent.com/ai-dynamo/nixl/8e8ecbffa4b2238e07e8e3c4cd7aa714b7431691/README.md",
+      "retrieved_at": "2026-12-28T13:39:01Z",
+      "response_sha256": "1093a66cb0d1ac913529a5f72e2700fd553c681d7f8dbdcfab653af79a3740a8",
+      "revision": "8e8ecbffa4b2238e07e8e3c4cd7aa714b7431691",
+      "claim": "NIXL transfer library and UCX build context."
     }
   }
 }

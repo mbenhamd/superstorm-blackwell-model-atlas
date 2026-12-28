@@ -2,6 +2,8 @@
 
 # Which improvements would justify a new engine?
 
+**December 28 · [KV cache decisions on eight B300s](frontier/b300-kv.md).** First check [whether a burst destroys reuse](frontier/prefix-thrashing.md). Compare [Atrium for idle history](frontier/atrium.md), [UnifiedSparse for live sparse KV](frontier/unifiedsparse.md) and [RetroInferV2 for approximate attention](frontier/retroinfer.md). The [host checks](../tests/check_kv_pooling.py) recalculate the comparisons.
+
 **December 28 · VelServe.** [Audit the scheduling rule and capacity claims](frontier/velserve.md). The [bundled-token comparison](frontier/serving-under-load/LLM-serving-explorer.html#bundles) shows how the same client pauses can pass or fail a 90% target.
 
 **December 28 · Mixed traffic.** [Compare the first token with the longest streaming pause](frontier/serving-under-load/README.md) in 12 historical runs. The [source review](frontier/serving-under-load/evidence.md) identifies current controls and the evidence needed before changing admission.

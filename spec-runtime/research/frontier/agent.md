@@ -2,6 +2,8 @@
 
 # Which tool returns are worth protecting?
 
+**December 28 follow-up.** [Prefix-cache thrashing](prefix-thrashing.md) measures the cost of admitting another session while others wait for tools. [Atrium](atrium.md) estimates how much additional history a shared pool can preserve. The [B300 trial](b300-kv.md) holds placement fixed to distinguish these effects.
+
 **P0 A · Decision proposal · 15 December 2026.** Instrument the loss of reusable history before introducing a shared cache. Give the replica a revocable retention preference with a bounded lifetime. Test cross-replica reads only where a meaningful fraction of otherwise lost work survives on a peer. Preserve the submitted prompt exactly. The evidence below comes from other systems.
 
 ## Three results that change the design
