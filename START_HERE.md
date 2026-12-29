@@ -1,5 +1,7 @@
 # Technical scope and repository navigation
 
+**QVAC Fabric & QVAC Grid on B300 (December 29, 2026).** Start with the [B300 synthesis](reports/qvac-b300-audit.md) for SM103 vs SM120 packaging, CUTLASS FP4 gaps, QVAC Grid's `sm103/*` B300 packages and mandatory KServe controls, then read the [C++/CUDA engine audit](spec-runtime/research/engines/qvac.md) and run [check_qvac_b300.py](spec-runtime/tests/check_qvac_b300.py) for the offline and pinned-source CPU checks.
+
 **Streaming latency.** Start with the [Sillage case study](spec-runtime/research/frontier/serving-under-load/README.md) for a request-level comparison, the [original PDF](spec-runtime/research/frontier/serving-under-load/LLM-serving-runtime-report.pdf) for the survey and [corrections and pinned links](spec-runtime/research/frontier/serving-under-load/evidence.md) for its evidence. Download the [offline HTML](spec-runtime/research/frontier/serving-under-load/LLM-serving-explorer.html) to vary both deadlines and export the results.
 
 **Running the framework.** A normal clone or pull includes [llm-inference-benchmark](llm-inference-benchmark/README.md). Older references to the “execution repository” refer to this directory. Run framework commands from there. The [edition check](llm-inference-benchmark/docs/edition-reproduction.md) uses the atlas Git history.

@@ -1,5 +1,7 @@
 # Superstorm · Blackwell model atlas
 
+**[QVAC, QVAC Fabric and QVAC Grid on B300](reports/qvac-b300-audit.md) · December 29, 2026.** Source-verified audit and isolated C++20/Node reproductions of `tetherto/qvac`, `qvac-fabric`, `qvac-registry-vcpkg` and `qvac-grid` (`sm103/*` B300 packages) alongside mandatory KServe + vLLM (`v0.36.0`) / SGLang (`v1.0.1`) controls. [Detailed Sillage engine audit](spec-runtime/research/engines/qvac.md) · [B300 CUDA qualification](spec-runtime/runtime/providers/cuda/b300.md) · [Offline and pinned-source checks](spec-runtime/tests/check_qvac_b300.py).
+
 **[Serving under load](spec-runtime/research/frontier/serving-under-load/README.md) · December 28, 2026.** [Explore 3,600 L40S responses](spec-runtime/research/frontier/serving-under-load/LLM-serving-explorer.html) and compare first-token time, mean latency and individual streaming pauses. The [source review](spec-runtime/research/frontier/serving-under-load/evidence.md) separates historical measurements from vLLM v0.36.0 and SGLang v1.0.1 controls under KServe.
 
 **[LLM inference benchmark](llm-inference-benchmark/README.md)** · The engine, API, scheduler, web console and PostgreSQL import tools are included in this checkout. Run `cd llm-inference-benchmark` and follow the [quick start](llm-inference-benchmark/README.md#quick-start).

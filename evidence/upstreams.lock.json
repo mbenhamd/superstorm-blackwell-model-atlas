@@ -13210,5 +13210,140 @@
         ]
       }
     }
+  },
+  "qvac_b300_2026_12_29": {
+    "reviewed_on": "2026-12-29",
+    "scope": "Primary-source audit and two-pass recheck of tetherto/qvac, tetherto/qvac-fabric, tetherto/qvac-registry-vcpkg and tetherto/qvac-grid on NVIDIA B300 (SM103). Isolated C++20 MultiRequestBatcher.cpp and Node.js multiGpuBenchmark.js reproductions executed on host CPU. No B300 GPU execution, CUDA profiling or KServe deployment qualification.",
+    "reports": [
+      "reports/qvac-b300-audit.md",
+      "spec-runtime/research/engines/qvac.md",
+      "spec-runtime/runtime/providers/cuda/b300.md"
+    ],
+    "checker": "spec-runtime/tests/check_qvac_b300.py",
+    "production_controls": {
+      "vllm": {
+        "latest_stable": "v0.36.0",
+        "main_head": "3a6e000943f321ca37ec0ee8d8ebf20bd6b601e0",
+        "main_head_date": "2026-12-29T12:42:42Z",
+        "source_id": "QVAC29-UP-VLLM"
+      },
+      "sglang": {
+        "latest_stable": "v1.0.1",
+        "main_head": "281051cee0cd898530686b0a2cc8ee1b15f18885",
+        "main_head_date": "2026-12-29T12:41:30Z",
+        "source_id": "QVAC29-UP-SGLANG"
+      },
+      "kserve": {
+        "latest_stable": "v0.21.0",
+        "master_head": "ff2cddeeaead21b69c40f820737f807a7c25366e",
+        "master_head_date": "2026-12-28T21:20:27Z",
+        "installed_cluster_version": "unknown",
+        "source_id": "QVAC29-UP-KSERVE"
+      },
+      "cutlass": {
+        "latest_stable": "v4.9.1",
+        "main_head": "cec0533f12bfdbb160b7274e54e66e779907efe7",
+        "main_head_date": "2026-12-28T02:42:39Z",
+        "qvac_registry_pin": "v4.7.0",
+        "source_id": "QVAC29-UP-CUTLASS"
+      }
+    },
+    "repositories": {
+      "tetherto/qvac": {
+        "audited_ref": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+        "audited_commit_date": "2026-12-29T09:29:02Z",
+        "audited_fabric_package": "0.41.0 (qvac-fabric 12429.5.0)",
+        "head_ref_on_2026_12_29": "a33208710d075471b9e9ac10897eecbc2befe132",
+        "head_commit_date": "2026-12-29T12:23:16Z",
+        "head_fabric_package": "0.42.0 (qvac-fabric 12429.6.0, PR #6496)",
+        "latest_release_tag": "sdk-v0.28.0",
+        "source_ids": [
+          "QVAC29-QVAC-HEAD",
+          "QVAC29-QVAC-HEAD-PKG",
+          "QVAC29-QVAC-HEAD-CHG",
+          "QVAC29-QVAC-FAB-PKG",
+          "QVAC29-QVAC-FAB-VCPKG",
+          "QVAC29-QVAC-SRCLOCK",
+          "QVAC29-QVAC-CMAKE",
+          "QVAC29-QVAC-CFGTRANS",
+          "QVAC29-QVAC-PLUGIN",
+          "QVAC29-QVAC-CSTREAM",
+          "QVAC29-QVAC-KVSESS",
+          "QVAC29-QVAC-SCHEMA",
+          "QVAC29-QVAC-OPENAI",
+          "QVAC29-QVAC-ADDON",
+          "QVAC29-QVAC-PARLIMIT",
+          "QVAC29-QVAC-DONORS",
+          "QVAC29-QVAC-CBS",
+          "QVAC29-QVAC-MRB",
+          "QVAC29-QVAC-MRB-HPP",
+          "QVAC29-QVAC-LLAMA",
+          "QVAC29-QVAC-LOADFIT",
+          "QVAC29-QVAC-SPEC",
+          "QVAC29-QVAC-LOGPROBS",
+          "QVAC29-QVAC-BACKEND",
+          "QVAC29-QVAC-QCB",
+          "QVAC29-QVAC-OQ",
+          "QVAC29-QVAC-OCJS",
+          "QVAC29-QVAC-DOC-CB",
+          "QVAC29-QVAC-DOC-MGPU",
+          "QVAC29-QVAC-MGBENCH"
+        ]
+      },
+      "tetherto/qvac-fabric": {
+        "audited_tag": "v12429.5.0",
+        "audited_ref": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+        "audited_commit_date": "2026-12-21T07:56:29Z",
+        "newer_tag_rechecked": "v12429.6.0",
+        "newer_tag_ref": "94f2acdd562fe8d1254c9b546d0e570dc8301871",
+        "newer_tag_date": "2026-12-28T18:06:49Z",
+        "recheck_note": "10 of 12 cited CUDA/context files byte-identical between v12429.5.0 and v12429.6.0; diffs in ggml-cuda.cu and src/llama-context.cpp leave all B300 findings unchanged.",
+        "source_ids": [
+          "QVAC29-FAB-CMAKE",
+          "QVAC29-FAB-GGML-CMAKE",
+          "QVAC29-FAB-COMMON",
+          "QVAC29-FAB-CUTLASS",
+          "QVAC29-FAB-MMQ",
+          "QVAC29-FAB-MMQFEW",
+          "QVAC29-FAB-CUDA",
+          "QVAC29-FAB-ALLREDUCE",
+          "QVAC29-FAB-FATTN",
+          "QVAC29-FAB-FATTN-COM",
+          "QVAC29-FAB-FATTN-F16",
+          "QVAC29-FAB-FATTN-F8",
+          "QVAC29-FAB-CTX"
+        ]
+      },
+      "tetherto/qvac-registry-vcpkg": {
+        "audited_ref": "2286add43701eba68183a06d0b8b7158b1ac7976",
+        "audited_commit_date": "2026-12-21T13:24:40Z",
+        "head_ref_on_2026_12_29": "cb6d9fa5361d4272def82194fac1faea0e8c77fd",
+        "head_commit_date": "2026-12-29T10:10:35Z",
+        "x64_cuda_archs": "75-virtual;80-real;86-real;89-real;90-virtual;120a-real",
+        "nvcc_pin": "13.0.88",
+        "cutlass_pin": "v4.7.0",
+        "source_ids": [
+          "QVAC29-VCPKG-PORT",
+          "QVAC29-VCPKG-JSON",
+          "QVAC29-VCPKG-HEAD-PORT"
+        ]
+      },
+      "tetherto/qvac-grid": {
+        "audited_ref": "81896666706341ded045d1fcf23de5d48370fd48",
+        "audited_commit_date": "2026-12-27T09:22:07Z",
+        "head_ref_on_2026_12_29": "81896666706341ded045d1fcf23de5d48370fd48",
+        "b300_packages": [
+          "sm103/deepseek_v41_tp4",
+          "sm103/deepseek_v41_tp8",
+          "sm103/glm5_next",
+          "sm103/glm_moe_dsa"
+        ],
+        "source_ids": [
+          "QVAC29-GRID-README",
+          "QVAC29-GRID-RUN",
+          "QVAC29-GRID-BUILD"
+        ]
+      }
+    }
   }
 }

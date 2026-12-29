@@ -50097,6 +50097,572 @@
       "response_sha256": "1093a66cb0d1ac913529a5f72e2700fd553c681d7f8dbdcfab653af79a3740a8",
       "revision": "8e8ecbffa4b2238e07e8e3c4cd7aa714b7431691",
       "claim": "NIXL transfer library and UCX build context."
+    },
+    "QVAC29-QVAC-HEAD": {
+      "title": "tetherto/qvac · main head snapshot (2026-12-29)",
+      "kind": "repository metadata",
+      "accessed_on": "2026-12-29",
+      "url": "https://api.github.com/repos/tetherto/qvac/commits/main",
+      "retrieved_at": "2026-12-29T12:47:46Z",
+      "response_sha256": "d9f62abfe63d679a34bed017bd453f5354ee12a76e710ed6dcd29870eaf07d44",
+      "revision": "a33208710d075471b9e9ac10897eecbc2befe132",
+      "claim": "Default branch moved one commit past audited 4c2e7dc0 to a3320871 (#6496, @qvac/fabric 0.42.0 / 12429.6.0); packages/llm-llamacpp unchanged."
+    },
+    "QVAC29-QVAC-HEAD-PKG": {
+      "title": "tetherto/qvac · packages/fabric/package.json (a3320871)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/a33208710d075471b9e9ac10897eecbc2befe132/packages/fabric/package.json",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "1352ba142217bb2b66add1624c7296feaff172050846f1654a40b16ccb4013f4",
+      "revision": "a33208710d075471b9e9ac10897eecbc2befe132",
+      "claim": "Confirms @qvac/fabric 0.42.0 targeting qvac-fabric 12429.6.0 on 2026-12-29."
+    },
+    "QVAC29-QVAC-HEAD-CHG": {
+      "title": "tetherto/qvac · packages/fabric/CHANGELOG.md (a3320871)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/a33208710d075471b9e9ac10897eecbc2befe132/packages/fabric/CHANGELOG.md",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "def5f52328b794b191aebce57c66b88239a141eb092005f1c5cf7da8ff9889c3",
+      "revision": "a33208710d075471b9e9ac10897eecbc2befe132",
+      "claim": "Documents qvac-fabric 12429.5.0 -> 12429.6.0 changes (Metal/Vulkan/Strix Halo and common_params pp_chunk_gen/pp_gap_gen_ms not wired into llm-llamacpp)."
+    },
+    "QVAC29-VCPKG-HEAD-PORT": {
+      "title": "tetherto/qvac-registry-vcpkg · ports/qvac-fabric/portfile.cmake (cb6d9fa5)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-registry-vcpkg/cb6d9fa5361d4272def82194fac1faea0e8c77fd/ports/qvac-fabric/portfile.cmake",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "6ad490557224c3d81a775c6c6d487ded5876d8c6d0bd9c495ec01b0179b21e63",
+      "revision": "cb6d9fa5361d4272def82194fac1faea0e8c77fd",
+      "claim": "Confirms 12429.6.0 port still sets x64 QVAC_CUDA_ARCHS to 75-virtual;80-real;86-real;89-real;90-virtual;120a-real (SM103 absent) and pins CUTLASS v4.7.0."
+    },
+    "QVAC29-UP-VLLM": {
+      "title": "vLLM latest stable release metadata (2026-12-29)",
+      "kind": "release metadata",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "retrieved_at": "2026-12-29T12:47:54Z",
+      "response_sha256": "3ae8731e7b30431e9297ce43fa8967558f49694ee4dd48404450047846981654",
+      "revision": "v0.36.0",
+      "claim": "Confirms latest stable vLLM release remains v0.36.0 on 2026-12-29 UTC."
+    },
+    "QVAC29-UP-SGLANG": {
+      "title": "SGLang latest stable release metadata (2026-12-29)",
+      "kind": "release metadata",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+      "retrieved_at": "2026-12-29T12:47:57Z",
+      "response_sha256": "f4a5878d5067cee85b39d3c4535c6313829c0f0c187a3be6d854854fda962810",
+      "revision": "v1.0.1",
+      "claim": "Confirms latest stable SGLang release remains v1.0.1 on 2026-12-29 UTC."
+    },
+    "QVAC29-UP-KSERVE": {
+      "title": "KServe latest stable release metadata (2026-12-29)",
+      "kind": "release metadata",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/kserve/kserve/releases/tag/v0.21.0",
+      "retrieved_at": "2026-12-29T12:47:59Z",
+      "response_sha256": "185b6e5df9921f5523e7c4eb9f34cb020a096adf0fd179e2f24a345f2f6ad695",
+      "revision": "v0.21.0",
+      "claim": "Confirms latest stable KServe release remains v0.21.0 on 2026-12-29 UTC; installed cluster version remains unknown."
+    },
+    "QVAC29-UP-CUTLASS": {
+      "title": "NVIDIA CUTLASS latest stable release metadata (2026-12-29)",
+      "kind": "release metadata",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/NVIDIA/cutlass/releases/tag/v4.9.1",
+      "retrieved_at": "2026-12-29T12:48:01Z",
+      "response_sha256": "7a0e2639b8eab1fcaa9a9c69363e3f4778b1ad6a3abcc8495b4ac91296c96a9a",
+      "revision": "v4.9.1",
+      "claim": "Confirms latest stable CUTLASS release is v4.9.1 on 2026-12-29 UTC (qvac-registry-vcpkg pins v4.7.0)."
+    },
+    "QVAC29-QVAC-FAB-PKG": {
+      "title": "tetherto/qvac · packages/fabric/package.json (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/fabric/package.json",
+      "retrieved_at": "2026-12-29T12:48:11Z",
+      "response_sha256": "d7ca6bc8a1f4c3abd0f037a964150015cd719d67565477d6a2d783813bc71dec",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 1-7: @qvac/fabric 0.41.0 specifies qvac-fabric 12429.5.0."
+    },
+    "QVAC29-QVAC-FAB-VCPKG": {
+      "title": "tetherto/qvac · packages/fabric/vcpkg.json (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/fabric/vcpkg.json",
+      "retrieved_at": "2026-12-29T12:48:11Z",
+      "response_sha256": "c5983591ca67df86367a33a3b19048d501f748da45e9aac899369010b2e41404",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 7-30: native manifest declares version>= 12429.5.0 and cuda-backend feature on linux and windows x64."
+    },
+    "QVAC29-QVAC-SRCLOCK": {
+      "title": "tetherto/qvac · packages/llm-llamacpp/web/source-lock.json (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/web/source-lock.json",
+      "retrieved_at": "2026-12-29T12:48:18Z",
+      "response_sha256": "1929bde1f390cd31253954cbf653d9b90aea7bc7d62bc5fbcad18c2b9f9c9e90",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 1-8: pins qvac-fabric 12429.5.0 to commit 24a61c22477b65b6a6dee98d68c15f11e48ebe8c."
+    },
+    "QVAC29-QVAC-CMAKE": {
+      "title": "tetherto/qvac · packages/llm-llamacpp/CMakeLists.txt (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/CMakeLists.txt",
+      "retrieved_at": "2026-12-29T12:48:14Z",
+      "response_sha256": "c84523772e1b09971cf624796a2464d20e9b8ee2dcd73acc3c831d6683ddfac3",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 28-34: links shared @qvac/fabric prebuild and moodycamel concurrentqueue."
+    },
+    "QVAC29-QVAC-CFGTRANS": {
+      "title": "tetherto/qvac · config-transform.ts (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference/src/utils/config-transform.ts",
+      "retrieved_at": "2026-12-29T12:48:14Z",
+      "response_sha256": "04787016536e7e6f18443b8f549d6bbc61a1359f1d7cba73c0069ccf3f9f0b2a",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 13-18: getModelParallel defaults concurrent sequence slots to 1."
+    },
+    "QVAC29-QVAC-PLUGIN": {
+      "title": "tetherto/qvac · llamacpp-completion/plugin.ts (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference/src/plugins/builtin/llamacpp-completion/plugin.ts",
+      "retrieved_at": "2026-12-29T12:48:13Z",
+      "response_sha256": "02b603040ada19b986d92e440a24889d09c8f69f6566b0a9951fca8304b2b9c6",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 397-439: reserves model concurrency permit via RequestRegistry.begin before KV cache session lock resolution."
+    },
+    "QVAC29-QVAC-CSTREAM": {
+      "title": "tetherto/qvac · completion-stream.ts (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference/src/plugins/builtin/llamacpp-completion/ops/completion-stream.ts",
+      "retrieved_at": "2026-12-29T12:48:13Z",
+      "response_sha256": "e4f62c3b04b4aa5e626af779b908300f71a69d996b1769f34bce1be4b0de5504",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 515-539: resolves auto/custom KV cache turn inside the acquired concurrency permit."
+    },
+    "QVAC29-QVAC-KVSESS": {
+      "title": "tetherto/qvac · kv-cache-session.ts (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference/src/plugins/builtin/llamacpp-completion/ops/kv-cache-session.ts",
+      "retrieved_at": "2026-12-29T12:48:13Z",
+      "response_sha256": "f84c8b433d622845d8d21d132470100f1a882eeca9d01538d78e2083e12e782d",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 504-552: acquireCachePathWriteLock takes an exclusive per-path write lock during auto-cache turns."
+    },
+    "QVAC29-QVAC-SCHEMA": {
+      "title": "tetherto/qvac · llamacpp-config.ts (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference/src/schemas/llamacpp-config.ts",
+      "retrieved_at": "2026-12-29T12:48:13Z",
+      "response_sha256": "8b2ccdcc7549c80abcea3377d7e847cd5561e4590bacf878d648bd215e934394",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 210-220: SDK Zod schema accepts experimental splitMode 'tensor' (requires flash attention, disables auto-fit)."
+    },
+    "QVAC29-QVAC-OPENAI": {
+      "title": "tetherto/qvac · openai/routes/chat.ts (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/sdk-tools/src/serve/extensions/openai/routes/chat.ts",
+      "retrieved_at": "2026-12-29T12:48:18Z",
+      "response_sha256": "26db499ee6fb0ea4519adb8ede9d80dd2d1b821fc2e4ffd6d1afd3d4becabc69",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 98-107: ordinary OpenAI chat requests default sdkKvCache to true except keyless shared-cache tool calls."
+    },
+    "QVAC29-QVAC-ADDON": {
+      "title": "tetherto/qvac · AddonJs.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/addon/AddonJs.hpp",
+      "retrieved_at": "2026-12-29T12:48:14Z",
+      "response_sha256": "e0b6900edb2722fc97ec428de7583d4535a31b495b39be80938cd2d1168d7b85",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 380-417: creates an eager thread-per-slot MultiJobScheduler sized to parallel (bounded by K_MAX_PARALLEL_WORKERS)."
+    },
+    "QVAC29-QVAC-PARLIMIT": {
+      "title": "tetherto/qvac · ParallelLimits.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/utils/ParallelLimits.hpp",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "56fb7f5c3ff65b7ee96ccceea7a69cf2b654952192da9b0b6f4529f440c57434",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Line 19: K_MAX_PARALLEL_WORKERS = 256 mirrors LLAMA_MAX_SEQ, establishing 256 eager OS threads at maximum parallel."
+    },
+    "QVAC29-QVAC-DONORS": {
+      "title": "tetherto/qvac · CacheDonors.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/CacheDonors.hpp",
+      "retrieved_at": "2026-12-29T12:48:15Z",
+      "response_sha256": "bf30692f66167f8e42c9a36255a3dfdf56fe8e2474978810bf421de9af814f97",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 21-46: sequenceDonor bounces cross-slot state through a host std::vector<uint8_t> via llama_state_seq_get/set_data_ext."
+    },
+    "QVAC29-QVAC-CBS": {
+      "title": "tetherto/qvac · ContinuousBatchScheduler.cpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/ContinuousBatchScheduler.cpp",
+      "retrieved_at": "2026-12-29T12:48:15Z",
+      "response_sha256": "fe60afec185a39024b77fb3e49ffebca4bb41bfad76dde0797883392fc5f83e1",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 147-183, 238-270, 410-445, 1254-1270, 1335-1360, 1566-1576, 2348-2370, 2442-2483: perSeqCeiling, unconditional llama_synchronize, blocking workCv wait, workerLoop, full-string append, token-prorated mixed-step TTFT, synchronous dirty saves."
+    },
+    "QVAC29-QVAC-MRB": {
+      "title": "tetherto/qvac · MultiRequestBatcher.cpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/MultiRequestBatcher.cpp",
+      "retrieved_at": "2026-12-29T12:48:16Z",
+      "response_sha256": "bb45846724d96798841d428cd48a42d4daeef6b664db6b3b6a07b5856901cf9a",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 188-202, 224-322: independent position and KV-cell ceiling checks (ErrTokensTooLarge) and water-filling mixed-step chunk planner."
+    },
+    "QVAC29-QVAC-MRB-HPP": {
+      "title": "tetherto/qvac · MultiRequestBatcher.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/MultiRequestBatcher.hpp",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "af4215688d3391f25ff788f1f74fd1d9651170b175dff8bd7bcd05bc65c66985",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Header defining MultiRequestBatcher, FillResult, AddStatus and advance/sample lifecycle verified in standalone C++20 compilation."
+    },
+    "QVAC29-QVAC-LLAMA": {
+      "title": "tetherto/qvac · LlamaModel.cpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/LlamaModel.cpp",
+      "retrieved_at": "2026-12-29T12:48:15Z",
+      "response_sha256": "5674d6ba6cd577b5019b1a9be24dfad41261dcf065b5cbc24d3dffa8d082c467",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 501-535, 1095-1126, 1183-1203, 1923-1941, 1965-1986: batch/ubatch forwarding, discarded callback string return, per-job vs aggregate TTFT stats, logprobs rejections, internal onToken admission latch."
+    },
+    "QVAC29-QVAC-LOADFIT": {
+      "title": "tetherto/qvac · LoadFitNormalization.cpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/LoadFitNormalization.cpp",
+      "retrieved_at": "2026-12-29T12:48:15Z",
+      "response_sha256": "4c56a5928cbadc7dd9db379ec1a5374cfadca06e105528479f12081c5e30279c",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 971-993, 1122-1154, 2331-2342: GPU q8_0 KV default with FA enabled, blanket asymmetric-KV warning, auto-fit disabled in tensor split, kv_unified enabled for parallel >= 2."
+    },
+    "QVAC29-QVAC-SPEC": {
+      "title": "tetherto/qvac · SpeculativeRuntime.cpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/SpeculativeRuntime.cpp",
+      "retrieved_at": "2026-12-29T12:48:16Z",
+      "response_sha256": "de0a2a1bf9f1ced603f3910ec1303adc8072651869e9f21e0a6fdae5b33c477e",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 311-338: whole-draft batch budget clamps draft.n_max to min(n_ubatch, n_batch, n_batch / max(1, n_parallel)) - 1."
+    },
+    "QVAC29-QVAC-LOGPROBS": {
+      "title": "tetherto/qvac · TokenLogprobs.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/model-interface/TokenLogprobs.hpp",
+      "retrieved_at": "2026-12-29T12:48:16Z",
+      "response_sha256": "a699135e4f7c6ea42dbe0e3835407f7511c9b855d9501b57e01330dba6372896",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 29-73: full-vocabulary CPU log-softmax scan and k-sized heap for top_logprobs."
+    },
+    "QVAC29-QVAC-BACKEND": {
+      "title": "tetherto/qvac · BackendSelection.cpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/addon/src/utils/BackendSelection.cpp",
+      "retrieved_at": "2026-12-29T12:48:17Z",
+      "response_sha256": "57f17249b62856a7ecac297dd04dd369ee3ebb9a8bdee57d8eefd14328948195",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 729-789: backend selection warns and falls back across GPU families and down to CPU when overrides or GPU backends fail."
+    },
+    "QVAC29-QVAC-QCB": {
+      "title": "tetherto/qvac · QueueCallbacks.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference-addon-cpp/src/inference-addon-cpp/queue/QueueCallbacks.hpp",
+      "retrieved_at": "2026-12-29T12:48:12Z",
+      "response_sha256": "91a409442e5975726c8c6f8fbcd5f60bfedfda3b4664396fb0b28bbc08e05735",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 21-40: type-erased std::any copy per emitted token event."
+    },
+    "QVAC29-QVAC-OQ": {
+      "title": "tetherto/qvac · OutputQueue.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference-addon-cpp/src/inference-addon-cpp/queue/OutputQueue.hpp",
+      "retrieved_at": "2026-12-29T12:48:12Z",
+      "response_sha256": "f63a3c7dab6f05481880495fe69615b6e3c4de0b067a6035557bea6aa57b9d7a",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 30-66: mutex acquisition and notify() per queued std::any token event."
+    },
+    "QVAC29-QVAC-OCJS": {
+      "title": "tetherto/qvac · OutputCallbackJs.hpp (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/inference-addon-cpp/src/inference-addon-cpp/queue/OutputCallbackJs.hpp",
+      "retrieved_at": "2026-12-29T12:48:12Z",
+      "response_sha256": "bc4270f4fcb5d1ecf0e1446b923d9fe1c082865eb79fb656a376258edaf8ce7f",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 365-406: individual js_call_function invocation per drained queue item."
+    },
+    "QVAC29-QVAC-DOC-CB": {
+      "title": "tetherto/qvac · docs/continuous-batching.md (4c2e7dc0)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/docs/continuous-batching.md",
+      "retrieved_at": "2026-12-29T12:48:17Z",
+      "response_sha256": "765a91f00a3b0d9934d45914756b06b68bd3ba02e9d52e27f7227871b08952f4",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 344-367: documents C/N per-sequence caps, DeepSeek V4/V4.1 parallel-times KV over-allocation, and long-RoPE factor changes."
+    },
+    "QVAC29-QVAC-DOC-MGPU": {
+      "title": "tetherto/qvac · docs/multi-gpu.md (4c2e7dc0)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/docs/multi-gpu.md",
+      "retrieved_at": "2026-12-29T12:48:17Z",
+      "response_sha256": "702e3ae1a78ad3a07ee2ca142952ba1f027026b8c4d697d0f49fc4a2bad8ddc7",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 76-87: notes shipped CUDA build has no NCCL (2-GPU internal all-reduce, generic otherwise) and contains stale SDK 'tensor' guidance."
+    },
+    "QVAC29-QVAC-MGBENCH": {
+      "title": "tetherto/qvac · examples/multiGpuBenchmark.js (4c2e7dc0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac/4c2e7dc041e9a83523053a25ddb36e3e97149256/packages/llm-llamacpp/examples/multiGpuBenchmark.js",
+      "retrieved_at": "2026-12-29T12:48:17Z",
+      "response_sha256": "bed8cc3d8b75209a9886bd80d3abbd656e67a3045a2d535f1572569d1fefaf65",
+      "revision": "4c2e7dc041e9a83523053a25ddb36e3e97149256",
+      "claim": "Lines 72-107, 139-152, 178-231: serial Qwen3-32B Q4_K_M example skips failed modes while printSummary assumes results[0] is single GPU."
+    },
+    "QVAC29-FAB-CMAKE": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/CMakeLists.txt (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/CMakeLists.txt",
+      "retrieved_at": "2026-12-29T12:48:07Z",
+      "response_sha256": "6ee665c3455a84563e45921064ebe819b907dd0476b30ce84505755b049706df",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 42-70 include 103-real on CUDA 12.9+; lines 224-240 set CUDA_ARCHITECTURES OFF on ggml-cuda-cutlass and emit only sm_120f/sm_121f; NCCL silently omitted if find_package(NCCL) fails."
+    },
+    "QVAC29-FAB-GGML-CMAKE": {
+      "title": "tetherto/qvac-fabric · ggml/CMakeLists.txt (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/CMakeLists.txt",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "601ceb75d715ea319bbcb7129f0ca80cd8b842d8bd8c19fea5432d55b643dc05",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Option GGML_CUDA_NCCL defaults ON, subject to find_package(NCCL) succeeding on the build host."
+    },
+    "QVAC29-FAB-COMMON": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/common.cuh (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/common.cuh",
+      "retrieved_at": "2026-12-29T12:48:08Z",
+      "response_sha256": "7daf1fcf49ab175aeaa3a52a2b34ceccd86c304812983117932caf4df763fed4",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 59-63 intentionally define GGML_CUDA_CC_BLACKWELL = 1200; lines 439-442 blackwell_mma_available gates on >= 1200 and < 1300."
+    },
+    "QVAC29-FAB-CUTLASS": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/mmq-cutlass.cu (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/mmq-cutlass.cu",
+      "retrieved_at": "2026-12-29T12:48:09Z",
+      "response_sha256": "4246980e0a9c7b96be155602872aa7b0408bf7bf629a87c5b1ff611fc941824b",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 324-378: CUTLASS blockscaled_kernel_traits hardcodes cutlass::arch::Sm120."
+    },
+    "QVAC29-FAB-MMQ": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/mmq.cu (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/mmq.cu",
+      "retrieved_at": "2026-12-29T12:48:10Z",
+      "response_sha256": "544d684d6c76be184844f4967d33a50a6915ac4c7538a8aa13ea09d18d1a6251",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 123-140: 4-bit activations for NVFP4/MXFP4 gated on blackwell_mma_available(cc)."
+    },
+    "QVAC29-FAB-MMQFEW": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/mmq-few.cu (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/mmq-few.cu",
+      "retrieved_at": "2026-12-29T12:48:10Z",
+      "response_sha256": "d18ecc855ce64ad9c98fb6d1033c99b33d37d1d833f400b17458fb861ad8e868",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 1522-1556: non-Spark dense crossover thresholds explicitly tuned on RTX 5090 (Q4_K at 4 cols, Q8_0 at 5); F8_E4M3 restricted to DGX Spark."
+    },
+    "QVAC29-FAB-CUDA": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/ggml-cuda.cu (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/ggml-cuda.cu",
+      "retrieved_at": "2026-12-29T12:48:09Z",
+      "response_sha256": "f313735fe49b9d291f34ffbbbb5aa001bb6dbbfb4717c2aeea958afe727fd6fd",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 2202-2295 (nccl->internal->butterfly chain), 3571-3596 (small-matrix dispatch), 4578-4591 (syncing MUL_MAT_ID disables CUDA graphs), 7832-7869 (graph warmup reset on property change), 8671-8684 (repacked buffer gate), 9501-9521 (OR-combined device features)."
+    },
+    "QVAC29-FAB-ALLREDUCE": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/allreduce.cu (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/allreduce.cu",
+      "retrieved_at": "2026-12-29T12:48:08Z",
+      "response_sha256": "45c54239613dedd015a2d6f514844c877587015bd8d3af6492069eb0fa40bc7f",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 400-406: internal CUDA all-reduce pipeline requires n_devices == 2 and returns nullptr otherwise."
+    },
+    "QVAC29-FAB-FATTN": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/fattn.cu (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/fattn.cu",
+      "retrieved_at": "2026-12-29T12:48:09Z",
+      "response_sha256": "23482c91b02d76a918fce42c5bfdd80da4eb15d5f63b03b2491326ecd909773b",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 698-752 (vec kernel reads quantized KV in place on small queries; MMA F16 selected otherwise) and 978-995 (dispatch checks f8_supported before switch)."
+    },
+    "QVAC29-FAB-FATTN-COM": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/fattn-common.cuh (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/fattn-common.cuh",
+      "retrieved_at": "2026-12-29T12:48:08Z",
+      "response_sha256": "b3eabb5668e328aa1445fe960b7539a897ef32d9d36541ad0d5c94842cc05f6a",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 54-85 (FP16 extra scratch sizing) and 1087-1148 (full K/V view conversion to FP16 scratch when need_f16_K/V is set)."
+    },
+    "QVAC29-FAB-FATTN-F16": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/fattn-mma-f16.cuh (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/fattn-mma-f16.cuh",
+      "retrieved_at": "2026-12-29T12:48:08Z",
+      "response_sha256": "54de2b7c0b68e501575a8b2af84bf2915c758e761939d776c5df0913d665eb92",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 2221-2224: FP16 MMA flash-attention passes need_f16_K = true and need_f16_V = true to launch_fattn."
+    },
+    "QVAC29-FAB-FATTN-F8": {
+      "title": "tetherto/qvac-fabric · ggml-cuda/fattn-mma-f8.cu (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/ggml/src/ggml-cuda/fattn-mma-f8.cu",
+      "retrieved_at": "2026-12-29T12:48:09Z",
+      "response_sha256": "6258b0c4de883f1f30541b3355296dfe76f2d407d2e57080b05421a43732fc4a",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 11-14 and 538-581: GGML_CUDA_FA_F8 defaults off, caches env once, excludes q8_0, requires D in {128, 256}, Q->ne[1] >= 128 and K->ne[1] % 64 == 0."
+    },
+    "QVAC29-FAB-CTX": {
+      "title": "tetherto/qvac-fabric · src/llama-context.cpp (v12429.5.0)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-fabric/24a61c22477b65b6a6dee98d68c15f11e48ebe8c/src/llama-context.cpp",
+      "retrieved_at": "2026-12-29T12:48:10Z",
+      "response_sha256": "e764cfb026eb60b851baf5de75cb7967eca09d5ea29ff1993eaadcb752f98d30",
+      "revision": "24a61c22477b65b6a6dee98d68c15f11e48ebe8c",
+      "claim": "Lines 519-534 (kv_unified sets n_ctx_seq = n_ctx) and 2406-2414 (SPLIT_MODE_TENSOR disables backend sampling and falls back to CPU)."
+    },
+    "QVAC29-VCPKG-PORT": {
+      "title": "tetherto/qvac-registry-vcpkg · ports/qvac-fabric/portfile.cmake (2286add4)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-registry-vcpkg/2286add43701eba68183a06d0b8b7158b1ac7976/ports/qvac-fabric/portfile.cmake",
+      "retrieved_at": "2026-12-29T12:48:11Z",
+      "response_sha256": "9c62b35c9c0cf4af8c878bf9c2f772328a11230d55f19a8a06e00eaf53766c60",
+      "revision": "2286add43701eba68183a06d0b8b7158b1ac7976",
+      "claim": "Lines 1-6 (v12429.5.0), 161-181 (x64 QVAC_CUDA_ARCHS omits 103-real; nvcc 13.0.88), 205-249 (190 MB npm cap, graphs/FA/CUTLASS v4.7.0/NVRTC enabled, no NCCL flag)."
+    },
+    "QVAC29-VCPKG-JSON": {
+      "title": "tetherto/qvac-registry-vcpkg · ports/qvac-fabric/vcpkg.json (2286add4)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-registry-vcpkg/2286add43701eba68183a06d0b8b7158b1ac7976/ports/qvac-fabric/vcpkg.json",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "ad1b0a4857a605cdda6858b71eed66eac0c853788d0c954e19e552739a076db5",
+      "revision": "2286add43701eba68183a06d0b8b7158b1ac7976",
+      "claim": "Declares no NCCL dependency and documents that an absent or unloadable CUDA module falls through to Vulkan and CPU."
+    },
+    "QVAC29-GRID-README": {
+      "title": "tetherto/qvac-grid · README.md (81896666)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-grid/81896666706341ded045d1fcf23de5d48370fd48/README.md",
+      "retrieved_at": "2026-12-29T12:48:11Z",
+      "response_sha256": "caca8dac800ee5754e367e6ba09504573c85f3a7ed580a0c39ce98d4cb5f207d",
+      "revision": "81896666706341ded045d1fcf23de5d48370fd48",
+      "claim": "Lines 54-62: documents B300 support for DeepSeek V4.1 Flash (4 or 8 GPUs), GLM-5.3-Flash (4 or 8 GPUs) and GLM-5.3 (8 GPUs)."
+    },
+    "QVAC29-GRID-RUN": {
+      "title": "tetherto/qvac-grid · docs/RUNNING.md (81896666)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-grid/81896666706341ded045d1fcf23de5d48370fd48/docs/RUNNING.md",
+      "retrieved_at": "2026-12-29T12:48:11Z",
+      "response_sha256": "f54080628053e5393327cf9a9463c4e083d1495c7cfb92a4691367b3b1d80e18",
+      "revision": "81896666706341ded045d1fcf23de5d48370fd48",
+      "claim": "Lines 567-760: B300 SM103 launch commands with CUDA_DISABLE_PTX_JIT=1 and per-model B300 catalog defaults for DeepSeek V4.1 Flash, GLM-5.3-Flash and GLM-5.3."
+    },
+    "QVAC29-GRID-BUILD": {
+      "title": "tetherto/qvac-grid · kernels/BUILD.md (81896666)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/tetherto/qvac-grid/81896666706341ded045d1fcf23de5d48370fd48/kernels/BUILD.md",
+      "retrieved_at": "2026-12-29T12:53:09Z",
+      "response_sha256": "ccd99567bc1516bb47571c28e62f52bd6507f7ae46ac8cf69a06f3482fc88481",
+      "revision": "81896666706341ded045d1fcf23de5d48370fd48",
+      "claim": "Lines 72-88 and 315-318: AOT sm_103a package templates (sm103/glm5_next, sm103/deepseek_v41_tp4, sm103/deepseek_v41_tp8, sm103/glm_moe_dsa) and compile sidecar architecture."
+    },
+    "QVAC29-NV-GPUS": {
+      "title": "NVIDIA CUDA GPUs compute capability table (rechecked 2026-12-29)",
+      "kind": "vendor documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://developer.nvidia.com/cuda/gpus",
+      "retrieved_at": "2026-12-29T12:48:18Z",
+      "response_sha256": "45f59da0ce7bc4df768235c3f6973c4a2ca3b84614ed4e4787d489ced38b547a",
+      "claim": "Lists B300/GB300 at compute capability 10.3, RTX 5090 / RTX PRO 6000 Blackwell at 12.0, and DGX Spark GB10 at 12.1."
+    },
+    "QVAC29-NV-BWCOMPAT": {
+      "title": "NVIDIA Blackwell Compatibility Guide (rechecked 2026-12-29)",
+      "kind": "vendor documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://docs.nvidia.com/cuda/blackwell-compatibility-guide/",
+      "retrieved_at": "2026-12-29T12:48:19Z",
+      "response_sha256": "1a081a7a10ea47b9ce49614783067e115cecb33f599075de7941c4e95812b023",
+      "claim": "Forward-compatible PTX (e.g. compute_90) can be JIT-compiled by the driver on Blackwell when a matching cubin is absent."
+    },
+    "QVAC29-NV-CUBLASDX": {
+      "title": "NVIDIA cuBLASDx Blackwell Pipeline (tcgen05) guide (rechecked 2026-12-29)",
+      "kind": "vendor documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://docs.nvidia.com/cuda/cublasdx/performance_guide_api_blackwell.html",
+      "retrieved_at": "2026-12-29T12:48:19Z",
+      "response_sha256": "2ea22d95f2e83792dc23396e6e5c60392ebbb8f05f52ef898b48ab7530ce6968",
+      "claim": "Documents sm_100a/sm_103a architecture-specific tcgen05 (UTCMMA) pipeline versus SM120-class supermma path."
+    },
+    "QVAC29-NV-CUTLASS44": {
+      "title": "NVIDIA CUTLASS 4.4.0 Changelog (rechecked 2026-12-29)",
+      "kind": "vendor documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://docs.nvidia.com/cutlass/4.4.0/CHANGELOG.html",
+      "retrieved_at": "2026-12-29T12:48:19Z",
+      "response_sha256": "ec77dac9ddcc27f7ae6ea86b801635645b74ea6a008522014d52fdfaab44d75f",
+      "claim": "Documents SM103 block-scaled FP4 dense and grouped/batched GEMM examples."
     }
   }
 }

@@ -53,3 +53,7 @@ With 96 MiB available, the nominally faster schedule is infeasible. A schedule-f
 Require an `ExecutionPlan` to identify every cross-region transfer, its actual synchronization scope and any extra ordering induced by scratch reuse. Recompute the critical path after placement and allocation. Reject a plan that assumes overlap across a blocking copy. Retain the lower-memory variant for pressured batches.
 
 **Test the abstraction.** Force the destination to decline an asynchronous transfer. Independently disable slot events and vary the number of copies in flight. Compare predicted edges with a device timeline and measure lost concurrency from the additional scratch. A fast isolated kernel can reduce end-to-end capacity if it displaces enough reusable state.
+
+## December 29 follow-up: QVAC Fabric (llama.cpp/ggml fork) and QVAC Grid on B300
+
+See [QVAC, QVAC Fabric and QVAC Grid on NVIDIA B300](qvac.md) for a source-verified audit of a production llama.cpp/ggml derivative (`tetherto/qvac` + `qvac-fabric`) on B300, documenting SM103 vs SM120 packaging and CUTLASS restrictions, fixed `C/N` unified-KV ceilings, unconditional post-decode synchronization, 128 MiB quantized-KV FP16 scratch materialization, multi-GPU NCCL fallback, and the separate SGLang-derived C++20 server engine **QVAC Grid** (`sm103/*` AOT packages). Reproduce the planner and benchmark checks via [check_qvac_b300.py](../../tests/check_qvac_b300.py).
