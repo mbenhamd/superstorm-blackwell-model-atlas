@@ -70,6 +70,13 @@ In real serving batches, sequence lengths are wildly skewed (one user has a 64k 
 2. **Load-Balanced Inspector-Executor Scheduler (Alg. 1 & Fig. 6, p. 7):** On the CPU (`plan()`), FlashInfer estimates exact KV work per request, dynamically splits long sequences across CTAs and merges short ones so every SM gets nearly equal work, then writes the plan into a fixed GPU buffer consumed by CUDA-Graph-captured `run()` kernels (Listing 1, p. 8).
 3. **Verified Serving Impact (Fig. 7, p. 8):** Integrating FlashInfer v0.2 into SGLang v0.3.4 on H100 reduced median ITL across the four plotted Fig. 7 settings by **26.7–50.3%** (paper headline across broader workloads: **29–69%**; e.g., Llama 3.1 70B on 4×H100 ShareGPT: `48.3 ms → 24.0 ms` ITL; Llama 3.1 8B Variable: `13.5 ms → 9.1 ms` ITL).
 
+### ScaleShift (`arXiv:2612.20134v1`): Hardware-Aligned NVFP4 KV Decode on Blackwell
+
+Moving KV caches from FP8 to **NVFP4** (E2M1 data + E4M3 16-element block scales, `4.5 bits/element`) halves ideal tile HBM transfer time (to `564 cycles` on B200), exposing compute stalls in standard register-dequantizing kernels such as `trtllm-gen` NVFP4 (`66%` bandwidth utilization, `12%` Tensor Core utilization, `168/232` dequant instructions spent on dataflow overhead, and `36.6%` of softmax time spent on cross-warp running-max reductions) [SS29-PAPER-HTML]:
+- **Raw E2M1 `tcgen05` MMAs + Scale-Shifting:** ScaleShift feeds E2M1 `K` directly into `tcgen05.mma.kind::f8f6f4` (post-multiplying partials by E4M3 `s_K`) and stores pre-transposed `V^T` in 16-token slabs so `P × V` runs directly on `tcgen05.mma.kind::mxf8f6f4.block_scale` after folding `s_V` into E5M2 probabilities `P` (raising power-of-two range scale `s_P = 2^r` only when a tile would overflow).
+- **Fixed-Max Out-of-Order Softmax:** Fixes the softmax maximum once over the sink tile (`0`) and recent tiles, removing running-max reductions across middle tiles. On B200 (`7.67 TB/s`, locked `1,965 MHz`, `vLLM 0.31.0`, no speculation), the paper reports an ablation progression of `1.00× → 0.83× → 1.27× → 1.42×` (up to `1.50×`, lifting Tensor Core utilization `12% → 57%` and HBM bandwidth `66% → 93%`), while large-head/large-group shapes such as `(D=256, G=16)` narrow to `1.22–1.26×` (Table 3).
+- **Full breakdown & B300 speculative verification plan:** See the [ScaleShift paper decomposition (arXiv:2612.20134v1)](../reports/scaleshift-paper-2612.20134.md) and the six-phase vLLM `v0.36.0` B300 (`sm_103a`) fused causal verifier plan in [ScaleShift on NVIDIA B300 with speculative decoding](../reports/scaleshift-b300-speculative-decoding.md).
+
 ---
 
 ## 3. Multi-Head Latent Attention (MLA) Kernels: Matrix Absorption vs Materialization
@@ -105,3 +112,4 @@ Why did early token-level sparse attention fail to beat dense FlashAttention on 
 - `[ACA-ARCH-MLA]` DeepSeek-V2 (`arXiv:2405.04434v5`, §2.1 pp. 7–9, Table 1 p. 9).
 - `[KRN-NSA-PAPER]` Native Sparse Attention (`arXiv:2502.11089v2`, Fig. 2 p. 3, Fig. 3 p. 9, Table 4 p. 14).
 - `[KRN-VLLM-CUDA-DISPATCH]` / `[KRN-VLLM-ROCM-DISPATCH]` vLLM v0.35.0 CUDA & ROCm attention backend priority logic.
+- `[SS29-PAPER-HTML]` ScaleShift (`arXiv:2612.20134v1`, hardware-aligned NVFP4 KV decode on Blackwell B200; see [paper decomposition](../reports/scaleshift-paper-2612.20134.md)).

@@ -4,7 +4,7 @@
 
 **29 December 2026 · Source-verified Sillage assessment of [ScaleShift](https://arxiv.org/abs/2612.20134v1) (`bosungan/ScaleShift@7bae98d8`) and proposed fused multi-token verification on NVIDIA B300 (`sm_103a`) under mandatory KServe + vLLM (`v0.36.0`). No B300 GPU execution or deployment qualification.**
 
-The full six-phase engineering plan, compatibility matrix and deployment acceptance gates live in `reports/scaleshift-b300-speculative-decoding.md`, with 52 primary-source entries (`SS29-*`) in `evidence/sources.json` and pinned artifact metadata (`scaleshift_b300_2026_12_29`) in `evidence/upstreams.lock.json`. This note maps ScaleShift's CUDA mechanisms and proposed fused verification path directly onto Sillage's formal contracts (`DEC-01`–`DEC-04`, `POL-01`, `CAP-01`, `RET-*`) and B300 provider obligations.
+The full six-phase engineering plan, compatibility matrix and deployment acceptance gates live in `reports/scaleshift-b300-speculative-decoding.md` (with the complete section-by-section paper decomposition of `arXiv:2612.20134v1` in `reports/scaleshift-paper-2612.20134.md`), backed by 52 primary-source entries (`SS29-*`) in `evidence/sources.json` and pinned artifact metadata (`scaleshift_b300_2026_12_29`) in `evidence/upstreams.lock.json`. This note maps ScaleShift's CUDA mechanisms and proposed fused verification path directly onto Sillage's formal contracts (`DEC-01`–`DEC-04`, `POL-01`, `CAP-01`, `RET-*`) and B300 provider obligations.
 
 ## 1. What ScaleShift changes and where upstream stops
 

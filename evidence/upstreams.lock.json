@@ -13521,5 +13521,151 @@
         "source_id": "SS29-NV-SOFTMAX-B300"
       }
     }
+  },
+  "b300_72h_optimizations_2026_12_29": {
+    "observed_at": "2026-12-29T15:45:00Z",
+    "window_utc": {
+      "start": "2026-12-26T15:45:00Z",
+      "end": "2026-12-29T15:45:00Z"
+    },
+    "scope": "Diff-verified 72-hour audit of 536 upstream commits (193 vLLM, 343 SGLang) for NVIDIA B300 (sm_103 / sm_103a), datacenter Blackwell (sm_100 + sm_103), correctness bugfixes, breaking changes, and brand-new model architectures/pipelines. Source inspection only — no B300 GPU execution, container build, or KServe deployment qualification.",
+    "vllm": {
+      "repository": "vllm-project/vllm",
+      "audited_main_head": "06d3f1292bf7e46dffa53b935ea64bf1951c9cf0",
+      "audited_main_commit_date": "2026-12-29T15:36:50Z",
+      "latest_stable_tag": "v0.36.0",
+      "latest_stable_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "latest_stable_source_id": "QVAC29-UP-VLLM",
+      "merge_base_with_stable": "86057816a993ee69884bd171e6dc5def9497b5ac",
+      "commits_ahead_of_merge_base": 1083,
+      "commits_in_72h": 193,
+      "commits_in_stable_tag": 0,
+      "new_models_72h": [
+        "MiniCPMO5_5"
+      ],
+      "sm103_specific_source_ids": [
+        "OPT29-VLLM-78632"
+      ],
+      "breaking_or_default_flip_source_ids": [
+        "OPT29-VLLM-68731",
+        "OPT29-VLLM-71466",
+        "OPT29-VLLM-74558",
+        "OPT29-VLLM-77178",
+        "OPT29-VLLM-78712"
+      ],
+      "source_ids": [
+        "OPT29-VLLM-64520",
+        "OPT29-VLLM-68731",
+        "OPT29-VLLM-71466",
+        "OPT29-VLLM-71879",
+        "OPT29-VLLM-72843",
+        "OPT29-VLLM-73491",
+        "OPT29-VLLM-74060",
+        "OPT29-VLLM-74558",
+        "OPT29-VLLM-74688",
+        "OPT29-VLLM-76765",
+        "OPT29-VLLM-76852",
+        "OPT29-VLLM-76944",
+        "OPT29-VLLM-77178",
+        "OPT29-VLLM-77412",
+        "OPT29-VLLM-77955",
+        "OPT29-VLLM-78111",
+        "OPT29-VLLM-78135",
+        "OPT29-VLLM-78136",
+        "OPT29-VLLM-78189",
+        "OPT29-VLLM-78472",
+        "OPT29-VLLM-78488",
+        "OPT29-VLLM-78632",
+        "OPT29-VLLM-78697",
+        "OPT29-VLLM-78712",
+        "OPT29-VLLM-78783",
+        "OPT29-VLLM-HEAD"
+      ]
+    },
+    "sglang": {
+      "repository": "sgl-project/sglang",
+      "audited_main_head": "c7e9d28236f462355d06ee33284ff9189a1c1357",
+      "audited_main_commit_date": "2026-12-29T15:16:51Z",
+      "latest_stable_tag": "v1.0.1",
+      "latest_stable_commit": "tag v1.0.1\nTagger: Baizhou Zhang <sobereddiezhang@gmail.com>\n\nBump to v1.0.1\n48602b700b00aab999a28a1925c8012bec4c604a",
+      "latest_stable_source_id": "QVAC29-UP-SGLANG",
+      "merge_base_with_stable": "40fa10022ceab0c782dd59ce956b70551fbb5c1c",
+      "commits_ahead_of_merge_base": 1341,
+      "commits_in_72h": 343,
+      "commits_in_stable_tag": 0,
+      "new_models_72h": [
+        "Magi2BasePipeline"
+      ],
+      "sm103_specific_source_ids": [
+        "OPT29-SGL-37208",
+        "OPT29-SGL-58721",
+        "OPT29-SGL-61140",
+        "OPT29-SGL-61344",
+        "OPT29-SGL-61726",
+        "OPT29-SGL-61750",
+        "OPT29-SGL-61751",
+        "OPT29-SGL-61754",
+        "OPT29-SGL-61765",
+        "OPT29-SGL-61875",
+        "OPT29-SGL-62866"
+      ],
+      "breaking_or_default_flip_source_ids": [
+        "OPT29-SGL-61563",
+        "OPT29-SGL-61564"
+      ],
+      "source_ids": [
+        "OPT29-SGL-32795",
+        "OPT29-SGL-37208",
+        "OPT29-SGL-45992",
+        "OPT29-SGL-48594",
+        "OPT29-SGL-52796",
+        "OPT29-SGL-53086",
+        "OPT29-SGL-54309",
+        "OPT29-SGL-55187",
+        "OPT29-SGL-55703",
+        "OPT29-SGL-56346",
+        "OPT29-SGL-57011",
+        "OPT29-SGL-57622",
+        "OPT29-SGL-58154",
+        "OPT29-SGL-58721",
+        "OPT29-SGL-59285",
+        "OPT29-SGL-60386",
+        "OPT29-SGL-60389",
+        "OPT29-SGL-61066",
+        "OPT29-SGL-61140",
+        "OPT29-SGL-61344",
+        "OPT29-SGL-61363",
+        "OPT29-SGL-61541",
+        "OPT29-SGL-61563",
+        "OPT29-SGL-61564",
+        "OPT29-SGL-61726",
+        "OPT29-SGL-61734",
+        "OPT29-SGL-61750",
+        "OPT29-SGL-61751",
+        "OPT29-SGL-61754",
+        "OPT29-SGL-61765",
+        "OPT29-SGL-61875",
+        "OPT29-SGL-61903",
+        "OPT29-SGL-61910",
+        "OPT29-SGL-62104",
+        "OPT29-SGL-62155",
+        "OPT29-SGL-62202",
+        "OPT29-SGL-62515",
+        "OPT29-SGL-62552",
+        "OPT29-SGL-62561",
+        "OPT29-SGL-62699",
+        "OPT29-SGL-62866",
+        "OPT29-SGL-HEAD"
+      ]
+    },
+    "kserve": {
+      "latest_stable": "v0.21.0",
+      "installed_cluster_version": "unknown",
+      "source_id": "QVAC29-UP-KSERVE"
+    },
+    "artifacts": [
+      "reports/dec-29-72h-b300-engine-optimizations.md",
+      "spec-runtime/research/frontier/dec29-72h-b300-deltas.md"
+    ]
   }
 }

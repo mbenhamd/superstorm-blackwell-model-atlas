@@ -1,0 +1,112 @@
+# 72-Hour vLLM & SGLang B300 and Recent-Models Optimization Audit
+
+**29 December 2026 · Diff-verified audit of `upstreams/vllm` (`06d3f1292b`) and `upstreams/sglang` (`c7e9d28236`) over `2026-12-26T15:45Z` – `2026-12-29T15:45Z` (536 total commits: 193 vLLM, 343 SGLang).** **Source inspection only — no B300 GPU execution, container build, or KServe deployment qualification.**
+
+**Platform boundary.** KServe remains mandatory in the target infrastructure, with vLLM or SGLang as the execution engine ([DECISION](../frameworks/DECISION.md), [KServe architecture](../frameworks/kserve/ARCHITECTURE.md)). Installed cluster KServe version, resource kind (`InferenceService` vs `LLMInferenceService`), and runtime templates remain unknown. All commit metadata and immutable 40-character SHAs are registered under `OPT29-*` in [evidence/sources.json](../evidence/sources.json) and `b300_72h_optimizations_2026_12_29` in [evidence/upstreams.lock.json](../evidence/upstreams.lock.json). The Sillage runtime-contract summary lives in [spec-runtime/research/frontier/dec29-72h-b300-deltas.md](../spec-runtime/research/frontier/dec29-72h-b300-deltas.md).
+
+---
+
+## 1. Release-Channel Boundary & Breaking / Migration Alerts
+
+Both latest stable tags live on diverged release branches. **Zero** of the 536 commits from this 72-hour window exist in stable `vLLM v0.36.0` or `SGLang v1.0.1` (verified by both `git merge-base --is-ancestor` and subject cherry-pick scan):
+
+| Engine | Latest Stable Tag | Audited `main` HEAD (2026-12-29) | Merge-Base | Commits Ahead of Merge-Base | 72h Commits in Stable Tag | Channel Status |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| **vLLM** | `v0.36.0` (`770a0d5eab`, Dec 24) `[QVAC29-UP-VLLM]` | `06d3f1292b` (`15:36:50Z`) `[OPT29-VLLM-HEAD]` | `86057816a9` | **+1,083** | **0 / 193** | **100% `main`-only** |
+| **SGLang** | `v1.0.1` (`48602b700b`, Dec 18) `[QVAC29-UP-SGLANG]` | `c7e9d28236` (`15:16:51Z`) `[OPT29-SGL-HEAD]` | `40fa10022c` | **+1,341** | **0 / 343** | **100% `main`-only** |
+
+To test any commit below under KServe, pin an exact `main`/nightly OCI image digest and compare against a pinned stable `v0.36.0` / `v1.0.1` control.
+
+### Breaking changes & default flips on `main` (check before upgrading KServe manifests)
+1. **SGLang `e2d4cbad12` (#61563) `[OPT29-SGL-61563]` — Hard CUDA ≥ 13.0 floor & native CUTLASS SM10x MoE removal:** `aot/CMakeLists.txt` fails with `FATAL_ERROR` below CUDA 13.0; builds `sm_100f` (covering `sm_100/103/107`) + `sm_120a` unconditionally. Removes `launch_sm100_fp8_blockwise_scaled_group_mm` (`sgl_kernel::fp8_blockwise_scaled_grouped_mm` is now SM90-only) and removes `--moe-runner-backend cutlass` for Blackwell MXFP8 and native block-FP8 MoE (migrate to `deep_gemm`, `flashinfer_trtllm`, `flashinfer_cutedsl`, `flashinfer_megamoe`, or `flashinfer_prims_ts`).
+2. **SGLang `ae9d6953d8` (#61564) `[OPT29-SGL-61564]` — Breaking DSA CLI rename:** Removes in-tree CuTeDSL `fp8_paged_mqa_logits` and raises `ValueError` for `--dsa-paged-mqa-logits-backend cutedsl` → change to **`flashinfer`** on SM100/SM103 (`auto` remains `deepgemm`).
+3. **vLLM `83a56d8fcd` (#68731) `[OPT29-VLLM-68731]` — Kimi K3 / K3.1 Pro specialized decode flipped to default-on:** `decode_backend="auto"` now activates SM100/SM103 CuTeDSL specialized decode automatically for BF16 + **`quantization == "mxfp4"`** checkpoints (pass `--additional-config '{"decode_backend":"stock"}'` for A/B stock controls). Note that `nvidia/Kimi-K3.1-Pro-NVFP4` still falls back to stock under `"auto"` on upstream `main`.
+4. **vLLM `96f243f7f5` (#71466) `[OPT29-VLLM-71466]` — Parallelism-group CLI migration:** Introduces `-tp.<group>`, `-pcp.<group>`, `-dcp.<group>` (`q_proj`, `attention`, `attention.indexer`); deprecates `--dcp-q-replicate`, `VLLM_DCP_Q_REPLICATE`, and `sparse_mla_shard_q*` (removal scheduled `v0.38.0`). Unused explicit group overrides now fail startup.
+5. **vLLM `84f02bc313` (#74558) `[OPT29-VLLM-74558]` — Canonical KV offload format `v2` → `v3`:** Enables cross-topology DCP canonical KV portability (`pcp_size == 1`, `TieringOffloadingSpec`, excluding DSA indexer caches under `DCP > 1`); triggers a one-time cold cache miss on existing `v2` canonical stores.
+6. **vLLM `418ae1bf03` (#77178) `[OPT29-VLLM-77178]` & `b364579afc` (#78712) `[OPT29-VLLM-78712]` — Mistral 5 Flash Rust frontend incompatibility:** Do **not** set `VLLM_USE_RUST_FRONTEND=1` for **Mistral 5 Flash (`NemoChonk-Flash-422B-A24B-Preview`)**; `--tokenizer-mode mistral` fails startup with `unknown renderer 'mistral'`.
+
+---
+
+## 2. Exact `sm_103` / `sm_103a` B300 Optimizations
+
+All items below contain explicit SM103 (`(10, 3)` / `1030`) dispatch guards or SM103-calibrated fast paths verified directly in diffs:
+
+| Engine | Commit (PR) | Source ID | Verified Mechanism & SM103 Guard | Activation & Target Models | Caveats |
+| --- | --- | --- | --- | --- | --- |
+| **SGLang** | `da466afde2` (#58721) | `[OPT29-SGL-58721]` | Hard `sm_103a`-only (`#if SGL_CUDA_ARCH != 1030 #error`, `current_arch().is_sm(10, 3)`) Split-K=2 **2-CTA DSMEM MXFP8 `wo_a_einsum`** (`[M, 8, 4096] × [8, 1024, 4096]`, `1 <= M <= 128`) using `tcgen05` UMMA, offline UTCCP scale pre-transpose, non-aliased DSMEM peer push, and **weight-prefetch PDL** issuing static weight TMA loads before `PDLWaitPrimary`. | **Opt-in:** `SGLANG_OPT_DSV41_SM103_WO_A_EINSUM=1` (off under deterministic/batch-invariant). **DeepSeek-V4.1 Flash** on B300/GB300. | Fixed `(8, 1024, 4096)` shape; `use_pdl=True` assumes static weights (unsafe if weights mutate in place on same stream). |
+| **SGLang** | `4d0ac22228` (#61140) | `[OPT29-SGL-61140]` | Strict `_is_sm103` Triton GDN verify rule (`K=V=128`, BF16 Q, FP32 state, non-tree): selects **bit-exact `(BV=4, num_warps=1)`** (8× wider grid across B300's 148 SMs), avoiding 1-ULP drift observed at `BV=8/16`. | **Default-on** on SM103 (`dense n <= 64`, `lossless n <= 8`). **Qwen3.8-27B**, **Qwen3.8-Flash-Next**, **Qwen4-35B-A3B**. | Disabled for tree masks, non-FP32 state, or `n > 8` lossless / `n > 64` dense. |
+| **SGLang** | `57a9898296` (#61344) | `[OPT29-SGL-61344]` | New Blackwell small-M (`1 <= M <= 16`) **W8A8 UE8M0 128×128 block-FP8 GEMV** (`256-bit` `ld.global.nc.L2::256B.v8.u32` + portable CTA-cluster split-K DSMEM + safe PDL waiting before all loads) + expanded dense W8A16 `o_proj` PDL shapes. Auto-dispatch strictly gated to **SM103** (`M <= 8` up to 42 MiB weights; `9 <= M <= 16` up to 13.5 MB). | **Default-on** (`fp8_gemm_runner_backend=auto`, non-deterministic) on B300/GB300. All 128×128 block-FP8 models (**DeepSeek-V4/V4.1**, **GLM-5.3/5.4**, **Kimi-K3/K3.1**, **Qwen3.8 FP8**, **Mistral Large 4 / Small 4**). | Author comment claims 0.13–0.51 µs PDL gain on B300 `o_proj` (unreproduced here). |
+| **SGLang** | `814d04f2be` (#37208) | `[OPT29-SGL-37208]` | Sets `TRTLLMHAAttnBackend.prefers_longest_kv_first = (get_device_capability() == (10, 3))`; sorts merged decode batches descending by `req.seqlen` via `filter_batch` (also fixes `filter_batch` pure-permutation skip bug). | **Default-on** on SM103 `trtllm_mha` (disabled under TBO or HiSparse). **Gemma 4**, **Mistral Medium 3.5**, **Muse Glimmer**, **Inkling 2**, **gpt-oss-120b**, **Nemotron 3**, **Ergo**, **Qwen3.8** full-attn. | Reorders on batch merge only, not every step. |
+| **vLLM** | `ba7111d197` (#78632) | `[OPT29-VLLM-78632]` | **Ergo TP8 specialized decode** (`SM100/103`, persistent MoE excludes SM107): enables **SM103 `tcgen05.ld_red_max`** softmax (`capability >= (10, 3)`), SwapAB `tcgen05` fused QKV+RMSNorm+RoPE+KV-insert, persistent TP8 MXFP4×MXFP8 routed MoE (graph ceiling **324** tokens vs 128 FlashInfer TP / 64 EP8), and step-level NIXL/Mooncake P/D exemption. | **Opt-in:** `--additional-config '{"decode_backend":"latency_specialized"}'` (`TP=8`, `PP=DP=DCP=1`, BF16, FULL CUDA graphs). **Ergo** on 8×B300 / 8×B200. | Non-bitwise vs stock (FP32 reduction order); rejects LoRA/EPLB/DBO/adaptive spec/per-layer KV connectors. |
+| **SGLang** | `f05437c962` (#61875) | `[OPT29-SGL-61875]` | Ling CSA FP8 paged MQA TileLang scorer with explicit **SM103** (`capability == (10, 3)`) `groups_per_cta` 2 → 8/16 schedule (`16 <= rows <= 512`, `max_blocks >= 262144`) + Triton DSpark verify kernels. | **Default-on** on CUDA (`tilelang` required). **Ling v3 / Bailing**. | `compressed_page_size` must divide 64. |
+| **SGLang** | `4576145f83` (#61726), `38d206d4f8` (#61765), `7277adc2ff` (#61754), `fa54feead9` (#61751), `4b15537a61` (#61750) | `[OPT29-SGL-61726]`, `[OPT29-SGL-61765]`, `[OPT29-SGL-61754]`, `[OPT29-SGL-61751]`, `[OPT29-SGL-61750]` | **SM103-only (`== (10, 3)`) diffusion & image paths:** single-graph cuDNN capture for **Z-Image** & **Anima** (plus SM100+SM103 **FLUX.2**), two-CTA FA4 packed single-sequence CUDA graph (`forward_padded_single_sequence`) & 441-tile 4K VAE batching for **MiniMax-H3**, and 4 bit-exact **SANA-Video** kernels. | **Default-on** on B300/GB300 diffusion deployments. | Narrow single-GPU/BF16 shape guards; FLUX.2 also covers SM100. |
+
+---
+
+## 3. Datacenter Blackwell (`SM100` + `SM103`) Optimizations Active on B300
+
+Both vLLM (`is_device_capability_family(100)`) and SGLang (`get_platform().is_sm100` → `major == 10, cuda >= 12.8`) dispatch these paths on **both B200/GB200 (`SM100`) and B300/GB300 (`SM103`)**:
+
+### Attention, Sparse Indexers & Speculative Verification
+- **SGLang `c7e9d28236` (#58154) `[OPT29-SGL-58154]` & `0714c42f1f` (#62202) `[OPT29-SGL-62202]` — FP4 & FP32 LiteTopK Prefill Indexers:**
+  - `c7e9d28236` runs 2 persistent groups/SM (640 threads) with `tcgen05::mma_mxf4_ss` and 4-/12-bank candidate slabs (`Fp4IndexerH32Impl` for 32 heads at long contexts). Default-on for **DeepSeek-V4.1 Flash** (`index_heads == 32`, `num_rows >= 8192` or `num_rows >= 512 and num_rows * max_len >= 64M`); **64-head dispatch explicitly disabled**.
+  - `0714c42f1f` shrinks FP32 LiteTopK TMA staging from `2×4096` to `3×2048` (24 KB), lifting occupancy from `>= 2` to **`>= 6` CTAs/SM** with 32-bit merging histograms. Default-on for FP8 DSA (**GLM-5.3/5.4**, **Kimi-K3.1 Pro**, **Mistral Large 4**).
+- **vLLM `172f93ab8f` (#78783) `[OPT29-VLLM-78783]` — Non-causal NVFP4 KV via `trtllm-gen` context:** Routes `causal=False` NVFP4 KV (plus symmetric sliding windows `window_right = window_left`) to `trtllm_batch_context_with_kv_cache` instead of falling through to native FlashInfer non-causal prefill (which cannot read NVFP4 KV). **Direct impact on ScaleShift comparisons:** upgrades the post-`v0.36.0` stock vLLM B300 control when DFlash/DFlash2/DSpark drafters also use NVFP4 KV (ScaleShift itself remains causal target-only). Output still rounds through FP8 before copying to BF16; non-causal graph capture remains `UNIFORM_SINGLE_TOKEN_DECODE`.
+- **vLLM `5ad0cf4638` (#74060) `[OPT29-VLLM-74060]` — Per-layer MLA KV dtypes (`--kv-cache-dtype-per-layer`):** Mixes `fp8_ds_mla` (656 B) and SM10x-only `nvfp4_ds_mla` (352 B) across sparse MLA layers (**GLM-5.3/5.4**, **Kimi-K3.1 Pro**, **Mistral Large 4**, **DeepSeek-V4/V4.1**). Disables GLM-5-Next specialized decode when mixed; layers inside one `SparseMLAIndexGroup` must share one dtype.
+- **SGLang `2b84e61647` (#62104) `[OPT29-SGL-62104]` & `0e7df02227` (#59285) `[OPT29-SGL-59285]` — DSA Prefill TP Sharding:** Splits **GLM-5.x/5.4** CUDA prefill indexer rows across TP ranks (`min_rows = 1024`, `min_scores = 48M`, calibrated on **B300 TP4/TP8**), and shards **Mistral Large 4** `trtllm-gen` sparse prefill queries across attention-TP ranks via symmetric memory (`>= 512` live rows, eager, non-image).
+- **SGLang `b1308d0f9a` (#55187) `[OPT29-SGL-55187]` & `a06289d766` (#32795) `[OPT29-SGL-32795]` — DSpark NVLink Vocab-Sharded Verify & TRTLLM MHA DCP Decode:** Runs 5-step DSpark Markov sampling + rejection verification directly across NVLink vocab shards (`--lm-head-vp-size`, `SGLANG_DSPARK_FOLDED_PROPOSAL=1`, **DeepSeek-V4.1**), and adds `--dcp-size > 1` GQA decode on SM10x `trtllm_mha` (rejects spec decode, SWA, PD, and native FP4 decode).
+- **SGLang `e0e9c60683` (#62699) `[OPT29-SGL-62699]` & `4cd736dd32` (#57622) `[OPT29-SGL-57622]` — Cold-Start Kernel Elimination:** **Qwen4** precompiles TileLang QSA & Triton paged prefill kernels at startup (commit reports GB300 first-request drop `1.4s → 0.07s` at 1K, `7s → 0.18s` at 12K; skipped when FP4 KV active); **Inkling 2** persists 5 SM100 CuTeDSL kernels to disk via `SGLANG_CUTE_AOT_CACHE_DIR`.
+
+### MoE, GEMM, Quantization & Hybrid Linear-Attention (GDN / KDA / Mamba)
+- **vLLM `10049ef684` (#78472) `[OPT29-VLLM-78472]` — Native Stored MXFP4 + `SiTU` on FlashInfer CuTeDSL MegaMoE:** Eliminates on-load MXFP4 → BF16 dequantization and NVFP4 requantization via `Sm100_Mxfp8_Mxfp4_Bf16_Cutedsl_MegaMoeConfig` (`--moe-backend flashinfer_moe_ep_cutedsl`, SM100/SM103/SM107, EP + NVSHMEM) and adds `MoEActivation.SITU` (**Kimi-K3 / K3.1 Pro**, **Inkling 2**, **Ergo**, **DeepSeek-V4/V4.1 MXFP4**). Rejects custom SwiGLU alpha/beta (`gpt-oss-120b`) and `CLAMPED_RELU2_NO_MUL` (`NemoChonk`).
+- **SGLang `bc47ea1aa1` (#55703) `[OPT29-SGL-55703]` & `c0529bd2bc` (#62552) `[OPT29-SGL-62552]` — Blackwell FP8 CUTLASS Routing & Shared `trtllm-gen` MoE Workspace:** Switches SM10x FlashInfer block-FP8 GEMMs from TRT-LLM to CUTLASS when `K % 256 != 0` or `M * N > 2^20` (padding `M` to 4), and reuses one pre-allocated per-device `trtllm-gen` workspace across MXFP4/NVFP4/FP8/BF16 MoE on prefill/unified workers.
+- **SGLang `b961483ad1` (#61066) `[OPT29-SGL-61066]` & `e8eaadcaf8` (#61734) `[OPT29-SGL-61734]` — Fused Activation + NVFP4 Quantization:** Fuses tanh-GeGLU + block-16 swizzled NVFP4 quant (`major >= 10`) for **Gemma 3/4** dense W4A4 MLPs (`K % 64 == 0`), and fuses SwiGLU + per-token NVFP4 quant (`SM100/103`) for **MiniMax-H3**.
+- **vLLM `c8024402ee` (#78136) `[OPT29-VLLM-78136]`, `dfca378534` (#78135) `[OPT29-VLLM-78135]`, `fe4146a734` (#77955) `[OPT29-VLLM-77955]` — GDN & ReplaySSM:** Eliminates strided `z.reshape` copy in `fla_rms_norm_gated` on **all CUDA GPUs** (default-on for **Qwen3.8-27B**, **Qwen3.8-Flash-Next**, **Qwen4-35B-A3B**), converts ReplaySSM prefix materialization to a 1D persistent grid querying Blackwell's 512 TMEM cols/SM (`--use-replayssm`), and unifies Mamba2/GDN ReplaySSM decode planning.
+- **SGLang `a5da78f91a` (#60389) `[OPT29-SGL-60389]`, `e83c772cbd` (#60386) `[OPT29-SGL-60386]`, `36dba794f3` (#45992) `[OPT29-SGL-45992]` — Hybrid Linear-State Overhead:** Moves GDN decode state/checkpoint index refresh inside CUDA graphs, skips decode checkpoint H2D copies when inactive, and fuses KDA QKV packing + QK L2 norm (**Kimi-K3/K3.1**, **GLM-5.3 Flash**).
+- **Host/Sampling/EP/PD Systems Wins:**
+  - vLLM: `392f1343b9` (#76942, FlashInfer softmax for top-k-only/top-p-only sampling), `7a3b1e3bca` (#65880, MRV2 skips no-op `BlockTables.num_blocks` UVA copy), `e99e178e39` (#73632, FlashInfer batch-invariant BF16 MoE under `VLLM_BATCH_INVARIANT=1`, no EP), `32a5b8bc8b` (#77578, NIXL pull with `DCP < TP` on MLA), `9114aa5165` (#68903, Mooncake EC SSD offload), `d4d63d6ed6` (#75195) & `b4b289ff64` (#78524) & `26a57d98e4` (#74693) (parallel MM preprocessing / Rust parallel image decode / encoder cache-hit IPC strip).
+  - SGLang: `9d91aa7eed` (#45560, Elastic EP live serving & CUDA graph reuse requiring `nixl_ep >= 1.5.0`), `b12e564a58` (#56649, PP copy-engine messaging over NVLink on PD prefill), `ff733af56a` (#54634, PD decode admission cap + max-wait guard), `6d608dc231` (#55896, `--hicache-mamba-dtype int8` ~3.6× smaller FP32 GDN host pool), `47cbc7abbf` (#61779) & `2c6bdf557e` (#60231) (DeepGEMM EP scatter 32-CTA tail split & relaxed atomics), `8bc43e4462` (#60994, PD DCP 8-byte packing), `af4c3d26f4` (#51057, EAGLE post-verify graph keys 64 → 256).
+
+---
+
+## 4. Critical B300 Correctness Bugfixes (Apply Before Benchmarking)
+
+| Severity | Engine | Commit (PR) | Source ID | Verified Bug & Fix |
+| --- | --- | --- | --- | --- |
+| **CRITICAL** | **vLLM** | `0b08d3e77b` (#64520) | `[OPT29-VLLM-64520]` | `concat_and_cache_mla_rope_fused_kernel` returned early on `slot_idx < 0`, skipping RoPE for remote-rank tokens under **MLA + DCP > 1** (default-on under CUDA-graph fusion; PR reports GSM8K `1.5% → 77%`). Fix runs RoPE unconditionally and gates only KV writes. |
+| **HIGH** | **SGLang** | `757e655c1f` (#62155) | `[OPT29-SGL-62155]` | Gives Blackwell `tcgen05` KDA prefill `k1_body`'s `pTt` 2D TMA load its own `mb_tma` mbarrier to prevent parity-flip race against `mb_f` (**Kimi-K3/K3.1**, **GLM-5.3 Flash**). |
+| **HIGH** | **SGLang** | `7908c9dc49` (#57011), `6ed5f55907` (#52796), `cb75f1f54c` (#61910), `2bbf9d0916` (#54309) | `[OPT29-SGL-57011]`, `[OPT29-SGL-52796]`, `[OPT29-SGL-61910]`, `[OPT29-SGL-54309]` | Fixes per-half W13 padding on `flashinfer_trtllm` MoE, ModelOpt NVFP4 `w3` global-scale folding on CUTLASS/CuTeDSL (caveat: irreversible E4M3 fold requires full-expert reload in RL), per-token `fc2_input_scale` on CuTeDSL W4A4, and dropped `routed_scaling_factor` (PR reports `RedHatAI/GLM-5.3-Flash-NVFP4` GSM8K `99–104 → 176–177/200`). |
+| **HIGH** | **vLLM** | `bb72d6a379` (#76765), `2c053d11e2` (#74688), `ff3deb0f37` (#77412), `60d790863c` (#72843), `06d3f1292b` (#78697), `c7e411ba9c` (#73491) | `[OPT29-VLLM-76765]`, `[OPT29-VLLM-74688]`, `[OPT29-VLLM-77412]`, `[OPT29-VLLM-72843]`, `[OPT29-VLLM-78697]`, `[OPT29-VLLM-73491]` | Parses bare-string `"NVFP4"` KV scheme in ModelOpt; falls back to target `p` when rejection-sampler residual is empty (eliminating token-0 corruption); fixes TileLang mHC+RMSNorm SMEM pipelining race; zeroes ReplaySSM ring trackers on detached prefill checkpoints; retains full DSv4.1 compressor ring tail under PCP + KV transfer; preserves local Mamba state when aux-output rejects remote KV load. |
+| **HIGH** | **SGLang** | `223f124b02` (#48594), `91077d19bd` (#53086), `8aa53939c8` (#56346), `f11783bc22` (#61903), `a9d77231fb` (#61541), `f35b48d5f9` (#61363) | `[OPT29-SGL-48594]`, `[OPT29-SGL-53086]`, `[OPT29-SGL-56346]`, `[OPT29-SGL-61903]`, `[OPT29-SGL-61541]`, `[OPT29-SGL-61363]` | Fixes **Gemma-4** frozen-KV MTP SWA illegal memory access; prevents fusing higher-precision shared experts into **GLM-5.3-Flash-NVFP4**; guards Triton QSA against `-inf - (-inf)` NaNs; disables Python GC during EAGLE post-verify graph capture; checks both KV & Mamba slots before HiCache prefetch eviction; converts NIXL PD writes to synchronous to stop staging-buffer UAF/leaks. |
+
+---
+
+## 5. Brand-New Models & Notable Recipe Updates (Last 72h)
+
+Across all 536 commits, **exactly two brand-new model architectures/pipelines** landed (verified against first-commit git history):
+
+1. **vLLM `d3e0270018` (#76852) `[OPT29-VLLM-76852]` — `MiniCPMO5_5` (`openbmb/MiniCPM-o-5_5`):** Multimodal understanding (text + image + video + audio → text; `tts.*` ignored) on a Qwen3.5 MoE backbone (`MiniCPMO5_5Renderer`, Python frontend required).
+2. **SGLang `74f837ad36` (#62561) `[OPT29-SGL-62561]` + `281051cee0` (#62866) `[OPT29-SGL-62866]` — `Magi2BasePipeline` (`sand-ai/MAGI-2`, 482B MoE video + 44.1 kHz stereo audio DiT):** On **B300/B200 (`SM103/SM100`)**, supports BF16 dense (4/8×), `fp8_experts` (strictly **EP4**, optional `SGLANG_MAGI2_SM103_EP_OVERLAP=1`), and `nvfp4_*` (strictly **EP4**, FlashInfer `CuteDslMoEWrapper`); **GPTQ INT4 is rejected on SM103/SM100** (SM120/SM90 only).
+
+**Notable recipe & model promotions for existing atlas families:**
+- **Qwen4 (`Qwen4-35B-A3B`):** vLLM adds native Python `Qwen4Tokenizer` removing `--trust-remote-code` (`6874bfb4e0`, `[OPT29-VLLM-71879]`); SGLang adds QSA prefill startup precompilation (`e0e9c60683`).
+- **GLM-5.4:** SGLang AgentX cookbook refresh (`32ebd07479`, `[OPT29-SGL-62515]`, `InferenceX@3aaeaa10`) adds **B300 Agg TP8** FP8 recipe (`zai-org/GLM-5.4`, rev `cd20088d`, `lmsysorg/sglang:glm-5.4`, `fp8_e4m3` KV, EAGLE 3-1-4, reported `goldenAL = 2.98`, HiCache unverified on B300; no GB300 GLM-5.4 cell yet) and `sgl-router` GLM-5.4 routing (`b519a9c00d`).
+- **Kimi-K3.1-Pro:** vLLM B300 Dynamo (`95b1763ea0`, `[OPT29-VLLM-76944]`) & GB300 AgentX (`fb423f747a`, `[OPT29-VLLM-78111]`) presets move to `vllm/vllm-openai:kimi-k31-pro-cu132-bb0604870774` — **critical caveat:** these presets rely on branch-image-only knobs (`VLLM_PD_ROLE`, `VLLM_KIMI_K3_HIGH_THROUGHPUT`, `--prefix-match-unit 704`, Mooncake tail-TTL / NIXL `dcp_pair_exchange`) absent from upstream `main` and assume Dynamo rather than KServe routing.
+- **Nemotron Shortcut:** vLLM `GDPStateManager` (`16772ee796`, `[OPT29-VLLM-78488]`) snaps page-boundary checkpoints and LRU-refreshes prompt states every 16 steps (aggregated prefix-cached mode only; disabled under `kv_transfer_config`).
+- **PaddleOCR-VL-1.8:** New vLLM recipe YAML (`fff51e8691`, `[OPT29-VLLM-78189]`).
+
+---
+
+## 6. Non-B300 Commits Filtered Out (Do Not Confuse with SM103)
+
+Direct source inspection confirmed the following high-visibility 72h commits **do NOT execute on B300 (`sm_103`)** (or require GB300 NVL72 multi-node hardware):
+
+- **Strictly SM90 / SM12x XQA (no-op on B300 — B300 already uses `TRTLLM_GEN`):**
+  - vLLM `e14fc1d839` (#68196, XQA fused multi-step draft decode) & `27ea8d3607` (#71013, `fp8_e5m2` XQA fallback).
+- **Strictly SM90 (H100/H200) only:**
+  - SGLang `6573cd8ad4` (#55526, **Qwen4** QSA tile-union prefill — SM90-only *and* not yet wired into `qwen_sparse_attn_backend.py`!), `30a8993f91` (#50570, **Gemma-4** `head_dim=512` FP8 FA4), `0fa8dd9d11` (#57844, **Ergo** 1.1T Humming W4A16 MoE — also contains no fused norm despite title), `a856b04998` (#40538, CUTLASS W4AFP8 MoE), `de4a40aa1e` (#55411, GDN BF16-state MTP verify), `5c47a79fe6` (#57589, PyTorch NVFP4 KV quant).
+- **Strictly SM12x (RTX 5090 / RTX PRO 6000 / GB10) only:**
+  - SGLang `b6a8035297` (#60979, direct FlashInfer `bmm_fp8`), `36272c14d3` (#61983, **Mistral 5 / NemoChonk** MXFP4 Marlin — on B300 SM103 Mistral 5 MXFP4 still requires `flashinfer_cutedsl`), `cffc60687f` (#49098, FlashInfer fused SM120 DSA indexer).
+- **GB300 NVL72 multi-node only (not 8×B300 HGX):**
+  - SGLang `ed69b457e7` (#58321, **Muse Spark** TP16 SM103 GEMM+AG & fused finalize AR — requires 16-rank NVLink multicast; 8-GPU B300 stays on TP4/TP8).
+- **Other scoped-out items:** vLLM `12ef63c50a` (#78197, DSv4.1 SWA-replay trim wired only in `deepseek_v41/amd/`, not `nvidia/`); vLLM `cfafcf1416` (#77648, `humming-kernels==0.1.22` bump — Humming does not outrank Marlin on SM103 by default, and FP8 Humming MoE is disabled on SM100–SM119).

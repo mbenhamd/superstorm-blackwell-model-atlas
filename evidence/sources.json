@@ -51182,6 +51182,686 @@
       "retrieved_at": "2026-12-29T15:35:45Z",
       "response_sha256": "8e701d7216b29ad80e6a938c8b00fadcf955317309bebd3a5b6aa871b9a95342",
       "claim": "Documents doubled MUFU.EX2 SFU exponential throughput (~2x exp2 FLOPs across BF16x2/BF16/FP32) on Blackwell Ultra (GB300/B300) versus Blackwell (GB200/B200), cutting softmax latency by nearly 50% in NVIDIA microbenchmarks."
+    },
+    "OPT29-SGL-32795": {
+      "title": "SGLang PR #32795 (a06289d766): [Feat] attention: Support DCP decode in TRTLLM MHA (#32795)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/a06289d766289a73499e1fb1a20f574d7c23fc1b",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-26T17:18:24Z",
+      "revision": "a06289d766289a73499e1fb1a20f574d7c23fc1b",
+      "claim": "Adds --dcp-size > 1 GQA decode on SM10x trtllm_mha (rejects speculative decoding, SWA, PD, and native FP4 decode)."
+    },
+    "OPT29-SGL-37208": {
+      "title": "SGLang PR #37208 (814d04f2be): [Perf] scheduler: Order the merged decode batch longest KV first on SM103 trtllm_mha (#37208)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/814d04f2be9a7ab45f93ef62596cda8022ff748b",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-26T17:41:12Z",
+      "revision": "814d04f2be9a7ab45f93ef62596cda8022ff748b",
+      "claim": "Enables TRTLLMHAAttnBackend.prefers_longest_kv_first strictly on SM103 (get_device_capability() == (10, 3)), sorting merged decode batches descending by seqlen via filter_batch and fixing filter_batch pure-permutation skip bug."
+    },
+    "OPT29-SGL-45992": {
+      "title": "SGLang PR #45992 (36dba794f3): [Perf] kda: Fuse QKV preparation and QK L2 normalization (#45992)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/36dba794f39c9c0173e6b41d17781f0acb7fdefb",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T07:52:26Z",
+      "revision": "36dba794f39c9c0173e6b41d17781f0acb7fdefb",
+      "claim": "Fuses KDA QKV packing and QK L2 normalization for Kimi-K3/K3.1 and GLM-5.3 Flash."
+    },
+    "OPT29-SGL-48594": {
+      "title": "SGLang PR #48594 (223f124b02): [Fix] flashattention: Resolve window KV pool for frozen-KV MTP draft (illegal memory access on Gemma-4) (#48594)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/223f124b028f816962749fadfe6823630be14118",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T07:52:19Z",
+      "revision": "223f124b028f816962749fadfe6823630be14118",
+      "claim": "Fixes Gemma-4 frozen-KV MTP sliding-window-attention illegal memory access."
+    },
+    "OPT29-SGL-52796": {
+      "title": "SGLang PR #52796 (6ed5f55907): [Fix] [NVIDIA] modelopt-nvfp4: Keep w3's global scale on FlashInfer CUTLASS and CuTe DSL (#52796)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/6ed5f55907b7e8f5b23b4623056c5b52935a55e7",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T07:51:59Z",
+      "revision": "6ed5f55907b7e8f5b23b4623056c5b52935a55e7",
+      "claim": "Folds ModelOpt NVFP4 w3 global scale on CUTLASS/CuTeDSL MoE (caveat: irreversible E4M3 fold requires full-expert reload in RL)."
+    },
+    "OPT29-SGL-53086": {
+      "title": "SGLang PR #53086 (91077d19bd): [Fix] glm5_next: fix compressed-tensors ignore mapping and shared-experts fusion gate (#53086)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/91077d19bd4c1bfe7afce2a3df6984d34ac2eb5b",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T20:30:28Z",
+      "revision": "91077d19bd4c1bfe7afce2a3df6984d34ac2eb5b",
+      "claim": "Prevents fusing higher-precision shared experts into GLM-5.3-Flash-NVFP4 quantized routed MoE path."
+    },
+    "OPT29-SGL-54309": {
+      "title": "SGLang PR #54309 (2bbf9d0916): [Fix] moe: Apply routed_scaling_factor once under KT and on NVFP4/MXFP4 paths that skipped it (#54309)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/2bbf9d09163367f91fe5bd6786093f71871f2f84",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T20:14:14Z",
+      "revision": "2bbf9d09163367f91fe5bd6786093f71871f2f84",
+      "claim": "Fixes dropped routed_scaling_factor in NVFP4 MoE (PR reports RedHatAI/GLM-5.3-Flash-NVFP4 GSM8K 99-104 -> 176-177/200; unreproduced locally)."
+    },
+    "OPT29-SGL-55187": {
+      "title": "SGLang PR #55187 (b1308d0f9a): [Perf] dspark: Run 5-step Markov and verify accept on NVLink vocab shards (#55187)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/b1308d0f9a3041b68f1045667a2fa3e9a2e6216b",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T05:29:09Z",
+      "revision": "b1308d0f9a3041b68f1045667a2fa3e9a2e6216b",
+      "claim": "Runs 5-step DSpark Markov sampling and rejection verification directly across NVLink vocab shards (--lm-head-vp-size, SGLANG_DSPARK_FOLDED_PROPOSAL=1) for DeepSeek-V4.1."
+    },
+    "OPT29-SGL-55703": {
+      "title": "SGLang PR #55703 (bc47ea1aa1): [Fix] [NVIDIA] quant: Use FlashInfer CUTLASS for Blackwell block-FP8 GEMMs where TRT-LLM fails or is slow (#55703)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/bc47ea1aa125e400342095b3cf0e6f550b9614f2",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T16:47:41Z",
+      "revision": "bc47ea1aa125e400342095b3cf0e6f550b9614f2",
+      "claim": "Routes SM10x FlashInfer block-FP8 GEMMs from TRT-LLM to CUTLASS when K % 256 != 0 or M * N > 2^20 (padding M to 4)."
+    },
+    "OPT29-SGL-56346": {
+      "title": "SGLang PR #56346 (8aa53939c8): [Fix] qsa: Guard empty and all-masked tiles from NaN in Triton sparse GQA (#56346)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/8aa53939c8c4e451a6083bef5938231cfb837ee1",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T07:52:06Z",
+      "revision": "8aa53939c8c4e451a6083bef5938231cfb837ee1",
+      "claim": "Guards Triton QSA kernels against -inf - (-inf) NaNs."
+    },
+    "OPT29-SGL-57011": {
+      "title": "SGLang PR #57011 (7908c9dc49): [Fix] moe: Pad gated FlashInfer TRT-LLM MoE W13 weights and scales per half (#57011)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/7908c9dc49446d3dc6d8a0955a98694127675bb6",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T01:37:43Z",
+      "revision": "7908c9dc49446d3dc6d8a0955a98694127675bb6",
+      "claim": "Fixes per-half W13 padding on flashinfer_trtllm MoE."
+    },
+    "OPT29-SGL-57622": {
+      "title": "SGLang PR #57622 (4cd736dd32): [Perf] [NVIDIA] inkling2: Persist CuTeDSL kernels in SGLANG_CUTE_AOT_CACHE_DIR (#57622)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/4cd736dd32292dd3a01d4122c722bb455ac1b518",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T12:01:36Z",
+      "revision": "4cd736dd32292dd3a01d4122c722bb455ac1b518",
+      "claim": "Persists 5 SM100 CuTeDSL Inkling 2 kernels to disk via SGLANG_CUTE_AOT_CACHE_DIR to eliminate cold-start JIT stalls."
+    },
+    "OPT29-SGL-58154": {
+      "title": "SGLang PR #58154 (c7e9d28236): [Perf] [NVIDIA] attention: Faster FP4 LiteTopK prefill indexer with two groups per SM and banked candidate emission (#58154)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/c7e9d28236f462355d06ee33284ff9189a1c1357",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T15:16:51Z",
+      "revision": "c7e9d28236f462355d06ee33284ff9189a1c1357",
+      "claim": "Adds SM100/SM103 FP4 LiteTopK prefill indexer (2 persistent groups/SM, tcgen05::mma_mxf4_ss, Fp4IndexerH32Impl) default-on for DeepSeek-V4.1 Flash (32 heads; 64-head dispatch disabled)."
+    },
+    "OPT29-SGL-58721": {
+      "title": "SGLang PR #58721 (da466afde2): [Perf] [NVIDIA] dsv41: Add SM103a Split-K=2 2-CTA DSMEM MXFP8 wo_a_einsum kernel with weight-prefetch PDL (#58721)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/da466afde28e6feec41191a0a11d1194bb94664b",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T05:30:28Z",
+      "revision": "da466afde28e6feec41191a0a11d1194bb94664b",
+      "claim": "Adds hard sm_103a-only (#if SGL_CUDA_ARCH != 1030 #error) Split-K=2 2-CTA DSMEM MXFP8 wo_a_einsum ([M,8,4096]x[8,1024,4096], 1<=M<=128) with weight-prefetch PDL for DeepSeek-V4.1 Flash (opt-in SGLANG_OPT_DSV41_SM103_WO_A_EINSUM=1)."
+    },
+    "OPT29-SGL-59285": {
+      "title": "SGLang PR #59285 (0e7df02227): [Perf] DSA: shard TRT-LLM sparse prefill queries across attention ranks for Mistral Large 4 (#59285)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/0e7df02227af0cd1f54427ddbb4583a6178f6bc1",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T07:52:33Z",
+      "revision": "0e7df02227af0cd1f54427ddbb4583a6178f6bc1",
+      "claim": "Shards Mistral Large 4 trtllm-gen sparse prefill queries across attention-TP ranks via symmetric memory (>= 512 live rows, eager, non-image)."
+    },
+    "OPT29-SGL-60386": {
+      "title": "SGLang PR #60386 (e83c772cbd): [Perf] mem_cache: Skip inactive decode checkpoints and streamline state write tracking (#60386)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/e83c772cbd56ce11c365cc917fc8a59d67b75935",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T11:43:09Z",
+      "revision": "e83c772cbd56ce11c365cc917fc8a59d67b75935",
+      "claim": "Skips GDN decode checkpoint H2D copies when hybrid checkpoints are inactive."
+    },
+    "OPT29-SGL-60389": {
+      "title": "SGLang PR #60389 (a5da78f91a): [Perf] gdn: Refresh unified decode state and checkpoint indices inside CUDA graphs (#60389)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/a5da78f91a7e203bc2b2e98232d8f9c131557511",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T11:43:44Z",
+      "revision": "a5da78f91a7e203bc2b2e98232d8f9c131557511",
+      "claim": "Moves GDN decode state and checkpoint index refresh inside CUDA graphs."
+    },
+    "OPT29-SGL-61066": {
+      "title": "SGLang PR #61066 (b961483ad1): [Perf] kernels: Fuse tanh-GeGLU and NVFP4 input quantization for Gemma 3/4 dense MLP (#61066)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/b961483ad1119c28e42286d526ab5b724104b208",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T14:07:16Z",
+      "revision": "b961483ad1119c28e42286d526ab5b724104b208",
+      "claim": "Fuses tanh-GeGLU + block-16 swizzled NVFP4 quantization (major >= 10, K % 64 == 0) for Gemma 3/4 dense W4A4 MLPs."
+    },
+    "OPT29-SGL-61140": {
+      "title": "SGLang PR #61140 (4d0ac22228): [Perf] [SM103] kernels: Use bit-exact BV=4 tiling for Triton GDN verify on B300 (#61140)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/4d0ac2222839a5f60eb1f14f326eab0acf1e4d20",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T06:33:36Z",
+      "revision": "4d0ac2222839a5f60eb1f14f326eab0acf1e4d20",
+      "claim": "Adds strict _is_sm103 Triton GDN verify schedule selecting bit-exact (BV=4, num_warps=1) across B300's 148 SMs (avoiding 1-ULP drift at BV=8/16) for Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen4-35B-A3B."
+    },
+    "OPT29-SGL-61344": {
+      "title": "SGLang PR #61344 (57a9898296): [Perf] [NVIDIA] gemm: Add Blackwell SM10x small-M W8A8 UE8M0 block-FP8 GEMV and expand dense W8A16 support (#61344)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/57a989829686eed647390bf60bb53d23f3b6cfb6",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T09:40:42Z",
+      "revision": "57a989829686eed647390bf60bb53d23f3b6cfb6",
+      "claim": "Adds Blackwell small-M (1<=M<=16) W8A8 UE8M0 128x128 block-FP8 GEMV (256-bit ld.global.nc.L2::256B.v8.u32, CTA-cluster split-K DSMEM, safe PDL) + dense W8A16 o_proj PDL shapes, auto-dispatched strictly on SM103."
+    },
+    "OPT29-SGL-61363": {
+      "title": "SGLang PR #61363 (f35b48d5f9): [Fix] pd: Make NIXL transfers synchronous like Mooncake (#61363)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/f35b48d5f98b9e366157c08c569b3a116922eca2",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T03:31:35Z",
+      "revision": "f35b48d5f98b9e366157c08c569b3a116922eca2",
+      "claim": "Converts NIXL PD writes to synchronous to prevent staging-buffer use-after-free and memory leaks."
+    },
+    "OPT29-SGL-61541": {
+      "title": "SGLang PR #61541 (a9d77231fb): [Fix] mem_cache: Agree on KV and Mamba capacity before prefetch eviction (#61541)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/a9d77231fb070930aa5d2f421ac623a5c4a3f802",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T07:05:50Z",
+      "revision": "a9d77231fb070930aa5d2f421ac623a5c4a3f802",
+      "claim": "Checks both KV and Mamba slots before HiCache prefetch eviction in hybrid models."
+    },
+    "OPT29-SGL-61563": {
+      "title": "SGLang PR #61563 (e2d4cbad12): [Refactor] kernels: Remove native CUTLASS SM10x MoE, duplicate AOT kernels, and CUDA 12 branches (#61563)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/e2d4cbad129882a6d967a565ac0378404fe404d8",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T09:45:06Z",
+      "revision": "e2d4cbad129882a6d967a565ac0378404fe404d8",
+      "claim": "BREAKING: Enforces CUDA >= 13.0 floor in aot/CMakeLists.txt (builds sm_100f + sm_120a), restricts sgl_kernel fp8_blockwise_scaled_grouped_mm to SM90, and removes --moe-runner-backend cutlass for Blackwell MXFP8/block-FP8 MoE."
+    },
+    "OPT29-SGL-61564": {
+      "title": "SGLang PR #61564 (ae9d6953d8): [Refactor] dsa: Replace CuTe DSL fp8_paged_mqa_logits with FlashInfer (#61564)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/ae9d6953d8b3eff9466ea49267f71ee8e8680cd2",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T09:44:55Z",
+      "revision": "ae9d6953d8b3eff9466ea49267f71ee8e8680cd2",
+      "claim": "BREAKING: Removes in-tree CuTeDSL fp8_paged_mqa_logits and raises ValueError for --dsa-paged-mqa-logits-backend cutedsl (use flashinfer on SM100/SM103; auto stays deepgemm)."
+    },
+    "OPT29-SGL-61726": {
+      "title": "SGLang PR #61726 (4576145f83): [Perf] diffusion: Capture dense Z-Image cuDNN attention in one CUDA graph on SM103 (#61726)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/4576145f83c2eaac25a4e361683a567b3225f4df",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T06:33:14Z",
+      "revision": "4576145f83c2eaac25a4e361683a567b3225f4df",
+      "claim": "SM103-only (== (10, 3)) single-CUDA-graph cuDNN dense attention capture for Z-Image diffusion."
+    },
+    "OPT29-SGL-61734": {
+      "title": "SGLang PR #61734 (e8eaadcaf8): [Perf] diffusion: Fuse MiniMax-H3 SwiGLU with per-token NVFP4 quantization (#61734)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/e8eaadcaf86c593f795da0a24a961994d07f46bd",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T14:05:52Z",
+      "revision": "e8eaadcaf86c593f795da0a24a961994d07f46bd",
+      "claim": "Fuses SwiGLU + per-token NVFP4 quantization on SM100/SM103 for MiniMax-H3."
+    },
+    "OPT29-SGL-61750": {
+      "title": "SGLang PR #61750 (4b15537a61): [Perf] diffusion: Batch MiniMax-H3 4K image tiles and parallelize stored PNG checksums (#61750)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/4b15537a615cf0a3d87fcb5f33393142081f85e5",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T09:40:49Z",
+      "revision": "4b15537a615cf0a3d87fcb5f33393142081f85e5",
+      "claim": "SM103-only (== (10, 3)) 441-tile 4K VAE batching and parallel PNG checksums for MiniMax-H3."
+    },
+    "OPT29-SGL-61751": {
+      "title": "SGLang PR #61751 (fa54feead9): [Perf] [SM103] diffusion: Accelerate the SANA-Video exact path on SM103 (#61751)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/fa54feead9b734c70ba9a9fedfbf9af005ad1b79",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T14:06:41Z",
+      "revision": "fa54feead9b734c70ba9a9fedfbf9af005ad1b79",
+      "claim": "SM103-only (== (10, 3)) 4 bit-exact accelerated kernels for SANA-Video diffusion."
+    },
+    "OPT29-SGL-61754": {
+      "title": "SGLang PR #61754 (7277adc2ff): [Perf] diffusion: Capture dense Anima and FLUX.2 cuDNN attention on SM103 (#61754)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/7277adc2ff86e0577d19f1616fae27d2eedc392b",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T06:23:19Z",
+      "revision": "7277adc2ff86e0577d19f1616fae27d2eedc392b",
+      "claim": "SM103-only single-CUDA-graph cuDNN dense attention capture for Anima and SM100/SM103 capture for FLUX.2."
+    },
+    "OPT29-SGL-61765": {
+      "title": "SGLang PR #61765 (38d206d4f8): [Perf] diffusion: Use two-CTA FA4 for packed MiniMax-H3 image graphs on SM103 (#61765)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/38d206d4f8d38387b89974829a8e605aba9f07b9",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T06:32:31Z",
+      "revision": "38d206d4f8d38387b89974829a8e605aba9f07b9",
+      "claim": "SM103-only (== (10, 3)) two-CTA FA4 packed single-sequence CUDA graph (forward_padded_single_sequence) for MiniMax-H3."
+    },
+    "OPT29-SGL-61875": {
+      "title": "SGLang PR #61875 (f05437c962): [Feat] kernels: add Ling CSA FP8 paged MQA and DSpark verify kernels (#61875)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/f05437c96284738529c04b314437605b6703d749",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T04:49:10Z",
+      "revision": "f05437c96284738529c04b314437605b6703d749",
+      "claim": "Adds Ling CSA FP8 paged MQA TileLang scorer with explicit SM103 groups_per_cta 2->8/16 schedule (16<=rows<=512, max_blocks>=262144) plus Triton DSpark verify kernels."
+    },
+    "OPT29-SGL-61903": {
+      "title": "SGLang PR #61903 (f11783bc22): [Fix] spec: Keep Python GC out of the EAGLE post-verify graph captures (#61903)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/f11783bc22c595f17f639cdb58e0f678e08f1291",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T04:17:06Z",
+      "revision": "f11783bc22c595f17f639cdb58e0f678e08f1291",
+      "claim": "Disables Python GC during EAGLE post-verify CUDA graph capture to prevent capture crashes."
+    },
+    "OPT29-SGL-61910": {
+      "title": "SGLang PR #61910 (cb75f1f54c): [Fix] moe: Convert fc2_input_scale for per-token NVFP4 activation in CuTe DSL W4A4 (#61910)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/cb75f1f54cc72e55f73ac265771d30adfb3aca88",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T02:43:22Z",
+      "revision": "cb75f1f54cc72e55f73ac265771d30adfb3aca88",
+      "claim": "Fixes per-token fc2_input_scale handling on CuTeDSL W4A4 MoE."
+    },
+    "OPT29-SGL-62104": {
+      "title": "SGLang PR #62104 (2b84e61647): [Perf] [NVIDIA] dsa: Split GLM prefill indexer rows across CUDA TP ranks (#62104)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/2b84e61647ca005592b935b36610acf8ef3a540f",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T07:03:15Z",
+      "revision": "2b84e61647ca005592b935b36610acf8ef3a540f",
+      "claim": "Shards GLM-5.x/5.4 CUDA prefill DSA indexer rows across TP ranks (min_rows=1024, min_scores=48M, calibrated on B300 TP4/TP8)."
+    },
+    "OPT29-SGL-62155": {
+      "title": "SGLang PR #62155 (757e655c1f): [Fix] kda: Give the k1_body pTt load its own mbarrier (#62155)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/757e655c1fc6a5cfcb29d3805dcb3a909d7e997e",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T01:38:33Z",
+      "revision": "757e655c1fc6a5cfcb29d3805dcb3a909d7e997e",
+      "claim": "HIGH correctness fix: allocates dedicated mb_tma mbarrier for Blackwell tcgen05 KDA prefill k1_body pTt 2D TMA load to prevent parity-flip race against mb_f (Kimi-K3/K3.1, GLM-5.3 Flash)."
+    },
+    "OPT29-SGL-62202": {
+      "title": "SGLang PR #62202 (0714c42f1f): [Perf] [NVIDIA] attention: Faster FP32 LiteTopK prefill candidate top-k with 3x2048 TMA ring and 32-bit merging histogram (#62202)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/0714c42f1fb1213dba92e17a20cfe3c64ef69b56",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T14:42:27Z",
+      "revision": "0714c42f1fb1213dba92e17a20cfe3c64ef69b56",
+      "claim": "Shrinks SM100/SM103 FP32 LiteTopK prefill indexer TMA staging 2x4096 -> 3x2048 (24 KB), lifting occupancy from >=2 to >=6 CTAs/SM with 32-bit merging histograms (default-on for FP8 DSA)."
+    },
+    "OPT29-SGL-62515": {
+      "title": "SGLang PR #62515 (32ebd07479): [Doc] cookbook: Refresh SemiAnalysis AgentX launches (InferenceX main 3aaeaa10, 8 overlays, GLM-5.4) (#62515)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/32ebd0747971d8a807d61e31b80baec11c1c4337",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T14:11:01Z",
+      "revision": "32ebd0747971d8a807d61e31b80baec11c1c4337",
+      "claim": "Updates AgentX GLM-5.4 cookbook (InferenceX@3aaeaa10) adding B300 Agg TP8 FP8 recipe (zai-org/GLM-5.4 rev cd20088d, lmsysorg/sglang:glm-5.4, fp8_e4m3 KV, EAGLE 3-1-4, reported goldenAL=2.98; HiCache unverified on B300)."
+    },
+    "OPT29-SGL-62552": {
+      "title": "SGLang PR #62552 (c0529bd2bc): [Perf] moe: Reuse one pre-allocated trtllm-gen workspace across NVFP4, FP8, and BF16 (#62552)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/c0529bd2bcee2004cf1e89601a42cbb78a1ece5e",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T01:37:34Z",
+      "revision": "c0529bd2bcee2004cf1e89601a42cbb78a1ece5e",
+      "claim": "Shares one pre-allocated per-device trtllm-gen MoE workspace across MXFP4/NVFP4/FP8/BF16 MoE on prefill and unified workers."
+    },
+    "OPT29-SGL-62561": {
+      "title": "SGLang PR #62561 (74f837ad36): [Feat] diffusion/model: support MAGI-2 (#62561)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/74f837ad3689fcee089470b3113fae33b60730c5",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T10:27:17Z",
+      "revision": "74f837ad3689fcee089470b3113fae33b60730c5",
+      "claim": "Adds brand-new 482B MoE video+audio DiT pipeline Magi2BasePipeline (sand-ai/MAGI-2); on SM103/SM100 supports BF16 (4/8x), fp8_experts (EP4), nvfp4_* (EP4 via FlashInfer CuteDslMoEWrapper); rejects GPTQ INT4 on SM10x."
+    },
+    "OPT29-SGL-62699": {
+      "title": "SGLang PR #62699 (e0e9c60683): [Perf] qwen4: Precompile prefill kernels before serving (#62699)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/e0e9c60683fce2f05ad4154b60da2f8a552c710e",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T05:41:11Z",
+      "revision": "e0e9c60683fce2f05ad4154b60da2f8a552c710e",
+      "claim": "Precompiles Qwen4 TileLang QSA and Triton paged prefill kernels at server startup (commit claims GB300 first-request 1.4s->0.07s at 1K, 7s->0.18s at 12K; skipped when FP4 KV active; unreproduced locally)."
+    },
+    "OPT29-SGL-62866": {
+      "title": "SGLang PR #62866 (281051cee0): [Doc] cookbook: Add MAGI-2 derivative checkpoints (INT4/NVFP4) and RTX recipes to command picker (#62866)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/281051cee0cd898530686b0a2cc8ee1b15f18885",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T12:41:30Z",
+      "revision": "281051cee0cd898530686b0a2cc8ee1b15f18885",
+      "claim": "Adds optional SGLANG_MAGI2_SM103_EP_OVERLAP=1 overlap path and SM103 tuning follow-up for Magi2BasePipeline fp8_experts EP4."
+    },
+    "OPT29-SGL-HEAD": {
+      "title": "SGLang main HEAD at c7e9d28236 ([Perf] [NVIDIA] attention: Faster FP4 LiteTopK prefill indexer with two groups per SM and banked candidate emission (#58154))",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/commit/c7e9d28236f462355d06ee33284ff9189a1c1357",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T15:16:51Z",
+      "revision": "c7e9d28236f462355d06ee33284ff9189a1c1357",
+      "claim": "Audited SGLang main HEAD (343 commits in 2026-12-26T15:45Z..2026-12-29T15:45Z; +1,341 commits ahead of v1.0.1 merge-base; 0/343 commits present in stable v1.0.1)."
+    },
+    "OPT29-VLLM-64520": {
+      "title": "vLLM PR #64520 (0b08d3e77b): [Bugfix] Fix MLA accuracy drop under DCP with RoPE + KV-cache fusion (GSM8K 77% to 1.5%) (#64520)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/0b08d3e77b7f0518303b3b3223ccc1c673bb2ec4",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T16:23:18Z",
+      "revision": "0b08d3e77b7f0518303b3b3223ccc1c673bb2ec4",
+      "claim": "CRITICAL MLA+DCP>1 correctness fix: removes early return on slot_idx < 0 in concat_and_cache_mla_rope_fused_kernel so remote-rank tokens still receive RoPE before gating KV writes (PR reports GSM8K 1.5% -> 77%; unreproduced locally)."
+    },
+    "OPT29-VLLM-68731": {
+      "title": "vLLM PR #68731 (83a56d8fcd): [Kimi K3][Specialized decode] Enable the specialized decode by default where supported (#68731)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/83a56d8fcd87117c9a856b1be7237c7e9bfa712f",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T16:43:58Z",
+      "revision": "83a56d8fcd87117c9a856b1be7237c7e9bfa712f",
+      "claim": "Flips Kimi K3 / K3.1 Pro SM100/SM103 CuTeDSL specialized decode to default-on under decode_backend='auto' for BF16 + quantization=='mxfp4' checkpoints (NVFP4 still falls back to stock under auto)."
+    },
+    "OPT29-VLLM-71466": {
+      "title": "vLLM PR #71466 (96f243f7f5): [Core] Add parallelism groups for per-layer TP, PCP and DCP sizes (#71466)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/96f243f7f58e699c4436ebfd12fb717364585951",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-27T22:03:27Z",
+      "revision": "96f243f7f58e699c4436ebfd12fb717364585951",
+      "claim": "Introduces per-group parallelism overrides (-tp.<group>, -pcp.<group>, -dcp.<group> for q_proj, attention, attention.indexer) and deprecates --dcp-q-replicate, VLLM_DCP_Q_REPLICATE and sparse_mla_shard_q* (removal scheduled v0.38.0)."
+    },
+    "OPT29-VLLM-71879": {
+      "title": "vLLM PR #71879 (6874bfb4e0): [Model] Qwen4: native Python tokenizer, no trust-remote-code (#71879)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/6874bfb4e0a7afbf19d3dccd6d8f34c15277c7b9",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T08:33:44Z",
+      "revision": "6874bfb4e0a7afbf19d3dccd6d8f34c15277c7b9",
+      "claim": "Adds native Python Qwen4Tokenizer so Qwen4-35B-A3B loads without --trust-remote-code."
+    },
+    "OPT29-VLLM-72843": {
+      "title": "vLLM PR #72843 (60d790863c): [Bugfix][Mamba] Zero ReplaySSM trackers on detached prefill checkpoints (#72843)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/60d790863c710ca0b44a0630a876e14a30db8caf",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-26T20:21:59Z",
+      "revision": "60d790863c710ca0b44a0630a876e14a30db8caf",
+      "claim": "Zeroes ReplaySSM ring trackers on detached prefill checkpoints to prevent stale state leakage across hybrid Mamba/GDN prefix reuse."
+    },
+    "OPT29-VLLM-73491": {
+      "title": "vLLM PR #73491 (c7e411ba9c): [Bugfix][Core] Preserve local Mamba state when replay rejects a KV load (#73491)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/c7e411ba9cfcca30667c8fa1f0e063d2009c044c",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T08:36:09Z",
+      "revision": "c7e411ba9cfcca30667c8fa1f0e063d2009c044c",
+      "claim": "Preserves local Mamba recurrent state when auxiliary output rejects a remote KV load in hybrid models."
+    },
+    "OPT29-VLLM-74060": {
+      "title": "vLLM PR #74060 (5ad0cf4638): [Attention] Support per-layer MLA KV-cache dtypes (#74060)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/5ad0cf4638a3f9f37e077d65f63d32738349712c",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T12:01:40Z",
+      "revision": "5ad0cf4638a3f9f37e077d65f63d32738349712c",
+      "claim": "Adds --kv-cache-dtype-per-layer mixing fp8_ds_mla (656 B) and SM10x-only nvfp4_ds_mla (352 B) across sparse MLA layers; disables GLM-5-Next specialized decode when mixed and requires uniform dtype per SparseMLAIndexGroup."
+    },
+    "OPT29-VLLM-74558": {
+      "title": "vLLM PR #74558 (84f02bc313): [KV Offload] Enable canonical layout portability for DCP (#74558)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/84f02bc313f5528b6157fb9cb807b95eb8f8ce2c",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T11:30:24Z",
+      "revision": "84f02bc313f5528b6157fb9cb807b95eb8f8ce2c",
+      "claim": "Bumps canonical KV offload format v2 -> v3 for cross-topology DCP portability (pcp_size==1, TieringOffloadingSpec, excluding DSA indexer caches under DCP>1); causes one-time cold miss on v2 stores."
+    },
+    "OPT29-VLLM-74688": {
+      "title": "vLLM PR #74688 (2c053d11e2): [Spec Decode] Rejection sampler: draw from p when the residual is empty (#74688)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/2c053d11e23ea1041d709dd8a412f993226510c3",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T13:15:28Z",
+      "revision": "2c053d11e23ea1041d709dd8a412f993226510c3",
+      "claim": "Falls back to target distribution p when speculative rejection-sampler residual mass is empty, preventing token-0 corruption."
+    },
+    "OPT29-VLLM-76765": {
+      "title": "vLLM PR #76765 (bb72d6a379): [Bugfix][Quantization] Allow a bare string for NVFP4 KV cache in ModelOpt (#76765)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/bb72d6a3799ef3e720a10cac108632c1c2959892",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T13:56:16Z",
+      "revision": "bb72d6a3799ef3e720a10cac108632c1c2959892",
+      "claim": "Parses bare-string 'NVFP4' KV-cache scheme in ModelOpt quantization configs."
+    },
+    "OPT29-VLLM-76852": {
+      "title": "vLLM PR #76852 (d3e0270018): [Model] Add MiniCPM-o 5.5 support for multimodal understanding (#76852)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/d3e0270018e5f77054b3de951855007238176cd9",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T05:13:14Z",
+      "revision": "d3e0270018e5f77054b3de951855007238176cd9",
+      "claim": "Adds brand-new multimodal architecture MiniCPMO5_5 (openbmb/MiniCPM-o-5_5; text+image+video+audio->text on Qwen3.5 MoE backbone, tts.* ignored; requires Python frontend)."
+    },
+    "OPT29-VLLM-76944": {
+      "title": "vLLM PR #76944 (95b1763ea0): [Recipe] Kimi-K3.1-Pro: move the B300 Dynamo presets to bb060487, align with SemiAnalysisAI/InferenceX#6002 (#76944)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/95b1763ea0e625a961fb1f0e923195d5cc64c349",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T16:36:43Z",
+      "revision": "95b1763ea0e625a961fb1f0e923195d5cc64c349",
+      "claim": "Updates Kimi-K3.1-Pro B300 Dynamo recipe to branch image vllm/vllm-openai:kimi-k31-pro-cu132-bb0604870774 using branch-only knobs (VLLM_PD_ROLE, VLLM_KIMI_K3_HIGH_THROUGHPUT, --prefix-match-unit 704) absent from upstream main."
+    },
+    "OPT29-VLLM-77178": {
+      "title": "vLLM PR #77178 (418ae1bf03): [Recipe] Mark Rust frontend unsupported for Mistral 5 Flash (#77178)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/418ae1bf0373e4c4046789d7d44216c99763cb85",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T14:06:15Z",
+      "revision": "418ae1bf0373e4c4046789d7d44216c99763cb85",
+      "claim": "Mistral 5 Flash / Rust frontend handling: --tokenizer-mode mistral is incompatible with VLLM_USE_RUST_FRONTEND=1 (fails startup with unknown renderer 'mistral')."
+    },
+    "OPT29-VLLM-77412": {
+      "title": "vLLM PR #77412 (ff3deb0f37): [Bugfix][Kernel] Fix a shared-memory race in the mHC pre + RMSNorm kernel (#77412)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/ff3deb0f37d841db27fe0977c7f6059db62d2d71",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T11:26:21Z",
+      "revision": "ff3deb0f37d841db27fe0977c7f6059db62d2d71",
+      "claim": "Fixes TileLang mHC + RMSNorm shared-memory pipelining race."
+    },
+    "OPT29-VLLM-77955": {
+      "title": "vLLM PR #77955 (fe4146a734): [Refactor][ReplaySSM] Share decode planning across Mamba2 and GDN and isolate SSU backend logic (#77955)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/fe4146a734ea6233159488d3fb370c71157fb6e8",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T15:08:48Z",
+      "revision": "fe4146a734ea6233159488d3fb370c71157fb6e8",
+      "claim": "Unifies Mamba2 and GDN ReplaySSM decode planning paths."
+    },
+    "OPT29-VLLM-78111": {
+      "title": "vLLM PR #78111 (fb423f747a): [Recipe] Kimi-K3.1-Pro: move the GB300 AgentX presets to the bb060487 image (#78111)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/fb423f747abe93ef541b67fcb4be3d31f518a631",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T16:35:20Z",
+      "revision": "fb423f747abe93ef541b67fcb4be3d31f518a631",
+      "claim": "Updates Kimi-K3.1-Pro GB300 AgentX recipe to branch image vllm/vllm-openai:kimi-k31-pro-cu132-bb0604870774 with Dynamo/Mooncake/NIXL branch-only options absent from upstream main."
+    },
+    "OPT29-VLLM-78135": {
+      "title": "vLLM PR #78135 (dfca378534): [Mamba][ReplaySSM] Persistent grid for prefix materialization (tuned on GB300) (#78135)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/dfca3785344f7bec46d262f912a450dd8b1fd613",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T23:20:25Z",
+      "revision": "dfca3785344f7bec46d262f912a450dd8b1fd613",
+      "claim": "Converts ReplaySSM prefix materialization (--use-replayssm) to a 1D persistent grid querying Blackwell's 512 TMEM cols/SM."
+    },
+    "OPT29-VLLM-78136": {
+      "title": "vLLM PR #78136 (c8024402ee): [Perf][Mamba] Read the GDN output gate in place in fla_rms_norm_gated (GB300) (#78136)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/c8024402eeaa2f2798cf0148af2b6a84f1f653a9",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T08:32:48Z",
+      "revision": "c8024402eeaa2f2798cf0148af2b6a84f1f653a9",
+      "claim": "Eliminates strided z.reshape copy in fla_rms_norm_gated across all CUDA GPUs (default-on for Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen4-35B-A3B)."
+    },
+    "OPT29-VLLM-78189": {
+      "title": "vLLM PR #78189 (fff51e8691): [Recipe] Add a deployment recipe for PaddleOCR-VL-1.8 (#78189)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/fff51e869145969291116a4972e393ad7cfb08bb",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T02:32:18Z",
+      "revision": "fff51e869145969291116a4972e393ad7cfb08bb",
+      "claim": "Adds PaddleOCR-VL-1.8 vLLM recipe YAML."
+    },
+    "OPT29-VLLM-78472": {
+      "title": "vLLM PR #78472 (10049ef684): [Bugfix][MoE] Run MXFP4 experts as stored in FlashInfer CuTeDSL MegaMoE and support SiTU (#78472)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/10049ef6849e9e4cd05f35bd2d2734df532aba8b",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T04:20:13Z",
+      "revision": "10049ef6849e9e4cd05f35bd2d2734df532aba8b",
+      "claim": "Adds native stored MXFP4 + MoEActivation.SITU on FlashInfer CuTeDSL MegaMoE (Sm100_Mxfp8_Mxfp4_Bf16_Cutedsl_MegaMoeConfig, SM100/103/107, EP+NVSHMEM), eliminating on-load BF16 dequant and NVFP4 requant."
+    },
+    "OPT29-VLLM-78488": {
+      "title": "vLLM PR #78488 (16772ee796): [Perf][Model] Reuse Nemotron Shortcut prompt states after long replies and tail edits (#78488)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/16772ee79699a0d8e3619cb4779eeb4ccdcd88dc",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-28T14:52:50Z",
+      "revision": "16772ee79699a0d8e3619cb4779eeb4ccdcd88dc",
+      "claim": "Adds Nemotron Shortcut GDPStateManager snapping page-boundary checkpoints and LRU-refreshing prompt states every 16 steps (aggregated prefix-cached mode only; disabled under kv_transfer_config)."
+    },
+    "OPT29-VLLM-78632": {
+      "title": "vLLM PR #78632 (ba7111d197): [Perf][Ergo] TP8 specialized decode (#78632)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/ba7111d197ad2dfc9ddf0a490cb0b887050b0a70",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T09:27:52Z",
+      "revision": "ba7111d197ad2dfc9ddf0a490cb0b887050b0a70",
+      "claim": "Adds opt-in Ergo TP8 specialized decode (SM100/SM103; persistent MoE excludes SM107) with SM103 tcgen05.ld_red_max softmax, SwapAB tcgen05 QKV+RMSNorm+RoPE+KV-insert, persistent MXFP4xMXFP8 MoE (graph ceiling 324 tokens), and step-level NIXL/Mooncake exemption."
+    },
+    "OPT29-VLLM-78697": {
+      "title": "vLLM PR #78697 (06d3f1292b): [Bugfix][DeepSeek-V4.1] Retain full compressor ring tail under KV transfer with PCP (#78697)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/06d3f1292bf7e46dffa53b935ea64bf1951c9cf0",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T15:36:50Z",
+      "revision": "06d3f1292bf7e46dffa53b935ea64bf1951c9cf0",
+      "claim": "Retains full DeepSeek-V4.1 compressor ring tail under PCP + KV transfer."
+    },
+    "OPT29-VLLM-78712": {
+      "title": "vLLM PR #78712 (b364579afc): [Recipe] Leave the frontend choice to the selector and fix two Rust-refused defaults (#78712)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/b364579afcb3ab38eea0d52110f714cc323d5c89",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T12:36:19Z",
+      "revision": "b364579afcb3ab38eea0d52110f714cc323d5c89",
+      "claim": "Follow-up Rust frontend guard confirming VLLM_USE_RUST_FRONTEND=1 fails startup on --tokenizer-mode mistral (Mistral 5 Flash / NemoChonk)."
+    },
+    "OPT29-VLLM-78783": {
+      "title": "vLLM PR #78783 (172f93ab8f): [Attention][Spec Decode] Use TRTLLM-gen context for non-causal NVFP4 KV (#78783)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/172f93ab8f461ce534e14dac5becb8abc41705a0",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T14:47:30Z",
+      "revision": "172f93ab8f461ce534e14dac5becb8abc41705a0",
+      "claim": "Routes non-causal (causal=False) NVFP4 KV attention and symmetric sliding windows to trtllm_batch_context_with_kv_cache on SM10x (output rounds through FP8 to BF16; graph capture stays UNIFORM_SINGLE_TOKEN_DECODE)."
+    },
+    "OPT29-VLLM-HEAD": {
+      "title": "vLLM main HEAD at 06d3f1292b ([Bugfix][DeepSeek-V4.1] Retain full compressor ring tail under KV transfer with PCP (#78697))",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://github.com/vllm-project/vllm/commit/06d3f1292bf7e46dffa53b935ea64bf1951c9cf0",
+      "retrieved_at": "2026-12-29T15:45:00Z",
+      "commit_date": "2026-12-29T15:36:50Z",
+      "revision": "06d3f1292bf7e46dffa53b935ea64bf1951c9cf0",
+      "claim": "Audited vLLM main HEAD (193 commits in 2026-12-26T15:45Z..2026-12-29T15:45Z; +1,083 commits ahead of v0.36.0 merge-base; 0/193 commits present in stable v0.36.0)."
     }
   }
 }
