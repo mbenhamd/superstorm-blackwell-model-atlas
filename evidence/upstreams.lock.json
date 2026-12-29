@@ -13345,5 +13345,181 @@
         ]
       }
     }
+  },
+  "scaleshift_b300_2026_12_29": {
+    "observed_at": "2026-12-29T15:38:34Z",
+    "scope": "Primary-source verification of ScaleShift (arXiv:2612.20134v1, bosungan/ScaleShift@7bae98d), vLLM v0.36.0 adapter/spec-decode APIs, nine candidate/boundary HuggingFace artifacts and B300 speculative verification arithmetic. No B300 GPU execution or KServe qualification.",
+    "paper": {
+      "arxiv_id": "2612.20134v1",
+      "published_at": "2026-12-12T17:23:43Z",
+      "authors": [
+        "Bosung An",
+        "Donghwee Son",
+        "Jae-Joon Kim"
+      ],
+      "testbed": "1x NVIDIA B200 (7.67 TB/s peak bandwidth, 1965 MHz locked SM clock); no B300 or speculative-decoding measurements",
+      "source_ids": [
+        "SS29-PAPER-ABS",
+        "SS29-PAPER-HTML",
+        "SS29-PAPER-PDF"
+      ]
+    },
+    "repositories": {
+      "bosungan/ScaleShift": {
+        "audited_ref": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+        "head_ref_on_2026_12_29": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+        "commit_date": "2026-12-18T07:55:58Z",
+        "license": "MIT",
+        "paper_env_pin": "vLLM 0.31.0 / Torch 2.13 / FlashInfer 0.7.0.post1 / CUDA 13.0",
+        "compiled_targets": [
+          "sm_100a",
+          "sm_103a"
+        ],
+        "submodules": {
+          "cutlass": "4.8.1",
+          "cccl": "3.4.3"
+        },
+        "source_ids": [
+          "SS29-SS-README",
+          "SS29-SS-REQS",
+          "SS29-SS-SETUP",
+          "SS29-SS-INIT",
+          "SS29-SS-VLLM-BACKEND",
+          "SS29-SS-CSRC-README",
+          "SS29-SS-BINDINGS",
+          "SS29-SS-RUNNER-H",
+          "SS29-SS-PARAMS-H",
+          "SS29-SS-KV-WRITER",
+          "SS29-SS-PREFILL-GATHER",
+          "SS29-SS-RUNNER-CU",
+          "SS29-SS-CONFIG",
+          "SS29-SS-WALK",
+          "SS29-SS-SOFTMAX",
+          "SS29-SS-PRANGE",
+          "SS29-SS-EPILOGUE",
+          "SS29-SS-ISSUER",
+          "SS29-SS-SPLIT",
+          "SS29-SS-EVAL-KERNEL",
+          "SS29-SS-EVAL-LAT",
+          "SS29-SS-EVAL-THR",
+          "SS29-SS-EVAL-README"
+        ]
+      },
+      "vllm-project/vllm": {
+        "release_tag": "v0.36.0",
+        "commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+        "published_at": "2026-12-25T10:21:27Z",
+        "cuda_pins": {
+          "torch": "2.14.0",
+          "flashinfer_python": "0.7.6.post1",
+          "nvidia_cutlass_dsl": "4.8.0"
+        },
+        "source_ids": [
+          "QVAC29-UP-VLLM",
+          "SS29-V036-CUDA-TXT",
+          "SS29-V036-REGISTRY",
+          "SS29-V036-FLASHINFER",
+          "SS29-V036-WORKER-UTILS",
+          "SS29-V036-SPEC-CFG",
+          "SS29-V036-EAGLE-UTILS",
+          "SS29-V036-MTP-SPEC",
+          "SS29-V036-DSPARK-SPEC",
+          "SS29-V036-DSPARK-UTILS",
+          "SS29-V036-ATTN-UTILS",
+          "SS29-V036-REJ-SAMPLER",
+          "SS29-V036-INPUT-BATCH",
+          "SS29-V036-KV-MGR",
+          "SS29-V036-VLLM-CFG"
+        ]
+      }
+    },
+    "production_controls": {
+      "vllm": {
+        "latest_stable": "v0.36.0",
+        "commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+        "source_id": "QVAC29-UP-VLLM"
+      },
+      "sglang": {
+        "latest_stable": "v1.0.1",
+        "source_id": "QVAC29-UP-SGLANG"
+      },
+      "kserve": {
+        "latest_stable": "v0.21.0",
+        "installed_cluster_version": "unknown",
+        "source_id": "QVAC29-UP-KSERVE"
+      }
+    },
+    "candidate_and_boundary_models": {
+      "Qwen/Qwen3-8B": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-QWEN3-8B-CFG"
+        ]
+      },
+      "RedHatAI/Qwen3-8B-speculator.eagle3": {
+        "revision": "1bd6def50bb39f63760358017b4ce070929a5fb7",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-QWEN3-8B-EAGLE3-CFG"
+        ]
+      },
+      "XiaomiMiMo/MiMo-7B-RL": {
+        "revision": "732bc55e9159c2f11dd049a700af0a3dbf916668",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-MIMO-7B-CFG"
+        ]
+      },
+      "deepseek-ai/dspark_qwen3_8b_block7": {
+        "revision": "03326e5043815da1f81b109078b2889737c26017",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-DSPARK-Q3-8B-CFG"
+        ]
+      },
+      "meta-llama/Meta-Llama-3-8B-Instruct": {
+        "revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+        "gated": "manual",
+        "source_ids": [
+          "SS29-HF-LLAMA3-8B-API"
+        ]
+      },
+      "vllm/EAGLE-LLaMA3-Instruct-8B": {
+        "revision": "631ff9038c1e3d826b20cb527ed16bdb7f825562",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-EAGLE-LLAMA3-CFG"
+        ]
+      },
+      "Qwen/Qwen3.8-27B": {
+        "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-QWEN38-27B-CFG",
+          "SS29-HF-QWEN38-27B-IDX"
+        ]
+      },
+      "RedHatAI/Qwen3.8-27B-speculator.dspark": {
+        "revision": "a6d39edc9f33a280f82e39a705c04086e4e5b5ba",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-QWEN38-27B-DSPARK-CFG",
+          "SS29-HF-QWEN38-27B-DSPARK-CARD"
+        ]
+      },
+      "Qwen/Qwen4-35B-A3B": {
+        "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "gated": false,
+        "source_ids": [
+          "SS29-HF-QWEN4-35B-CFG"
+        ]
+      }
+    },
+    "vendor_references": {
+      "nvidia_blackwell_ultra_softmax": {
+        "source_id": "SS29-NV-SOFTMAX-B300"
+      }
+    }
   }
 }

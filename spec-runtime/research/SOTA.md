@@ -2,6 +2,8 @@
 
 # Which improvements would justify a new engine?
 
+**December 29 · [ScaleShift NVFP4 KV decode & fused speculative verification on B300](frontier/scaleshift.md).** Source-verified assessment of `arXiv:2612.20134v1` and `bosungan/ScaleShift@7bae98d8` (B200-only baseline; upstream rejects speculation) plus a six-phase vLLM `v0.36.0` port and fused causal verifier mapped to Sillage contracts (`DEC-01`–`DEC-04`, `POL-01`, `CAP-01`, `RET-*`), Qwen3.8-27B 64K/B=32 bandwidth floors (`14.50 / 19.33 / 38.65 ms` at `8 TB/s`) and mandatory KServe controls. [Six-test CPU reference suite](../tests/check_scaleshift_verify.py) · [B300 CUDA qualification](../runtime/providers/cuda/b300.md).
+
 **December 29 · [QVAC, QVAC Fabric and QVAC Grid on B300](engines/qvac.md).** Source audit and two-pass recheck of `tetherto/qvac` (`4c2e7dc0` / `@qvac/fabric 0.42.0` refresh), `qvac-fabric`, `qvac-registry-vcpkg` and `qvac-grid` (`81896666`). Identifies SM103 vs SM120 CUDA/CUTLASS gaps, fixed `C/N` KV ceilings, synchronous decode/persistence bottlenecks, 128 MiB quantized-KV FP16 scratch conversion, and QVAC Grid's dedicated SM103 B300 packages. [Offline and pinned-source CPU checks](../tests/check_qvac_b300.py) · [B300 CUDA qualification](../runtime/providers/cuda/b300.md).
 
 **December 28 · [KV cache decisions on eight B300s](frontier/b300-kv.md).** First check [whether a burst destroys reuse](frontier/prefix-thrashing.md). Compare [Atrium for idle history](frontier/atrium.md), [UnifiedSparse for live sparse KV](frontier/unifiedsparse.md) and [RetroInferV2 for approximate attention](frontier/retroinfer.md). The [host checks](../tests/check_kv_pooling.py) recalculate the comparisons.

@@ -1,5 +1,9 @@
 # Qwen 3.8 27B: serving and optimization on B300
 
+## December 29, 2026 NVFP4 KV + fused speculative verification plan (ScaleShift on B300)
+
+For long-context high-concurrency B300 evaluation (`65,536` input tokens, concurrency `32`, target p95 ITL `< 19 ms`), see the [ScaleShift on NVIDIA B300 with speculative decoding](../../../reports/scaleshift-b300-speculative-decoding.md) plan (`vLLM v0.36.0`, opt-in custom backend under mandatory KServe; [six-test CPU reference](../../../spec-runtime/tests/check_scaleshift_verify.py)). ScaleShift applies strictly to the **16 full-attention layers** (`Hq = 24, Hkv = 4, G = 6, D = 256`), leaving the **48 GDN linear-attention layers** on native kernels and requiring full recurrent/convolution rollback parity before promotion. At `64K × 32` with `K = 7` DSpark (`q = 8`), logical full-attention NVFP4 KV traffic is `288 GiB` expanded (`38.65 ms` B300 8 TB/s floor), `144 GiB` whole-position packed (`19.33 ms` floor), and `108 GiB` flattened (`-62.5%`, `14.50 ms` floor; `144 GiB` across a 32-token page crossing). `RedHatAI/Qwen3.8-27B-speculator.dspark` (`a6d39edc`) uses 5 `sliding_attention` layers (`sliding_window = 2048`) and declares `8` speculative tokens in `config.json` versus `7` in its card CLI, so drafting must stay on an independent native backend (`FLASH_ATTN` / `FLASHINFER`, `kv_cache_dtype="auto"`). At `TP = 1/2/4`, local `G` remains `6`, while `TP = 8` replicates KV heads to `G = 3` (`3/1`). No B300 GPU timing or KServe qualification is claimed here.
+
 ## December 9, 2026 engine review (vLLM v0.35.0 / SGLang v1.0.0)
 
 **vLLM `v0.35.0` (`4cc0dd4cb9`; OCI image rebuilt from `e16080dbff`, CUDA 13.2.1).** v0.35.0 retains Qwen3_5ForConditionalGeneration / Qwen3_5MTP (used by Qwen3.8-27B) on Python 3.14 / CUDA 13.2.1 / FlashInfer 0.7.6.post1. Keep KV dtype and attention backend explicit; verify NVIDIA QAD/NVFP4 dispatch on B300 before claiming parity.

@@ -50663,6 +50663,525 @@
       "retrieved_at": "2026-12-29T12:48:19Z",
       "response_sha256": "ec77dac9ddcc27f7ae6ea86b801635645b74ea6a008522014d52fdfaab44d75f",
       "claim": "Documents SM103 block-scaled FP4 dense and grouped/batched GEMM examples."
+    },
+    "SS29-PAPER-ABS": {
+      "title": "ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches (arXiv:2612.20134v1 abstract)",
+      "kind": "paper",
+      "accessed_on": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.20134v1",
+      "retrieved_at": "2026-12-29T15:38:34Z",
+      "response_sha256": "7349873d7c11538f25b36df1c50c698ee53cd2a31e8b3f1389374b1b97c3ca92",
+      "revision": "2612.20134v1",
+      "claim": "Bosung An, Donghwee Son, Jae-Joon Kim (published 2026-12-12T17:23:43Z). Reports B200-only results: up to 1.50x decode attention over trtllm-gen NVFP4 (up to 93% peak bandwidth), up to 1.23x decoding steps and 1.15x AIME25 end-to-end throughput; no B300 or speculative-decoding measurements."
+    },
+    "SS29-PAPER-HTML": {
+      "title": "ScaleShift arXiv:2612.20134v1 HTML full text",
+      "kind": "paper",
+      "accessed_on": "2026-12-29",
+      "url": "https://arxiv.org/html/2612.20134v1",
+      "retrieved_at": "2026-12-29T15:34:52Z",
+      "response_sha256": "c3127d9062a606cf0e17931a1696ea1e0eac56502d8a5b507b7ceead0f331861",
+      "revision": "2612.20134v1",
+      "claim": "Confirms B200 testbed (7.67 TB/s peak memory bandwidth, 1965 MHz SM clock lock), 480-request AIME25 workload (30 problems x 16), Section 6 MLA query-group scaling limitation, and zero speculative-decoding claims."
+    },
+    "SS29-PAPER-PDF": {
+      "title": "ScaleShift arXiv:2612.20134v1 PDF",
+      "kind": "paper",
+      "accessed_on": "2026-12-29",
+      "url": "https://arxiv.org/pdf/2612.20134v1",
+      "retrieved_at": "2026-12-29T15:34:52Z",
+      "response_sha256": "1d5d2301c7c14c47305b02d9378efeab6e941281ea08dc0c88063dae09686479",
+      "revision": "2612.20134v1",
+      "claim": "Immutable PDF record of arXiv:2612.20134v1 (15 pages, 12 figures, 4 tables)."
+    },
+    "SS29-SS-README": {
+      "title": "bosungan/ScaleShift · README.md (7bae98d)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/README.md",
+      "retrieved_at": "2026-12-29T15:34:46Z",
+      "response_sha256": "6d0eea5147b086a2a34ce0d89fe37708974a5ad7d3a535630c79e53caea5daee",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Documents B200-only experiments, sm_100a/sm_103a target support, Qwen3-8B 64K/1K decode step speedups (1.02x/1.10x/1.23x/1.20x at B=1/4/16/32; BF16 OOM at B=32), AIME25 throughput (8,508 vs 7,407 tok/s = 1.15x), and accuracy table (labels row 2 Llama-3.1-8B while eval/README.md names DeepSeek-R1-Distill-Llama-8B)."
+    },
+    "SS29-SS-REQS": {
+      "title": "bosungan/ScaleShift · requirements.txt (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/requirements.txt",
+      "retrieved_at": "2026-12-29T15:34:46Z",
+      "response_sha256": "b445ad437ac78fc2063bf086806b0017ab6a154fbfd70984e26717779531b704",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Freezes paper environment: vllm[bench]==0.31.0 (Torch 2.13 / CUDA 13.0) and flashinfer-{python,cubin,jit-cache}==0.7.0.post1."
+    },
+    "SS29-SS-SETUP": {
+      "title": "bosungan/ScaleShift · setup.py (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/setup.py",
+      "retrieved_at": "2026-12-29T15:34:47Z",
+      "response_sha256": "9ec8dce7859a09e2c161fdb7983eed951565c3d9f872f04842a85a6aaf5ab4a0",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Emits -gencode=arch=compute_100a,code=sm_100a and -gencode=arch=compute_103a,code=sm_103a; builds 36 generated decode TUs (Q8/16 x H128/256 x P16/32/64 x 3 schedules) with -ftz=true -prec-div=false while compiling scaleshift._cache without fast math for bitwise parity with vLLM NVFP4; pins CUTLASS 4.8.1 and CCCL 3.4.3 submodules."
+    },
+    "SS29-SS-INIT": {
+      "title": "bosungan/ScaleShift · python/scaleshift/__init__.py (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/python/scaleshift/__init__.py",
+      "retrieved_at": "2026-12-29T15:34:47Z",
+      "response_sha256": "d42a30b6f0ebca70fa38044edf7ed70719fcc9ce2d526e6e413ad9ea838f7d71",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Exposes workspace_bytes, workspace, plan, decode, write_kv(inpage=...), and gather Python wrappers."
+    },
+    "SS29-SS-VLLM-BACKEND": {
+      "title": "bosungan/ScaleShift · python/scaleshift/vllm_backend.py (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/python/scaleshift/vllm_backend.py",
+      "retrieved_at": "2026-12-29T15:34:47Z",
+      "response_sha256": "2a4331e641bf000e7d2d463efc77ac5be76671abb26258aa8fd78daea88e0aec",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "vLLM 0.31 plugin: mutates AttentionBackendEnum._member_map_, refuses speculative_config and kv_transfer_config at init, supports only UNIFORM_SINGLE_TOKEN_DECODE CUDA graphs, enforces nvfp4/hd in {128,256}/G<=16/no sliding window or sinks, keeps module-global _WORKSPACES, and allocates prefill E4M3 gather workspace outside vLLM memory accounting."
+    },
+    "SS29-SS-CSRC-README": {
+      "title": "bosungan/ScaleShift · csrc/README.md (7bae98d)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/README.md",
+      "retrieved_at": "2026-12-29T15:34:47Z",
+      "response_sha256": "0041232cb4bb61ec8d5cd8f179fe71d13760d429e88013e893b2a0cf63c2021e",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Documents in-page V^T 16-token slab layout, 12-warp specialization, TMEM column usage (Q8H128=388, Q8H256=420, Q16H128=452, Q16H256=484 of 512 in 4 QK pieces), P-range scaling threshold (9.585), and unchecked V block-scale precondition (<= 448/6 ~= 74.67)."
+    },
+    "SS29-SS-BINDINGS": {
+      "title": "bosungan/ScaleShift · csrc/bindings.cpp (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/bindings.cpp",
+      "retrieved_at": "2026-12-29T15:34:48Z",
+      "response_sha256": "b8b358de7eb2f06ccbbbeae3c0e7293160d6c6d5bd67e375d9174893716de507",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "scaleshift._C pybind11 entry points: decode expects contiguous E4M3 query [batch, qo_heads, head_dim], one block_tables row and seq_lens entry per batch query row, and contiguous E4M3 output."
+    },
+    "SS29-SS-RUNNER-H": {
+      "title": "bosungan/ScaleShift · csrc/runner.h (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/runner.h",
+      "retrieved_at": "2026-12-29T15:34:48Z",
+      "response_sha256": "4c506db19686a24f5f045958d709f18f45ce14966876631b49bca1da5a1aeaf2",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "C ABI declarations for scaleshift_decode_run, scaleshift_decode_plan and scaleshift_decode_workspace_bytes."
+    },
+    "SS29-SS-PARAMS-H": {
+      "title": "bosungan/ScaleShift · csrc/params.h (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/params.h",
+      "retrieved_at": "2026-12-29T15:34:48Z",
+      "response_sha256": "93b4baf6dd53d2ee3f3f3be3137b2e8638a23c35655933851f4b41a4b27b93b7",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Kernel parameter struct DecodeParams passed via __grid_constant__ (TMA descriptors, block_tables, seq_lens, output, scales, split workspace)."
+    },
+    "SS29-SS-KV-WRITER": {
+      "title": "bosungan/ScaleShift · csrc/cache/kv_writer.cu (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/cache/kv_writer.cu",
+      "retrieved_at": "2026-12-29T15:34:48Z",
+      "response_sha256": "fdcf2398c2b88e35847040b911fa969e0a58f0e48e66f84ccce4d5ed5b72cd4b",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Quantizes K/V bitwise identically to vLLM NVFP4, skips slot_mapping < 0 (-1), and writes inpage V^T packing two consecutive token E2M1 nibbles per byte via VtPart::Pair / VtPart::Nibble."
+    },
+    "SS29-SS-PREFILL-GATHER": {
+      "title": "bosungan/ScaleShift · csrc/cache/prefill_gather.cu (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/cache/prefill_gather.cu",
+      "retrieved_at": "2026-12-29T15:34:49Z",
+      "response_sha256": "73087f85bdb3a56899b14646e120e7bddac2e99de5563dd17933b3ca8d9ec753",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Dequantizes live in-page NVFP4 K and transposed V^T slabs into contiguous E4M3 workspace pages starting at page_off[0] == 1 for trtllm-gen FP8 context attention."
+    },
+    "SS29-SS-RUNNER-CU": {
+      "title": "bosungan/ScaleShift · csrc/decode/runner.cu (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/runner.cu",
+      "retrieved_at": "2026-12-29T15:34:49Z",
+      "response_sha256": "87a853b533a618c7b434f1f7f7f8836949123d08aef416e38f08b87dc2ba07ff",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Host planner and launcher: caches SM count in a process-wide static int s_sms (lines 273-282), enforces S*groups <= sms and S*groups <= kSkvMaxParts, checks cluster single-wave occupancy before MultiCtasKvCga, and validates cache alignment/strides."
+    },
+    "SS29-SS-CONFIG": {
+      "title": "bosungan/ScaleShift · csrc/decode/config.cuh (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/config.cuh",
+      "retrieved_at": "2026-12-29T15:34:49Z",
+      "response_sha256": "0894fe6b8eae168f6c7594a9f7a9867e2413cc7ce23ee442b7eff35a697ce758",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Compile-time kernel configurations kG8H128, kG8H256, kG16H128, kG16H256 (qk_pieces=4, part_shared=true, reg_softmax=184, reg_other=128) and register/ring static checks."
+    },
+    "SS29-SS-WALK": {
+      "title": "bosungan/ScaleShift · csrc/decode/roles/contracts/walk.cuh (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/roles/contracts/walk.cuh",
+      "retrieved_at": "2026-12-29T15:34:49Z",
+      "response_sha256": "dab28fdde6c0eeeb1d75bf6a5e4097a7a88141463b74cdf45fde92edc7583e97",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Walk::geom and Walk::tile cut pages from sequence tail (full | leftover | recent) and traverse tiles out of order: sink tile 0, then recent tiles descending, then middle tiles."
+    },
+    "SS29-SS-SOFTMAX": {
+      "title": "bosungan/ScaleShift · csrc/decode/roles/softmax/softmax.cuh (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/roles/softmax/softmax.cuh",
+      "retrieved_at": "2026-12-29T15:34:50Z",
+      "response_sha256": "495e358293c3614ec34e8a071412d2646d07230a41f38d7256848fe0cfe28883",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Performs dead-key masking on init/leftover tiles, exchanges fixed maximum across warpgroups in fix_max, and drives exp2 + flavor packing."
+    },
+    "SS29-SS-PRANGE": {
+      "title": "bosungan/ScaleShift · csrc/decode/roles/softmax/p_range.cuh (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/roles/softmax/p_range.cuh",
+      "retrieved_at": "2026-12-29T15:34:50Z",
+      "response_sha256": "0d8c19feb95401ce0e8867c41dd054c5e5bcfecab407ee402b49553c54f62430",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Implements power-of-two s_P = 2^r range raising (kRMax=64, kLog2SvMax=log2(448/6)=6.2223924, kLog2Sat=log2(E5M2_max)-kLog2SvMax~=9.585) with warp vote and saturation clamp."
+    },
+    "SS29-SS-EPILOGUE": {
+      "title": "bosungan/ScaleShift · csrc/decode/roles/softmax/epilogue.cuh (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/roles/softmax/epilogue.cuh",
+      "retrieved_at": "2026-12-29T15:34:50Z",
+      "response_sha256": "8c53e6706fe3289abc015747d4068748746ccb7acf034f7cb26c7ff88fa0d530",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Normalizes O * bmm2_scale / l to E4M3 with zero guard (l <= 0 or NaN emits 0.0f) for padded/empty rows."
+    },
+    "SS29-SS-ISSUER": {
+      "title": "bosungan/ScaleShift · csrc/decode/roles/issuer.cuh (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/roles/issuer.cuh",
+      "retrieved_at": "2026-12-29T15:34:50Z",
+      "response_sha256": "8f0358713659d751ccada972d9c7bfb518cf4ba2fb9bb5eee2acf9fc2d04e448",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Warp 8 MMA issuer: loads query image Q-hat and schedules pipelined QK^T (kind::f8f6f4) ahead of block-scaled PV (kind::mxf8f6f4.block_scale)."
+    },
+    "SS29-SS-SPLIT": {
+      "title": "bosungan/ScaleShift · csrc/decode/split.cuh (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/csrc/decode/split.cuh",
+      "retrieved_at": "2026-12-29T15:34:51Z",
+      "response_sha256": "96309833622729175d9381629888c442c82cc00ab405a843bba2bab4b553cbcf",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Split-KV chunking and fixed-max/partial merge: defines kSkvMaxParts = 256 (line 46) and kClusterCap <= 16 (line 68)."
+    },
+    "SS29-SS-EVAL-KERNEL": {
+      "title": "bosungan/ScaleShift · eval/kernel_eval.py (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/eval/kernel_eval.py",
+      "retrieved_at": "2026-12-29T15:34:51Z",
+      "response_sha256": "b30b2fa206aa4a4245dab90fdc8d03c4648793d6c146dcb493918d8b554f4456",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Microbenchmark harness: defines ERR_FACTOR=2.0 and COS_FLOOR=0.99 against FP32 attention over dequantized NVFP4 K/V, plus KV_BYTES = 0.5 + 1/16 per element."
+    },
+    "SS29-SS-EVAL-LAT": {
+      "title": "bosungan/ScaleShift · eval/e2e_latency.py (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/eval/e2e_latency.py",
+      "retrieved_at": "2026-12-29T15:34:51Z",
+      "response_sha256": "d08479d701e3486c6bb3eb1525bb5f5d24da4f08b8f04cc2405b640cbf0b6e82",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Decode step harness via vllm bench latency: warms prefix cache on random prompts, applies Qwen3 YaRN factor 4 when needed, divides avg_latency by output_len, and notes 1965 MHz B200 clock lock."
+    },
+    "SS29-SS-EVAL-THR": {
+      "title": "bosungan/ScaleShift · eval/e2e_throughput.py (7bae98d)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/eval/e2e_throughput.py",
+      "retrieved_at": "2026-12-29T15:34:51Z",
+      "response_sha256": "a984f9e11c85872ca419253ec9c5f66a7e99c8d9dae805f75454620ea1814de7",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "End-to-end throughput harness: sends 480 AIME25 requests (30 x 16) at --request-rate inf with --max-model-len 40960 and FULL_DECODE_ONLY CUDA graphs."
+    },
+    "SS29-SS-EVAL-README": {
+      "title": "bosungan/ScaleShift · eval/README.md (7bae98d)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/bosungan/ScaleShift/7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c/eval/README.md",
+      "retrieved_at": "2026-12-29T15:34:52Z",
+      "response_sha256": "7173b62b2b599469c67c15ad604653484dcd64745328c90f3f3f40564ff1e8e4",
+      "revision": "7bae98d8a7c114766a1f0fb8e6c2c7aa218e0e3c",
+      "claim": "Documents kernel, latency, throughput and NeMo-Skills accuracy evaluation suites, identifying the Llama reasoning benchmark target as DeepSeek-R1-Distill-Llama-8B and noting the B200 1965 MHz clock lock."
+    },
+    "SS29-V036-CUDA-TXT": {
+      "title": "vllm-project/vllm · requirements/cuda.txt (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/requirements/cuda.txt",
+      "retrieved_at": "2026-12-29T15:35:38Z",
+      "response_sha256": "a6eef0f8b81bbf731bbb2d9d2e1f5842b6e524bccbc0b330664e88afb247ff33",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "vLLM v0.36.0 CUDA requirements pin torch==2.14.0, flashinfer-python==0.7.6.post1, nvidia-cutlass-dsl[cu13]==4.8.0 and nvidia-cudnn-frontend>=1.33.0."
+    },
+    "SS29-V036-REGISTRY": {
+      "title": "vllm-project/vllm · vllm/v1/attention/backends/registry.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/attention/backends/registry.py",
+      "retrieved_at": "2026-12-29T15:35:39Z",
+      "response_sha256": "e4360c785d3b343955d229ac6823c24ec9156ede8da2cf0cce40c256f0e42fab",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Lines 185-215 and 363-435: register_backend accepts string backend names and dynamically creates AttentionBackendEnum members without mutating _member_map_."
+    },
+    "SS29-V036-FLASHINFER": {
+      "title": "vllm-project/vllm · vllm/v1/attention/backends/flashinfer.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/attention/backends/flashinfer.py",
+      "retrieved_at": "2026-12-29T15:35:39Z",
+      "response_sha256": "db405d0dc454c173322225fc90cd199afbb69a689e421898c7d2290425054387",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Lines 712, 741-800, 1527-1545, 2657, 3363: sets supports_kv_cache_update_bypass=True, defines both get_supported_kernel_block_sizes and get_supported_kernel_block_sizes_for_layers, supports_non_causal=True, supports_device_cpu_query_lens_mismatch (SM100 family), get_varlen_cudagraph_max_query_len and unquantized_query."
+    },
+    "SS29-V036-WORKER-UTILS": {
+      "title": "vllm-project/vllm · vllm/v1/worker/utils.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/utils.py",
+      "retrieved_at": "2026-12-29T15:35:39Z",
+      "response_sha256": "cca23f9a61395b9042400f26d6aa253e1a805bbc466417e5cae4e8de5574b335",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Lines 117-165 and 272-420: virtual block splitting allows logical framework block_size to differ from per-group kernel_block_size."
+    },
+    "SS29-V036-SPEC-CFG": {
+      "title": "vllm-project/vllm · vllm/config/speculative.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/config/speculative.py",
+      "retrieved_at": "2026-12-29T15:35:39Z",
+      "response_sha256": "3e65dace788c5483fbbf6d2c701e757d7af20feea3f5f0c803aa235bbbd2c49a",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Lines 438-439 and 511-515: SpeculativeConfig supports independent draft attention_backend and kv_cache_dtype overrides across eagle, eagle3, mtp and dspark."
+    },
+    "SS29-V036-EAGLE-UTILS": {
+      "title": "vllm-project/vllm · vllm/v1/worker/gpu/spec_decode/eagle/utils.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/gpu/spec_decode/eagle/utils.py",
+      "retrieved_at": "2026-12-29T15:35:40Z",
+      "response_sha256": "906dc2e7654a997e53badf6d304356fc12f1a10082db6d8893ee5ac007b56de0",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "vLLM v0.36.0 EAGLE / EAGLE-3 draft metadata and hidden-state utilities."
+    },
+    "SS29-V036-MTP-SPEC": {
+      "title": "vllm-project/vllm · vllm/v1/worker/gpu/spec_decode/mtp/speculator.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/gpu/spec_decode/mtp/speculator.py",
+      "retrieved_at": "2026-12-29T15:35:40Z",
+      "response_sha256": "f622a9b19e787065cb16ca91e375c0f7f8187721f33dd0ecf58cd20657f7737c",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "vLLM v0.36.0 native MTP speculator implementation."
+    },
+    "SS29-V036-DSPARK-SPEC": {
+      "title": "vllm-project/vllm · vllm/v1/worker/gpu/spec_decode/dspark/speculator.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py",
+      "retrieved_at": "2026-12-29T15:35:40Z",
+      "response_sha256": "4ab7eb77e010d9e224dfcfd4c52622a7dea757956503b974b0cbcbd80c459052",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Lines 10-27: documents anchor-as-first-prediction (N = num_speculative_tokens queries via sample_from_anchor) versus Speculators-format 1+N fill-in layout, plus sequential Markov sampling."
+    },
+    "SS29-V036-DSPARK-UTILS": {
+      "title": "vllm-project/vllm · vllm/v1/worker/gpu/spec_decode/dspark/utils.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/gpu/spec_decode/dspark/utils.py",
+      "retrieved_at": "2026-12-29T15:35:41Z",
+      "response_sha256": "63b14a08dcf98e46614a379d238218f25e06bdda1f4acc506914fed03ecdffde",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "vLLM v0.36.0 DSpark draft metadata and preparation utilities."
+    },
+    "SS29-V036-ATTN-UTILS": {
+      "title": "vllm-project/vllm · vllm/v1/worker/gpu/attn_utils.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/gpu/attn_utils.py",
+      "retrieved_at": "2026-12-29T15:35:41Z",
+      "response_sha256": "e220fb93b58ce6910c5571620bc5992a104d4ab59baabe491dc170666bec7b8f",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Lines 495-575: constructs CommonAttentionMetadata with GPU query_start_loc, seq_lens and optional CPU upper bounds."
+    },
+    "SS29-V036-REJ-SAMPLER": {
+      "title": "vllm-project/vllm · vllm/v1/worker/gpu/spec_decode/rejection_sampler.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+      "retrieved_at": "2026-12-29T15:35:42Z",
+      "response_sha256": "33e5c54edd5877daae0df0640d80a0f09f0d3be09c688629bfbb59871fed5ce2",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "vLLM v0.36.0 GPU rejection sampler owning acceptance, correction and bonus-token sampling."
+    },
+    "SS29-V036-INPUT-BATCH": {
+      "title": "vllm-project/vllm · vllm/v1/worker/gpu/input_batch.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/worker/gpu/input_batch.py",
+      "retrieved_at": "2026-12-29T15:35:42Z",
+      "response_sha256": "23ab89182ab320fd27df9ea1c510ca39f8fb42f00fa59a9157898babd082369c",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "vLLM v0.36.0 GPU input batch state updates after speculative acceptance/rejection."
+    },
+    "SS29-V036-KV-MGR": {
+      "title": "vllm-project/vllm · vllm/v1/core/kv_cache_manager.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/v1/core/kv_cache_manager.py",
+      "retrieved_at": "2026-12-29T15:35:42Z",
+      "response_sha256": "b4180088b5495d71f45e614ab844503fd0840257bb1d4208b9c69655c5ceeef5",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "vLLM v0.36.0 KV cache manager owning lookahead block allocation and finalized prefix cache publication."
+    },
+    "SS29-V036-VLLM-CFG": {
+      "title": "vllm-project/vllm · vllm/config/vllm.py (v0.36.0 / 770a0d5e)",
+      "kind": "source inspected",
+      "accessed_on": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/770a0d5eab903ce8c34f7fd24334cb190dabae94/vllm/config/vllm.py",
+      "retrieved_at": "2026-12-29T15:35:43Z",
+      "response_sha256": "3219119e47b7f94d6b475e61435fd811f2a271770aca9b33ffcc052f7f3b7474",
+      "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+      "claim": "Lines 880-899 and 3723-3757: _validate_adaptive_verification requires full decode CUDA graphs and rejects PP > 1."
+    },
+    "SS29-HF-QWEN3-8B-CFG": {
+      "title": "Qwen/Qwen3-8B · config.json (b968826d)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B/raw/b968826d9c46dd6066d109eabc6255188de91218/config.json",
+      "retrieved_at": "2026-12-29T15:35:38Z",
+      "response_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "claim": "36 layers, 32 Q heads, 8 KV heads (G=4), head_dim=128, max_position_embeddings=40960, sliding_window=null, use_sliding_window=false."
+    },
+    "SS29-HF-QWEN3-8B-EAGLE3-CFG": {
+      "title": "RedHatAI/Qwen3-8B-speculator.eagle3 · config.json (1bd6def5)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3/raw/1bd6def50bb39f63760358017b4ce070929a5fb7/config.json",
+      "retrieved_at": "2026-12-29T15:35:38Z",
+      "response_sha256": "84870e0313ac492b78fd0d96de0f1e2958c230a32ca47d0295158f9d3c21981a",
+      "revision": "1bd6def50bb39f63760358017b4ce070929a5fb7",
+      "claim": "Eagle3Speculator targeting Qwen/Qwen3-8B: 1 draft layer, 32 Q / 8 KV heads, head_dim=128, max_position_embeddings=40960, draft_vocab_size=32000, speculative_tokens=3."
+    },
+    "SS29-HF-MIMO-7B-CFG": {
+      "title": "XiaomiMiMo/MiMo-7B-RL · config.json (732bc55e)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL/raw/732bc55e9159c2f11dd049a700af0a3dbf916668/config.json",
+      "retrieved_at": "2026-12-29T15:35:39Z",
+      "response_sha256": "f4a571bdc52a5aaba9023673994c6b5d0ceb31118b6f7ea5beb8a22cee705a8e",
+      "revision": "732bc55e9159c2f11dd049a700af0a3dbf916668",
+      "claim": "36 layers, 32 Q / 8 KV heads (G=4), head_dim=128, max_position_embeddings=32768, num_nextn_predict_layers=1; declares sliding_window=32768 with use_sliding_window=false (requires runtime confirmation of window_left == -1)."
+    },
+    "SS29-HF-DSPARK-Q3-8B-CFG": {
+      "title": "deepseek-ai/dspark_qwen3_8b_block7 · config.json (03326e50)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/deepseek-ai/dspark_qwen3_8b_block7/raw/03326e5043815da1f81b109078b2889737c26017/config.json",
+      "retrieved_at": "2026-12-29T15:35:39Z",
+      "response_sha256": "e470e70a553616f0dce8f783f42cfd25b7bd7dfdcd57ead680a0623040725611",
+      "revision": "03326e5043815da1f81b109078b2889737c26017",
+      "claim": "Qwen3DSparkModel: 5 full-attention layers, 32 Q / 8 KV heads, head_dim=128, block_size=7, max_position_embeddings=40960, target_layer_ids=[1,9,17,25,33]."
+    },
+    "SS29-HF-EAGLE-LLAMA3-CFG": {
+      "title": "vllm/EAGLE-LLaMA3-Instruct-8B · config.json (631ff903)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/vllm/EAGLE-LLaMA3-Instruct-8B/raw/631ff9038c1e3d826b20cb527ed16bdb7f825562/config.json",
+      "retrieved_at": "2026-12-29T15:35:40Z",
+      "response_sha256": "0403c27c6848cb3aa4a51151f284e2f0fbf790e4c94e08babf1972060f5db4ee",
+      "revision": "631ff9038c1e3d826b20cb527ed16bdb7f825562",
+      "claim": "1-layer LlamaForCausalLM draft (32 Q / 8 KV heads, float16, rope_theta=500000.0); declares max_position_embeddings=2048 (Pass-2 catch: 4K+512 test exceeds declared draft limit unless target context length overrides it)."
+    },
+    "SS29-HF-QWEN38-27B-CFG": {
+      "title": "Qwen/Qwen3.8-27B · config.json (37561816)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+      "retrieved_at": "2026-12-29T15:35:40Z",
+      "response_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "claim": "64 text layers (48 linear_attention GDN + 16 full_attention GQA), 24 Q / 4 KV heads (G=6), head_dim=256, max_position_embeddings=262144, mtp_num_hidden_layers=1."
+    },
+    "SS29-HF-QWEN38-27B-IDX": {
+      "title": "Qwen/Qwen3.8-27B · model.safetensors.index.json (37561816)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/37561816e66b5b9153b1b64c10968c18c1e6f4a0/model.safetensors.index.json",
+      "retrieved_at": "2026-12-29T15:35:40Z",
+      "response_sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "claim": "1,199 total weight keys including 15 native mtp.* tensors bundled in the target checkpoint."
+    },
+    "SS29-HF-QWEN38-27B-DSPARK-CFG": {
+      "title": "RedHatAI/Qwen3.8-27B-speculator.dspark · config.json (a6d39edc)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/RedHatAI/Qwen3.8-27B-speculator.dspark/raw/a6d39edc9f33a280f82e39a705c04086e4e5b5ba/config.json",
+      "retrieved_at": "2026-12-29T15:35:41Z",
+      "response_sha256": "6b2b39729c0afcac855b4b9808a85d8d323f2e4ca754749861c922dcc3c50a40",
+      "revision": "a6d39edc9f33a280f82e39a705c04086e4e5b5ba",
+      "claim": "DSparkDraftModel: 5 sliding_attention draft layers (sliding_window=2048, use_sliding_window=true, 20 Q / 4 KV heads, head_dim=256), max_position_embeddings=262144, sample_from_anchor=true, speculators_config.proposal_methods[0].speculative_tokens=8."
+    },
+    "SS29-HF-QWEN38-27B-DSPARK-CARD": {
+      "title": "RedHatAI/Qwen3.8-27B-speculator.dspark · README.md (a6d39edc)",
+      "kind": "repository documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/RedHatAI/Qwen3.8-27B-speculator.dspark/raw/a6d39edc9f33a280f82e39a705c04086e4e5b5ba/README.md",
+      "retrieved_at": "2026-12-29T15:35:41Z",
+      "response_sha256": "e2035a7e93232b53db378d8f0fd669d297456f4aaaa8ecd6797e3e686e88dc69",
+      "revision": "a6d39edc9f33a280f82e39a705c04086e4e5b5ba",
+      "claim": "Pass-2 catch: deployment commands pass num_speculative_tokens=7 while overview/long-context MRCR evaluation use 8 tokens (trained at 8,192 seq len, MRCR 8-Needle mean acceptance 4.492 overall / 4.345 at 65K-131K on dense BF16 Qwen3.8-27B with vLLM 0.29.0 on 1xH100)."
+    },
+    "SS29-HF-QWEN4-35B-CFG": {
+      "title": "Qwen/Qwen4-35B-A3B · config.json (c93e56b8)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+      "retrieved_at": "2026-12-29T15:35:41Z",
+      "response_sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "claim": "40 text layers (30 linear_attention + 10 full_attention) with QSA sparse indexer fields (indexer_n_heads=4, indexer_kv_heads=1, indexer_head_dim=128, indexer_budget=2048, indexer_compress_ratio=4) — out of ScaleShift dense GQA scope."
+    },
+    "SS29-HF-LLAMA3-8B-API": {
+      "title": "meta-llama/Meta-Llama-3-8B-Instruct Hugging Face model metadata (gated=manual)",
+      "kind": "publisher/configuration",
+      "accessed_on": "2026-12-29",
+      "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-8B-Instruct",
+      "retrieved_at": "2026-12-29T15:38:34Z",
+      "response_sha256": "b99fa24918b3554bf39e5621c166c5ba9e40691229ec7c22def7db698421df8d",
+      "revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+      "claim": "Confirms gated=manual access requirement and immutable head revision 8afb486c1db24fe5011ec46dfbe5b5dccdb575c2 on 2026-12-29 UTC."
+    },
+    "SS29-NV-SOFTMAX-B300": {
+      "title": "Making Softmax More Efficient with NVIDIA Blackwell Ultra (NVIDIA Technical Blog)",
+      "kind": "vendor documentation",
+      "accessed_on": "2026-12-29",
+      "url": "https://developer.nvidia.com/blog/making-softmax-more-efficient-with-nvidia-blackwell-ultra/",
+      "retrieved_at": "2026-12-29T15:35:45Z",
+      "response_sha256": "8e701d7216b29ad80e6a938c8b00fadcf955317309bebd3a5b6aa871b9a95342",
+      "claim": "Documents doubled MUFU.EX2 SFU exponential throughput (~2x exp2 FLOPs across BF16x2/BF16/FP32) on Blackwell Ultra (GB300/B300) versus Blackwell (GB200/B200), cutting softmax latency by nearly 50% in NVIDIA microbenchmarks."
     }
   }
 }
