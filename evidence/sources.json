@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-31",
   "date_basis": "UTC; October 26 latest-stable metadata, all 23 concrete catalog variant identities, 11 recorded additional artifacts, immutable README/configuration retrieval and selected engine restrictions. Historical review scopes and launch arrays retained; no runtime qualification. October 26 benchmark-insights follow-up adds GuideLLM v0.8.1 and selected vLLM v0.32.0 metric semantics, with separate fresh release/branch/wheel metadata; no new model or runtime qualification. November 6 adds Artificial Analysis Intelligence Index v5.0/v5.0.1 page captures (AA-*) as third-party benchmark sources. November 6 adds vLLM v0.33.0 / SGLang v0.5.23 release sources (V033-*, S0523-*), new family sources and the Mistral Medium 3.5 refresh. November 20 UTC covers 12 model families, pinned checkpoint and draft metadata, upstream vLLM v0.34.0, SGLang v0.5.23 and KServe v0.21.0, selected release and development recipes, and AA v5.0.1. Current-source reviews and proposed measurements do not qualify a deployed image or node. December 7 adds sources for the French Academy and scoped checks of upstream channels. Historical per-model qualification retains its original date. December 9, 2026 UTC refresh adds vLLM v0.35.0, SGLang v1.0.0, KServe v0.21.0/v0.22.0-rc0, NVIDIA Dynamo v1.7.1 + K8s/NIXL docs, Inkling 2 Mini and Qwen4 35B A3B artifacts, Artificial Analysis Intelligence Index v5.0.2 across all 26 tracked releases, and 5 primary external-benchmark sources. December 10 UTC adds the French Academy paper dossiers for MAE, DINOv2 and DINOv3 and primary references for ONNX Runtime, TensorRT and Intel OpenVINO. December 11, 2026 UTC adds four model families (Nemotron 3 Super 120B A12B, Nemotron 3 Ultra 550B A55B, gpt-oss-120b and Mistral Small 4), the Red Hat Gemma 4 31B IT FP8-dynamic export and Inkling 2 Mini redistribution with the vLLM v0.35.0 Gemma recipe, tool-template and parser sources, identity rechecks of the Red Hat Gemma 4 31B IT FP8-block and NVFP4 pins and the Red Hat Kimi K3.1 Pro DSpark pin, Artificial Analysis v5.0.2 methodology, leaderboard and changelog captures, release records for the four new releases and the Qwen4 35B A3B page (30 tracked releases, 85 variants), and December 11 rechecks of the vLLM v0.35.0 registry and SGLang v1.0.0 model listing. December 12 UTC adds Academy release, development and nightly metadata and the prefill argument check in the Dynamo 1.7.1 vLLM adapter. December 20 MI355X refresh covers the specified artifacts and engine observations only. December 21, 2026 checks cover the MI355X checkpoint inventory and selected upstream channels. Historical B300 and quality assessments retain their individual dates. December 23 GLM review covers the pinned GLM-5.4 checkpoint, GLM-5.3 and Flash serving references, selected ROCm artifacts and upstream channels. Earlier observations retain their dates. December 28 adds the Sillage L40S reanalysis, selected papers, scheduler paths and upstream channels. Existing model and launch reviews retain their dated scope.",
   "sources": {
     "HW": {
@@ -48482,6 +48482,21 @@
       "bundle_sha256": "fb6557d5123fc8a032539a1d1281cfef44d93cc2e84d178db498be49214996c6",
       "generation_v7_content_sha256": "7a0a4a3d475e798d584dcd998d4871519530fabfe6fd617bc830f5e2fefdda64",
       "claim": "Identity of the SQLite database and companion files for revision 3. The included snapshot.json describes the cutoff, workloads and run coverage. Each measured result is scoped to the recorded recipe, engine build and workload."
+    },
+    "MI355-R5-DB": {
+      "title": "MI355X revision 5 benchmark database and recipes",
+      "url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-29-r5/mi355x.sqlite",
+      "kind": "Released SQLite and PostgreSQL databases, workload summaries and generation-v7 bundles",
+      "accessed_on": "2026-12-31",
+      "retrieved_at": "2026-12-31T17:44:23Z",
+      "asset_sha256": "7abe8070abbf8c6c0a42c22bddcbc8b1d82b6209876fb8546bd2c40c748b5c27",
+      "postgresql_url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-29-r5/mi355x.dump",
+      "postgresql_sha256": "beb2f8a17d0e93c66c84c6f6e0b0d0588c42a9b3731f45ae7b06b51264bb1d21",
+      "release_api": "https://api.github.com/repos/mbenhamd/superstorm-blackwell-model-atlas/releases/tags/mi355x-results-2026-12-29-r5",
+      "checksums_url": "https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-29-r5/SHA256SUMS",
+      "checksums_sha256": "9ef8aae6cd2c6a1fe9da66e244e8146f74c4af5b4d8ef46045660420e3380ea6",
+      "bundle_sha256": "7a96eaa4d6a13069c195de8c3fa6c20d5030b3539d01824636610a7faee75924",
+      "claim": "The December 29 snapshot covers 173 launch recipes and 38 target revisions. The four application bundles preserve 631 workload sweeps. The analytical databases also retain the 77 historical repeats separately. The benchmark commit is unknown for historical measurements."
     },
     "MI355-R4-DB": {
       "title": "MI355X r4 measurement database",

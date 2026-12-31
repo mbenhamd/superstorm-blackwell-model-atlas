@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-31",
   "upstreams": [
     {
       "key": "vllm",
@@ -12527,6 +12527,22 @@
         "INKLING-BASE-CFG",
         "INKLING-BASE-CARD"
       ]
+    }
+  },
+  "mi355x_archive_r5": {
+    "checked_on": "2026-12-31",
+    "source_id": "MI355-R5-DB",
+    "retained_source_id": "MI355-R4-DB",
+    "tag": "mi355x-results-2026-12-29-r5",
+    "last_completed_utc": "2026-12-29T20:26:30.311618+00:00",
+    "scope": "The measured hardware is MI355X. All SLO summaries use the scoring rules at the replay commit. The release tag identifies the export only. The revision 4 checkpoint annotations cover 33 of the 38 measured targets.",
+    "pilot_benchmark_commit": "af9bb1210bce6f2512f54b9e216c086666bf1501",
+    "replay_and_comparison_benchmark_commit": "547e919abae99e275be9dce2382e59f35afa0616",
+    "generation_v7_content_sha256": {
+      "historical": "4d7c98d226c192dceb777be7737a2536ed44ccfcbbcaa22eb7b4aa6763cd201a",
+      "pilot": "0551911c18b342c703acf387417f2d1becc4ee8f5bfb80f65697de8841187703",
+      "replay": "e99a83fcb4abe26794bde7bacb5d7e264a15ff096c22ea69f5c5f841c1a39ae7",
+      "comparison": "00346effb9c6baed865ed6afa64706025efa9a086702296431bb16fedd8a3e3f"
     }
   },
   "mi355x_archive_r4": {

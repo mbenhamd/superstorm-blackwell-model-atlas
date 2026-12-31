@@ -10,7 +10,7 @@
 
 **[LLM inference benchmark](llm-inference-benchmark/README.md)** · The engine, API, scheduler, web console and PostgreSQL import tools are included in this checkout. Run `cd llm-inference-benchmark` and follow the [quick start](llm-inference-benchmark/README.md#quick-start).
 
-**Restoring MI355X results.** A Git clone or pull updates the catalog. For the measurements, follow [the release download and checksum steps](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) before importing. The SQLite database includes recipes, concurrency levels and repeat runs. Use the full release bundle for PostgreSQL and the original manifests.
+**MI355X results · December 29, 2026.** [Revision 5](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-29-r5) covers 173 recipes and 38 measured checkpoint revisions. A Git pull updates the [restore instructions](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) and the pinned checksums. Download [PostgreSQL](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-29-r5/mi355x.dump) or [SQLite](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-29-r5/mi355x.sqlite) separately. The full bundle adds the YAML manifests and four generation-v7 imports.
 
 **Comparing parameter counts** · [Publisher sizes, active paths and checkpoint totals](reports/parameter-accounting.md). All 26 entries explain their accounting. Twenty-two have a family size and 16 have a separately reported active count.
 
@@ -28,7 +28,7 @@ The atlas indexes **26 model and release records**, including 21 with B300 refer
 
 The listed widths identify starting configurations. Compare [release and engine coverage](reports/december-21-serving.md) before choosing a build.
 
-**MI355X.** [Browse all 34 checkpoint revisions](reports/mi355x-checkpoints.md) by publisher, weight format, context and engine reference. [Download the public benchmark database and recipes](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-23-r4) for PostgreSQL, SQLite or CSV. A Git pull updates the catalog. [Fetch and verify revision 4 separately](reports/mi355x-checkpoints.md#reading-the-results-on-another-computer) to restore the measurements. The release preserves measured settings separately from the [KServe qualification guide](amd/inference/mi355x.md). The [model directory](#model-families) includes checkpoints with AMD-only coverage.
+**MI355X.** The [December 23 checkpoint index](reports/mi355x-checkpoints.md) describes 34 revisions by publisher, weight format, context and engine reference. The [December 29 results](reports/mi355x-checkpoints.md#which-runtimes-are-in-the-database) cover a wider set. Match the repository and full revision before using the [KServe qualification guide](amd/inference/mi355x.md). The [model directory](#model-families) includes checkpoints with AMD-only coverage.
 
 [Superstorm Académie](frontend-academie/README.md) is the illustrated French companion. Follow an image to a detection, a prompt to its next token, a Git revision to a KServe service, or a container image from IBM Cloud Container Registry to an OpenShift worker. Two further paths trace a request through vLLM, SGLang and NVIDIA Dynamo and an operation from model tensors to a GPU kernel. Each lesson and paper includes a step-by-step illustrated example.
 

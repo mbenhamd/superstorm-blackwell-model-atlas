@@ -1,6 +1,6 @@
 # MI355X checkpoint and runtime index
 
-**December 23, 2026.** These 34 revisions include 33 archived exports and one additional [GLM-5.4 candidate](../companies/z-ai/glm-5.4/README.md). The [public results package](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-23-r4) contains the measured launch settings and per-workload database. To match a result, join the full repository ID and revision first, then compare the image digest, arguments, environment, draft settings, workload and concurrency. The same display name can cover distinct revisions.
+**Catalog scope · December 23, 2026.** These 34 revisions include 33 archived exports and one additional [GLM-5.4 candidate](../companies/z-ai/glm-5.4/README.md). The [revision 4 package](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-23-r4) contains the measured launch settings and per-workload database. To match a result, join the full repository ID and revision first, then compare the image digest, arguments, environment, draft settings, workload and concurrency. The same display name can cover distinct revisions.
 
 The [model catalog](../catalog/models.json) records the configuration hash, storage, declared context and exact references in `mi355x_checkpoints.records`. The [configuration catalog](../catalog/configurations.json) contains 41 vLLM and 31 SGLang references for MI355X. Of these, 70 match 26 of the listed revisions. The two retained Flash Next references are historical. The remaining eight revisions have no matching KServe reference here. They are included to identify their exports and explain what must be verified.
 
@@ -10,17 +10,17 @@ The NemoChonk column counts raw sublayers from `n_layers`. The [native parser](h
 
 ## Reading the results on another computer
 
-The [revision 4 release assets](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-23-r4) are separate from the Git checkout. After pulling this repository, run the following from the root with curl, jq, shasum and unzip installed. No GitHub login is needed. On systems with only sha256sum, replace `shasum -a 256` with `sha256sum` here and in the overlay verification step of the release README. The temporary directory keeps earlier snapshots intact. The first hash check uses the digest pinned in this checkout, then the two manifests check the downloads and extracted files.
+[Revision 5](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-29-r5) contains measurements through **December 29, 2026 at 20:26:30 UTC**. The download is separate from Git. From the atlas root, use curl, jq, shasum and unzip to verify the release against the [source registry](../evidence/sources.json).
 
 ```sh
 (
 set -eu
-tag=mi355x-results-2026-12-23-r4
-expected=$(jq -er '.sources["MI355-R4-DB"].checksums_sha256' evidence/sources.json)
+tag=mi355x-results-2026-12-29-r5
+expected=$(jq -er '.sources["MI355-R5-DB"].checksums_sha256' evidence/sources.json)
 dest=$(mktemp -d)
 base="https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/$tag"
 cd "$dest"
-for asset in SHA256SUMS README.md mi355x.sqlite results.csv "$tag.zip"
+for asset in SHA256SUMS README.md mi355x.dump mi355x.sqlite results.csv "$tag.zip"
 do
   curl -fsSL --retry 3 "$base/$asset" -o "$asset"
 done
@@ -34,19 +34,25 @@ pwd
 )
 ```
 
-Open `mi355x.sqlite` directly for analysis. For PostgreSQL, follow the extracted README and run `restore.sql` from the directory printed above in a fresh database. The primary tables hold one result per experiment identity. The history schema keeps each repeat separate. For a v7 installation, verify and plan the `generation-v7/` import first. Importing the repeats over the primary keys will cause conflicts.
+Open `mi355x.sqlite` directly or restore the standalone `mi355x.dump` from the directory printed above. Use a fresh database. The example was tested with PostgreSQL 18.
 
-Revision 4 preserves the [revision 3 archive](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/tag/mi355x-results-2026-12-21-r3) and adds 38 recipes. The cutoff is December 23 at 17:20 UTC. In `snapshot.json`, `primary` counts the generation-v7 records and `all_runs` includes the 77 historical repeats. In the primary set, 116 of 118 recipes cover all three workloads. `MI-026-LC163840` covers agentic code and multi-turn chat. `MI-099-LC163840-B8` covers chat only. A complete ladder can include failed levels.
+```sh
+createdb mi355x_r5
+pg_restore --exit-on-error --single-transaction --no-owner --no-acl -d mi355x_r5 mi355x.dump
+psql -X -d mi355x_r5 -c 'SELECT * FROM mi355x.campaign_counts ORDER BY batch, run'
+```
 
-In SQLite, join `checkpoints.model_key` to `model_metadata.key` for family figures and their scope. Read `checkpoints.attention_geometry` at the exact revision. For individual SLO assessments use `slo_levels` in SQLite or `mi355x.slo_levels` in PostgreSQL. Join by experiment identity, run, preset and client count when comparing assessments.
+**631 snapshot sweeps contain 7,541 measurements.** Filter `results` to `run = 1 AND preset = 'classic'`. The 431 historical sweeps have no recorded benchmark commit. Four pilot sweeps used `af9bb12`. The `latest_workloads` view selects the 196 sweeps on `547e919`, of which 188 reached a Classic C_max. Historical ladders stop at 160 clients. The later ladders extend through 256.
 
-A measured launch uses the original recipe and YAML digests. Source-only references in the atlas can correspond to a local experimental build in the archive. Check the build notes before attempting a reproduction. Neither a database restore nor a successful run on one image establishes KServe compatibility.
+The archive also preserves 77 older repeats as runs 2 and 3. Including those gives 708 sweeps and 8,388 measurements. Join experiments and metrics on `(batch, identity_hash, run)`. Include concurrency for a measurement and preset for an SLO assessment. All three presets use the scoring rules at `547e919`.
+
+For the [benchmark application](../llm-inference-benchmark/README.md), follow the extracted README and plan each `generation-v7/` batch in a separate initialized schema. Four pilot identities recur in the replay. Keep the analytical database for the framework commits, repeats and YAML.
 
 For comparisons with another GPU platform, [match the launch and apply the full SLO](benchmark-insights.md#comparing-mi355x-and-b300-under-a-common-slo). Peak combined throughput, maximum passing concurrency and sustainable output per user answer different questions.
 
 ### Which runtimes are in the database?
 
-Read the engine and its full build from the [released database](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-23-r4/mi355x.sqlite). For the standalone SQLite file, compare its SHA-256 with `MI355-R4-DB.asset_sha256` in the [source registry](../evidence/sources.json). This query counts each workload sweep once. The `results` view repeats a sweep for each SLO preset.
+The [SQLite database](https://github.com/mbenhamd/superstorm-blackwell-model-atlas/releases/download/mi355x-results-2026-12-29-r5/mi355x.sqlite) and PostgreSQL use the same query. In PostgreSQL, first run `SET search_path = mi355x;`. Count sweeps from `experiments` to avoid counting the three presets as separate runs.
 
 ```sql
 SELECT r.engine, e.runtime_version, count(DISTINCT r.recipe_sha256) AS recipes,
@@ -60,20 +66,22 @@ ORDER BY r.engine, e.runtime_version;
 
 | Engine | Recipes | Primary sweeps | Repeats |
 |---|---:|---:|---:|
-| vLLM | 82 | 243 | 56 |
-| SGLang | 34 | 102 | 21 |
-| Native ATOM | 2 | 6 | 0 |
-| **Total** | **118** | **351** | **77** |
+| vLLM | 127 | 467 | 56 |
+| SGLang | 35 | 130 | 21 |
+| Native ATOM | 11 | 34 | 0 |
+| **Total** | **173** | **631** | **77** |
 
-The two native ATOM profiles use DeepSeek V4.1 Flash 1214 on four GPUs. MI-316 requests the target alone and MI-317 requests DSpark with five speculative tokens. Both use `atom-v0.1.13-dev77-g4aa604701` and cover all three workloads. The archive includes the authentication adapter and records the image digest. It contains no measured vLLM–ATOM plugin or Modular MAX sweep.
+In revision 5, 170 recipes cover all three workloads. The database records total GPU count separately from tensor parallelism. For example, MI-448 ran GLM-5.4 with eight GPUs, TP1, DP8 and expert parallelism. Inspect `recipes.yaml_text` for the settings and verify the corresponding manifest against `yaml_sha256`. Some builds require local images or overlays.
 
-[Native ATOM and its vLLM plugin](../amd/inference/mi355x.md) require different evidence. Count a native server under ATOM only when its launch and measurements are present. A plugin needs evidence of activation inside its host engine. ROCm identifies the software stack and AITER supplies kernels. Neither an AITER flag nor a prepared container establishes an ATOM measurement. For exact reproduction, inspect `build_provenance`, the image digest, overlays, YAML and engine arguments. Fields such as `kv_cache_requested` and `moe_requant_requested` record requests. Confirm the selected kernel and activation type separately.
+[Native ATOM and its vLLM plugin](../amd/inference/mi355x.md) require different evidence. Count a native server under ATOM only when its launch and measurements are present. A plugin needs evidence of activation inside its host engine. ROCm identifies the software stack and AITER supplies kernels. Neither an AITER flag nor a prepared container establishes an ATOM measurement. For the earlier recipes, `r4_launch_details` retains build provenance and overlay information. Fields such as `kv_cache_requested` and `moe_requant_requested` record requests. Confirm the selected kernel and activation type separately.
 
 ### Resolving a measured weight
 
+Revision 5 records 38 measured repository and revision pairs in `recipes`. Its retained revision 4 `checkpoints` table describes 33. Use a left join on `(hf_id, revision)` to retain the other five, including GLM-5.4. The December 23 catalog and serving references below keep their original scope.
+
 Join a recipe to `mi355x_checkpoints.records` on both `hf_id` and the full `revision`. Each record identifies a model and a concrete variant through `model_key` and `variant_key`. The recorded value of `archive_model_name` can refer to several exports. This occurs for GLM 5.3, GLM 5.3 Flash and Gemma 4. Never use a display label alone to transfer a measurement, including between Inkling 2 Mini and full Inkling.
 
-Revision 4 retains the 33 target revisions from revision 3, including native Inkling 2 Mini. The Ergo and Kimi external drafts are separate entries in the recipes’ `mount_sources`. `archive_source_id` identifies the snapshot that supplied each label. Eighteen additional variants carry an AMD-only reference scope. They leave the B300 comparison set unchanged. GLM-5.4 has null archive fields. The [GLM comparison](../companies/z-ai/glm-5.4/serving.md) explains the separate December 23 image pins. For the 70 serving references with a checkpoint, `artifact_variant_key` resolves this exact export. Keep the historical `variant` label and configuration ID for existing links. Two older Flash Next references at `7fb48d70` have no matching archive pin. Leave them unlinked. Falling back to their `variant` label would point to a different revision (`236dfdf2`). A measured weight can have no matching atlas launch reference. Use the release recipe hash for its actual arguments.
+Revision 4 retains the 33 target revisions from revision 3, including native Inkling 2 Mini. The Ergo and Kimi external drafts are separate entries in `r4_launch_details.mount_sources`. `archive_source_id` identifies the snapshot that supplied each label. Eighteen additional variants carry an AMD-only reference scope. They leave the B300 comparison set unchanged. GLM-5.4 has null archive fields in the December 23 catalog. The [GLM comparison](../companies/z-ai/glm-5.4/serving.md) explains the separate December 23 image pins. For the 70 serving references with a checkpoint, `artifact_variant_key` resolves this exact export. Keep the historical `variant` label and configuration ID for existing links. Two older Flash Next references at `7fb48d70` have no matching archive pin. Leave them unlinked. Falling back to their `variant` label would point to a different revision (`236dfdf2`). A measured weight can have no matching atlas launch reference. Use the release recipe hash for its actual arguments.
 
 ## Checkpoints
 
